@@ -10,4 +10,10 @@ abstract class RouteNames {
 
   static const String signup = 'signup';
   static const String signupPath = '/signup';
+
+  static const String forgotPassword = 'forgotPassword';
+  static const String forgotPasswordPath = '/forgot-password';
+
+  static const String home = 'home';
+  static const String homePath = '/home';
 }
