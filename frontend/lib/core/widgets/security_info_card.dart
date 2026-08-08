@@ -4,10 +4,16 @@ import '../../app/theme/app_colors.dart';
 
 class SecurityInfoCard extends StatelessWidget {
   final LocalizedStrings localized;
+  final String? title;
+  final String? subtitle;
+  final IconData icon;
 
   const SecurityInfoCard({
     super.key,
     required this.localized,
+    this.title,
+    this.subtitle,
+    this.icon = Icons.shield_outlined,
   });
 
   @override
@@ -27,9 +33,9 @@ class SecurityInfoCard extends StatelessWidget {
               color: const Color(0x33109B67),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
-              Icons.shield_outlined,
-              color: Color(0xFF26B079),
+            child: Icon(
+              icon,
+              color: const Color(0xFF26B079),
               size: 20,
             ),
           ),
@@ -39,7 +45,7 @@ class SecurityInfoCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  localized.privacyBoxTitle,
+                  title ?? localized.privacyBoxTitle,
                   style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 12.5,
@@ -48,7 +54,7 @@ class SecurityInfoCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  localized.privacyBoxSub,
+                  subtitle ?? localized.privacyBoxSub,
                   style: const TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 11,

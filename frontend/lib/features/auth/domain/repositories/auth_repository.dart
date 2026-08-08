@@ -1,3 +1,4 @@
+import '../../../../constants/enums/gender.dart';
 import '../entities/user_entity.dart';
 
 abstract class AuthRepository {
@@ -22,4 +23,18 @@ abstract class AuthRepository {
   Future<void> resendVerificationCode({
     required String email,
   });
+
+  Future<void> requestPasswordReset({
+    required String email,
+  });
+
+  Future<void> resetPassword({
+    required String email,
+    required String newPassword,
+  });
+
+  Future<UserEntity> completeProfile({
+    required Gender gender,
+  });
 }
+

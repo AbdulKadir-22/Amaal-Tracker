@@ -17,6 +17,15 @@ abstract class RouteNames {
   static const String forgotPassword = 'forgotPassword';
   static const String forgotPasswordPath = '/forgot-password';
 
+  static const String resetPassword = 'resetPassword';
+  static const String resetPasswordPath = '/reset-password';
+
+  static const String resetPasswordSuccess = 'resetPasswordSuccess';
+  static const String resetPasswordSuccessPath = '/reset-password-success';
+
+  static const String chooseGender = 'chooseGender';
+  static const String chooseGenderPath = '/choose-gender';
+
   static const String home = 'home';
   static const String homePath = '/home';
 }

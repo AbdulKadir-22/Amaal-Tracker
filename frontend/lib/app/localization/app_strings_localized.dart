@@ -50,22 +50,63 @@ class LocalizedStrings {
   final String invalidVerificationCode;
   final String verificationCodeResent;
 
+  // Forgot & Reset Password Strings
+  final String forgotPasswordTitle;
+  final String forgotPasswordSub;
+  final String passwordResetInfoCard;
+  final String rememberYourPassword;
+  final String sendResetLink;
+  final String backToLogin;
+
+  final String resetYourPassword;
+  final String resetPasswordSub;
+  final String newPasswordLabel;
+  final String newPasswordHint;
+  final String confirmNewPasswordLabel;
+  final String confirmNewPasswordHint;
+  final String passwordStrengthLabel;
+  final String passwordStrengthWeak;
+  final String passwordStrengthFair;
+  final String passwordStrengthGood;
+  final String passwordStrengthStrong;
+  final String passwordsMatch;
+  final String passwordsDoNotMatch;
+  final String resetPasswordButton;
+  final String signedOutFromDevicesInfo;
+  final String needHelp;
+  final String contactSupport;
+  final String passwordResetSuccess;
+  final String passwordResetSuccessTitle;
+  final String passwordResetSuccessSub;
+  final String accountIsSecureTitle;
+  final String loginWithNewPasswordSub;
+  final String goToLogin;
+  final String backToHome;
+  final String emailNotFound;
+
   // Validation & States
   final String invalidEmail;
   final String invalidPassword;
   final String passwordMismatch;
   final String nameRequired;
 
-  // Forgot Password Placeholder
-  final String forgotPasswordTitle;
-  final String forgotPasswordSub;
-  final String sendResetLink;
-  final String backToLogin;
-
   // Home Placeholder
   final String homePlaceholderTitle;
   final String homePlaceholderWelcome;
   final String logout;
+
+  // Gender Selection Strings
+  final String chooseYourGenderTitlePrefix;
+  final String chooseYourGenderTitleHighlight;
+  final String chooseGenderSub;
+  final String male;
+  final String female;
+  final String selectIfMale;
+  final String selectIfFemale;
+  final String continueButton;
+  final String genderPrivacyTitle;
+  final String genderPrivacySub;
+
 
   const LocalizedStrings({
     required this.welcomeTitle,
@@ -112,18 +153,56 @@ class LocalizedStrings {
     required this.codeMustBe6Digits,
     required this.invalidVerificationCode,
     required this.verificationCodeResent,
+    required this.forgotPasswordTitle,
+    required this.forgotPasswordSub,
+    required this.passwordResetInfoCard,
+    required this.rememberYourPassword,
+    required this.sendResetLink,
+    required this.backToLogin,
+    required this.resetYourPassword,
+    required this.resetPasswordSub,
+    required this.newPasswordLabel,
+    required this.newPasswordHint,
+    required this.confirmNewPasswordLabel,
+    required this.confirmNewPasswordHint,
+    required this.passwordStrengthLabel,
+    required this.passwordStrengthWeak,
+    required this.passwordStrengthFair,
+    required this.passwordStrengthGood,
+    required this.passwordStrengthStrong,
+    required this.passwordsMatch,
+    required this.passwordsDoNotMatch,
+    required this.resetPasswordButton,
+    required this.signedOutFromDevicesInfo,
+    required this.needHelp,
+    required this.contactSupport,
+    required this.passwordResetSuccess,
+    required this.passwordResetSuccessTitle,
+    required this.passwordResetSuccessSub,
+    required this.accountIsSecureTitle,
+    required this.loginWithNewPasswordSub,
+    required this.goToLogin,
+    required this.backToHome,
+    required this.emailNotFound,
     required this.invalidEmail,
     required this.invalidPassword,
     required this.passwordMismatch,
     required this.nameRequired,
-    required this.forgotPasswordTitle,
-    required this.forgotPasswordSub,
-    required this.sendResetLink,
-    required this.backToLogin,
     required this.homePlaceholderTitle,
     required this.homePlaceholderWelcome,
     required this.logout,
+    required this.chooseYourGenderTitlePrefix,
+    required this.chooseYourGenderTitleHighlight,
+    required this.chooseGenderSub,
+    required this.male,
+    required this.female,
+    required this.selectIfMale,
+    required this.selectIfFemale,
+    required this.continueButton,
+    required this.genderPrivacyTitle,
+    required this.genderPrivacySub,
   });
+
 
   static const Map<AppLanguage, LocalizedStrings> values = {
     AppLanguage.english: LocalizedStrings(
@@ -172,17 +251,57 @@ class LocalizedStrings {
       codeMustBe6Digits: 'Please enter the complete 6-digit code',
       invalidVerificationCode: 'Invalid verification code. Please try again.',
       verificationCodeResent: 'Verification code sent successfully',
-      invalidEmail: 'Please enter a valid email address',
-      invalidPassword: 'Password must be at least 6 characters',
-      passwordMismatch: 'Passwords do not match',
-      nameRequired: 'Please enter your name',
-      forgotPasswordTitle: 'Forgot Password',
-      forgotPasswordSub: 'Enter your email to receive password reset instructions.',
+      forgotPasswordTitle: 'Forgot Password?',
+      forgotPasswordSub:
+          "No worries! Enter your email address and we'll send you a link to reset your password.",
+      passwordResetInfoCard:
+          "We'll send a password reset link to your registered email address.",
+      rememberYourPassword: 'Remember your password?',
       sendResetLink: 'Send Reset Link',
       backToLogin: 'Back to Login',
+      resetYourPassword: 'Reset Your Password',
+      resetPasswordSub: 'Enter your new password below to reset your password.',
+      newPasswordLabel: 'New Password',
+      newPasswordHint: 'Enter your new password',
+      confirmNewPasswordLabel: 'Confirm New Password',
+      confirmNewPasswordHint: 'Re-enter your new password',
+      passwordStrengthLabel: 'Password strength:',
+      passwordStrengthWeak: 'Weak',
+      passwordStrengthFair: 'Fair',
+      passwordStrengthGood: 'Good',
+      passwordStrengthStrong: 'Strong',
+      passwordsMatch: 'Passwords match',
+      passwordsDoNotMatch: 'Passwords do not match',
+      resetPasswordButton: 'Reset Password',
+      signedOutFromDevicesInfo:
+          'You will be signed out from all devices after resetting your password.',
+      needHelp: 'Need help?',
+      contactSupport: 'Contact Support',
+      passwordResetSuccess: 'Password reset successful!',
+      passwordResetSuccessTitle: 'Password Reset\nSuccessful!',
+      passwordResetSuccessSub: 'Your password has been reset successfully.',
+      accountIsSecureTitle: 'Your account is secure',
+      loginWithNewPasswordSub: 'You can now login with your new password.',
+      goToLogin: 'Go to Login',
+      backToHome: 'Back to Home',
+      emailNotFound: 'Email address not found. Please check and try again.',
+      invalidEmail: 'Please enter a valid email address',
+      invalidPassword: 'Password must be at least 8 characters',
+      passwordMismatch: 'Passwords do not match',
+      nameRequired: 'Please enter your name',
       homePlaceholderTitle: 'Home Dashboard',
       homePlaceholderWelcome: 'Welcome to Amaal Tracker!',
       logout: 'Log Out',
+      chooseYourGenderTitlePrefix: 'Choose Your ',
+      chooseYourGenderTitleHighlight: 'Gender',
+      chooseGenderSub: 'This helps us personalize your experience better.',
+      male: 'Male',
+      female: 'Female',
+      selectIfMale: 'Select if you are male',
+      selectIfFemale: 'Select if you are female',
+      continueButton: 'Continue',
+      genderPrivacyTitle: 'Your information is safe and secure',
+      genderPrivacySub: 'We respect your privacy and keep your data confidential.',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -230,17 +349,57 @@ class LocalizedStrings {
       codeMustBe6Digits: 'يرجى إدخال الرمز المكون من 6 أرقام كاملاً',
       invalidVerificationCode: 'رمز التحقق غير صحيح. يرجى المحاولة مرة أخرى.',
       verificationCodeResent: 'تم إرسال رمز التحقق بنجاح',
-      invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح',
-      invalidPassword: 'يجب أن لا تقل كلمة المرور عن 6 أحرف',
-      passwordMismatch: 'كلمات المرور غير متطابقة',
-      nameRequired: 'يرجى إدخال الاسم',
-      forgotPasswordTitle: 'استعادة كلمة المرور',
-      forgotPasswordSub: 'أدخل بريدك الإلكتروني لتلقي تعليمات إعادة الضبط.',
+      forgotPasswordTitle: 'هل نسيت كلمة المرور؟',
+      forgotPasswordSub:
+          'لا تقلق! أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة ضبط كلمة المرور.',
+      passwordResetInfoCard:
+          'سنرسل رابط إعادة ضبط كلمة المرور إلى بريدك الإلكتروني المسجل.',
+      rememberYourPassword: 'تذكرت كلمة المرور؟',
       sendResetLink: 'إرسال رابط الإعادة',
       backToLogin: 'العودة لتسجيل الدخول',
+      resetYourPassword: 'إعادة ضبط كلمة المرور',
+      resetPasswordSub: 'أدخل كلمة المرور الجديدة أدناه لإعادة الضبط.',
+      newPasswordLabel: 'كلمة المرور الجديدة',
+      newPasswordHint: 'أدخل كلمة المرور الجديدة',
+      confirmNewPasswordLabel: 'تأكيد كلمة المرور الجديدة',
+      confirmNewPasswordHint: 'أعد إدخال كلمة المرور الجديدة',
+      passwordStrengthLabel: 'قوة كلمة المرور:',
+      passwordStrengthWeak: 'ضعيفة',
+      passwordStrengthFair: 'مقبولة',
+      passwordStrengthGood: 'جيدة',
+      passwordStrengthStrong: 'قوية',
+      passwordsMatch: 'كلمات المرور متطابقة',
+      passwordsDoNotMatch: 'كلمات المرور غير متطابقة',
+      resetPasswordButton: 'إعادة ضبط كلمة المرور',
+      signedOutFromDevicesInfo:
+          'سيتم تسجيل خروجك من جميع الأجهزة بعد إعادة ضبط كلمة المرور.',
+      needHelp: 'تحتاج إلى مساعدة؟',
+      contactSupport: 'الاتصال بالدعم',
+      passwordResetSuccess: 'تم إعادة ضبط كلمة المرور بنجاح!',
+      passwordResetSuccessTitle: 'تم إعادة ضبط كلمة المرور\nبنجاح!',
+      passwordResetSuccessSub: 'تم إعادة ضبط كلمة المرور الخاصة بك بنجاح.',
+      accountIsSecureTitle: 'حسابك آمن',
+      loginWithNewPasswordSub: 'يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.',
+      goToLogin: 'الانتقال إلى تسجيل الدخول',
+      backToHome: 'العودة إلى الرئيسية',
+      emailNotFound: 'البريد الإلكتروني غير موجود. يرجى التحقق والمحاولة مرة أخرى.',
+      invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح',
+      invalidPassword: 'يجب أن لا تقل كلمة المرور عن 8 أحرف',
+      passwordMismatch: 'كلمات المرور غير متطابقة',
+      nameRequired: 'يرجى إدخال الاسم',
       homePlaceholderTitle: 'الشاشة الرئيسية',
       homePlaceholderWelcome: 'أهلاً بك في تتبع الأعمال!',
       logout: 'تسجيل الخروج',
+      chooseYourGenderTitlePrefix: 'اختر ',
+      chooseYourGenderTitleHighlight: 'جنسك',
+      chooseGenderSub: 'هذا يساعدنا في تخصيص تجربتك بشكل أفضل.',
+      male: 'ذكر',
+      female: 'أنثى',
+      selectIfMale: 'اختر إذا كنت ذكراً',
+      selectIfFemale: 'اختر إذا كنت أنثى',
+      continueButton: 'متابعة',
+      genderPrivacyTitle: 'معلوماتك آمنة ومحمية',
+      genderPrivacySub: 'نحن نحترم خصوصيتك ونحافظ على سرية بياناتك.',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -288,17 +447,57 @@ class LocalizedStrings {
       codeMustBe6Digits: 'برائے مہربانی مکمل 6 ہندسوں کا کوڈ درج کریں',
       invalidVerificationCode: 'تصدیقی کوڈ غلط ہے۔ دوبارہ کوشش کریں۔',
       verificationCodeResent: 'تصدیقی کوڈ کامیابی سے بھیج دیا گیا',
-      invalidEmail: 'برائے مہربانی درست ای میل ایڈریس درج کریں',
-      invalidPassword: 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے',
-      passwordMismatch: 'پاس ورڈ مختلف ہیں',
-      nameRequired: 'برائے مہربانی اپنا نام درج کریں',
-      forgotPasswordTitle: 'پاس ورڈ بھول گئے',
-      forgotPasswordSub: 'ری سیٹ ہدایات حاصل کرنے کے لیے اپنا ای میل درج کریں۔',
+      forgotPasswordTitle: 'پاس ورڈ بھول گئے؟',
+      forgotPasswordSub:
+          'فکر نہ کریں! اپنا ای میل درج کریں اور ہم آپ کو پاس ورڈ ری سیٹ لنک بھیجیں گے۔',
+      passwordResetInfoCard:
+          'ہم آپ کے رجسٹرڈ ای میل ایڈریس پر پاس ورڈ ری سیٹ لنک بھیجیں گے۔',
+      rememberYourPassword: 'پاس ورڈ یاد آ گیا؟',
       sendResetLink: 'ری سیٹ لنک بھیجیں',
       backToLogin: 'لاگ ان پر واپس جائیں',
+      resetYourPassword: 'پاس ورڈ ری سیٹ کریں',
+      resetPasswordSub: 'پاس ورڈ ری سیٹ کرنے کے لیے نیچے نیا پاس ورڈ درج کریں۔',
+      newPasswordLabel: 'نیا پاس ورڈ',
+      newPasswordHint: 'اپنا نیا پاس ورڈ درج کریں',
+      confirmNewPasswordLabel: 'نئے پاس ورڈ کی تصدیق کریں',
+      confirmNewPasswordHint: 'اپنا نیا پاس ورڈ دوبارہ درج کریں',
+      passwordStrengthLabel: 'پاس ورڈ کی طاقت:',
+      passwordStrengthWeak: 'کمزور',
+      passwordStrengthFair: 'مناسب',
+      passwordStrengthGood: 'اچھا',
+      passwordStrengthStrong: 'مضبوط',
+      passwordsMatch: 'پاس ورڈ مطابقت رکھتے ہیں',
+      passwordsDoNotMatch: 'پاس ورڈ مطابقت نہیں رکھتے',
+      resetPasswordButton: 'پاس ورڈ ری سیٹ کریں',
+      signedOutFromDevicesInfo:
+          'پاس ورڈ ری سیٹ کرنے کے بعد آپ کو تمام ڈیوائسز سے سائن آؤٹ کر دیا جائے گا۔',
+      needHelp: 'مدد چاہیے؟',
+      contactSupport: 'سپورٹ سے رابطہ کریں',
+      passwordResetSuccess: 'پاس ورڈ کامیابی سے ری سیٹ ہو گیا!',
+      passwordResetSuccessTitle: 'پاس ورڈ کامیابی سے\nری سیٹ ہو گیا!',
+      passwordResetSuccessSub: 'آپ کا پاس ورڈ کامیابی سے ری سیٹ کر دیا گیا ہے۔',
+      accountIsSecureTitle: 'آپ کا اکاؤنٹ محفوظ ہے',
+      loginWithNewPasswordSub: 'اب آپ اپنے نئے پاس ورڈ کے ساتھ لاگ ان کر سکتے ہیں۔',
+      goToLogin: 'لاگ ان پر جائیں',
+      backToHome: 'ہوم پر واپس جائیں',
+      emailNotFound: 'ای میل ایڈریس نہیں ملا۔ برائے مہربانی چیک کریں اور دوبارہ کوشش کریں۔',
+      invalidEmail: 'برائے مہربانی درست ای میل ایڈریس درج کریں',
+      invalidPassword: 'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے',
+      passwordMismatch: 'پاس ورڈ مختلف ہیں',
+      nameRequired: 'برائے مہربانی اپنا نام درج کریں',
       homePlaceholderTitle: 'ہوم ڈیش بورڈ',
       homePlaceholderWelcome: 'اعمال ٹریکر میں خوش آمدید!',
       logout: 'لاگ آؤٹ',
+      chooseYourGenderTitlePrefix: 'اپنا جینڈر ',
+      chooseYourGenderTitleHighlight: 'منتخب کریں',
+      chooseGenderSub: 'یہ آپ کے تجربے کو بہتر بنانے میں ہماری مدد کرتا ہے۔',
+      male: 'مرد',
+      female: 'عورت',
+      selectIfMale: 'اگر آپ مرد ہیں تو منتخب کریں',
+      selectIfFemale: 'اگر آپ عورت ہیں تو منتخب کریں',
+      continueButton: 'جاری رکھیں',
+      genderPrivacyTitle: 'آپ کی معلومات محفوظ ہے',
+      genderPrivacySub: 'ہم آپ کی پرائیویسی کا احترام کرتے ہیں اور آپ کا ڈیٹا راز میں رکھتے ہیں۔',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -346,18 +545,59 @@ class LocalizedStrings {
       codeMustBe6Digits: 'कृपया पूरा 6 अंकों का कोड दर्ज करें',
       invalidVerificationCode: 'अमान्य सत्यापन कोड। कृपया पुनः प्रयास करें।',
       verificationCodeResent: 'सत्यापन कोड सफलतापूर्वक भेजा गया',
-      invalidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें',
-      invalidPassword: 'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए',
-      passwordMismatch: 'पासवर्ड मेल नहीं खाते',
-      nameRequired: 'कृपया अपना नाम दर्ज करें',
-      forgotPasswordTitle: 'पासवर्ड भूल गए',
-      forgotPasswordSub: 'रीसेट निर्देश प्राप्त करने के लिए अपना ईमेल दर्ज करें।',
+      forgotPasswordTitle: 'पासवर्ड भूल गए?',
+      forgotPasswordSub:
+          'चिंता न करें! अपना ईमेल पता दर्ज करें और हम आपको पासवर्ड रीसेट लिंक भेजेंगे।',
+      passwordResetInfoCard:
+          'हम आपके पंजीकृत ईमेल पते पर एक पासवर्ड रीसेट लिंक भेजेंगे।',
+      rememberYourPassword: 'अपना पासवर्ड याद है?',
       sendResetLink: 'रीसेट लिंक भेजें',
       backToLogin: 'लॉगिन पर वापस जाएं',
+      resetYourPassword: 'अपना पासवर्ड रीसेट करें',
+      resetPasswordSub: 'अपना पासवर्ड रीसेट करने के लिए नीचे नया पासवर्ड दर्ज करें।',
+      newPasswordLabel: 'नया पासवर्ड',
+      newPasswordHint: 'अपना नया पासवर्ड दर्ज करें',
+      confirmNewPasswordLabel: 'नया पासवर्ड पुष्टि करें',
+      confirmNewPasswordHint: 'अपना नया पासवर्ड पुनः दर्ज करें',
+      passwordStrengthLabel: 'पासवर्ड की ताकत:',
+      passwordStrengthWeak: 'कमजोर',
+      passwordStrengthFair: 'समान्य',
+      passwordStrengthGood: 'अच्छा',
+      passwordStrengthStrong: 'मजबूत',
+      passwordsMatch: 'पासवर्ड मेल खाते हैं',
+      passwordsDoNotMatch: 'पासवर्ड मेल नहीं खाते',
+      resetPasswordButton: 'पासवर्ड रीसेट करें',
+      signedOutFromDevicesInfo:
+          'पासवर्ड रीसेट करने के बाद आप सभी उपकरणों से साइन आउट हो जाएंगे।',
+      needHelp: 'सहायता चाहिए?',
+      contactSupport: 'सहायता से संपर्क करें',
+      passwordResetSuccess: 'पासवर्ड सफलतापूर्वक रीसेट हो गया!',
+      passwordResetSuccessTitle: 'पासवर्ड सफलता पूर्वक\nरीसेट हो गया!',
+      passwordResetSuccessSub: 'आपका पासवर्ड सफलता पूर्वक रीसेट कर दिया गया है।',
+      accountIsSecureTitle: 'आपका खाता सुरक्षित है',
+      loginWithNewPasswordSub: 'अब आप अपने नए पासवर्ड के साथ लॉगिन कर सकते हैं।',
+      goToLogin: 'लॉगिन पर जाएं',
+      backToHome: 'होम पर वापस जाएं',
+      emailNotFound: 'ईमेल पता नहीं मिला। कृपया जांचें और पुनः प्रयास करें।',
+      invalidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें',
+      invalidPassword: 'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए',
+      passwordMismatch: 'पासवर्ड मेल नहीं खाते',
+      nameRequired: 'कृपया अपना नाम दर्ज करें',
       homePlaceholderTitle: 'होम डैशबोर्ड',
       homePlaceholderWelcome: 'अमाल ट्रैकर में आपका स्वागत है!',
       logout: 'लॉग आउट',
+      chooseYourGenderTitlePrefix: 'अपना लिंग ',
+      chooseYourGenderTitleHighlight: 'चुनें',
+      chooseGenderSub: 'यह आपके अनुभव को बेहतर बनाने में मदद करता है।',
+      male: 'पुरुष',
+      female: 'महिला',
+      selectIfMale: 'यदि आप पुरुष हैं तो चुनें',
+      selectIfFemale: 'यदि आप महिला हैं तो चुनें',
+      continueButton: 'जारी रखें',
+      genderPrivacyTitle: 'आपकी जानकारी सुरक्षित है',
+      genderPrivacySub: 'हम आपकी गोपनीयता का सम्मान करते हैं और आपके डेटा को गोपनीय रखते हैं।',
     ),
+
   };
 
   static LocalizedStrings of(AppLanguage language) {

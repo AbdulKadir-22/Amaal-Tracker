@@ -118,10 +118,10 @@ class _VerificationCodeFieldState extends State<VerificationCodeField> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final availableWidth = constraints.maxWidth;
-              final gapWidth = 8.0;
+              final gapWidth = (availableWidth < 320) ? 4.0 : 8.0;
               final boxWidth = ((availableWidth - (gapWidth * (widget.length - 1))) /
                       widget.length)
-                  .clamp(38.0, 56.0);
+                  .clamp(26.0, 56.0);
 
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

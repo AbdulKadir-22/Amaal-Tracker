@@ -6,6 +6,9 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/signup_screen.dart';
 import '../../features/auth/presentation/screens/email_verification_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/reset_password_screen.dart';
+import '../../features/auth/presentation/screens/password_reset_success_screen.dart';
+import '../../features/auth/presentation/screens/choose_gender_screen.dart';
 import '../../features/home/presentation/screens/home_placeholder_screen.dart';
 
 abstract class AppRouter {
@@ -36,14 +39,45 @@ abstract class AppRouter {
         name: RouteNames.verifyEmail,
         path: RouteNames.verifyEmailPath,
         builder: (context, state) {
-          final email = state.extra as String? ?? 'abdulkadir@example.com';
-          return EmailVerificationScreen(email: email);
+          String email = 'abdulkadir@example.com';
+          bool isPasswordReset = false;
+
+          if (state.extra is Map<String, dynamic>) {
+            final map = state.extra as Map<String, dynamic>;
+            email = map['email'] as String? ?? email;
+            isPasswordReset = map['isPasswordReset'] as bool? ?? false;
+          } else if (state.extra is String) {
+            email = state.extra as String;
+          }
+
+          return EmailVerificationScreen(
+            email: email,
+            isPasswordReset: isPasswordReset,
+          );
         },
       ),
       GoRoute(
         name: RouteNames.forgotPassword,
         path: RouteNames.forgotPasswordPath,
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        name: RouteNames.resetPassword,
+        path: RouteNames.resetPasswordPath,
+        builder: (context, state) {
+          final email = state.extra as String? ?? 'abdulkadir@example.com';
+          return ResetPasswordScreen(email: email);
+        },
+      ),
+      GoRoute(
+        name: RouteNames.resetPasswordSuccess,
+        path: RouteNames.resetPasswordSuccessPath,
+        builder: (context, state) => const PasswordResetSuccessScreen(),
+      ),
+      GoRoute(
+        name: RouteNames.chooseGender,
+        path: RouteNames.chooseGenderPath,
+        builder: (context, state) => const ChooseGenderScreen(),
       ),
       GoRoute(
         name: RouteNames.home,
@@ -53,3 +87,4 @@ abstract class AppRouter {
     ],
   );
 }
+

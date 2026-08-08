@@ -22,6 +22,19 @@ abstract class AuthRemoteDataSource {
   Future<void> resendVerificationCode({
     required String email,
   });
+
+  Future<void> requestPasswordReset({
+    required String email,
+  });
+
+  Future<void> resetPassword({
+    required String email,
+    required String newPassword,
+  });
+
+  Future<UserModel> completeProfile({
+    required String gender,
+  });
 }
 
 class MockAuthRemoteDataSource implements AuthRemoteDataSource {
@@ -118,4 +131,45 @@ class MockAuthRemoteDataSource implements AuthRemoteDataSource {
     // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 800));
   }
+
+  @override
+  Future<void> requestPasswordReset({
+    required String email,
+  }) async {
+    // Simulate 2-second delay
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (email.toLowerCase() == 'notfound@test.com') {
+      throw Exception('Email address not found. Please check and try again.');
+    }
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String newPassword,
+  }) async {
+    // Simulate 2-second delay
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (newPassword.length < 8) {
+      throw Exception('Password must be at least 8 characters');
+    }
+  }
+
+  @override
+  Future<UserModel> completeProfile({
+    required String gender,
+  }) async {
+    // Simulate API delay
+    await Future.delayed(const Duration(milliseconds: 1000));
+
+    return UserModel(
+      id: 'usr_${DateTime.now().millisecondsSinceEpoch}',
+      name: 'User',
+      email: 'user@example.com',
+      createdAt: DateTime.now(),
+    );
+  }
 }
+

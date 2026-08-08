@@ -10,6 +10,9 @@ import '../../features/auth/domain/usecases/signup_usecase.dart';
 import '../../features/auth/domain/usecases/social_login_usecase.dart';
 import '../../features/auth/domain/usecases/verify_email_usecase.dart';
 import '../../features/auth/domain/usecases/resend_verification_code_usecase.dart';
+import '../../features/auth/domain/usecases/request_password_reset_usecase.dart';
+import '../../features/auth/domain/usecases/reset_password_usecase.dart';
+import '../../features/auth/domain/usecases/complete_profile_usecase.dart';
 import '../../features/auth/presentation/providers/auth_state_provider.dart';
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -84,6 +87,21 @@ final resendVerificationCodeUseCaseProvider = Provider<ResendVerificationCodeUse
   return ResendVerificationCodeUseCase(repo);
 });
 
+final requestPasswordResetUseCaseProvider = Provider<RequestPasswordResetUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return RequestPasswordResetUseCase(repo);
+});
+
+final resetPasswordUseCaseProvider = Provider<ResetPasswordUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return ResetPasswordUseCase(repo);
+});
+
+final completeProfileUseCaseProvider = Provider<CompleteProfileUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return CompleteProfileUseCase(repo);
+});
+
 /// Auth State Notifier Provider
 final authStateNotifierProvider =
     StateNotifierProvider<AuthNotifier, AuthState>((ref) {
@@ -93,5 +111,9 @@ final authStateNotifierProvider =
     socialLoginUseCase: ref.watch(socialLoginUseCaseProvider),
     verifyEmailUseCase: ref.watch(verifyEmailUseCaseProvider),
     resendVerificationCodeUseCase: ref.watch(resendVerificationCodeUseCaseProvider),
+    requestPasswordResetUseCase: ref.watch(requestPasswordResetUseCaseProvider),
+    resetPasswordUseCase: ref.watch(resetPasswordUseCaseProvider),
+    completeProfileUseCase: ref.watch(completeProfileUseCaseProvider),
   );
 });
+

@@ -18,10 +18,12 @@ import '../providers/auth_state_provider.dart';
 
 class EmailVerificationScreen extends ConsumerStatefulWidget {
   final String email;
+  final bool isPasswordReset;
 
   const EmailVerificationScreen({
     super.key,
     this.email = 'abdulkadir@example.com',
+    this.isPasswordReset = false,
   });
 
   @override
@@ -57,7 +59,11 @@ class _EmailVerificationScreenState
         .verifyEmail(email: widget.email, code: _enteredCode);
 
     if (mounted && success) {
-      context.go(RouteNames.homePath);
+      if (widget.isPasswordReset) {
+        context.push(RouteNames.resetPasswordPath, extra: widget.email);
+      } else {
+        context.go(RouteNames.chooseGenderPath);
+      }
     }
   }
 
@@ -144,6 +150,8 @@ class _EmailVerificationScreenState
                           onPressed: () {
                             if (context.canPop()) {
                               context.pop();
+                            } else if (widget.isPasswordReset) {
+                              context.go(RouteNames.forgotPasswordPath);
                             } else {
                               context.go(RouteNames.signupPath);
                             }
@@ -388,7 +396,7 @@ class _EmailVerificationScreenState
       borderRadius: BorderRadius.circular(14),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         decoration: BoxDecoration(
           color: const Color(0x3302291B),
           borderRadius: BorderRadius.circular(14),
@@ -400,6 +408,7 @@ class _EmailVerificationScreenState
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.chat_bubble_outline_rounded,
@@ -409,24 +418,36 @@ class _EmailVerificationScreenState
                   : AppColors.textMuted,
             ),
             const SizedBox(width: 8),
-            Text(
-              '${localized.didntReceiveEmail} ',
-              style: TextStyle(
-                color: isButtonEnabled
-                    ? AppColors.textPrimary
-                    : AppColors.textMuted,
-                fontSize: 13.5,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            Text(
-              localized.resendCode,
-              style: TextStyle(
-                color: isButtonEnabled
-                    ? AppColors.accentGold
-                    : AppColors.textMuted,
-                fontSize: 13.5,
-                fontWeight: FontWeight.w700,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${localized.didntReceiveEmail} ',
+                        style: TextStyle(
+                          color: isButtonEnabled
+                              ? AppColors.textPrimary
+                              : AppColors.textMuted,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      TextSpan(
+                        text: localized.resendCode,
+                        style: TextStyle(
+                          color: isButtonEnabled
+                              ? AppColors.accentGold
+                              : AppColors.textMuted,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ],

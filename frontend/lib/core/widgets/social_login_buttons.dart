@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../app/theme/app_colors.dart';
+import '../../constants/assets/icon_assets.dart';
 
 enum SocialButtonVariant { outlineDark, filledLight }
 
@@ -32,7 +34,11 @@ class SocialLoginButton extends StatelessWidget {
       onPressed: onPressed,
       isLoading: isLoading,
       variant: variant,
-      icon: const GoogleLogoIcon(size: 20),
+      icon: SvgPicture.asset(
+        IconAssets.googleSvg,
+        width: 22,
+        height: 22,
+      ),
     );
   }
 
@@ -77,13 +83,17 @@ class SocialLoginButton extends StatelessWidget {
                     icon!,
                     const SizedBox(width: 12),
                   ],
-                  Text(
-                    title,
-                    style: TextStyle(
-                      color: textColor,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.2,
+                  Flexible(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.2,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -93,65 +103,3 @@ class SocialLoginButton extends StatelessWidget {
   }
 }
 
-/// Custom Google "G" emblem drawn natively with canvas
-class GoogleLogoIcon extends StatelessWidget {
-  final double size;
-
-  const GoogleLogoIcon({super.key, this.size = 20});
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size(size, size),
-      painter: _GoogleLogoPainter(),
-    );
-  }
-}
-
-class _GoogleLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double radius = size.width / 2;
-    final Offset center = Offset(radius, radius);
-    final Rect rect = Rect.fromCircle(center: center, radius: radius);
-
-    final Paint bluePaint = Paint()
-      ..color = const Color(0xFF4285F4)
-      ..style = PaintingStyle.fill;
-    final Paint greenPaint = Paint()
-      ..color = const Color(0xFF34A853)
-      ..style = PaintingStyle.fill;
-    final Paint yellowPaint = Paint()
-      ..color = const Color(0xFFFBBC05)
-      ..style = PaintingStyle.fill;
-    final Paint redPaint = Paint()
-      ..color = const Color(0xFFEA4335)
-      ..style = PaintingStyle.fill;
-
-    // Draw Blue Bar
-    final Path bluePath = Path()
-      ..moveTo(center.dx, center.dy - radius * 0.2)
-      ..lineTo(size.width, center.dy - radius * 0.2)
-      ..lineTo(size.width, center.dy + radius * 0.2)
-      ..lineTo(center.dx, center.dy + radius * 0.2)
-      ..close();
-
-    // Draw Arcs
-    canvas.drawArc(rect, -0.785, 1.57, true, bluePaint);
-    canvas.drawArc(rect, 0.785, 1.57, true, greenPaint);
-    canvas.drawArc(rect, 2.355, 1.57, true, yellowPaint);
-    canvas.drawArc(rect, 3.925, 1.57, true, redPaint);
-
-    canvas.drawPath(bluePath, bluePaint);
-
-    // Inner cutout
-    final Paint innerCutout = Paint()
-      ..color = Colors.transparent
-      ..blendMode = BlendMode.clear;
-
-    canvas.drawCircle(center, radius * 0.55, innerCutout);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}

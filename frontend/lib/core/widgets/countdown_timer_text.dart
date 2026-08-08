@@ -66,33 +66,52 @@ class CountdownTimerTextState extends State<CountdownTimerText> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          Icons.access_time_rounded,
-          size: 16,
-          color: isFinished ? AppColors.textMuted : AppColors.accentGold,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: const Color(0x2202291B),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isFinished ? Colors.white12 : const Color(0x33E5C158),
         ),
-        const SizedBox(width: 6),
-        Text(
-          '${widget.labelPrefix} ',
-          style: TextStyle(
-            color: isFinished ? AppColors.textMuted : AppColors.textSecondary,
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        Text(
-          _formattedTime,
-          style: TextStyle(
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.access_time_rounded,
+            size: 16,
             color: isFinished ? AppColors.textMuted : AppColors.accentGold,
-            fontSize: 13.5,
-            fontWeight: FontWeight.w700,
           ),
-        ),
-      ],
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '${widget.labelPrefix} ',
+                    style: TextStyle(
+                      color: isFinished ? AppColors.textMuted : AppColors.textSecondary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  TextSpan(
+                    text: _formattedTime,
+                    style: TextStyle(
+                      color: isFinished ? AppColors.textMuted : AppColors.accentGold,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
