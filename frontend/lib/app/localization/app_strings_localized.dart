@@ -18,8 +18,8 @@ class LocalizedStrings {
   final String loginSubTitle;
   final String createYourAccount;
   final String signUpSubTitle;
-  final String emailOrPhoneLabel;
-  final String emailOrPhoneHint;
+  final String emailLabel;
+  final String emailHint;
   final String nameLabel;
   final String nameHint;
   final String passwordLabel;
@@ -38,8 +38,20 @@ class LocalizedStrings {
   final String alreadyHaveAccountLink;
   final String loginLink;
 
+  // Email Verification Strings
+  final String verifyYourEmail;
+  final String verificationCodeSentTo;
+  final String enterDigitCode;
+  final String resendCodeIn;
+  final String verifyAndContinue;
+  final String didntReceiveEmail;
+  final String resendCode;
+  final String codeMustBe6Digits;
+  final String invalidVerificationCode;
+  final String verificationCodeResent;
+
   // Validation & States
-  final String invalidEmailOrPhone;
+  final String invalidEmail;
   final String invalidPassword;
   final String passwordMismatch;
   final String nameRequired;
@@ -71,8 +83,8 @@ class LocalizedStrings {
     required this.loginSubTitle,
     required this.createYourAccount,
     required this.signUpSubTitle,
-    required this.emailOrPhoneLabel,
-    required this.emailOrPhoneHint,
+    required this.emailLabel,
+    required this.emailHint,
     required this.nameLabel,
     required this.nameHint,
     required this.passwordLabel,
@@ -90,7 +102,17 @@ class LocalizedStrings {
     required this.signUp,
     required this.alreadyHaveAccountLink,
     required this.loginLink,
-    required this.invalidEmailOrPhone,
+    required this.verifyYourEmail,
+    required this.verificationCodeSentTo,
+    required this.enterDigitCode,
+    required this.resendCodeIn,
+    required this.verifyAndContinue,
+    required this.didntReceiveEmail,
+    required this.resendCode,
+    required this.codeMustBe6Digits,
+    required this.invalidVerificationCode,
+    required this.verificationCodeResent,
+    required this.invalidEmail,
     required this.invalidPassword,
     required this.passwordMismatch,
     required this.nameRequired,
@@ -121,8 +143,8 @@ class LocalizedStrings {
       loginSubTitle: 'Login to continue your spiritual journey',
       createYourAccount: 'Create your account',
       signUpSubTitle: 'Join Amaal Tracker and start your spiritual journey today.',
-      emailOrPhoneLabel: 'Email or Phone Number',
-      emailOrPhoneHint: 'Enter your email or phone number',
+      emailLabel: 'Email Address',
+      emailHint: 'Enter your email address',
       nameLabel: 'Name',
       nameHint: 'Enter your name',
       passwordLabel: 'Password',
@@ -140,7 +162,17 @@ class LocalizedStrings {
       signUp: 'Sign Up',
       alreadyHaveAccountLink: 'Already have an account?',
       loginLink: 'Login',
-      invalidEmailOrPhone: 'Please enter a valid email or phone number',
+      verifyYourEmail: 'Verify your Email',
+      verificationCodeSentTo: 'We have sent a 6-digit verification code to',
+      enterDigitCode: 'Enter the 6-digit code',
+      resendCodeIn: 'Resend code in',
+      verifyAndContinue: 'Verify & Continue',
+      didntReceiveEmail: "Didn't receive the email?",
+      resendCode: 'Resend Code',
+      codeMustBe6Digits: 'Please enter the complete 6-digit code',
+      invalidVerificationCode: 'Invalid verification code. Please try again.',
+      verificationCodeResent: 'Verification code sent successfully',
+      invalidEmail: 'Please enter a valid email address',
       invalidPassword: 'Password must be at least 6 characters',
       passwordMismatch: 'Passwords do not match',
       nameRequired: 'Please enter your name',
@@ -169,8 +201,8 @@ class LocalizedStrings {
       loginSubTitle: 'سجل الدخول لمتابعة رحلتك الروحية',
       createYourAccount: 'أنشئ حسابك',
       signUpSubTitle: 'انضم إلى تتبع الأعمال وابدأ رحلتك الروحية اليوم.',
-      emailOrPhoneLabel: 'البريد الإلكتروني أو رقم الهاتف',
-      emailOrPhoneHint: 'أدخل البريد الإلكتروني أو رقم الهاتف',
+      emailLabel: 'البريد الإلكتروني',
+      emailHint: 'أدخل بريدك الإلكتروني',
       nameLabel: 'الاسم',
       nameHint: 'أدخل اسمك',
       passwordLabel: 'كلمة المرور',
@@ -188,7 +220,17 @@ class LocalizedStrings {
       signUp: 'إنشاء حساب',
       alreadyHaveAccountLink: 'لديك حساب بالفعل؟',
       loginLink: 'تسجيل الدخول',
-      invalidEmailOrPhone: 'يرجى إدخال بريد إلكتروني أو رقم هاتف صحيح',
+      verifyYourEmail: 'تأكيد البريد الإلكتروني',
+      verificationCodeSentTo: 'لقد أرسلنا رمز التحقق المكون من 6 أرقام إلى',
+      enterDigitCode: 'أدخل الرمز المكون من 6 أرقام',
+      resendCodeIn: 'إعادة إرسال الرمز خلال',
+      verifyAndContinue: 'التحقق والمتابعة',
+      didntReceiveEmail: 'لم تصلك الرسالة الإلكترونية؟',
+      resendCode: 'إعادة إرسال الرمز',
+      codeMustBe6Digits: 'يرجى إدخال الرمز المكون من 6 أرقام كاملاً',
+      invalidVerificationCode: 'رمز التحقق غير صحيح. يرجى المحاولة مرة أخرى.',
+      verificationCodeResent: 'تم إرسال رمز التحقق بنجاح',
+      invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح',
       invalidPassword: 'يجب أن لا تقل كلمة المرور عن 6 أحرف',
       passwordMismatch: 'كلمات المرور غير متطابقة',
       nameRequired: 'يرجى إدخال الاسم',
@@ -217,8 +259,8 @@ class LocalizedStrings {
       loginSubTitle: 'اپنے روحانی سفر کو جاری رکھنے کے لیے لاگ ان کریں',
       createYourAccount: 'اپنا اکاؤنٹ بنائیں',
       signUpSubTitle: 'اعمال ٹریکر میں شامل ہوں اور آج ہی اپنا روحانی سفر شروع کریں۔',
-      emailOrPhoneLabel: 'ای میل یا فون نمبر',
-      emailOrPhoneHint: 'اپنا ای میل یا فون نمبر درج کریں',
+      emailLabel: 'ای میل ایڈریس',
+      emailHint: 'اپنا ای میل ایڈریس درج کریں',
       nameLabel: 'نام',
       nameHint: 'اپنا نام درج کریں',
       passwordLabel: 'پاس ورڈ',
@@ -236,7 +278,17 @@ class LocalizedStrings {
       signUp: 'سائن اپ کریں',
       alreadyHaveAccountLink: 'پہلے سے اکاؤنٹ ہے؟',
       loginLink: 'لاگ ان کریں',
-      invalidEmailOrPhone: 'برائے مہربانی درست ای میل یا فون نمبر درج کریں',
+      verifyYourEmail: 'ای میل کی تصدیق کریں',
+      verificationCodeSentTo: 'ہم نے 6 ہندسوں کا تصدیقی کوڈ بھیجا ہے',
+      enterDigitCode: '6 ہندسوں کا کوڈ درج کریں',
+      resendCodeIn: 'کوڈ دوبارہ بھیجیں',
+      verifyAndContinue: 'تصدیق کریں اور جاری رکھیں',
+      didntReceiveEmail: 'ای میل موصول نہیں ہوئی؟',
+      resendCode: 'کوڈ دوبارہ بھیجیں',
+      codeMustBe6Digits: 'برائے مہربانی مکمل 6 ہندسوں کا کوڈ درج کریں',
+      invalidVerificationCode: 'تصدیقی کوڈ غلط ہے۔ دوبارہ کوشش کریں۔',
+      verificationCodeResent: 'تصدیقی کوڈ کامیابی سے بھیج دیا گیا',
+      invalidEmail: 'برائے مہربانی درست ای میل ایڈریس درج کریں',
       invalidPassword: 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے',
       passwordMismatch: 'پاس ورڈ مختلف ہیں',
       nameRequired: 'برائے مہربانی اپنا نام درج کریں',
@@ -265,8 +317,8 @@ class LocalizedStrings {
       loginSubTitle: 'अपनी आध्यात्मिक यात्रा जारी रखने के लिए लॉगिन करें',
       createYourAccount: 'अपना खाता बनाएं',
       signUpSubTitle: 'अमाल ट्रैकर से जुड़ें और आज ही अपनी आध्यात्मिक यात्रा शुरू करें।',
-      emailOrPhoneLabel: 'ईमेल या फोन नंबर',
-      emailOrPhoneHint: 'अपना ईमेल या फोन नंबर दर्ज करें',
+      emailLabel: 'ईमेल पता',
+      emailHint: 'अपना ईमेल पता दर्ज करें',
       nameLabel: 'नाम',
       nameHint: 'अपना नाम दर्ज करें',
       passwordLabel: 'पासवर्ड',
@@ -284,7 +336,17 @@ class LocalizedStrings {
       signUp: 'साइन अप',
       alreadyHaveAccountLink: 'पहले से ही एक खाता है?',
       loginLink: 'लॉगिन',
-      invalidEmailOrPhone: 'कृपया एक मान्य ईमेल या फोन नंबर दर्ज करें',
+      verifyYourEmail: 'अपना ईमेल सत्यापित करें',
+      verificationCodeSentTo: 'हमने 6 अंकों का सत्यापन कोड भेजा है',
+      enterDigitCode: '6 अंकों का कोड दर्ज करें',
+      resendCodeIn: 'कोड पुनः भेजें',
+      verifyAndContinue: 'सत्यापित करें और आगे बढ़ें',
+      didntReceiveEmail: 'ईमेल प्राप्त नहीं हुआ?',
+      resendCode: 'कोड दोबारा भेजें',
+      codeMustBe6Digits: 'कृपया पूरा 6 अंकों का कोड दर्ज करें',
+      invalidVerificationCode: 'अमान्य सत्यापन कोड। कृपया पुनः प्रयास करें।',
+      verificationCodeResent: 'सत्यापन कोड सफलतापूर्वक भेजा गया',
+      invalidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें',
       invalidPassword: 'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए',
       passwordMismatch: 'पासवर्ड मेल नहीं खाते',
       nameRequired: 'कृपया अपना नाम दर्ज करें',

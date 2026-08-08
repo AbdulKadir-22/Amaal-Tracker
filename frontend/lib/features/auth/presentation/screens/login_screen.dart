@@ -10,7 +10,9 @@ import '../../../../constants/assets/icon_assets.dart';
 import '../../../../constants/assets/image_assets.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/auth_back_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
+import '../../../../core/widgets/security_info_card.dart';
 import '../../../../core/widgets/social_login_buttons.dart';
 import '../providers/auth_state_provider.dart';
 
@@ -38,8 +40,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     FocusScope.of(context).unfocus();
+    final userEmail = _emailController.text.trim();
     final success = await ref.read(authStateNotifierProvider.notifier).login(
-          emailOrPhone: _emailController.text,
+          email: userEmail,
           password: _passwordController.text,
         );
 
@@ -111,7 +114,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          IconButton(
+                          AuthBackButton(
+                            isRtl: currentLanguage.isRtl,
                             onPressed: () {
                               if (context.canPop()) {
                                 context.pop();
@@ -119,17 +123,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 context.go(RouteNames.welcomePath);
                               }
                             },
-                            icon: Icon(
-                              currentLanguage.isRtl
-                                  ? Icons.arrow_forward_ios_rounded
-                                  : Icons.arrow_back_ios_new_rounded,
-                              color: AppColors.textPrimary,
-                              size: 18,
-                            ),
-                            style: IconButton.styleFrom(
-                              backgroundColor: const Color(0x3302291B),
-                              side: const BorderSide(color: Color(0x33E5C158)),
-                            ),
                           ),
                           const LanguageSelectorButton(),
                         ],
@@ -209,17 +202,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                             ],
 
-                            // Field 1: Email or Phone Number
+                            // Field 1: Email Address
                             AppTextField(
-                              label: localized.emailOrPhoneLabel,
-                              hintText: localized.emailOrPhoneHint,
+                              label: localized.emailLabel,
+                              hintText: localized.emailHint,
                               controller: _emailController,
-                              prefixIcon: Icons.person_outline_rounded,
+                              prefixIcon: Icons.mail_outline_rounded,
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.next,
                               validator: (val) {
-                                if (val == null || val.trim().isEmpty) {
-                                  return localized.invalidEmailOrPhone;
+                                if (val == null || val.trim().isEmpty || !val.contains('@')) {
+                                  return localized.invalidEmail;
                                 }
                                 return null;
                               },
@@ -302,7 +295,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             const SizedBox(height: 20),
 
                             // Privacy Security Notice Box
-                            _buildPrivacyBox(localized),
+                            SecurityInfoCard(localized: localized),
                           ],
                         ),
                       ),
@@ -395,57 +388,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildPrivacyBox(LocalizedStrings localized) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0x22011C13),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0x33109B67)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: const Color(0x33109B67),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(
-              Icons.shield_outlined,
-              color: Color(0xFF26B079),
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  localized.privacyBoxTitle,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  localized.privacyBoxSub,
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

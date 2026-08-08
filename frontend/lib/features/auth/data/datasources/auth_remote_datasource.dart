@@ -2,35 +2,44 @@ import '../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<UserModel> login({
-    required String emailOrPhone,
+    required String email,
     required String password,
   });
 
   Future<UserModel> signUp({
     required String name,
-    required String emailOrPhone,
+    required String email,
     required String password,
   });
 
   Future<UserModel> loginWithGoogle();
+
+  Future<UserModel> verifyEmail({
+    required String email,
+    required String code,
+  });
+
+  Future<void> resendVerificationCode({
+    required String email,
+  });
 }
 
 class MockAuthRemoteDataSource implements AuthRemoteDataSource {
   @override
   Future<UserModel> login({
-    required String emailOrPhone,
+    required String email,
     required String password,
   }) async {
     // Simulate API delay
     await Future.delayed(const Duration(milliseconds: 1200));
 
-    if (emailOrPhone.toLowerCase() == 'error@test.com') {
+    if (email.toLowerCase() == 'error@test.com') {
       throw Exception('Invalid email or password. Please try again.');
     }
 
-    final nameFromEmail = emailOrPhone.contains('@')
-        ? emailOrPhone.split('@').first
-        : emailOrPhone;
+    final nameFromEmail = email.contains('@')
+        ? email.split('@').first
+        : email;
     final formattedName = nameFromEmail.isNotEmpty
         ? nameFromEmail[0].toUpperCase() + nameFromEmail.substring(1)
         : 'User';
@@ -38,7 +47,7 @@ class MockAuthRemoteDataSource implements AuthRemoteDataSource {
     return UserModel(
       id: 'usr_${DateTime.now().millisecondsSinceEpoch}',
       name: formattedName,
-      email: emailOrPhone.contains('@') ? emailOrPhone : '$emailOrPhone@amaal.app',
+      email: email,
       createdAt: DateTime.now(),
     );
   }
@@ -46,20 +55,20 @@ class MockAuthRemoteDataSource implements AuthRemoteDataSource {
   @override
   Future<UserModel> signUp({
     required String name,
-    required String emailOrPhone,
+    required String email,
     required String password,
   }) async {
     // Simulate API delay
     await Future.delayed(const Duration(milliseconds: 1200));
 
-    if (emailOrPhone.toLowerCase() == 'existing@test.com') {
+    if (email.toLowerCase() == 'existing@test.com') {
       throw Exception('An account with this email already exists.');
     }
 
     return UserModel(
       id: 'usr_${DateTime.now().millisecondsSinceEpoch}',
       name: name,
-      email: emailOrPhone.contains('@') ? emailOrPhone : '$emailOrPhone@amaal.app',
+      email: email,
       createdAt: DateTime.now(),
     );
   }
@@ -75,5 +84,38 @@ class MockAuthRemoteDataSource implements AuthRemoteDataSource {
       email: 'user.google@gmail.com',
       createdAt: DateTime.now(),
     );
+  }
+
+  @override
+  Future<UserModel> verifyEmail({
+    required String email,
+    required String code,
+  }) async {
+    // Simulate API delay
+    await Future.delayed(const Duration(milliseconds: 1200));
+
+    if (code == '000000') {
+      throw Exception('Invalid or expired verification code. Please try again.');
+    }
+
+    final nameFromEmail = email.contains('@') ? email.split('@').first : 'User';
+    final formattedName = nameFromEmail.isNotEmpty
+        ? nameFromEmail[0].toUpperCase() + nameFromEmail.substring(1)
+        : 'User';
+
+    return UserModel(
+      id: 'usr_${DateTime.now().millisecondsSinceEpoch}',
+      name: formattedName,
+      email: email,
+      createdAt: DateTime.now(),
+    );
+  }
+
+  @override
+  Future<void> resendVerificationCode({
+    required String email,
+  }) async {
+    // Simulate network delay
+    await Future.delayed(const Duration(milliseconds: 800));
   }
 }

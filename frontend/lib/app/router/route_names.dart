@@ -11,6 +11,9 @@ abstract class RouteNames {
   static const String signup = 'signup';
   static const String signupPath = '/signup';
 
+  static const String verifyEmail = 'verifyEmail';
+  static const String verifyEmailPath = '/verify-email';
+
   static const String forgotPassword = 'forgotPassword';
   static const String forgotPasswordPath = '/forgot-password';
 

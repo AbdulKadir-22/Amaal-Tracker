@@ -9,11 +9,11 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity> login({
-    required String emailOrPhone,
+    required String email,
     required String password,
   }) async {
     return await remoteDataSource.login(
-      emailOrPhone: emailOrPhone,
+      email: email,
       password: password,
     );
   }
@@ -21,12 +21,12 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<UserEntity> signUp({
     required String name,
-    required String emailOrPhone,
+    required String email,
     required String password,
   }) async {
     return await remoteDataSource.signUp(
       name: name,
-      emailOrPhone: emailOrPhone,
+      email: email,
       password: password,
     );
   }
@@ -34,5 +34,25 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<UserEntity> loginWithGoogle() async {
     return await remoteDataSource.loginWithGoogle();
+  }
+
+  @override
+  Future<UserEntity> verifyEmail({
+    required String email,
+    required String code,
+  }) async {
+    return await remoteDataSource.verifyEmail(
+      email: email,
+      code: code,
+    );
+  }
+
+  @override
+  Future<void> resendVerificationCode({
+    required String email,
+  }) async {
+    return await remoteDataSource.resendVerificationCode(
+      email: email,
+    );
   }
 }

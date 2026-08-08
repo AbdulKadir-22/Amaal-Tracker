@@ -8,6 +8,8 @@ import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/signup_usecase.dart';
 import '../../features/auth/domain/usecases/social_login_usecase.dart';
+import '../../features/auth/domain/usecases/verify_email_usecase.dart';
+import '../../features/auth/domain/usecases/resend_verification_code_usecase.dart';
 import '../../features/auth/presentation/providers/auth_state_provider.dart';
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -72,6 +74,16 @@ final socialLoginUseCaseProvider = Provider<SocialLoginUseCase>((ref) {
   return SocialLoginUseCase(repo);
 });
 
+final verifyEmailUseCaseProvider = Provider<VerifyEmailUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return VerifyEmailUseCase(repo);
+});
+
+final resendVerificationCodeUseCaseProvider = Provider<ResendVerificationCodeUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return ResendVerificationCodeUseCase(repo);
+});
+
 /// Auth State Notifier Provider
 final authStateNotifierProvider =
     StateNotifierProvider<AuthNotifier, AuthState>((ref) {
@@ -79,5 +91,7 @@ final authStateNotifierProvider =
     loginUseCase: ref.watch(loginUseCaseProvider),
     signUpUseCase: ref.watch(signUpUseCaseProvider),
     socialLoginUseCase: ref.watch(socialLoginUseCaseProvider),
+    verifyEmailUseCase: ref.watch(verifyEmailUseCaseProvider),
+    resendVerificationCodeUseCase: ref.watch(resendVerificationCodeUseCaseProvider),
   );
 });

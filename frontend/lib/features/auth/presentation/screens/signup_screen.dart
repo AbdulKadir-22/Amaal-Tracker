@@ -10,6 +10,7 @@ import '../../../../constants/assets/icon_assets.dart';
 import '../../../../constants/assets/image_assets.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/auth_back_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
 import '../../../../core/widgets/social_login_buttons.dart';
 import '../providers/auth_state_provider.dart';
@@ -44,15 +45,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     FocusScope.of(context).unfocus();
+    final userEmail = _emailController.text.trim();
     final success = await ref.read(authStateNotifierProvider.notifier).signUp(
           name: _nameController.text,
-          emailOrPhone: _emailController.text,
+          email: userEmail,
           password: _passwordController.text,
           confirmPassword: _confirmPasswordController.text,
         );
 
     if (mounted && success) {
-      context.go(RouteNames.homePath);
+      context.push(RouteNames.verifyEmailPath, extra: userEmail);
     }
   }
 
@@ -119,7 +121,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          IconButton(
+                          AuthBackButton(
+                            isRtl: currentLanguage.isRtl,
                             onPressed: () {
                               if (context.canPop()) {
                                 context.pop();
@@ -127,17 +130,6 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                 context.go(RouteNames.welcomePath);
                               }
                             },
-                            icon: Icon(
-                              currentLanguage.isRtl
-                                  ? Icons.arrow_forward_ios_rounded
-                                  : Icons.arrow_back_ios_new_rounded,
-                              color: AppColors.textPrimary,
-                              size: 18,
-                            ),
-                            style: IconButton.styleFrom(
-                              backgroundColor: const Color(0x3302291B),
-                              side: const BorderSide(color: Color(0x33E5C158)),
-                            ),
                           ),
                           const LanguageSelectorButton(),
                         ],
@@ -238,17 +230,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                             const SizedBox(height: 14),
 
-                            // Field 2: Email or Phone Number
+                            // Field 2: Email Address
                             AppTextField(
-                              label: localized.emailOrPhoneLabel,
-                              hintText: localized.emailOrPhoneHint,
+                              label: localized.emailLabel,
+                              hintText: localized.emailHint,
                               controller: _emailController,
                               prefixIcon: Icons.mail_outline_rounded,
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.next,
                               validator: (val) {
-                                if (val == null || val.trim().isEmpty) {
-                                  return localized.invalidEmailOrPhone;
+                                if (val == null || val.trim().isEmpty || !val.contains('@')) {
+                                  return localized.invalidEmail;
                                 }
                                 return null;
                               },
@@ -319,7 +311,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                             const SizedBox(height: 20),
 
-                            // Social Login Button (Google White filled variant as per image 2)
+                            // Social Login Button (Google)
                             SocialLoginButton.google(
                               title: localized.continueWithGoogle,
                               isLoading: isLoading,
@@ -414,7 +406,6 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             color: Color(0xFF26B079),
           ),
         ),
-        // Decorative sparkles around avatar icon
         Positioned(
           top: 6,
           left: 10,

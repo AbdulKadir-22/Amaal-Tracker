@@ -4,6 +4,7 @@ import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/auth/presentation/screens/welcome_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/signup_screen.dart';
+import '../../features/auth/presentation/screens/email_verification_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/home/presentation/screens/home_placeholder_screen.dart';
 
@@ -30,6 +31,14 @@ abstract class AppRouter {
         name: RouteNames.signup,
         path: RouteNames.signupPath,
         builder: (context, state) => const SignupScreen(),
+      ),
+      GoRoute(
+        name: RouteNames.verifyEmail,
+        path: RouteNames.verifyEmailPath,
+        builder: (context, state) {
+          final email = state.extra as String? ?? 'abdulkadir@example.com';
+          return EmailVerificationScreen(email: email);
+        },
       ),
       GoRoute(
         name: RouteNames.forgotPassword,

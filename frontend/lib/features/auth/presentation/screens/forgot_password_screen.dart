@@ -9,6 +9,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../constants/assets/image_assets.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/auth_back_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
 
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
@@ -76,7 +77,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        IconButton(
+                        AuthBackButton(
+                          isRtl: currentLanguage.isRtl,
                           onPressed: () {
                             if (context.canPop()) {
                               context.pop();
@@ -84,17 +86,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                               context.go(RouteNames.loginPath);
                             }
                           },
-                          icon: Icon(
-                            currentLanguage.isRtl
-                                ? Icons.arrow_forward_ios_rounded
-                                : Icons.arrow_back_ios_new_rounded,
-                            color: AppColors.textPrimary,
-                            size: 18,
-                          ),
-                          style: IconButton.styleFrom(
-                            backgroundColor: const Color(0x3302291B),
-                            side: const BorderSide(color: Color(0x33E5C158)),
-                          ),
                         ),
                         const LanguageSelectorButton(),
                       ],
@@ -182,8 +173,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                             const SizedBox(height: 16),
                           ] else ...[
                             AppTextField(
-                              label: localized.emailOrPhoneLabel,
-                              hintText: localized.emailOrPhoneHint,
+                              label: localized.emailLabel,
+                              hintText: localized.emailHint,
                               controller: _emailController,
                               prefixIcon: Icons.email_outlined,
                               keyboardType: TextInputType.emailAddress,

@@ -7,18 +7,18 @@ class LoginUseCase {
   LoginUseCase(this.repository);
 
   Future<UserEntity> execute({
-    required String emailOrPhone,
+    required String email,
     required String password,
   }) async {
-    if (emailOrPhone.trim().isEmpty) {
-      throw Exception('Email or phone number is required.');
+    if (email.trim().isEmpty) {
+      throw Exception('Email address is required.');
     }
     if (password.length < 6) {
       throw Exception('Password must be at least 6 characters.');
     }
 
     return await repository.login(
-      emailOrPhone: emailOrPhone.trim(),
+      email: email.trim(),
       password: password,
     );
   }
