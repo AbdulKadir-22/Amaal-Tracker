@@ -1,15 +1,46 @@
+import logging
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.core.middleware import setup_exception_handlers
+from app.database.base import Base
+from app.database.session import engine
 from app.routers import api_router
+
+# Ensure models are loaded into Base.metadata for automatic startup table creation
+from app.features.user.models import User  # noqa: F401
+from app.features.auth.models import OTPToken  # noqa: F401
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Application lifespan context manager.
+    Automatically checks and creates missing database tables on startup
+    so the app is ready for immediate execution out-of-the-box.
+    """
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        logger.info("Database tables initialized successfully.")
+    except Exception as e:
+        logger.warning(
+            f"Could not connect to database on startup ({e}). "
+            "Please ensure PostgreSQL/Supabase is running and DATABASE_URL in .env is correct."
+        )
+    yield
+
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url=f"{settings.API_V1_STR}/docs",
     redoc_url=f"{settings.API_V1_STR}/redoc",
+    lifespan=lifespan,
 )
 
 # Configure CORS Middleware
