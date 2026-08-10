@@ -2,6 +2,8 @@ import '../../../../constants/enums/gender.dart';
 import '../entities/user_entity.dart';
 
 abstract class AuthRepository {
+  Future<UserEntity?> checkExistingSession();
+
   Future<UserEntity> login({
     required String email,
     required String password,
@@ -37,5 +39,13 @@ abstract class AuthRepository {
   Future<UserEntity> completeProfile({
     required Gender gender,
   });
-}
 
+  Future<UserEntity> updateProfile({
+    String? name,
+    Gender? gender,
+  });
+
+  Future<UserEntity?> getCachedUser();
+
+  Future<void> logout();
+}

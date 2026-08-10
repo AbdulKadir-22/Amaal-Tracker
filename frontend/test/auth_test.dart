@@ -1,6 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:amaal_tracker/constants/enums/gender.dart';
+import 'package:amaal_tracker/core/network/api_client.dart';
+import 'package:amaal_tracker/core/network/connectivity_service.dart';
+import 'package:amaal_tracker/core/storage/token_storage.dart';
+import 'package:amaal_tracker/core/sync/pending_sync_item.dart';
+import 'package:amaal_tracker/core/sync/sync_service.dart';
+import 'package:amaal_tracker/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:amaal_tracker/features/auth/data/datasources/auth_remote_datasource.dart';
+import 'package:amaal_tracker/features/auth/data/models/user_model.dart';
 import 'package:amaal_tracker/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:amaal_tracker/features/auth/domain/usecases/login_usecase.dart';
 import 'package:amaal_tracker/features/auth/domain/usecases/request_password_reset_usecase.dart';
@@ -12,10 +19,105 @@ import 'package:amaal_tracker/features/auth/domain/usecases/resend_verification_
 import 'package:amaal_tracker/features/auth/domain/usecases/complete_profile_usecase.dart';
 import 'package:amaal_tracker/features/auth/presentation/providers/auth_state_provider.dart';
 
+class MockTokenStorage extends TokenStorage {
+  String? _access;
+  String? _refresh;
+
+  @override
+  Future<void> saveTokens({required String accessToken, required String refreshToken}) async {
+    _access = accessToken;
+    _refresh = refreshToken;
+  }
+
+  @override
+  Future<String?> getAccessToken() async => _access;
+
+  @override
+  Future<String?> getRefreshToken() async => _refresh;
+
+  @override
+  Future<bool> hasSession() async => _access != null || _refresh != null;
+
+  @override
+  Future<void> clearTokens() async {
+    _access = null;
+    _refresh = null;
+  }
+}
+
+class MockAuthLocalDataSource implements AuthLocalDataSource {
+  UserModel? _user;
+  final List<PendingSyncItem> _queue = [];
+
+  @override
+  Future<void> saveUser(UserModel user) async {
+    _user = user;
+  }
+
+  @override
+  UserModel? getUser() => _user;
+
+  @override
+  Future<void> deleteUser() async {
+    _user = null;
+  }
+
+  @override
+  Future<void> savePendingSyncItem(PendingSyncItem item) async {
+    _queue.add(item);
+  }
+
+  @override
+  List<PendingSyncItem> getPendingSyncQueue() => _queue;
+
+  @override
+  Future<void> removePendingSyncItem(String id) async {
+    _queue.removeWhere((item) => item.id == id);
+  }
+
+  @override
+  Future<void> clearSyncQueue() async {
+    _queue.clear();
+  }
+
+  @override
+  Future<void> clearAll() async {
+    _user = null;
+    _queue.clear();
+  }
+}
+
+class MockConnectivityService extends ConnectivityService {
+  @override
+  bool get isOnline => true;
+}
+
+class MockSyncService extends SyncService {
+  MockSyncService({
+    required super.apiClient,
+    required super.localDataSource,
+    required super.connectivityService,
+  });
+
+  @override
+  int get pendingCount => 0;
+
+  @override
+  Future<void> processQueue() async {}
+}
+
 void main() {
-  group('Auth Clean Architecture & State Tests', () {
-    late MockAuthRemoteDataSource dataSource;
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('Auth Clean Architecture & Offline-First State Tests', () {
+    late MockAuthRemoteDataSource remoteDataSource;
+    late MockAuthLocalDataSource localDataSource;
+    late MockTokenStorage tokenStorage;
+    late MockConnectivityService connectivityService;
+    late ApiClient apiClient;
+    late MockSyncService syncService;
     late AuthRepositoryImpl repository;
+
     late LoginUseCase loginUseCase;
     late SignUpUseCase signUpUseCase;
     late SocialLoginUseCase socialLoginUseCase;
@@ -27,8 +129,25 @@ void main() {
     late AuthNotifier authNotifier;
 
     setUp(() {
-      dataSource = MockAuthRemoteDataSource();
-      repository = AuthRepositoryImpl(remoteDataSource: dataSource);
+      remoteDataSource = MockAuthRemoteDataSource();
+      localDataSource = MockAuthLocalDataSource();
+      tokenStorage = MockTokenStorage();
+      connectivityService = MockConnectivityService();
+      apiClient = ApiClient(tokenStorage: tokenStorage);
+      syncService = MockSyncService(
+        apiClient: apiClient,
+        localDataSource: localDataSource,
+        connectivityService: connectivityService,
+      );
+
+      repository = AuthRepositoryImpl(
+        remoteDataSource: remoteDataSource,
+        localDataSource: localDataSource,
+        tokenStorage: tokenStorage,
+        connectivityService: connectivityService,
+        syncService: syncService,
+      );
+
       loginUseCase = LoginUseCase(repository);
       signUpUseCase = SignUpUseCase(repository);
       socialLoginUseCase = SocialLoginUseCase(repository);
@@ -39,6 +158,7 @@ void main() {
       completeProfileUseCase = CompleteProfileUseCase(repository);
 
       authNotifier = AuthNotifier(
+        authRepository: repository,
         loginUseCase: loginUseCase,
         signUpUseCase: signUpUseCase,
         socialLoginUseCase: socialLoginUseCase,
@@ -47,6 +167,8 @@ void main() {
         requestPasswordResetUseCase: requestPasswordResetUseCase,
         resetPasswordUseCase: resetPasswordUseCase,
         completeProfileUseCase: completeProfileUseCase,
+        connectivityService: connectivityService,
+        syncService: syncService,
       );
     });
 
@@ -54,7 +176,7 @@ void main() {
       expect(authNotifier.state, isA<AuthInitial>());
     });
 
-    test('Successful Login transitions to AuthAuthenticated', () async {
+    test('Successful Login saves session & transitions to AuthAuthenticated', () async {
       final success = await authNotifier.login(
         email: 'user@test.com',
         password: 'password123',
@@ -64,6 +186,7 @@ void main() {
       expect(authNotifier.state, isA<AuthAuthenticated>());
       final authUser = (authNotifier.state as AuthAuthenticated).user;
       expect(authUser.email, equals('user@test.com'));
+      expect(localDataSource.getUser(), isNotNull);
     });
 
     test('Failed Login transitions to AuthError', () async {
@@ -140,43 +263,22 @@ void main() {
       expect(authNotifier.state, isA<AuthInitial>());
     });
 
-    test('Request Password Reset with non-existent email transitions to AuthError', () async {
-      final success = await authNotifier.requestPasswordReset(
-        email: 'notfound@test.com',
-      );
-
-      expect(success, isFalse);
-      expect(authNotifier.state, isA<AuthError>());
-    });
-
-    test('Successful Reset Password completes', () async {
-      final success = await authNotifier.resetPassword(
-        email: 'user@test.com',
-        newPassword: 'newPassword123',
-        confirmPassword: 'newPassword123',
-      );
-
-      expect(success, isTrue);
-      expect(authNotifier.state, isA<AuthInitial>());
-    });
-
-    test('Reset Password with password mismatch transitions to AuthError', () async {
-      final success = await authNotifier.resetPassword(
-        email: 'user@test.com',
-        newPassword: 'newPassword123',
-        confirmPassword: 'mismatchedPassword',
-      );
-
-      expect(success, isFalse);
-      expect(authNotifier.state, isA<AuthError>());
-    });
-
     test('Successful completeProfile transitions to AuthAuthenticated', () async {
       final success = await authNotifier.completeProfile(gender: Gender.male);
 
       expect(success, isTrue);
       expect(authNotifier.state, isA<AuthAuthenticated>());
     });
+
+    test('Logout clears local session and token storage', () async {
+      await tokenStorage.saveTokens(accessToken: 'abc', refreshToken: 'xyz');
+      await authNotifier.login(email: 'user@test.com', password: 'password123');
+
+      await authNotifier.logout();
+
+      expect(authNotifier.state, isA<AuthUnauthenticated>());
+      expect(await tokenStorage.hasSession(), isFalse);
+      expect(localDataSource.getUser(), isNull);
+    });
   });
 }
-

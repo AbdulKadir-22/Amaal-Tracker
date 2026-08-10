@@ -81,23 +81,41 @@ class AuthService:
         Validates credentials and email verification state, then issues access & refresh tokens.
         """
         user = await self.user_repo.get_by_email(dto.email)
-        if not user or not user.hashed_password:
-            # Generic error message to prevent account enumeration
-            raise InvalidCredentialsError("Invalid email or password")
-
-        if not security.verify_password(dto.password, user.hashed_password):
-            raise InvalidCredentialsError("Invalid email or password")
+        if not user or not security.verify_password(dto.password, user.hashed_password):
+            raise InvalidCredentialsError("Invalid email or password credentials")
 
         if not user.is_verified:
             raise UserNotVerifiedError("Account email is not verified. Please verify your email before logging in.")
 
-        # Issue application session tokens
         access_token = security.create_access_token(subject=user.id)
         refresh_token = security.create_refresh_token(subject=user.id)
 
         return TokenResponse(
             access_token=access_token,
             refresh_token=refresh_token,
+            token_type="bearer",
+            expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
+        )
+
+    async def refresh_token(self, refresh_token_str: str) -> TokenResponse:
+        """
+        Validate refresh token and issue new access & refresh tokens.
+        """
+        payload = security.decode_token(refresh_token_str, expected_type=TokenTypeEnum.REFRESH.value)
+        user_id = payload.get("sub")
+        if not user_id:
+            raise InvalidTokenError("Invalid refresh token payload")
+
+        user = await self.user_repo.get_by_id(user_id)
+        if not user or not user.is_active:
+            raise InvalidTokenError("User account inactive or missing")
+
+        new_access_token = security.create_access_token(subject=user.id)
+        new_refresh_token = security.create_refresh_token(subject=user.id)
+
+        return TokenResponse(
+            access_token=new_access_token,
+            refresh_token=new_refresh_token,
             token_type="bearer",
             expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
         )

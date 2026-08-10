@@ -5,10 +5,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/app.dart';
 import 'app/di/providers.dart';
+import 'core/storage/hive_storage_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
+  // Initialize Hive database for offline user storage & pending sync queue
+  try {
+    await HiveStorageService.init();
+  } catch (e) {
+    debugPrint("HiveStorageService init error: $e");
+  }
+
   // Load environment configuration
   try {
     await dotenv.load(fileName: ".env");

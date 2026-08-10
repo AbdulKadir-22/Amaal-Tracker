@@ -1,19 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../constants/enums/app_language.dart';
+import '../../core/network/api_client.dart';
+import '../../core/network/connectivity_service.dart';
+import '../../features/auth/data/datasources/auth_local_datasource.dart';
+import '../../core/storage/hive_storage_service.dart';
 import '../../core/storage/preference_service.dart';
-import '../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../core/storage/token_storage.dart';
+import '../../core/sync/sync_service.dart';
 import '../../features/auth/data/datasources/api_auth_remote_datasource.dart';
+import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/complete_profile_usecase.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
+import '../../features/auth/domain/usecases/request_password_reset_usecase.dart';
+import '../../features/auth/domain/usecases/resend_verification_code_usecase.dart';
+import '../../features/auth/domain/usecases/reset_password_usecase.dart';
 import '../../features/auth/domain/usecases/signup_usecase.dart';
 import '../../features/auth/domain/usecases/social_login_usecase.dart';
 import '../../features/auth/domain/usecases/verify_email_usecase.dart';
-import '../../features/auth/domain/usecases/resend_verification_code_usecase.dart';
-import '../../features/auth/domain/usecases/request_password_reset_usecase.dart';
-import '../../features/auth/domain/usecases/reset_password_usecase.dart';
-import '../../features/auth/domain/usecases/complete_profile_usecase.dart';
 import '../../features/auth/presentation/providers/auth_state_provider.dart';
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -46,20 +52,74 @@ final languageNotifierProvider =
   return LanguageNotifier(prefService);
 });
 
-/// Alias languageProvider to languageNotifierProvider for backwards compatibility
 final languageProvider = Provider<AppLanguage>((ref) {
   return ref.watch(languageNotifierProvider);
 });
 
+/// Storage & Infrastructure Providers
+final hiveStorageServiceProvider = Provider<HiveStorageService>((ref) {
+  return HiveStorageService();
+});
+
+final authLocalDataSourceProvider = Provider<AuthLocalDataSource>((ref) {
+  final storageService = ref.watch(hiveStorageServiceProvider);
+  return HiveAuthLocalDataSource(storageService: storageService);
+});
+
+final tokenStorageProvider = Provider<TokenStorage>((ref) {
+  return TokenStorage();
+});
+
+final apiClientProvider = Provider<ApiClient>((ref) {
+  final tokenStorage = ref.watch(tokenStorageProvider);
+  return ApiClient(tokenStorage: tokenStorage);
+});
+
+final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
+  final service = ConnectivityService();
+  ref.onDispose(() => service.dispose());
+  return service;
+});
+
+final syncServiceProvider = Provider<SyncService>((ref) {
+  final apiClient = ref.watch(apiClientProvider);
+  final localDataSource = ref.watch(authLocalDataSourceProvider);
+  final connectivityService = ref.watch(connectivityServiceProvider);
+
+  final syncService = SyncService(
+    apiClient: apiClient,
+    localDataSource: localDataSource,
+    connectivityService: connectivityService,
+  );
+  ref.onDispose(() => syncService.dispose());
+  return syncService;
+});
+
 /// Data Sources
 final authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>((ref) {
-  return ApiAuthRemoteDataSource();
+  final apiClient = ref.watch(apiClientProvider);
+  final tokenStorage = ref.watch(tokenStorageProvider);
+  return ApiAuthRemoteDataSource(
+    apiClient: apiClient,
+    tokenStorage: tokenStorage,
+  );
 });
 
 /// Repository
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final remoteDataSource = ref.watch(authRemoteDataSourceProvider);
-  return AuthRepositoryImpl(remoteDataSource: remoteDataSource);
+  final localDataSource = ref.watch(authLocalDataSourceProvider);
+  final tokenStorage = ref.watch(tokenStorageProvider);
+  final connectivityService = ref.watch(connectivityServiceProvider);
+  final syncService = ref.watch(syncServiceProvider);
+
+  return AuthRepositoryImpl(
+    remoteDataSource: remoteDataSource,
+    localDataSource: localDataSource,
+    tokenStorage: tokenStorage,
+    connectivityService: connectivityService,
+    syncService: syncService,
+  );
 });
 
 /// Use Cases
@@ -106,7 +166,12 @@ final completeProfileUseCaseProvider = Provider<CompleteProfileUseCase>((ref) {
 /// Auth State Notifier Provider
 final authStateNotifierProvider =
     StateNotifierProvider<AuthNotifier, AuthState>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  final connectivityService = ref.watch(connectivityServiceProvider);
+  final syncService = ref.watch(syncServiceProvider);
+
   return AuthNotifier(
+    authRepository: repo,
     loginUseCase: ref.watch(loginUseCaseProvider),
     signUpUseCase: ref.watch(signUpUseCaseProvider),
     socialLoginUseCase: ref.watch(socialLoginUseCaseProvider),
@@ -115,6 +180,7 @@ final authStateNotifierProvider =
     requestPasswordResetUseCase: ref.watch(requestPasswordResetUseCaseProvider),
     resetPasswordUseCase: ref.watch(resetPasswordUseCaseProvider),
     completeProfileUseCase: ref.watch(completeProfileUseCaseProvider),
+    connectivityService: connectivityService,
+    syncService: syncService,
   );
 });
-

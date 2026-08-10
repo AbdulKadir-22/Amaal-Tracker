@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/network/api_client.dart';
@@ -72,39 +73,67 @@ class ApiAuthRemoteDataSource implements AuthRemoteDataSource {
 
   @override
   Future<UserModel> loginWithGoogle() async {
-    final redirectUrl = dotenv.env['SUPABASE_REDIRECT_URL'] ?? 'amaaltracker://login-callback';
-    
-    await Supabase.instance.client.auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: redirectUrl,
-    );
+    try {
+      final redirectUrl = dotenv.env['SUPABASE_REDIRECT_URL'] ?? 'amaaltracker://login-callback';
+      
+      var session = Supabase.instance.client.auth.currentSession;
 
-    final session = Supabase.instance.client.auth.currentSession;
-    final supabaseAccessToken = session?.accessToken;
-
-    if (supabaseAccessToken == null || supabaseAccessToken.isEmpty) {
-      throw ApiException('Google authentication failed: Supabase access token missing');
-    }
-
-    final response = await _apiClient.post(
-      '/auth/oauth',
-      body: {
-        'supabase_access_token': supabaseAccessToken,
-      },
-    );
-
-    if (response is Map<String, dynamic>) {
-      final accessToken = response['access_token'] as String?;
-      final refreshToken = response['refresh_token'] as String?;
-      if (accessToken != null && refreshToken != null) {
-        await _tokenStorage.saveTokens(
-          accessToken: accessToken,
-          refreshToken: refreshToken,
+      if (session == null) {
+        final launched = await Supabase.instance.client.auth.signInWithOAuth(
+          OAuthProvider.google,
+          redirectTo: redirectUrl,
         );
-      }
-    }
 
-    return await getUserProfile();
+        if (!launched) {
+          throw ApiException('Failed to launch Google Sign-In browser window.');
+        }
+
+        final completer = Completer<Session?>();
+        final subscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+          if (data.session != null && !completer.isCompleted) {
+            completer.complete(data.session);
+          }
+        });
+
+        try {
+          session = await completer.future.timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => null,
+          );
+        } finally {
+          await subscription.cancel();
+        }
+      }
+
+      final supabaseAccessToken = session?.accessToken;
+
+      if (supabaseAccessToken == null || supabaseAccessToken.isEmpty) {
+        throw ApiException('Google authentication cancelled or session expired. Please try again.');
+      }
+
+      final response = await _apiClient.post(
+        '/auth/oauth',
+        body: {
+          'supabase_access_token': supabaseAccessToken,
+        },
+      );
+
+      if (response is Map<String, dynamic>) {
+        final accessToken = response['access_token'] as String?;
+        final refreshToken = response['refresh_token'] as String?;
+        if (accessToken != null && refreshToken != null) {
+          await _tokenStorage.saveTokens(
+            accessToken: accessToken,
+            refreshToken: refreshToken,
+          );
+        }
+      }
+
+      return await getUserProfile();
+    } catch (e) {
+      if (e is ApiException) rethrow;
+      throw ApiException('Google authentication failed: ${e.toString()}');
+    }
   }
 
   @override

@@ -97,6 +97,11 @@ class TokenResponse(BaseModel):
     expires_in: int = Field(..., description="Access token expiration time in seconds")
 
 
+class RefreshTokenRequest(BaseModel):
+    """Schema for token refresh request."""
+    refresh_token: str = Field(..., description="JWT refresh token")
+
+
 class VerifyOTPResponse(BaseModel):
     """Response schema following successful OTP verification."""
     message: str = Field(..., description="Status message")

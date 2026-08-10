@@ -26,6 +26,13 @@ class TokenStorage {
     return await _storage.read(key: _refreshTokenKey);
   }
 
+  Future<bool> hasSession() async {
+    final access = await getAccessToken();
+    final refresh = await getRefreshToken();
+    return (access != null && access.trim().isNotEmpty) ||
+        (refresh != null && refresh.trim().isNotEmpty);
+  }
+
   Future<void> saveResetToken(String resetToken) async {
     await _storage.write(key: _resetTokenKey, value: resetToken);
   }

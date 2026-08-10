@@ -6,6 +6,7 @@ from app.common.responses import success_response
 from app.features.auth.schemas import (
     RegisterRequest,
     LoginRequest,
+    RefreshTokenRequest,
     OAuthRequest,
     SendOTPRequest,
     VerifyOTPRequest,
@@ -62,6 +63,23 @@ async def login(
     return success_response(
         data=tokens.model_dump(mode="json"),
         message="Login successful"
+    )
+
+
+@router.post(
+    "/refresh",
+    summary="Refresh access token",
+    description="Exchange valid refresh token for a new JWT access token and refresh token."
+)
+async def refresh_token(
+    payload: RefreshTokenRequest,
+    db: AsyncSession = Depends(get_db)
+):
+    service = AuthService(db)
+    tokens = await service.refresh_token(payload.refresh_token)
+    return success_response(
+        data=tokens.model_dump(mode="json"),
+        message="Token refreshed successfully"
     )
 
 

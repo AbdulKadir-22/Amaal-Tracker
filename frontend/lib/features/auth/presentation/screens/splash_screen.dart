@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../constants/app_constants.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _progressAnimation;
   late Animation<double> _fadeAnimation;
+  bool? _hasExistingSession;
 
   @override
   void initState() {
@@ -25,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 3200),
+      duration: const Duration(milliseconds: 2200),
     );
 
     _progressAnimation = CurvedAnimation(
@@ -40,16 +43,46 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
+    _initSessionCheck();
+
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        if (mounted) {
-          context.go(RouteNames.welcomePath);
-        }
+        _navigateBasedOnSession();
       }
     });
 
     _controller.forward();
   }
+
+  void _initSessionCheck() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final hasSession =
+          await ref.read(authStateNotifierProvider.notifier).checkExistingSession();
+      if (mounted) {
+        setState(() {
+          _hasExistingSession = hasSession;
+        });
+        if (_controller.isCompleted) {
+          _navigateBasedOnSession();
+        }
+      }
+    });
+  }
+
+  void _navigateBasedOnSession() {
+    if (!mounted) return;
+    try {
+      if (_hasExistingSession == true) {
+        context.go(RouteNames.homePath);
+      } else {
+        context.go(RouteNames.welcomePath);
+      }
+    } catch (e) {
+      debugPrint('Navigation error in SplashScreen: $e');
+    }
+  }
+
 
   @override
   void dispose() {
