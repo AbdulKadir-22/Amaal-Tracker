@@ -9,6 +9,7 @@ class VerifyEmailUseCase {
   Future<UserEntity> execute({
     required String email,
     required String code,
+    bool isPasswordReset = false,
   }) async {
     final cleanCode = code.replaceAll(' ', '');
     if (cleanCode.length != 6) {
@@ -21,6 +22,7 @@ class VerifyEmailUseCase {
     return await repository.verifyEmail(
       email: email.trim(),
       code: cleanCode,
+      isPasswordReset: isPasswordReset,
     );
   }
 }

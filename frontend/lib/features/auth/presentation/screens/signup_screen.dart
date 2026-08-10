@@ -13,6 +13,7 @@ import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/auth_back_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
 import '../../../../core/widgets/social_login_buttons.dart';
+import '../../../../core/widgets/unverified_account_modal.dart';
 import '../providers/auth_state_provider.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -53,8 +54,19 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           confirmPassword: _confirmPasswordController.text,
         );
 
-    if (mounted && success) {
-      context.push(RouteNames.verifyEmailPath, extra: userEmail);
+    if (mounted) {
+      if (success) {
+        context.push(RouteNames.verifyEmailPath, extra: userEmail);
+      } else {
+        final authState = ref.read(authStateNotifierProvider);
+        if (authState is AuthError &&
+            (authState.message.toLowerCase().contains('unverified') ||
+                authState.message.toLowerCase().contains('not verified') ||
+                authState.message.toLowerCase().contains('already exists') ||
+                authState.message.toLowerCase().contains('verify your email'))) {
+          UnverifiedAccountModal.show(context, userEmail);
+        }
+      }
     }
   }
 

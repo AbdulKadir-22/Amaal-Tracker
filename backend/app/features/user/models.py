@@ -19,7 +19,7 @@ class User(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     
     # Hashed password can be null if user registered exclusively via OAuth
-    hashed_password: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    hashed_password: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     # TODO(yusu): confirm field - gender default and enum choices
     gender: Mapped[str] = mapped_column(String(20), default=GenderEnum.MALE.value, nullable=False)

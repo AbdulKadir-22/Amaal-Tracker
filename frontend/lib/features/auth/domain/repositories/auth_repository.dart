@@ -18,6 +18,7 @@ abstract class AuthRepository {
   Future<UserEntity> verifyEmail({
     required String email,
     required String code,
+    bool isPasswordReset = false,
   });
 
   Future<void> resendVerificationCode({

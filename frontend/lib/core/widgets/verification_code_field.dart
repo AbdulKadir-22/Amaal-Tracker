@@ -49,18 +49,23 @@ class _VerificationCodeFieldState extends State<VerificationCodeField> {
   String get currentCode => _controllers.map((c) => c.text).join();
 
   void _onTextChanged(int index, String value) {
-    if (value.length > 1) {
-      // Handle paste scenario
-      _handlePaste(value, index);
+    final cleanDigits = value.replaceAll(RegExp(r'\D'), '');
+
+    if (cleanDigits.length > 1) {
+      // Handle paste scenario across all fields
+      _handlePaste(cleanDigits, index);
       return;
     }
 
-    if (value.isNotEmpty) {
+    if (cleanDigits.isNotEmpty) {
+      _controllers[index].text = cleanDigits[0];
       if (index < widget.length - 1) {
         _focusNodes[index + 1].requestFocus();
       } else {
         _focusNodes[index].unfocus();
       }
+    } else {
+      _controllers[index].clear();
     }
 
     final code = currentCode;
@@ -73,20 +78,22 @@ class _VerificationCodeFieldState extends State<VerificationCodeField> {
   }
 
   void _handlePaste(String pastedText, int startIndex) {
-    // Strip non-digit characters
     final cleanText = pastedText.replaceAll(RegExp(r'\D'), '');
     if (cleanText.isEmpty) return;
 
     for (int i = 0; i < widget.length; i++) {
       if (i < cleanText.length) {
         _controllers[i].text = cleanText[i];
+      } else {
+        _controllers[i].clear();
       }
     }
 
-    final targetFocus = (cleanText.length < widget.length)
-        ? cleanText.length
-        : widget.length - 1;
-    _focusNodes[targetFocus].requestFocus();
+    if (cleanText.length >= widget.length) {
+      _focusNodes[widget.length - 1].unfocus();
+    } else {
+      _focusNodes[cleanText.length].requestFocus();
+    }
 
     final code = currentCode;
     widget.onChanged?.call(code);
@@ -145,9 +152,9 @@ class _VerificationCodeFieldState extends State<VerificationCodeField> {
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                         ),
-                        maxLength: 1,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(widget.length),
                         ],
                         decoration: InputDecoration(
                           counterText: '',

@@ -14,6 +14,7 @@ import '../../../../core/widgets/auth_back_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
 import '../../../../core/widgets/security_info_card.dart';
 import '../../../../core/widgets/social_login_buttons.dart';
+import '../../../../core/widgets/unverified_account_modal.dart';
 import '../providers/auth_state_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -46,8 +47,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           password: _passwordController.text,
         );
 
-    if (mounted && success) {
-      context.go(RouteNames.homePath);
+    if (mounted) {
+      if (success) {
+        context.go(RouteNames.homePath);
+      } else {
+        final authState = ref.read(authStateNotifierProvider);
+        if (authState is AuthError &&
+            (authState.message.toLowerCase().contains('unverified') ||
+                authState.message.toLowerCase().contains('not verified') ||
+                authState.message.toLowerCase().contains('verify your email'))) {
+          UnverifiedAccountModal.show(context, userEmail);
+        }
+      }
     }
   }
 

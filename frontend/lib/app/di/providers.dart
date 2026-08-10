@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../constants/enums/app_language.dart';
 import '../../core/storage/preference_service.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../features/auth/data/datasources/api_auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
@@ -52,7 +53,7 @@ final languageProvider = Provider<AppLanguage>((ref) {
 
 /// Data Sources
 final authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>((ref) {
-  return MockAuthRemoteDataSource();
+  return ApiAuthRemoteDataSource();
 });
 
 /// Repository

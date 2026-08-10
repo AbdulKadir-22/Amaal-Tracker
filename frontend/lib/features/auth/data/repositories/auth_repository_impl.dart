@@ -41,10 +41,12 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<UserEntity> verifyEmail({
     required String email,
     required String code,
+    bool isPasswordReset = false,
   }) async {
     return await remoteDataSource.verifyEmail(
       email: email,
       code: code,
+      isPasswordReset: isPasswordReset,
     );
   }
 

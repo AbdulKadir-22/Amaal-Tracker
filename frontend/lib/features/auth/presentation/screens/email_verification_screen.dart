@@ -56,7 +56,11 @@ class _EmailVerificationScreenState
 
     final success = await ref
         .read(authStateNotifierProvider.notifier)
-        .verifyEmail(email: widget.email, code: _enteredCode);
+        .verifyEmail(
+          email: widget.email,
+          code: _enteredCode,
+          isPasswordReset: widget.isPasswordReset,
+        );
 
     if (mounted && success) {
       if (widget.isPasswordReset) {

@@ -5,8 +5,8 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 
+import bcrypt
 import jwt
-from passlib.context import CryptContext
 
 from app.core.config import settings
 from app.core.constants import TokenTypeEnum
@@ -14,22 +14,26 @@ from app.core.exceptions import InvalidTokenError, OAuthVerificationError
 
 logger = logging.getLogger(__name__)
 
-# Password hashing context using bcrypt
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
 
 # --- Password Security ---
 
 def hash_password(password: str) -> str:
-    """Hash plain text password using bcrypt."""
-    return pwd_context.hash(password)
+    """Hash plain text password using bcrypt, safely truncating to 72 bytes max."""
+    pwd_bytes = password.encode("utf-8")[:72]
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify plain text password against stored bcrypt hash."""
     if not plain_password or not hashed_password:
         return False
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        pwd_bytes = plain_password.encode("utf-8")[:72]
+        hash_bytes = hashed_password.encode("utf-8")
+        return bcrypt.checkpw(pwd_bytes, hash_bytes)
+    except Exception:
+        return False
 
 
 # --- JWT Session Security ---
@@ -107,15 +111,13 @@ def generate_otp_code(length: int = 6) -> str:
 
 
 def hash_otp_code(code: str) -> str:
-    """Hash OTP code for secure database storage."""
-    return pwd_context.hash(code)
+    """Hash OTP code using bcrypt for secure database storage."""
+    return hash_password(code)
 
 
 def verify_otp_code(plain_code: str, hashed_code: str) -> bool:
     """Verify plain OTP code against stored hash."""
-    if not plain_code or not hashed_code:
-        return False
-    return pwd_context.verify(plain_code, hashed_code)
+    return verify_password(plain_code, hashed_code)
 
 
 # --- Supabase OAuth Verification ---

@@ -52,11 +52,15 @@ class ResendEmailClient:
             }
             response = resend.Emails.send(params)
             logger.info(f"OTP email successfully sent to {to_email} via Resend. ID: {response.get('id')}")
+            print(f"\n==========================================")
+            print(f"🔑 OTP CODE FOR {to_email} ({purpose}): {otp_code}")
+            print(f"==========================================\n")
             return True
         except Exception as e:
             logger.error(f"Failed to send email via Resend to {to_email}: {str(e)}")
-            # Fallback log in dev
-            logger.info(f"[FALLBACK LOG] OTP for {to_email} ({purpose}): {otp_code}")
+            print(f"\n==========================================")
+            print(f"🔑 [DEV FALLBACK] OTP CODE FOR {to_email} ({purpose}): {otp_code}")
+            print(f"==========================================\n")
             return False
 
 

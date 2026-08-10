@@ -28,9 +28,16 @@ def setup_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
+        sanitized_errors = []
+        for err in exc.errors():
+            err_dict = dict(err)
+            if "ctx" in err_dict and isinstance(err_dict["ctx"], dict):
+                err_dict["ctx"] = {k: str(v) for k, v in err_dict["ctx"].items()}
+            sanitized_errors.append(err_dict)
+
         return error_response(
             message="Validation error",
-            error_details=exc.errors(),
+            error_details=sanitized_errors,
             status_code=422
         )
 

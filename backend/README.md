@@ -85,9 +85,11 @@ pip install -r requirements.txt
 ```
 
 ### 4. Run Development Server
-Start the Uvicorn dev server:
+Start the Uvicorn dev server (bound to `0.0.0.0` so mobile devices/emulators on your network can connect via IP):
 ```bash
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# OR simply run:
+python -m app.main
 ```
 Access interactive API documentation at:
 - **Swagger UI**: [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs)

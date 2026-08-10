@@ -107,12 +107,14 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<bool> verifyEmail({
     required String email,
     required String code,
+    bool isPasswordReset = false,
   }) async {
     state = const AuthLoading();
     try {
       final user = await _verifyEmailUseCase.execute(
         email: email,
         code: code,
+        isPasswordReset: isPasswordReset,
       );
       state = AuthAuthenticated(user);
       return true;
@@ -190,8 +192,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }) async {
     state = const AuthLoading();
     try {
-      if (_completeProfileUseCase != null) {
-        final user = await _completeProfileUseCase!.execute(gender: gender);
+      final completeProfileUseCase = _completeProfileUseCase;
+      if (completeProfileUseCase != null) {
+        final user = await completeProfileUseCase.execute(gender: gender);
         state = AuthAuthenticated(user);
       } else {
         await Future.delayed(const Duration(milliseconds: 1000));

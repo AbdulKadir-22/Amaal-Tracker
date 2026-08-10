@@ -17,6 +17,7 @@ abstract class AuthRemoteDataSource {
   Future<UserModel> verifyEmail({
     required String email,
     required String code,
+    bool isPasswordReset = false,
   });
 
   Future<void> resendVerificationCode({
@@ -103,6 +104,7 @@ class MockAuthRemoteDataSource implements AuthRemoteDataSource {
   Future<UserModel> verifyEmail({
     required String email,
     required String code,
+    bool isPasswordReset = false,
   }) async {
     // Simulate API delay
     await Future.delayed(const Duration(milliseconds: 1200));

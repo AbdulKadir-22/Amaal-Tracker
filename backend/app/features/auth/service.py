@@ -51,6 +51,8 @@ class AuthService:
         """
         existing_user = await self.user_repo.get_by_email(dto.email)
         if existing_user:
+            if not existing_user.is_verified:
+                raise UserNotVerifiedError("Account email is not verified. Please verify your email before logging in.")
             raise UserAlreadyExistsError("A user with this email address already exists")
 
         hashed_password = security.hash_password(dto.password)
@@ -185,7 +187,7 @@ class AuthService:
             await self.otp_repo.mark_as_used(active_otp)
             raise OTPMaxAttemptsError("Maximum verification attempts exceeded. Please request a new OTP.")
 
-        is_valid = security.verify_otp_code(dto.otp, active_otp.otp_code_hash)
+        is_valid = security.verify_otp_code(dto.otp_code, active_otp.otp_code_hash)
         if not is_valid:
             await self.otp_repo.increment_attempts(active_otp)
             raise OTPMismatchError("Invalid OTP code. Please check and try again.")
