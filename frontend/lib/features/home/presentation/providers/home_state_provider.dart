@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../app/di/providers.dart';
+import '../../../../constants/enums/gender.dart';
+import '../../../../core/storage/hive_storage_service.dart';
 import '../../data/datasources/dua_local_datasource.dart';
+import '../../data/models/daily_progress_model.dart';
+import '../../data/models/menstrual_cycle_model.dart';
 import '../../domain/entities/dua_entity.dart';
 
 // ---------------------------------------------------------------------------
-// View-model data classes (not domain entities — these are UI-layer models
-// holding mock data for Phase 1; Phase 2 will derive them from Hive storage).
+// View-model data classes
 // ---------------------------------------------------------------------------
 
 class SalahItem {
@@ -28,8 +32,8 @@ class IbadahItem {
   final int current;
   final int total;
   final String unit;
-  final String? displayValue; // e.g. "Yes" for Fasting — shown as large text instead of current/total
-  final String? statusText;   // e.g. "Completed", "Alhamdulillah" — shown as small subtitle
+  final String? displayValue;
+  final String? statusText;
   final Color iconColor;
 
   const IbadahItem({
@@ -43,12 +47,11 @@ class IbadahItem {
     this.iconColor = const Color(0xFF1B5E20),
   });
 
-  /// Returns progress as a 0.0–1.0 fraction for linear indicators.
   double get progress => total > 0 ? (current / total).clamp(0.0, 1.0) : 0.0;
 }
 
 // ---------------------------------------------------------------------------
-// HomeState — single state object consumed by all Home widgets.
+// HomeState
 // ---------------------------------------------------------------------------
 
 class HomeState {
@@ -62,6 +65,13 @@ class HomeState {
   final int completedTasks;
   final int totalTasks;
   final int streakDays;
+
+  // Mode toggles
+  final bool isRamadanMode;
+  final Gender gender;
+  final bool isMenstrualModeActive;
+  final DateTime? menstrualStartDate;
+  final DateTime? menstrualExpectedEndDate;
 
   // Salah row
   final List<SalahItem> salahList;
@@ -82,6 +92,11 @@ class HomeState {
     this.completedTasks = 13,
     this.totalTasks = 18,
     this.streakDays = 7,
+    this.isRamadanMode = false,
+    this.gender = Gender.male,
+    this.isMenstrualModeActive = false,
+    this.menstrualStartDate,
+    this.menstrualExpectedEndDate,
     this.salahList = const [],
     this.ibadahList = const [],
     this.duaOfTheDay,
@@ -90,6 +105,9 @@ class HomeState {
 
   double get progressPercent =>
       totalTasks > 0 ? (completedTasks / totalTasks) : 0.0;
+
+  bool get isAllSalahCompleted =>
+      salahList.isNotEmpty && salahList.every((s) => s.isCompleted);
 
   HomeState copyWith({
     String? greetingSmall,
@@ -100,6 +118,11 @@ class HomeState {
     int? completedTasks,
     int? totalTasks,
     int? streakDays,
+    bool? isRamadanMode,
+    Gender? gender,
+    bool? isMenstrualModeActive,
+    DateTime? menstrualStartDate,
+    DateTime? menstrualExpectedEndDate,
     List<SalahItem>? salahList,
     List<IbadahItem>? ibadahList,
     DuaEntity? duaOfTheDay,
@@ -114,6 +137,13 @@ class HomeState {
       completedTasks: completedTasks ?? this.completedTasks,
       totalTasks: totalTasks ?? this.totalTasks,
       streakDays: streakDays ?? this.streakDays,
+      isRamadanMode: isRamadanMode ?? this.isRamadanMode,
+      gender: gender ?? this.gender,
+      isMenstrualModeActive:
+          isMenstrualModeActive ?? this.isMenstrualModeActive,
+      menstrualStartDate: menstrualStartDate ?? this.menstrualStartDate,
+      menstrualExpectedEndDate:
+          menstrualExpectedEndDate ?? this.menstrualExpectedEndDate,
       salahList: salahList ?? this.salahList,
       ibadahList: ibadahList ?? this.ibadahList,
       duaOfTheDay: duaOfTheDay ?? this.duaOfTheDay,
@@ -123,24 +153,50 @@ class HomeState {
 }
 
 // ---------------------------------------------------------------------------
-// HomeNotifier — initialises mock data + loads dua from JSON datasource.
+// HomeNotifier
 // ---------------------------------------------------------------------------
 
 class HomeNotifier extends StateNotifier<HomeState> {
   final DuaLocalDatasource _duaDatasource;
+  final HiveStorageService _hiveStorageService;
 
-  HomeNotifier(this._duaDatasource) : super(const HomeState()) {
+  HomeNotifier(this._duaDatasource, this._hiveStorageService)
+      : super(const HomeState()) {
     _init();
   }
 
   Future<void> _init() async {
-    // Set mock salah + ibadah data
+    // 1. Read Daily Progress from Hive
+    final todayKey = DateTime.now().toIso8601String().split('T').first;
+    DailyProgressModel? progressModel =
+        _hiveStorageService.getDailyProgress(todayKey);
+
+    if (progressModel == null) {
+      progressModel = DailyProgressModel(
+        date: todayKey,
+        completedCount: 13,
+        totalCount: 18,
+        streakCount: 7,
+      );
+      await _hiveStorageService.saveDailyProgress(progressModel);
+    }
+
+    // 2. Read Menstrual Cycle status from Hive
+    final menstrualCycle = _hiveStorageService.getMenstrualCycle();
+    final isMenstrualActive = menstrualCycle?.isActive ?? false;
+
     state = state.copyWith(
+      completedTasks: progressModel.completedCount,
+      totalTasks: progressModel.totalCount,
+      streakDays: progressModel.streakCount,
+      isMenstrualModeActive: isMenstrualActive,
+      menstrualStartDate: menstrualCycle?.startDate,
+      menstrualExpectedEndDate: menstrualCycle?.expectedEndDate,
       salahList: _mockSalahList(),
       ibadahList: _mockIbadahList(),
     );
 
-    // Load dua from JSON asset
+    // 3. Load Dua of the Day
     try {
       final dua = await _duaDatasource.getDuaOfTheDay();
       state = state.copyWith(duaOfTheDay: dua, isLoadingDua: false);
@@ -149,6 +205,101 @@ class HomeNotifier extends StateNotifier<HomeState> {
       debugPrint('Failed to load Dua of the Day: $e');
     }
   }
+
+  /// Toggle Ramadan Mode
+  void toggleRamadanMode(bool isRamadan) {
+    if (isRamadan) {
+      state = state.copyWith(
+        isRamadanMode: true,
+        greetingSmall: 'Assalamu Alaikum 🌿',
+        greetingLarge: 'Ramadan Mubarak! 🌙',
+        greetingSubtext:
+            'May this Ramadan bring you\nbarakah, peace and endless rewards. 💚',
+        hijriDate: '24 Ramadan 1446 AH',
+        gregorianDate: 'Saturday, 2 March 2025',
+        completedTasks: 15,
+        totalTasks: 18,
+        streakDays: 12,
+        salahList: _mockRamadanSalahList(),
+        ibadahList: _mockRamadanIbadahList(),
+      );
+    } else {
+      final todayKey = DateTime.now().toIso8601String().split('T').first;
+      final progressModel = _hiveStorageService.getDailyProgress(todayKey);
+
+      state = state.copyWith(
+        isRamadanMode: false,
+        greetingSmall: 'Assalamu Alaikum 🌿',
+        greetingLarge: 'Alhamdulillah!',
+        greetingSubtext: "Let's make today better\nthan yesterday.",
+        hijriDate: '24 Shawwal 1446 AH',
+        gregorianDate: 'Saturday, 2 May 2025',
+        completedTasks: progressModel?.completedCount ?? 13,
+        totalTasks: progressModel?.totalCount ?? 18,
+        streakDays: progressModel?.streakCount ?? 7,
+        salahList: _mockSalahList(),
+        ibadahList: _mockIbadahList(),
+      );
+    }
+  }
+
+  /// Set Gender
+  void setGender(Gender gender) {
+    if (gender == Gender.male && state.isMenstrualModeActive) {
+      toggleMenstrualMode(false);
+    }
+    state = state.copyWith(gender: gender);
+  }
+
+  /// Toggle Menstrual Mode
+  void toggleMenstrualMode(bool isActive) {
+    final currentCycle = _hiveStorageService.getMenstrualCycle();
+
+    if (isActive) {
+      final now = DateTime.now();
+      final expectedEnd = now.add(const Duration(days: 7));
+      final newCycle = MenstrualCycleModel(
+        startDate: now,
+        expectedEndDate: expectedEnd,
+        isActive: true,
+        history: currentCycle?.history ?? [],
+      );
+
+      _hiveStorageService.saveMenstrualCycle(newCycle);
+
+      state = state.copyWith(
+        isMenstrualModeActive: true,
+        menstrualStartDate: now,
+        menstrualExpectedEndDate: expectedEnd,
+      );
+    } else {
+      final history = List<MenstrualCycleEntry>.from(currentCycle?.history ?? []);
+      if (currentCycle?.startDate != null) {
+        history.add(MenstrualCycleEntry(
+          startDate: currentCycle!.startDate!,
+          endDate: DateTime.now(),
+        ));
+      }
+
+      final updatedCycle = MenstrualCycleModel(
+        startDate: null,
+        expectedEndDate: null,
+        isActive: false,
+        history: history,
+      );
+
+      _hiveStorageService.saveMenstrualCycle(updatedCycle);
+
+      state = state.copyWith(
+        isMenstrualModeActive: false,
+        menstrualStartDate: null,
+        menstrualExpectedEndDate: null,
+      );
+    }
+  }
+
+  /// Helper to end menstrual mode
+  void endMenstrualMode() => toggleMenstrualMode(false);
 
   List<SalahItem> _mockSalahList() => const [
         SalahItem(
@@ -180,6 +331,39 @@ class HomeNotifier extends StateNotifier<HomeState> {
           time: '08:15 PM',
           icon: Icons.nightlight_outlined,
           isCompleted: false,
+        ),
+      ];
+
+  List<SalahItem> _mockRamadanSalahList() => const [
+        SalahItem(
+          name: 'Fajr',
+          time: '04:32 AM',
+          icon: Icons.nightlight_round,
+          isCompleted: true,
+        ),
+        SalahItem(
+          name: 'Dhuhr',
+          time: '12:18 PM',
+          icon: Icons.wb_sunny_rounded,
+          isCompleted: true,
+        ),
+        SalahItem(
+          name: 'Asr',
+          time: '03:42 PM',
+          icon: Icons.wb_sunny_outlined,
+          isCompleted: true,
+        ),
+        SalahItem(
+          name: 'Maghrib',
+          time: '06:48 PM',
+          icon: Icons.wb_twilight_rounded,
+          isCompleted: true,
+        ),
+        SalahItem(
+          name: 'Isha',
+          time: '08:05 PM',
+          icon: Icons.nightlight_outlined,
+          isCompleted: true,
         ),
       ];
 
@@ -238,6 +422,62 @@ class HomeNotifier extends StateNotifier<HomeState> {
           iconColor: Color(0xFFAD1457),
         ),
       ];
+
+  List<IbadahItem> _mockRamadanIbadahList() => const [
+        IbadahItem(
+          title: "Qur'an Recitation",
+          icon: Icons.menu_book_rounded,
+          current: 12,
+          total: 20,
+          unit: 'Pages',
+          iconColor: Color(0xFF2E7D32),
+        ),
+        IbadahItem(
+          title: 'Zikr Counter',
+          icon: Icons.auto_awesome,
+          current: 670,
+          total: 1000,
+          unit: '',
+          iconColor: Color(0xFF1565C0),
+        ),
+        IbadahItem(
+          title: 'Nawafil Prayers',
+          icon: Icons.person_pin_rounded,
+          current: 3,
+          total: 4,
+          unit: '',
+          statusText: 'Completed',
+          iconColor: Color(0xFF6A1B9A),
+        ),
+        IbadahItem(
+          title: 'Daily Habits',
+          icon: Icons.checklist_rounded,
+          current: 4,
+          total: 6,
+          unit: '',
+          statusText: 'Completed',
+          iconColor: Color(0xFFE65100),
+        ),
+        IbadahItem(
+          title: 'Self Reflection',
+          icon: Icons.self_improvement_rounded,
+          current: 4,
+          total: 5,
+          unit: '',
+          statusText: 'Completed',
+          iconColor: Color(0xFF00695C),
+        ),
+        IbadahItem(
+          title: 'Fasting',
+          icon: Icons.restaurant_rounded,
+          current: 0,
+          total: 0,
+          unit: '',
+          displayValue: 'Yes',
+          statusText: 'Alhamdulillah',
+          iconColor: Color(0xFFAD1457),
+        ),
+      ];
 }
 
 // ---------------------------------------------------------------------------
@@ -251,5 +491,6 @@ final duaLocalDatasourceProvider = Provider<DuaLocalDatasource>((ref) {
 final homeStateProvider =
     StateNotifierProvider<HomeNotifier, HomeState>((ref) {
   final duaDatasource = ref.watch(duaLocalDatasourceProvider);
-  return HomeNotifier(duaDatasource);
+  final hiveStorageService = ref.watch(hiveStorageServiceProvider);
+  return HomeNotifier(duaDatasource, hiveStorageService);
 });

@@ -1,18 +1,36 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import '../../constants/storage/storage_keys.dart';
+import '../../features/home/data/models/daily_progress_model.dart';
+import '../../features/home/data/models/menstrual_cycle_model.dart';
 import '../sync/pending_sync_item.dart';
 
 class HiveStorageService {
   static const String userBoxName = 'user_box';
   static const String syncQueueBoxName = 'sync_queue_box';
   static const String currentUserKey = 'current_user';
+  static const String currentMenstrualCycleKey = 'current_menstrual_cycle';
 
   static Future<void> init() async {
     await Hive.initFlutter();
+
+    if (!Hive.isAdapterRegistered(10)) {
+      Hive.registerAdapter(DailyProgressModelAdapter());
+    }
+    if (!Hive.isAdapterRegistered(12)) {
+      Hive.registerAdapter(MenstrualCycleEntryAdapter());
+    }
+    if (!Hive.isAdapterRegistered(11)) {
+      Hive.registerAdapter(MenstrualCycleModelAdapter());
+    }
+
     await Hive.openBox(userBoxName);
     await Hive.openBox(syncQueueBoxName);
+    await Hive.openBox<DailyProgressModel>(StorageKeys.dailyProgressBox);
+    await Hive.openBox<MenstrualCycleModel>(StorageKeys.menstrualCycleBox);
   }
+
 
   // --- User Profile Local Cache ---
   Future<void> saveUserData(Map<String, dynamic> userJson) async {
@@ -86,4 +104,45 @@ class HiveStorageService {
     await deleteUserData();
     await clearSyncQueue();
   }
+
+  // --- Daily Progress Box ---
+  DailyProgressModel? getDailyProgress(String dateKey) {
+    try {
+      final box = Hive.box<DailyProgressModel>(StorageKeys.dailyProgressBox);
+      return box.get(dateKey);
+    } catch (e) {
+      debugPrint('Error getting daily progress from Hive: $e');
+      return null;
+    }
+  }
+
+  Future<void> saveDailyProgress(DailyProgressModel progress) async {
+    try {
+      final box = Hive.box<DailyProgressModel>(StorageKeys.dailyProgressBox);
+      await box.put(progress.date, progress);
+    } catch (e) {
+      debugPrint('Error saving daily progress to Hive: $e');
+    }
+  }
+
+  // --- Menstrual Cycle Box ---
+  MenstrualCycleModel? getMenstrualCycle() {
+    try {
+      final box = Hive.box<MenstrualCycleModel>(StorageKeys.menstrualCycleBox);
+      return box.get(currentMenstrualCycleKey);
+    } catch (e) {
+      debugPrint('Error getting menstrual cycle from Hive: $e');
+      return null;
+    }
+  }
+
+  Future<void> saveMenstrualCycle(MenstrualCycleModel cycle) async {
+    try {
+      final box = Hive.box<MenstrualCycleModel>(StorageKeys.menstrualCycleBox);
+      await box.put(currentMenstrualCycleKey, cycle);
+    } catch (e) {
+      debugPrint('Error saving menstrual cycle to Hive: $e');
+    }
+  }
 }
+

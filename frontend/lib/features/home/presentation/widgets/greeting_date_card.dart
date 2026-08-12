@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 
 /// Greeting area showing "Assalamu Alaikum", headline, subtext,
-/// and a date pill with Hijri + Gregorian dates.
+/// date pill with Hijri + Gregorian dates, and optional Ramadan Mode indicator pill.
 /// This widget is TRANSPARENT — the background image shows through behind it.
 class GreetingDateCard extends StatelessWidget {
   final String greetingSmall;
@@ -10,6 +10,7 @@ class GreetingDateCard extends StatelessWidget {
   final String greetingSubtext;
   final String hijriDate;
   final String gregorianDate;
+  final bool isRamadanMode;
 
   const GreetingDateCard({
     super.key,
@@ -18,53 +19,112 @@ class GreetingDateCard extends StatelessWidget {
     required this.greetingSubtext,
     required this.hijriDate,
     required this.gregorianDate,
+    this.isRamadanMode = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    // No container/card background — text sits directly on the bg image
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          Text(
-            greetingSmall,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            greetingLarge,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.3,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            greetingSubtext,
-            style: TextStyle(
-              color: AppColors.textPrimary.withValues(alpha: 0.75),
-              fontSize: 13,
-              height: 1.4,
-            ),
-          ),
-          const SizedBox(height: 14),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                greetingSmall,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                greetingLarge,
+                style: const TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.3,
+                ),
+              ),
+              const SizedBox(height: 4),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 240),
+                child: Text(
+                  greetingSubtext,
+                  style: TextStyle(
+                    color: AppColors.textPrimary.withValues(alpha: 0.85),
+                    fontSize: 13,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
 
-          // ── Date pill ──
-          Align(
-            alignment: Alignment.centerRight,
-            child: _DatePill(
-              hijriDate: hijriDate,
-              gregorianDate: gregorianDate,
-            ),
+              // ── Date pill ──
+              Align(
+                alignment: Alignment.centerRight,
+                child: _DatePill(
+                  hijriDate: hijriDate,
+                  gregorianDate: gregorianDate,
+                ),
+              ),
+            ],
           ),
+
+          // ── Ramadan Mode indicator pill (Top Right) ──
+          if (isRamadanMode)
+            Positioned(
+              right: 0,
+              top: 0,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFBEB),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: AppColors.accentGold.withValues(alpha: 0.4),
+                    width: 1,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Text(
+                      '🏮',
+                      style: TextStyle(fontSize: 12),
+                    ),
+                    SizedBox(width: 4),
+                    Text(
+                      'Ramadan Mode',
+                      style: TextStyle(
+                        color: Color(0xFF112016),
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(width: 2),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: Color(0xFF112016),
+                      size: 16,
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );

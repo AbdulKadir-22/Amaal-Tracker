@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/icon_assets.dart';
+import '../../../../constants/enums/gender.dart';
+import '../providers/home_state_provider.dart';
 
 /// Drawer sidebar for the Home screen.
-/// Phase 1: only shows app branding + Settings item.
-class HomeSidebar extends StatelessWidget {
+/// Includes Settings item and a separated Debug section for Ramadan Mode and Gender.
+class HomeSidebar extends ConsumerWidget {
   const HomeSidebar({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(homeStateProvider);
+    final notifier = ref.read(homeStateProvider.notifier);
+
     return Drawer(
       backgroundColor: AppColors.primaryDark,
       child: SafeArea(
@@ -97,7 +103,118 @@ class HomeSidebar extends StatelessWidget {
 
             const Spacer(),
 
-            // TODO: Phase 2 will add Ramadan/Gender debug toggles here
+            // ── Debug Section ──
+            Divider(
+              color: Colors.white.withValues(alpha: 0.12),
+              height: 1,
+            ),
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.bug_report_outlined,
+                    color: AppColors.accentGold,
+                    size: 16,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'DEBUG',
+                    style: TextStyle(
+                      color: AppColors.accentGold,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+
+            // Ramadan Mode Switch
+            SwitchListTile(
+              value: state.isRamadanMode,
+              onChanged: (val) => notifier.toggleRamadanMode(val),
+              title: const Text(
+                'Ramadan Mode',
+                style: TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              activeThumbColor: AppColors.accentGold,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20.0),
+            ),
+
+            // Gender Switch
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 8.0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Gender',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<Gender>(
+                      segments: const [
+                        ButtonSegment<Gender>(
+                          value: Gender.male,
+                          label: Text('Male'),
+                          icon: Icon(Icons.male, size: 18),
+                        ),
+                        ButtonSegment<Gender>(
+                          value: Gender.female,
+                          label: Text('Female'),
+                          icon: Icon(Icons.female, size: 18),
+                        ),
+                      ],
+                      selected: {state.gender},
+                      onSelectionChanged: (newSelection) {
+                        if (newSelection.isNotEmpty) {
+                          notifier.setGender(newSelection.first);
+                        }
+                      },
+                      style: ButtonStyle(
+                        visualDensity: VisualDensity.compact,
+                        backgroundColor: WidgetStateProperty.resolveWith(
+                          (states) {
+                            if (states.contains(WidgetState.selected)) {
+                              return AppColors.primaryLight
+                                  .withValues(alpha: 0.3);
+                            }
+                            return Colors.transparent;
+                          },
+                        ),
+                        foregroundColor: WidgetStateProperty.resolveWith(
+                          (states) {
+                            if (states.contains(WidgetState.selected)) {
+                              return AppColors.textPrimary;
+                            }
+                            return AppColors.textMuted;
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 12),
 
             Padding(
               padding: const EdgeInsets.all(20.0),

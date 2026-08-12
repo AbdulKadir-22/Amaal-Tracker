@@ -1,19 +1,21 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import '../../../../app/theme/app_colors.dart';
 
 /// Daily progress card with circular progress indicator,
 /// completed/total count, and streak counter.
+/// Supports [isRamadanMode] for Ramadan-specific subtext and "MashaAllah!" label.
 class DailyProgressCard extends StatelessWidget {
   final int completedTasks;
   final int totalTasks;
   final int streakDays;
+  final bool isRamadanMode;
 
   const DailyProgressCard({
     super.key,
     required this.completedTasks,
     required this.totalTasks,
     required this.streakDays,
+    this.isRamadanMode = false,
   });
 
   double get _progressPercent =>
@@ -23,7 +25,7 @@ class DailyProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
@@ -47,19 +49,21 @@ class DailyProgressCard extends StatelessWidget {
                 const Text(
                   'Daily Progress',
                   style: TextStyle(
-                    color: Color(0xFF112016), // Dark green-tinted black
-                    fontSize: 16,
+                    color: Color(0xFF112016),
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 Text(
-                  'Keep going',
+                  isRamadanMode
+                      ? "Let's make every moment\ncount this Ramadan."
+                      : 'Keep going',
                   style: TextStyle(
                     color: Colors.blueGrey.shade700,
-                    fontSize: 12,
+                    fontSize: 11.5,
                     fontWeight: FontWeight.w500,
-                    height: 1.4,
+                    height: 1.35,
                   ),
                 ),
               ],
@@ -68,13 +72,13 @@ class DailyProgressCard extends StatelessWidget {
 
           // ── Center: circular progress ──
           Container(
-            width: 60,
-            height: 60,
-            margin: const EdgeInsets.only(right: 16),
+            width: 58,
+            height: 58,
+            margin: const EdgeInsets.only(right: 14),
             child: CustomPaint(
               painter: _CircularProgressPainter(
                 progress: _progressPercent,
-                progressColor: const Color(0xFF297933), // Deep green matching Figma
+                progressColor: const Color(0xFF297933),
                 backgroundColor: const Color(0xFFE8F5E9),
                 strokeWidth: 5.5,
               ),
@@ -83,7 +87,7 @@ class DailyProgressCard extends StatelessWidget {
                   '${(_progressPercent * 100).round()}%',
                   style: const TextStyle(
                     color: Color(0xFF112016),
-                    fontSize: 14,
+                    fontSize: 13.5,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -104,19 +108,19 @@ class DailyProgressCard extends StatelessWidget {
                     'Complete',
                     style: TextStyle(
                       color: Color(0xFF475569),
-                      fontSize: 11,
+                      fontSize: 10.5,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
                   RichText(
                     text: TextSpan(
                       children: [
                         TextSpan(
                           text: '$completedTasks',
                           style: const TextStyle(
-                            color: Color(0xFF297933), // Green
-                            fontSize: 16,
+                            color: Color(0xFF297933),
+                            fontSize: 15.5,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -124,7 +128,7 @@ class DailyProgressCard extends StatelessWidget {
                           text: ' / $totalTasks',
                           style: const TextStyle(
                             color: Color(0xFF334155),
-                            fontSize: 14,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -133,17 +137,17 @@ class DailyProgressCard extends StatelessWidget {
                   ),
                 ],
               ),
-              
+
               // Divider
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Container(
                   width: 1,
                   height: 32,
                   color: Colors.grey.shade200,
                 ),
               ),
-              
+
               // Streak Block
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,29 +157,40 @@ class DailyProgressCard extends StatelessWidget {
                     'Streak',
                     style: TextStyle(
                       color: Color(0xFF475569),
-                      fontSize: 11,
+                      fontSize: 10.5,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
                         '🔥',
-                        style: TextStyle(fontSize: 14),
+                        style: TextStyle(fontSize: 13),
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 3),
                       Text(
                         '$streakDays Days',
                         style: const TextStyle(
                           color: Color(0xFF112016),
-                          fontSize: 14,
+                          fontSize: 13.5,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ],
                   ),
+                  if (isRamadanMode) ...[
+                    const SizedBox(height: 2),
+                    const Text(
+                      'MashaAllah!',
+                      style: TextStyle(
+                        color: Color(0xFF2E7D32),
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ],
@@ -223,7 +238,7 @@ class _CircularProgressPainter extends CustomPainter {
     final sweepAngle = 2 * math.pi * progress;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
-      -math.pi / 2, // start from top
+      -math.pi / 2,
       sweepAngle,
       false,
       progressPaint,

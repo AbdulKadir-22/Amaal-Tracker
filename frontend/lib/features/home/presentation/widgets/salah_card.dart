@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 
 /// A single salah card showing icon, name, time, and completion status.
+/// Supports [isLocked] state for Menstrual Mode when Salah tracking is paused.
 class SalahCard extends StatelessWidget {
   final String name;
   final String time;
   final IconData icon;
   final bool isCompleted;
+  final bool isLocked;
 
   const SalahCard({
     super.key,
@@ -14,70 +16,118 @@ class SalahCard extends StatelessWidget {
     required this.time,
     required this.icon,
     required this.isCompleted,
+    this.isLocked = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
+        if (isLocked) return;
         // TODO: Phase 3 navigation — navigate to salah detail
       },
       child: Container(
         width: 68,
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
         decoration: BoxDecoration(
-          color: isCompleted
-              ? AppColors.primaryLight.withValues(alpha: 0.15)
-              : Colors.white.withValues(alpha: 0.06),
+          color: isLocked
+              ? Colors.white.withValues(alpha: 0.04)
+              : isCompleted
+                  ? AppColors.primaryLight.withValues(alpha: 0.15)
+                  : Colors.white.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isCompleted
-                ? AppColors.primaryLight.withValues(alpha: 0.3)
-                : Colors.white.withValues(alpha: 0.1),
+            color: isLocked
+                ? Colors.white.withValues(alpha: 0.06)
+                : isCompleted
+                    ? AppColors.primaryLight.withValues(alpha: 0.3)
+                    : Colors.white.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Stack(
           children: [
-            // Time-of-day icon
-            Icon(
-              icon,
-              color: isCompleted
-                  ? AppColors.accentGold
-                  : AppColors.textMuted,
-              size: 22,
-            ),
-            const SizedBox(height: 6),
-
-            // Salah name
-            Text(
-              name,
-              style: TextStyle(
-                color: isCompleted
-                    ? AppColors.textPrimary
-                    : AppColors.textMuted,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+            if (isLocked)
+              Positioned(
+                right: 2,
+                top: 0,
+                child: Icon(
+                  Icons.lock_outline_rounded,
+                  color: AppColors.textMuted.withValues(alpha: 0.5),
+                  size: 12,
+                ),
               ),
-            ),
-            const SizedBox(height: 2),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Time-of-day icon
+                Icon(
+                  icon,
+                  color: isLocked
+                      ? AppColors.textMuted.withValues(alpha: 0.4)
+                      : isCompleted
+                          ? AppColors.accentGold
+                          : AppColors.textMuted,
+                  size: 22,
+                ),
+                const SizedBox(height: 6),
 
-            // Time
-            Text(
-              time,
-              style: TextStyle(
-                color: isCompleted
-                    ? AppColors.textSecondary.withValues(alpha: 0.8)
-                    : AppColors.textMuted.withValues(alpha: 0.6),
-                fontSize: 9.5,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            const SizedBox(height: 8),
+                // Salah name
+                Text(
+                  name,
+                  style: TextStyle(
+                    color: isLocked
+                        ? AppColors.textMuted.withValues(alpha: 0.5)
+                        : isCompleted
+                            ? AppColors.textPrimary
+                            : AppColors.textMuted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
 
-            // Status indicator
-            _StatusCircle(isCompleted: isCompleted),
+                // Time
+                Text(
+                  isLocked ? '-' : time,
+                  style: TextStyle(
+                    color: isLocked
+                        ? AppColors.textMuted.withValues(alpha: 0.4)
+                        : isCompleted
+                            ? AppColors.textSecondary.withValues(alpha: 0.8)
+                            : AppColors.textMuted.withValues(alpha: 0.6),
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                const SizedBox(height: 8),
+
+                // Status indicator
+                if (isLocked)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.08),
+                        width: 1,
+                      ),
+                    ),
+                    child: Text(
+                      'Disabled',
+                      style: TextStyle(
+                        color: AppColors.textMuted.withValues(alpha: 0.5),
+                        fontSize: 8.5,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  )
+                else
+                  _StatusCircle(isCompleted: isCompleted),
+              ],
+            ),
           ],
         ),
       ),
