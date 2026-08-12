@@ -9,7 +9,7 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/auth/presentation/screens/password_reset_success_screen.dart';
 import '../../features/auth/presentation/screens/choose_gender_screen.dart';
-import '../../features/home/presentation/screens/home_placeholder_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
@@ -82,7 +82,7 @@ abstract class AppRouter {
       GoRoute(
         name: RouteNames.home,
         path: RouteNames.homePath,
-        builder: (context, state) => const HomePlaceholderScreen(),
+        builder: (context, state) => const HomeScreen(),
       ),
     ],
   );

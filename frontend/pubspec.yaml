@@ -39,6 +39,8 @@ flutter:
     - .env
     - assets/icons/
     - assets/images/
+    - assets/images/backgrounds/
+    - assets/data/
 
 flutter_launcher_icons:
   android: "launcher_icon"
