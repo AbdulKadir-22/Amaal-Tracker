@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/router/route_names.dart';
+import '../../../../app/theme/app_colors.dart';
 import '../providers/home_state_provider.dart';
 
 /// Menstrual Mode card banner displayed on Home when user gender is Female.
-/// Supports both OFF (collapsed) and ON (active) states.
+/// Uses [MenstrualColors] palette and responsive layout to prevent overflows.
 class MenstrualModeBanner extends ConsumerWidget {
   const MenstrualModeBanner({super.key});
 
@@ -13,24 +16,21 @@ class MenstrualModeBanner extends ConsumerWidget {
     final notifier = ref.read(homeStateProvider.notifier);
     final isActive = state.isMenstrualModeActive;
 
-    const purplePrimary = Color(0xFF7C3AED);
-    const purpleBg = Color(0xFFFAF5FF);
-    const purpleBorder = Color(0xFFE9D5FF);
-    const purpleIconBg = Color(0xFFEDE9FE);
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        color: purpleBg,
+        color: MenstrualColors.menstrualBackground,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isActive ? purplePrimary.withValues(alpha: 0.5) : purpleBorder,
+          color: isActive
+              ? MenstrualColors.menstrual
+              : MenstrualColors.menstrualBorder,
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: purplePrimary.withValues(alpha: 0.05),
+            color: MenstrualColors.menstrual.withValues(alpha: 0.08),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -47,60 +47,61 @@ class MenstrualModeBanner extends ConsumerWidget {
                 width: 44,
                 height: 44,
                 decoration: const BoxDecoration(
-                  color: purpleIconBg,
+                  color: MenstrualColors.menstrualIconBg,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.local_florist_rounded,
-                  color: purplePrimary,
+                  color: MenstrualColors.menstrual,
                   size: 24,
                 ),
               ),
               const SizedBox(width: 12),
 
-              // Title + description
+              // Title + description wrapped cleanly
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 6,
+                      runSpacing: 4,
                       children: [
                         const Text(
                           'Menstrual Mode',
                           style: TextStyle(
-                            color: Color(0xFF1F2937),
+                            color: MenstrualColors.menstrualTextPrimary,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        if (isActive) ...[
-                          const SizedBox(width: 8),
+                        if (isActive)
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: purpleIconBg,
+                              color: MenstrualColors.menstrualIconBg,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Text(
                               '♥ Active',
                               style: TextStyle(
-                                color: purplePrimary,
+                                color: MenstrualColors.menstrualDark,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
-                        ],
                       ],
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Salah tracking is paused. Other ibadah tracking will continue.',
                       style: TextStyle(
-                        color: Color(0xFF6B7280),
+                        color: MenstrualColors.menstrualTextSecondary,
                         fontSize: 12,
                         height: 1.3,
                       ),
@@ -117,17 +118,17 @@ class MenstrualModeBanner extends ConsumerWidget {
                   Switch(
                     value: isActive,
                     onChanged: (val) => notifier.toggleMenstrualMode(val),
-                    activeThumbColor: purplePrimary,
+                    activeThumbColor: MenstrualColors.menstrual,
+                    activeTrackColor:
+                        MenstrualColors.menstrualLight.withValues(alpha: 0.8),
                   ),
                   GestureDetector(
-                    onTap: () {
-                      // TODO: Phase 3 navigation — navigate to full Menstrual Mode screen
-                    },
+                    onTap: () => context.push(RouteNames.menstrualModePath),
                     child: const Padding(
                       padding: EdgeInsets.all(4.0),
                       child: Icon(
                         Icons.chevron_right_rounded,
-                        color: Color(0xFF9CA3AF),
+                        color: MenstrualColors.menstrualTextSecondary,
                         size: 20,
                       ),
                     ),
@@ -140,28 +141,26 @@ class MenstrualModeBanner extends ConsumerWidget {
           // Active State Additional Actions Row
           if (isActive) ...[
             const SizedBox(height: 12),
-            const Divider(color: purpleBorder, height: 1),
+            const Divider(color: MenstrualColors.menstrualBorder, height: 1),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 GestureDetector(
-                  onTap: () {
-                    // TODO: Phase 3 — open Edit Dates modal/screen
-                  },
+                  onTap: () => context.push(RouteNames.menstrualModePath),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: const [
                       Icon(
                         Icons.edit_calendar_rounded,
-                        color: purplePrimary,
+                        color: MenstrualColors.menstrualDark,
                         size: 14,
                       ),
                       SizedBox(width: 4),
                       Text(
                         'Edit Dates',
                         style: TextStyle(
-                          color: purplePrimary,
+                          color: MenstrualColors.menstrualDark,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -177,7 +176,7 @@ class MenstrualModeBanner extends ConsumerWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: purplePrimary,
+                      color: MenstrualColors.menstrualDark,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: const Text(

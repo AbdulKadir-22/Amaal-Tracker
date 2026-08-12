@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 
 /// Card showing Ramadan Progress details: Fasting Day, Suhoor End, Iftar Time, and Ramadan Dua.
+/// Styled using designer [RamadanColors] palette.
 class RamadanProgressCard extends StatelessWidget {
   final String fastingDay;
   final String suhoorEndTime;
@@ -24,8 +25,12 @@ class RamadanProgressCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: RamadanColors.cardBackground,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: RamadanColors.goldBorder,
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -46,13 +51,17 @@ class RamadanProgressCard extends StatelessWidget {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: AppColors.accentGold.withValues(alpha: 0.12),
+                  color: RamadanColors.cream,
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: RamadanColors.goldBorder.withValues(alpha: 0.5),
+                    width: 1,
+                  ),
                 ),
                 child: const Center(
                   child: Icon(
                     Icons.nights_stay_rounded,
-                    color: Color(0xFF297933),
+                    color: RamadanColors.accentGold,
                     size: 32,
                   ),
                 ),
@@ -69,14 +78,14 @@ class RamadanProgressCard extends StatelessWidget {
                         Text(
                           '✦  ',
                           style: TextStyle(
-                            color: AppColors.accentGold,
+                            color: RamadanColors.accentGold,
                             fontSize: 12,
                           ),
                         ),
                         Text(
                           'Ramadan Progress',
                           style: TextStyle(
-                            color: Color(0xFF112016),
+                            color: RamadanColors.primaryDark,
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                           ),
@@ -84,7 +93,7 @@ class RamadanProgressCard extends StatelessWidget {
                         Text(
                           '  ✦',
                           style: TextStyle(
-                            color: AppColors.accentGold,
+                            color: RamadanColors.accentGold,
                             fontSize: 12,
                           ),
                         ),
@@ -103,7 +112,7 @@ class RamadanProgressCard extends StatelessWidget {
                               const Text(
                                 'Fasting Day',
                                 style: TextStyle(
-                                  color: Color(0xFF64748B),
+                                  color: RamadanColors.textSecondary,
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -112,7 +121,7 @@ class RamadanProgressCard extends StatelessWidget {
                               Text(
                                 fastingDay,
                                 style: const TextStyle(
-                                  color: Color(0xFF112016),
+                                  color: RamadanColors.textPrimary,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -129,7 +138,7 @@ class RamadanProgressCard extends StatelessWidget {
                               const Text(
                                 'Suhoor End',
                                 style: TextStyle(
-                                  color: Color(0xFF64748B),
+                                  color: RamadanColors.textSecondary,
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -138,7 +147,7 @@ class RamadanProgressCard extends StatelessWidget {
                               Text(
                                 suhoorEndTime,
                                 style: const TextStyle(
-                                  color: Color(0xFF112016),
+                                  color: RamadanColors.textPrimary,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -147,7 +156,7 @@ class RamadanProgressCard extends StatelessWidget {
                               Text(
                                 'Time left\n$suhoorTimeLeft',
                                 style: const TextStyle(
-                                  color: Color(0xFF94A3B8),
+                                  color: RamadanColors.textMuted,
                                   fontSize: 9.5,
                                   height: 1.2,
                                 ),
@@ -164,7 +173,7 @@ class RamadanProgressCard extends StatelessWidget {
                               const Text(
                                 'Iftar Time',
                                 style: TextStyle(
-                                  color: Color(0xFF64748B),
+                                  color: RamadanColors.textSecondary,
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -173,7 +182,7 @@ class RamadanProgressCard extends StatelessWidget {
                               Text(
                                 iftarTime,
                                 style: const TextStyle(
-                                  color: Color(0xFF112016),
+                                  color: RamadanColors.textPrimary,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -185,14 +194,14 @@ class RamadanProgressCard extends StatelessWidget {
                                     const TextSpan(
                                       text: 'Time left\n',
                                       style: TextStyle(
-                                        color: Color(0xFF94A3B8),
+                                        color: RamadanColors.textMuted,
                                         fontSize: 9.5,
                                       ),
                                     ),
                                     TextSpan(
                                       text: iftarTimeLeft,
                                       style: const TextStyle(
-                                        color: Color(0xFF297933),
+                                        color: RamadanColors.primary,
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -218,10 +227,10 @@ class RamadanProgressCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEB),
+              color: RamadanColors.cream,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: AppColors.accentGold.withValues(alpha: 0.25),
+                color: RamadanColors.goldBorder,
                 width: 1,
               ),
             ),
@@ -237,7 +246,7 @@ class RamadanProgressCard extends StatelessWidget {
                           fontFamily: 'Amiri',
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF112016),
+                          color: RamadanColors.textPrimary,
                           height: 1.5,
                         ),
                       ),
@@ -247,7 +256,7 @@ class RamadanProgressCard extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 10.5,
-                          color: Color(0xFF475569),
+                          color: RamadanColors.textSecondary,
                           height: 1.3,
                         ),
                       ),
@@ -258,7 +267,7 @@ class RamadanProgressCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: RamadanColors.cardBackground,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -270,7 +279,7 @@ class RamadanProgressCard extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.share_outlined,
-                    color: Color(0xFF475569),
+                    color: RamadanColors.textSecondary,
                     size: 18,
                   ),
                 ),

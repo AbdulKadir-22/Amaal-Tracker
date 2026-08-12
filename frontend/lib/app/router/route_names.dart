@@ -28,4 +28,41 @@ abstract class RouteNames {
 
   static const String home = 'home';
   static const String homePath = '/home';
+
+  // Phase 3 Routes
+  static const String settings = 'settings';
+  static const String settingsPath = '/settings';
+
+  static const String qibla = 'qibla';
+  static const String qiblaPath = '/qibla';
+
+  static const String notifications = 'notifications';
+  static const String notificationsPath = '/notifications';
+
+  static const String salah = 'salah';
+  static const String salahPath = '/salah';
+
+  static const String salahDetail = 'salahDetail';
+  static const String salahDetailPath = '/salah/:salahName';
+
+  static const String quran = 'quran';
+  static const String quranPath = '/quran';
+
+  static const String zikr = 'zikr';
+  static const String zikrPath = '/zikr';
+
+  static const String nawafil = 'nawafil';
+  static const String nawafilPath = '/nawafil';
+
+  static const String dailyHabits = 'dailyHabits';
+  static const String dailyHabitsPath = '/daily-habits';
+
+  static const String selfReflection = 'selfReflection';
+  static const String selfReflectionPath = '/self-reflection';
+
+  static const String fasting = 'fasting';
+  static const String fastingPath = '/fasting';
+
+  static const String menstrualMode = 'menstrualMode';
+  static const String menstrualModePath = '/menstrual-mode';
 }

@@ -6,21 +6,35 @@ import 'ibadah_tile.dart';
 /// Section widget: "Today's Ibadah" header + 2-column grid of IbadahTiles.
 class TodayIbadahGrid extends StatelessWidget {
   final List<IbadahItem> ibadahList;
+  final bool isRamadanMode;
+  final bool isMenstrualMode;
 
-  const TodayIbadahGrid({super.key, required this.ibadahList});
+  const TodayIbadahGrid({
+    super.key,
+    required this.ibadahList,
+    this.isRamadanMode = false,
+    this.isMenstrualMode = false,
+  });
 
   @override
   Widget build(BuildContext context) {
+    Color headerColor = AppColors.textPrimary;
+    if (isMenstrualMode) {
+      headerColor = MenstrualColors.menstrualTextPrimary;
+    } else if (isRamadanMode) {
+      headerColor = RamadanColors.primaryDark;
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // ── Section header ──
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4.0),
           child: Text(
             "Today's Ibadah",
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: headerColor,
               fontSize: 17,
               fontWeight: FontWeight.w700,
             ),

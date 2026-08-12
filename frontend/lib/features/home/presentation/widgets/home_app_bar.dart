@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/icon_assets.dart';
 
@@ -74,9 +76,7 @@ class HomeAppBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _QiblaButton(
-                    onTap: () {
-                      // TODO: Phase 3 navigation — navigate to Qibla screen
-                    },
+                    onTap: () => context.push(RouteNames.qiblaPath),
                   ),
                   const SizedBox(height: 2),
                   const Text(
@@ -93,9 +93,7 @@ class HomeAppBar extends StatelessWidget {
               // Notification bell with unread dot
               _NotificationButton(
                 hasUnread: true,
-                onTap: () {
-                  // TODO: Phase 3 navigation — navigate to notifications
-                },
+                onTap: () => context.push(RouteNames.notificationsPath),
               ),
             ],
           ),

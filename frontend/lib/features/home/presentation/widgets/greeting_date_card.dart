@@ -3,7 +3,7 @@ import '../../../../app/theme/app_colors.dart';
 
 /// Greeting area showing "Assalamu Alaikum", headline, subtext,
 /// date pill with Hijri + Gregorian dates, and optional Ramadan Mode indicator pill.
-/// This widget is TRANSPARENT — the background image shows through behind it.
+/// Supports dark mode, Ramadan mode, and Menstrual mode text contrast styling.
 class GreetingDateCard extends StatelessWidget {
   final String greetingSmall;
   final String greetingLarge;
@@ -11,6 +11,7 @@ class GreetingDateCard extends StatelessWidget {
   final String hijriDate;
   final String gregorianDate;
   final bool isRamadanMode;
+  final bool isMenstrualMode;
 
   const GreetingDateCard({
     super.key,
@@ -20,10 +21,25 @@ class GreetingDateCard extends StatelessWidget {
     required this.hijriDate,
     required this.gregorianDate,
     this.isRamadanMode = false,
+    this.isMenstrualMode = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    Color smallColor = AppColors.textSecondary;
+    Color largeColor = AppColors.textPrimary;
+    Color subtextColor = AppColors.textPrimary.withValues(alpha: 0.85);
+
+    if (isMenstrualMode) {
+      smallColor = MenstrualColors.menstrualTextSecondary;
+      largeColor = MenstrualColors.menstrualTextPrimary;
+      subtextColor = MenstrualColors.menstrualTextPrimary;
+    } else if (isRamadanMode) {
+      smallColor = RamadanColors.textSecondary;
+      largeColor = RamadanColors.primaryDark;
+      subtextColor = RamadanColors.textPrimary;
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4.0),
       child: Stack(
@@ -33,8 +49,8 @@ class GreetingDateCard extends StatelessWidget {
             children: [
               Text(
                 greetingSmall,
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
+                style: TextStyle(
+                  color: smallColor,
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
                 ),
@@ -42,8 +58,8 @@ class GreetingDateCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 greetingLarge,
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  color: largeColor,
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.3,
@@ -55,7 +71,7 @@ class GreetingDateCard extends StatelessWidget {
                 child: Text(
                   greetingSubtext,
                   style: TextStyle(
-                    color: AppColors.textPrimary.withValues(alpha: 0.85),
+                    color: subtextColor,
                     fontSize: 13,
                     height: 1.4,
                   ),
@@ -69,6 +85,8 @@ class GreetingDateCard extends StatelessWidget {
                 child: _DatePill(
                   hijriDate: hijriDate,
                   gregorianDate: gregorianDate,
+                  isRamadanMode: isRamadanMode,
+                  isMenstrualMode: isMenstrualMode,
                 ),
               ),
             ],
@@ -85,10 +103,10 @@ class GreetingDateCard extends StatelessWidget {
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFFBEB),
+                  color: RamadanColors.cream,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: AppColors.accentGold.withValues(alpha: 0.4),
+                    color: RamadanColors.goldBorder,
                     width: 1,
                   ),
                   boxShadow: [
@@ -110,7 +128,7 @@ class GreetingDateCard extends StatelessWidget {
                     Text(
                       'Ramadan Mode',
                       style: TextStyle(
-                        color: Color(0xFF112016),
+                        color: RamadanColors.primaryDark,
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                       ),
@@ -118,7 +136,7 @@ class GreetingDateCard extends StatelessWidget {
                     SizedBox(width: 2),
                     Icon(
                       Icons.chevron_right_rounded,
-                      color: Color(0xFF112016),
+                      color: RamadanColors.primaryDark,
                       size: 16,
                     ),
                   ],
@@ -135,18 +153,45 @@ class GreetingDateCard extends StatelessWidget {
 class _DatePill extends StatelessWidget {
   final String hijriDate;
   final String gregorianDate;
+  final bool isRamadanMode;
+  final bool isMenstrualMode;
 
-  const _DatePill({required this.hijriDate, required this.gregorianDate});
+  const _DatePill({
+    required this.hijriDate,
+    required this.gregorianDate,
+    this.isRamadanMode = false,
+    this.isMenstrualMode = false,
+  });
 
   @override
   Widget build(BuildContext context) {
+    Color bg = AppColors.accentGold.withValues(alpha: 0.15);
+    Color border = AppColors.accentGold.withValues(alpha: 0.3);
+    Color hijriColor = AppColors.accentGold;
+    Color gregColor = AppColors.textPrimary.withValues(alpha: 0.7);
+    Color iconColor = AppColors.accentGold.withValues(alpha: 0.8);
+
+    if (isMenstrualMode) {
+      bg = MenstrualColors.menstrualCard;
+      border = MenstrualColors.menstrualBorder;
+      hijriColor = MenstrualColors.menstrualTextPrimary;
+      gregColor = MenstrualColors.menstrualTextSecondary;
+      iconColor = MenstrualColors.menstrual;
+    } else if (isRamadanMode) {
+      bg = RamadanColors.cream;
+      border = RamadanColors.goldBorder;
+      hijriColor = RamadanColors.goldDark;
+      gregColor = RamadanColors.textSecondary;
+      iconColor = RamadanColors.accentGold;
+    }
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.accentGold.withValues(alpha: 0.15),
+        color: bg,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: AppColors.accentGold.withValues(alpha: 0.3),
+          color: border,
           width: 1,
         ),
       ),
@@ -159,8 +204,8 @@ class _DatePill extends StatelessWidget {
             children: [
               Text(
                 hijriDate,
-                style: const TextStyle(
-                  color: AppColors.accentGold,
+                style: TextStyle(
+                  color: hijriColor,
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                 ),
@@ -169,7 +214,7 @@ class _DatePill extends StatelessWidget {
               Text(
                 gregorianDate,
                 style: TextStyle(
-                  color: AppColors.textPrimary.withValues(alpha: 0.7),
+                  color: gregColor,
                   fontSize: 10,
                   fontWeight: FontWeight.w400,
                 ),
@@ -179,7 +224,7 @@ class _DatePill extends StatelessWidget {
           const SizedBox(width: 8),
           Icon(
             Icons.calendar_today_rounded,
-            color: AppColors.accentGold.withValues(alpha: 0.8),
+            color: iconColor,
             size: 16,
           ),
         ],

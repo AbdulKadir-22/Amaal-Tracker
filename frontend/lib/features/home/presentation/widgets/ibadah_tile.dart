@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../providers/home_state_provider.dart';
 
@@ -18,7 +19,9 @@ class IbadahTile extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        // TODO: Phase 3 navigation — navigate to ibadah detail
+        if (item.routePath != null) {
+          context.push(item.routePath!);
+        }
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),

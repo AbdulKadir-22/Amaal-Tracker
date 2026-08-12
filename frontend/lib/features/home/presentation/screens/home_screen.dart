@@ -49,6 +49,12 @@ class HomeScreen extends ConsumerWidget {
               alignment: Alignment.topCenter,
               errorBuilder: (context, error, stackTrace) {
                 debugPrint('Home bg image ($bgAsset) failed to load: $error');
+                if (state.isRamadanMode) {
+                  return Container(color: RamadanColors.background);
+                }
+                if (state.gender == Gender.female && state.isMenstrualModeActive) {
+                  return Container(color: MenstrualColors.menstrualBackground);
+                }
                 return Container(color: AppColors.primaryDark);
               },
             ),
@@ -86,6 +92,7 @@ class HomeScreen extends ConsumerWidget {
                           hijriDate: state.hijriDate,
                           gregorianDate: state.gregorianDate,
                           isRamadanMode: state.isRamadanMode,
+                          isMenstrualMode: isSalahLocked,
                         ),
                         const SizedBox(height: 16),
 
@@ -126,7 +133,11 @@ class HomeScreen extends ConsumerWidget {
                         const SizedBox(height: 20),
 
                         // Today's Ibadah Grid
-                        TodayIbadahGrid(ibadahList: state.ibadahList),
+                        TodayIbadahGrid(
+                          ibadahList: state.ibadahList,
+                          isRamadanMode: state.isRamadanMode,
+                          isMenstrualMode: isSalahLocked,
+                        ),
                         const SizedBox(height: 20),
 
                         // Dua of the Day

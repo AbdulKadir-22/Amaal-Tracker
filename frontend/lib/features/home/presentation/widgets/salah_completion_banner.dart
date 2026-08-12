@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 
 /// Banner shown conditionally below the Salah row when all 5 Salah are completed.
+/// Styled using designer [RamadanColors] palette.
 class SalahCompletionBanner extends StatelessWidget {
   const SalahCompletionBanner({super.key});
 
@@ -11,10 +12,10 @@ class SalahCompletionBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB), // Soft cream gold background
+        color: RamadanColors.cream,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: AppColors.accentGold.withValues(alpha: 0.35),
+          color: RamadanColors.goldBorder,
           width: 1,
         ),
         boxShadow: [
@@ -31,12 +32,12 @@ class SalahCompletionBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppColors.accentGold.withValues(alpha: 0.15),
+              color: RamadanColors.goldLight.withValues(alpha: 0.3),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.mosque_rounded,
-              color: Color(0xFF297933),
+              color: RamadanColors.primary,
               size: 24,
             ),
           ),
@@ -51,7 +52,7 @@ class SalahCompletionBanner extends StatelessWidget {
                 Text(
                   'You have completed all your Salah for today.',
                   style: TextStyle(
-                    color: Color(0xFF112016),
+                    color: RamadanColors.primaryDark,
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                   ),
@@ -60,7 +61,7 @@ class SalahCompletionBanner extends StatelessWidget {
                 Text(
                   'May Allah accept it from you.',
                   style: TextStyle(
-                    color: Color(0xFF475569),
+                    color: RamadanColors.textSecondary,
                     fontSize: 11,
                     fontWeight: FontWeight.w400,
                   ),
@@ -74,10 +75,10 @@ class SalahCompletionBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFE8F5E9),
+              color: RamadanColors.primaryLight.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFFA5D6A7),
+                color: RamadanColors.primaryLight.withValues(alpha: 0.4),
                 width: 1,
               ),
             ),
@@ -87,7 +88,7 @@ class SalahCompletionBanner extends StatelessWidget {
                 Text(
                   'Alhamdulillah',
                   style: TextStyle(
-                    color: Color(0xFF2E7D32),
+                    color: RamadanColors.success,
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
                   ),

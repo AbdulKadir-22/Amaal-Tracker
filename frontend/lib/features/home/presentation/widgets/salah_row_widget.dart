@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../providers/home_state_provider.dart';
 import 'salah_card.dart';
 
 /// Section widget: "Today's Salah" header + horizontal row of 5 SalahCards.
-/// Supports [isLocked] when Menstrual Mode is active.
+/// Supports [isLocked] when Menstrual Mode is active using [MenstrualColors].
 class SalahRowWidget extends StatelessWidget {
   final List<SalahItem> salahList;
   final bool isLocked;
@@ -28,17 +30,17 @@ class SalahRowWidget extends StatelessWidget {
             children: [
               Text(
                 isLocked ? "Salah Prayers (Paused)" : "Today's Salah",
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  color: isLocked
+                      ? MenstrualColors.menstrualTextPrimary
+                      : AppColors.textPrimary,
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               if (!isLocked)
                 GestureDetector(
-                  onTap: () {
-                    // TODO: Phase 3 navigation — navigate to full salah view
-                  },
+                  onTap: () => context.push(RouteNames.salahPath),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -69,19 +71,19 @@ class SalahRowWidget extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4.0),
             child: Row(
-              children: [
+              children: const [
                 Icon(
                   Icons.info_outline_rounded,
-                  color: AppColors.textMuted.withValues(alpha: 0.7),
+                  color: MenstrualColors.menstrual,
                   size: 14,
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 Text(
                   'Salah is paused during your period.',
                   style: TextStyle(
-                    color: AppColors.textMuted.withValues(alpha: 0.8),
+                    color: MenstrualColors.menstrualTextSecondary,
                     fontSize: 12,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],

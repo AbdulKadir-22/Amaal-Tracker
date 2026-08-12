@@ -1,9 +1,10 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../../app/theme/app_colors.dart';
 
 /// Daily progress card with circular progress indicator,
 /// completed/total count, and streak counter.
-/// Supports [isRamadanMode] for Ramadan-specific subtext and "MashaAllah!" label.
+/// Supports [isRamadanMode] using designer [RamadanColors] palette.
 class DailyProgressCard extends StatelessWidget {
   final int completedTasks;
   final int totalTasks;
@@ -27,8 +28,14 @@ class DailyProgressCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isRamadanMode ? RamadanColors.cardBackground : Colors.white,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isRamadanMode
+              ? RamadanColors.border
+              : Colors.transparent,
+          width: isRamadanMode ? 1 : 0,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -46,10 +53,12 @@ class DailyProgressCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'Daily Progress',
                   style: TextStyle(
-                    color: Color(0xFF112016),
+                    color: isRamadanMode
+                        ? RamadanColors.textPrimary
+                        : const Color(0xFF112016),
                     fontSize: 15.5,
                     fontWeight: FontWeight.w800,
                   ),
@@ -60,7 +69,9 @@ class DailyProgressCard extends StatelessWidget {
                       ? "Let's make every moment\ncount this Ramadan."
                       : 'Keep going',
                   style: TextStyle(
-                    color: Colors.blueGrey.shade700,
+                    color: isRamadanMode
+                        ? RamadanColors.textSecondary
+                        : Colors.blueGrey.shade700,
                     fontSize: 11.5,
                     fontWeight: FontWeight.w500,
                     height: 1.35,
@@ -78,15 +89,21 @@ class DailyProgressCard extends StatelessWidget {
             child: CustomPaint(
               painter: _CircularProgressPainter(
                 progress: _progressPercent,
-                progressColor: const Color(0xFF297933),
-                backgroundColor: const Color(0xFFE8F5E9),
+                progressColor: isRamadanMode
+                    ? RamadanColors.primary
+                    : const Color(0xFF297933),
+                backgroundColor: isRamadanMode
+                    ? RamadanColors.cream
+                    : const Color(0xFFE8F5E9),
                 strokeWidth: 5.5,
               ),
               child: Center(
                 child: Text(
                   '${(_progressPercent * 100).round()}%',
-                  style: const TextStyle(
-                    color: Color(0xFF112016),
+                  style: TextStyle(
+                    color: isRamadanMode
+                        ? RamadanColors.textPrimary
+                        : const Color(0xFF112016),
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
                   ),
@@ -104,10 +121,12 @@ class DailyProgressCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     'Complete',
                     style: TextStyle(
-                      color: Color(0xFF475569),
+                      color: isRamadanMode
+                          ? RamadanColors.textSecondary
+                          : const Color(0xFF475569),
                       fontSize: 10.5,
                       fontWeight: FontWeight.w500,
                     ),
@@ -118,16 +137,20 @@ class DailyProgressCard extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: '$completedTasks',
-                          style: const TextStyle(
-                            color: Color(0xFF297933),
+                          style: TextStyle(
+                            color: isRamadanMode
+                                ? RamadanColors.primary
+                                : const Color(0xFF297933),
                             fontSize: 15.5,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         TextSpan(
                           text: ' / $totalTasks',
-                          style: const TextStyle(
-                            color: Color(0xFF334155),
+                          style: TextStyle(
+                            color: isRamadanMode
+                                ? RamadanColors.textSecondary
+                                : const Color(0xFF334155),
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
@@ -144,7 +167,9 @@ class DailyProgressCard extends StatelessWidget {
                 child: Container(
                   width: 1,
                   height: 32,
-                  color: Colors.grey.shade200,
+                  color: isRamadanMode
+                      ? RamadanColors.divider
+                      : Colors.grey.shade200,
                 ),
               ),
 
@@ -153,10 +178,12 @@ class DailyProgressCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     'Streak',
                     style: TextStyle(
-                      color: Color(0xFF475569),
+                      color: isRamadanMode
+                          ? RamadanColors.textSecondary
+                          : const Color(0xFF475569),
                       fontSize: 10.5,
                       fontWeight: FontWeight.w500,
                     ),
@@ -172,8 +199,10 @@ class DailyProgressCard extends StatelessWidget {
                       const SizedBox(width: 3),
                       Text(
                         '$streakDays Days',
-                        style: const TextStyle(
-                          color: Color(0xFF112016),
+                        style: TextStyle(
+                          color: isRamadanMode
+                              ? RamadanColors.textPrimary
+                              : const Color(0xFF112016),
                           fontSize: 13.5,
                           fontWeight: FontWeight.w800,
                         ),
@@ -185,7 +214,7 @@ class DailyProgressCard extends StatelessWidget {
                     const Text(
                       'MashaAllah!',
                       style: TextStyle(
-                        color: Color(0xFF2E7D32),
+                        color: RamadanColors.success,
                         fontSize: 9.5,
                         fontWeight: FontWeight.w700,
                       ),

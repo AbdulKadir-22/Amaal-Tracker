@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/di/providers.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../../core/storage/hive_storage_service.dart';
 import '../../data/datasources/dua_local_datasource.dart';
@@ -35,6 +36,7 @@ class IbadahItem {
   final String? displayValue;
   final String? statusText;
   final Color iconColor;
+  final String? routePath;
 
   const IbadahItem({
     required this.title,
@@ -45,6 +47,7 @@ class IbadahItem {
     this.displayValue,
     this.statusText,
     this.iconColor = const Color(0xFF1B5E20),
+    this.routePath,
   });
 
   double get progress => total > 0 ? (current / total).clamp(0.0, 1.0) : 0.0;
@@ -375,6 +378,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           total: 20,
           unit: 'Pages',
           iconColor: Color(0xFF2E7D32),
+          routePath: RouteNames.quranPath,
         ),
         IbadahItem(
           title: 'Zikr Counter',
@@ -383,6 +387,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           total: 1000,
           unit: '',
           iconColor: Color(0xFF1565C0),
+          routePath: RouteNames.zikrPath,
         ),
         IbadahItem(
           title: 'Nawafil Prayers',
@@ -392,6 +397,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           unit: '',
           statusText: 'Completed',
           iconColor: Color(0xFF6A1B9A),
+          routePath: RouteNames.nawafilPath,
         ),
         IbadahItem(
           title: 'Daily Habits',
@@ -401,6 +407,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           unit: '',
           statusText: 'Completed',
           iconColor: Color(0xFFE65100),
+          routePath: RouteNames.dailyHabitsPath,
         ),
         IbadahItem(
           title: 'Self Reflection',
@@ -410,6 +417,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           unit: '',
           statusText: 'Completed',
           iconColor: Color(0xFF00695C),
+          routePath: RouteNames.selfReflectionPath,
         ),
         IbadahItem(
           title: 'Fasting',
@@ -420,6 +428,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           displayValue: 'Yes',
           statusText: 'Alhamdulillah',
           iconColor: Color(0xFFAD1457),
+          routePath: RouteNames.fastingPath,
         ),
       ];
 
@@ -431,6 +440,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           total: 20,
           unit: 'Pages',
           iconColor: Color(0xFF2E7D32),
+          routePath: RouteNames.quranPath,
         ),
         IbadahItem(
           title: 'Zikr Counter',
@@ -439,6 +449,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           total: 1000,
           unit: '',
           iconColor: Color(0xFF1565C0),
+          routePath: RouteNames.zikrPath,
         ),
         IbadahItem(
           title: 'Nawafil Prayers',
@@ -448,6 +459,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           unit: '',
           statusText: 'Completed',
           iconColor: Color(0xFF6A1B9A),
+          routePath: RouteNames.nawafilPath,
         ),
         IbadahItem(
           title: 'Daily Habits',
@@ -457,6 +469,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           unit: '',
           statusText: 'Completed',
           iconColor: Color(0xFFE65100),
+          routePath: RouteNames.dailyHabitsPath,
         ),
         IbadahItem(
           title: 'Self Reflection',
@@ -466,6 +479,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           unit: '',
           statusText: 'Completed',
           iconColor: Color(0xFF00695C),
+          routePath: RouteNames.selfReflectionPath,
         ),
         IbadahItem(
           title: 'Fasting',
@@ -476,6 +490,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           displayValue: 'Yes',
           statusText: 'Alhamdulillah',
           iconColor: Color(0xFFAD1457),
+          routePath: RouteNames.fastingPath,
         ),
       ];
 }

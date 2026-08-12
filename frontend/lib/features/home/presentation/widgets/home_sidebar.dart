@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/icon_assets.dart';
 import '../../../../constants/enums/gender.dart';
@@ -93,7 +95,7 @@ class HomeSidebar extends ConsumerWidget {
               ),
               onTap: () {
                 Navigator.of(context).pop(); // close drawer
-                // TODO: Phase 3 navigation — navigate to Settings screen
+                context.push(RouteNames.settingsPath);
               },
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
