@@ -124,7 +124,7 @@ class _IconCircleButton extends StatelessWidget {
           shape: BoxShape.circle,
           color: Colors.white.withValues(alpha: 0.1),
         ),
-        child: Icon(icon, color: AppColors.textPrimary, size: 22),
+        child: Icon(icon, color: AppColors.textPrimary, size: 18),
       ),
     );
   }
@@ -153,7 +153,7 @@ class _QiblaButton extends StatelessWidget {
         child: const Icon(
           Icons.explore_rounded,
           color: AppColors.textPrimary,
-          size: 20,
+          size: 17,
         ),
       ),
     );
@@ -187,7 +187,7 @@ class _NotificationButton extends StatelessWidget {
             const Icon(
               Icons.notifications_outlined,
               color: AppColors.textPrimary,
-              size: 20,
+              size: 17,
             ),
             if (hasUnread)
               Positioned(

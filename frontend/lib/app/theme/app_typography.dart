@@ -59,4 +59,16 @@ abstract class AppTypography {
     fontWeight: FontWeight.w400,
     color: AppColors.textMuted,
   );
+
+  static TextStyle navLabel = GoogleFonts.inter(
+    fontSize: 11,
+    fontWeight: FontWeight.w500,
+    color: AppColors.navBarInactiveIcon,
+  );
+
+  static TextStyle navLabelActive = GoogleFonts.inter(
+    fontSize: 11,
+    fontWeight: FontWeight.w600,
+    color: AppColors.navBarActiveIcon,
+  );
 }

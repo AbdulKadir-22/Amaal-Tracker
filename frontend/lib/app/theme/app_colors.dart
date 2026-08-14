@@ -23,6 +23,14 @@ abstract class AppColors {
   static const Color loadingTrackBg = Color(0x66042016);
   static const Color loadingBarBorder = Color(0x33E5C158);
   static const Color cardBg = Color(0xFF043322);
+
+  // Navigation Bar Colors
+  static const Color navBarBackground = Color(0xFF011C13);
+  static const Color navBarActiveBadgeStart = Color(0xFF218C45);
+  static const Color navBarActiveBadgeEnd = Color(0xFF0A7D45);
+  static const Color navBarActiveIcon = Color(0xFF4ADE80);
+  static const Color navBarInactiveIcon = Color(0xFFA0B2A6);
+  static const Color navBarIndicatorDot = Color(0xFFFFFFFF);
 }
 
 /// Dedicated Color Palette for Ramadan Mode

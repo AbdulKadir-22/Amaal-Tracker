@@ -29,6 +29,26 @@ abstract class RouteNames {
   static const String home = 'home';
   static const String homePath = '/home';
 
+  // Bottom Nav Tab Routes & Paths
+  static const String namaz = 'namaz';
+  static const String namazPath = '/namaz';
+
+  static const String dua = 'dua';
+  static const String duaPath = '/dua';
+
+  static const String progress = 'progress';
+  static const String progressPath = '/progress';
+
+  static const String profile = 'profile';
+  static const String profilePath = '/profile';
+
+  // Tab Labels
+  static const String tabHomeLabel = 'Home';
+  static const String tabNamazLabel = 'Namaz';
+  static const String tabDuaLabel = 'Dua';
+  static const String tabProgressLabel = 'Progress';
+  static const String tabProfileLabel = 'Profile';
+
   // Phase 3 Routes
   static const String settings = 'settings';
   static const String settingsPath = '/settings';

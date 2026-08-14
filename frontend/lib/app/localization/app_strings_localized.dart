@@ -107,6 +107,29 @@ class LocalizedStrings {
   final String genderPrivacyTitle;
   final String genderPrivacySub;
 
+  // Nav Bar Strings
+  final String navHome;
+  final String navNamaz;
+  final String navDua;
+  final String navProgress;
+  final String navProfile;
+
+  // Qibla Strings
+  final String qiblaTitle;
+  final String qiblaSubTitle;
+  final String qiblaCardPrefix;
+  final String qiblaCardSuffix;
+  final String qiblaFacingStatus;
+  final String yourLocation;
+  final String currentLocationPlaceholder;
+  final String tapToRefresh;
+  final String accuracy;
+  final String accuracyHigh;
+  final String accuracyMedium;
+  final String accuracyLow;
+  final String locationPermissionDenied;
+  final String sensorUnavailable;
+
 
   const LocalizedStrings({
     required this.welcomeTitle,
@@ -201,6 +224,25 @@ class LocalizedStrings {
     required this.continueButton,
     required this.genderPrivacyTitle,
     required this.genderPrivacySub,
+    required this.navHome,
+    required this.navNamaz,
+    required this.navDua,
+    required this.navProgress,
+    required this.navProfile,
+    required this.qiblaTitle,
+    required this.qiblaSubTitle,
+    required this.qiblaCardPrefix,
+    required this.qiblaCardSuffix,
+    required this.qiblaFacingStatus,
+    required this.yourLocation,
+    required this.currentLocationPlaceholder,
+    required this.tapToRefresh,
+    required this.accuracy,
+    required this.accuracyHigh,
+    required this.accuracyMedium,
+    required this.accuracyLow,
+    required this.locationPermissionDenied,
+    required this.sensorUnavailable,
   });
 
 
@@ -302,6 +344,25 @@ class LocalizedStrings {
       continueButton: 'Continue',
       genderPrivacyTitle: 'Your information is safe and secure',
       genderPrivacySub: 'We respect your privacy and keep your data confidential.',
+      navHome: 'Home',
+      navNamaz: 'Namaz',
+      navDua: 'Dua',
+      navProgress: 'Progress',
+      navProfile: 'Profile',
+      qiblaTitle: 'Qibla Direction',
+      qiblaSubTitle: 'Find the direction of the Qibla from your location',
+      qiblaCardPrefix: 'Qibla is',
+      qiblaCardSuffix: 'from your location',
+      qiblaFacingStatus: 'You are facing the Qibla direction',
+      yourLocation: 'Your Location',
+      currentLocationPlaceholder: 'Current Location',
+      tapToRefresh: 'Tap to refresh',
+      accuracy: 'Accuracy',
+      accuracyHigh: 'High',
+      accuracyMedium: 'Medium',
+      accuracyLow: 'Low',
+      locationPermissionDenied: 'Location permission is required to calculate Qibla direction.',
+      sensorUnavailable: 'Compass sensor is not available on this device.',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -400,6 +461,25 @@ class LocalizedStrings {
       continueButton: 'متابعة',
       genderPrivacyTitle: 'معلوماتك آمنة ومحمية',
       genderPrivacySub: 'نحن نحترم خصوصيتك ونحافظ على سرية بياناتك.',
+      navHome: 'الرئيسية',
+      navNamaz: 'الصلاة',
+      navDua: 'الدعاء',
+      navProgress: 'التقدم',
+      navProfile: 'الملف الشخصي',
+      qiblaTitle: 'اتجاه القبلة',
+      qiblaSubTitle: 'ابحث عن اتجاه القبلة من موقعك',
+      qiblaCardPrefix: 'القبلة تبعد',
+      qiblaCardSuffix: 'من موقعك',
+      qiblaFacingStatus: 'أنت تواجه اتجاه القبلة',
+      yourLocation: 'موقعك',
+      currentLocationPlaceholder: 'الموقع الحالي',
+      tapToRefresh: 'انقر لتحديث الموقع',
+      accuracy: 'الدقة',
+      accuracyHigh: 'عالية',
+      accuracyMedium: 'متوسطة',
+      accuracyLow: 'منخفضة',
+      locationPermissionDenied: 'إذن الموقع مطلوب لحساب اتجاه القبلة.',
+      sensorUnavailable: 'مستشعر البوصلة غير متوفر على هذا الجهاز.',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -498,6 +578,25 @@ class LocalizedStrings {
       continueButton: 'جاری رکھیں',
       genderPrivacyTitle: 'آپ کی معلومات محفوظ ہے',
       genderPrivacySub: 'ہم آپ کی پرائیویسی کا احترام کرتے ہیں اور آپ کا ڈیٹا راز میں رکھتے ہیں۔',
+      navHome: 'ہوم',
+      navNamaz: 'نماز',
+      navDua: 'دعا',
+      navProgress: 'ترقی',
+      navProfile: 'پروفائل',
+      qiblaTitle: 'قبلہ کی سمت',
+      qiblaSubTitle: 'اپنے مقام سے قبلہ کی سمت معلوم کریں',
+      qiblaCardPrefix: 'قبلہ',
+      qiblaCardSuffix: 'کے فاصلے پر ہے',
+      qiblaFacingStatus: 'آپ قبلہ کی سمت کا سامنا کر رہے ہیں',
+      yourLocation: 'آپ کا مقام',
+      currentLocationPlaceholder: 'موجودہ مقام',
+      tapToRefresh: 'مقام کو دوبارہ تازہ کرنے کے لیے ٹیپ کریں',
+      accuracy: 'درستگی',
+      accuracyHigh: 'زیادہ',
+      accuracyMedium: 'درمیانی',
+      accuracyLow: 'کم',
+      locationPermissionDenied: 'قبلہ کی سمت معلوم کرنے کے لیے مقام کی اجازت ضروری ہے۔',
+      sensorUnavailable: 'اس ڈیوائس پر قطب نما سنسر دستیاب نہیں ہے۔',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -596,6 +695,25 @@ class LocalizedStrings {
       continueButton: 'जारी रखें',
       genderPrivacyTitle: 'आपकी जानकारी सुरक्षित है',
       genderPrivacySub: 'हम आपकी गोपनीयता का सम्मान करते हैं और आपके डेटा को गोपनीय रखते हैं।',
+      navHome: 'होम',
+      navNamaz: 'नमाज़',
+      navDua: 'दुआ',
+      navProgress: 'प्रगति',
+      navProfile: 'प्रोफ़ाइल',
+      qiblaTitle: 'क़िबला दिशा',
+      qiblaSubTitle: 'अपने स्थान से क़िबला की दिशा ज्ञात करें',
+      qiblaCardPrefix: 'क़िबला',
+      qiblaCardSuffix: 'पर है',
+      qiblaFacingStatus: 'आप क़िबला दिशा की ओर हैं',
+      yourLocation: 'आपका स्थान',
+      currentLocationPlaceholder: 'वर्तमान स्थान',
+      tapToRefresh: 'स्थान ताज़ा करने के लिए टैप करें',
+      accuracy: 'सटीकता',
+      accuracyHigh: 'उच्च',
+      accuracyMedium: 'मध्यम',
+      accuracyLow: 'कम',
+      locationPermissionDenied: 'क़िबला दिशा की गणना के लिए स्थान अनुमति आवश्यक है।',
+      sensorUnavailable: 'इस उपकरण पर कंपास सेंसर उपलब्ध नहीं है।',
     ),
 
   };
