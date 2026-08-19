@@ -1,0 +1,245 @@
+import 'package:adhan/adhan.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import '../../../../constants/storage/storage_keys.dart';
+import '../../../../core/storage/hive_storage_service.dart';
+import '../../domain/models/streak_result.dart';
+import '../../domain/repositories/salah_repository.dart';
+import '../../domain/usecases/calculate_streak_usecase.dart';
+import '../models/daily_prayer_log.dart';
+import '../models/prayer_component_entry.dart';
+import '../models/prayer_entry.dart';
+import '../models/prayer_status.dart';
+import '../models/prayer_type.dart';
+
+class SalahRepositoryImpl implements SalahRepository {
+  final HiveStorageService _storageService;
+  final CalculateStreakUseCase _calculateStreakUseCase;
+  final Box<PrayerEntry>? _entriesBoxOverride;
+  final Box<DailyPrayerLog>? _logsBoxOverride;
+
+  // Default fallback coordinates (Mecca) if device location is unavailable
+  static const double defaultLat = 21.4225;
+  static const double defaultLng = 39.8262;
+
+  SalahRepositoryImpl({
+    required HiveStorageService storageService,
+    CalculateStreakUseCase calculateStreakUseCase = const CalculateStreakUseCase(),
+    Box<PrayerEntry>? entriesBox,
+    Box<DailyPrayerLog>? logsBox,
+  })  : _storageService = storageService,
+        _calculateStreakUseCase = calculateStreakUseCase,
+        _entriesBoxOverride = entriesBox,
+        _logsBoxOverride = logsBox;
+
+  Box<PrayerEntry> get _entriesBox =>
+      _entriesBoxOverride ?? Hive.box<PrayerEntry>(StorageKeys.salahPrayerEntriesBox);
+
+  Box<DailyPrayerLog> get _logsBox =>
+      _logsBoxOverride ?? Hive.box<DailyPrayerLog>(StorageKeys.salahDailyLogsBox);
+
+  @override
+  Future<bool> isTodayPeriodMode() async {
+    final cycle = _storageService.getMenstrualCycle();
+    if (cycle == null || !cycle.isActive) return false;
+
+    final today = _normalizeDate(DateTime.now());
+    if (cycle.startDate != null) {
+      final start = _normalizeDate(cycle.startDate!);
+      if (today.isBefore(start)) return false;
+      if (cycle.expectedEndDate != null) {
+        final end = _normalizeDate(cycle.expectedEndDate!);
+        if (today.isAfter(end)) return false;
+      }
+    }
+    return cycle.isActive;
+  }
+
+  @override
+  Future<List<PrayerEntry>> getTodayPrayers({
+    double? latitude,
+    double? longitude,
+  }) async {
+    final today = _normalizeDate(DateTime.now());
+    final dateStr = _dateKey(today);
+
+    final log = _logsBox.get(dateStr);
+    if (log != null && log.prayerEntryIds.isNotEmpty) {
+      final entries = <PrayerEntry>[];
+      for (final id in log.prayerEntryIds) {
+        final entry = _entriesBox.get(id);
+        if (entry != null) {
+          entries.add(entry);
+        }
+      }
+      if (entries.length == 5) {
+        return entries;
+      }
+    }
+
+    // Generate today's 5 prayer entries
+    final isPeriod = await isTodayPeriodMode();
+
+    final lat = latitude ?? defaultLat;
+    final lng = longitude ?? defaultLng;
+    final prayerTimes = _calculatePrayerTimes(today, lat, lng);
+
+    final generatedEntries = <PrayerEntry>[];
+    final entryIds = <String>[];
+
+    for (final type in PrayerType.values) {
+      final id = '${dateStr}_${type.name}';
+      final scheduledTime = prayerTimes[type] ?? today;
+      final initialStatus = isPeriod ? PrayerStatus.exempted : PrayerStatus.notStarted;
+
+      final entry = PrayerEntry(
+        id: id,
+        date: today,
+        prayerType: type,
+        status: initialStatus,
+        scheduledTime: scheduledTime,
+        components: _buildDefaultComponents(type),
+        isDirty: true,
+        updatedAt: DateTime.now(),
+      );
+
+      await _entriesBox.put(id, entry);
+      generatedEntries.add(entry);
+      entryIds.add(id);
+    }
+
+    final newLog = DailyPrayerLog(
+      date: today,
+      prayerEntryIds: entryIds,
+      isPeriodMode: isPeriod,
+    );
+
+    await _logsBox.put(dateStr, newLog);
+
+    return generatedEntries;
+  }
+
+  @override
+  Future<PrayerEntry?> getPrayerEntry(String id) async {
+    return _entriesBox.get(id);
+  }
+
+  @override
+  Future<void> updatePrayerStatus(
+    String id,
+    PrayerStatus status, {
+    List<PrayerComponentEntry>? components,
+    bool? isReminderEnabled,
+  }) async {
+    final existing = _entriesBox.get(id);
+    if (existing == null) return;
+
+    final updated = existing.copyWith(
+      status: status,
+      completedAt: (status == PrayerStatus.completed || status == PrayerStatus.qadha)
+          ? (existing.completedAt ?? DateTime.now())
+          : null,
+      components: components ?? existing.components,
+      isReminderEnabled: isReminderEnabled ?? existing.isReminderEnabled,
+      isDirty: true,
+      updatedAt: DateTime.now(),
+    );
+
+    await _entriesBox.put(id, updated);
+  }
+
+  @override
+  Future<List<DailyPrayerLog>> getLogsInRange(DateTime start, DateTime end) async {
+    final normStart = _normalizeDate(start);
+    final normEnd = _normalizeDate(end);
+
+    final logs = <DailyPrayerLog>[];
+    for (final key in _logsBox.keys) {
+      final log = _logsBox.get(key);
+      if (log != null) {
+        final normLogDate = _normalizeDate(log.date);
+        if (!normLogDate.isBefore(normStart) && !normLogDate.isAfter(normEnd)) {
+          logs.add(log);
+        }
+      }
+    }
+
+    logs.sort((a, b) => a.date.compareTo(b.date));
+    return logs;
+  }
+
+  @override
+  Future<StreakResult> getCurrentStreakState() async {
+    final logs = _logsBox.values.toList();
+    final entriesMap = <String, PrayerEntry>{};
+
+    for (final entry in _entriesBox.values) {
+      entriesMap[entry.id] = entry;
+    }
+
+    return _calculateStreakUseCase(logs, entriesMap, today: DateTime.now());
+  }
+
+  Map<PrayerType, DateTime> _calculatePrayerTimes(
+    DateTime date,
+    double lat,
+    double lng,
+  ) {
+    final coordinates = Coordinates(lat, lng);
+    final params = CalculationMethod.muslim_world_league.getParameters();
+    params.madhab = Madhab.shafi;
+
+    final adhanTimes = PrayerTimes(
+      coordinates,
+      DateComponents.from(date),
+      params,
+    );
+
+    return {
+      PrayerType.fajr: adhanTimes.fajr,
+      PrayerType.dhuhr: adhanTimes.dhuhr,
+      PrayerType.asr: adhanTimes.asr,
+      PrayerType.maghrib: adhanTimes.maghrib,
+      PrayerType.isha: adhanTimes.isha,
+    };
+  }
+
+  List<PrayerComponentEntry> _buildDefaultComponents(PrayerType type) {
+    switch (type) {
+      case PrayerType.fajr:
+        return const [
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 2, completedRakats: 2, performedAlone: true),
+        ];
+      case PrayerType.dhuhr:
+        return const [
+          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 4, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 4, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+        ];
+      case PrayerType.asr:
+        return const [
+          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 4, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 4, performedAlone: true),
+        ];
+      case PrayerType.maghrib:
+        return const [
+          PrayerComponentEntry(isSunnah: false, totalRakats: 3, completedRakats: 3, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+        ];
+      case PrayerType.isha:
+        return const [
+          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 4, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+        ];
+    }
+  }
+
+  DateTime _normalizeDate(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
+
+  String _dateKey(DateTime dt) {
+    final y = dt.year.toString().padLeft(4, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    final d = dt.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
+}

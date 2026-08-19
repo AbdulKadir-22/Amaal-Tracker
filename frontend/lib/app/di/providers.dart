@@ -21,6 +21,14 @@ import '../../features/auth/domain/usecases/signup_usecase.dart';
 import '../../features/auth/domain/usecases/social_login_usecase.dart';
 import '../../features/auth/domain/usecases/verify_email_usecase.dart';
 import '../../features/auth/presentation/providers/auth_state_provider.dart';
+import '../../features/salah/data/models/prayer_entry.dart';
+import '../../features/salah/data/repositories/salah_repository_impl.dart';
+import '../../features/salah/domain/models/streak_result.dart';
+import '../../features/salah/domain/repositories/salah_repository.dart';
+import '../../features/salah/domain/usecases/calculate_streak_usecase.dart';
+import '../../features/salah/presentation/providers/salah_calendar_provider.dart';
+import '../../features/salah/presentation/providers/salah_history_provider.dart';
+import '../../features/salah/presentation/providers/salah_state_provider.dart';
 
 /// SharedPreferences instance provider (overridden in main.dart)
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -183,4 +191,44 @@ final authStateNotifierProvider =
     connectivityService: connectivityService,
     syncService: syncService,
   );
+});
+
+/// ── Salah Providers ──
+final calculateStreakUseCaseProvider = Provider<CalculateStreakUseCase>((ref) {
+  return const CalculateStreakUseCase();
+});
+
+final salahRepositoryProvider = Provider<SalahRepository>((ref) {
+  final hiveStorageService = ref.watch(hiveStorageServiceProvider);
+  final calculateStreakUseCase = ref.watch(calculateStreakUseCaseProvider);
+  return SalahRepositoryImpl(
+    storageService: hiveStorageService,
+    calculateStreakUseCase: calculateStreakUseCase,
+  );
+});
+
+final salahStateNotifierProvider =
+    StateNotifierProvider<SalahNotifier, SalahState>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return SalahNotifier(repo);
+});
+
+final salahTodayPrayersProvider = Provider<List<PrayerEntry>>((ref) {
+  return ref.watch(salahStateNotifierProvider).todayPrayers;
+});
+
+final salahStreakStateProvider = Provider<StreakResult>((ref) {
+  return ref.watch(salahStateNotifierProvider).streakResult;
+});
+
+final salahCalendarNotifierProvider =
+    StateNotifierProvider<SalahCalendarNotifier, SalahCalendarState>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return SalahCalendarNotifier(repo);
+});
+
+final salahHistoryNotifierProvider =
+    StateNotifierProvider<SalahHistoryNotifier, SalahHistoryState>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return SalahHistoryNotifier(repo);
 });

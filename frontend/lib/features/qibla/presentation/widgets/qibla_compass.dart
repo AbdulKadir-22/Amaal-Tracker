@@ -193,7 +193,7 @@ class _CompassDialPainter extends CustomPainter {
 
     // ── 1. Outer Bezel Drop Shadow ──
     final shadowPaint = Paint()
-      ..color = Colors.black.withOpacity(0.06)
+      ..color = Colors.black.withValues(alpha: 0.06)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12.0);
     canvas.drawCircle(center, outerRadius, shadowPaint);
 
@@ -344,7 +344,7 @@ class _NeedlePainter extends CustomPainter {
     canvas.save();
     canvas.translate(6, 6); // Offset the shadow to the bottom-right
     final shadowPaint = Paint()
-      ..color = Colors.black.withOpacity(0.15)
+      ..color = Colors.black.withValues(alpha: 0.15)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.0);
     canvas.drawPath(shadowPath, shadowPaint);
     canvas.restore();

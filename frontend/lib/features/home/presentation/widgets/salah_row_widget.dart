@@ -40,7 +40,7 @@ class SalahRowWidget extends StatelessWidget {
               ),
               if (!isLocked)
                 GestureDetector(
-                  onTap: () => context.push(RouteNames.salahPath),
+                  onTap: () => context.go(RouteNames.namazPath),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
