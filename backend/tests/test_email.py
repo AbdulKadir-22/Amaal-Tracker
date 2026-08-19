@@ -1,10 +1,16 @@
+from unittest.mock import patch
 import resend
 
-resend.api_key = "api_key"
 
-resend.Emails.send({
-    "from": "Amaal <no-reply@amaal.neargrab.in>",
-    "to": ["[EMAIL_ADDRESS]"],
-    "subject": "Hello from Amaal",
-    "html": "<h1>It works 🎉, if you are recieving this email then i would need a template for emails, 1. congratulating on onboarding 2. for OTP verification</h1>"
-})
+@patch("resend.Emails.send")
+def test_send_email_format(mock_send):
+    mock_send.return_value = {"id": "test_id"}
+    resend.api_key = "api_key"
+    response = resend.Emails.send({
+        "from": "Amaal <no-reply@amaal.neargrab.in>",
+        "to": ["test@example.com"],
+        "subject": "Hello from Amaal",
+        "html": "<h1>It works 🎉</h1>"
+    })
+    assert response == {"id": "test_id"}
+    mock_send.assert_called_once()

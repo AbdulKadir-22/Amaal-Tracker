@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Any, Optional
 from pydantic import BaseModel, Field, field_validator
 from app.core.constants import OTPPurposeEnum
 from app.common.validators import validate_email_format, validate_password_strength
