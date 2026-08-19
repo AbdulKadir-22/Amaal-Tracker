@@ -20,8 +20,10 @@ import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/home/presentation/screens/settings_placeholder_screen.dart';
 import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.dart';
 import '../../features/quran/presentation/screens/quran_placeholder_screen.dart';
-import '../../features/salah/presentation/screens/salah_detail_placeholder_screen.dart';
-import '../../features/salah/presentation/screens/salah_list_placeholder_screen.dart';
+import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
+import '../../features/salah/presentation/screens/prayer_history_screen.dart';
+import '../../features/salah/presentation/screens/salah_detail_screen.dart';
+import '../../features/salah/presentation/screens/salah_overview_screen.dart';
 import '../../features/self_reflection/presentation/screens/self_reflection_placeholder_screen.dart';
 import '../../features/zikr/presentation/screens/zikr_placeholder_screen.dart';
 import 'route_names.dart';
@@ -140,22 +142,32 @@ abstract class AppRouter {
                 name: RouteNames.namaz,
                 path: RouteNames.namazPath,
                 builder: (context, state) =>
-                    const SalahListPlaceholderScreen(),
+                    const SalahOverviewScreen(),
               ),
               GoRoute(
                 name: RouteNames.salah,
                 path: RouteNames.salahPath,
                 builder: (context, state) =>
-                    const SalahListPlaceholderScreen(),
+                    const SalahOverviewScreen(),
               ),
               GoRoute(
                 name: RouteNames.salahDetail,
                 path: RouteNames.salahDetailPath,
                 builder: (context, state) {
                   final salahName =
-                      state.pathParameters['salahName'] ?? 'Salah';
-                  return SalahDetailPlaceholderScreen(salahName: salahName);
+                      state.pathParameters['salahName'] ?? 'Fajr';
+                  return SalahDetailScreen(salahName: salahName);
                 },
+              ),
+              GoRoute(
+                name: RouteNames.salahCalendar,
+                path: RouteNames.salahCalendarPath,
+                builder: (context, state) => const MonthlyCalendarScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.salahHistory,
+                path: RouteNames.salahHistoryPath,
+                builder: (context, state) => const PrayerHistoryScreen(),
               ),
             ],
           ),

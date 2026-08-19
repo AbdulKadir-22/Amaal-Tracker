@@ -65,6 +65,12 @@ abstract class RouteNames {
   static const String salahDetail = 'salahDetail';
   static const String salahDetailPath = '/salah/:salahName';
 
+  static const String salahCalendar = 'salahCalendar';
+  static const String salahCalendarPath = '/salah-calendar';
+
+  static const String salahHistory = 'salahHistory';
+  static const String salahHistoryPath = '/salah-history';
+
   static const String quran = 'quran';
   static const String quranPath = '/quran';
 

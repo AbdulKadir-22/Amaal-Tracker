@@ -6,6 +6,8 @@ import '../../features/home/data/models/daily_progress_model.dart';
 import '../../features/home/data/models/menstrual_cycle_model.dart';
 import '../sync/pending_sync_item.dart';
 
+import '../../features/salah/data/salah_hive_registrar.dart';
+
 class HiveStorageService {
   static const String userBoxName = 'user_box';
   static const String syncQueueBoxName = 'sync_queue_box';
@@ -29,6 +31,8 @@ class HiveStorageService {
     await Hive.openBox(syncQueueBoxName);
     await Hive.openBox<DailyProgressModel>(StorageKeys.dailyProgressBox);
     await Hive.openBox<MenstrualCycleModel>(StorageKeys.menstrualCycleBox);
+
+    await SalahHiveRegistrar.registerAdaptersAndOpenBoxes();
   }
 
 
