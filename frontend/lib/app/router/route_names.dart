@@ -10,4 +10,79 @@ abstract class RouteNames {
 
   static const String signup = 'signup';
   static const String signupPath = '/signup';
+
+  static const String verifyEmail = 'verifyEmail';
+  static const String verifyEmailPath = '/verify-email';
+
+  static const String forgotPassword = 'forgotPassword';
+  static const String forgotPasswordPath = '/forgot-password';
+
+  static const String resetPassword = 'resetPassword';
+  static const String resetPasswordPath = '/reset-password';
+
+  static const String resetPasswordSuccess = 'resetPasswordSuccess';
+  static const String resetPasswordSuccessPath = '/reset-password-success';
+
+  static const String chooseGender = 'chooseGender';
+  static const String chooseGenderPath = '/choose-gender';
+
+  static const String home = 'home';
+  static const String homePath = '/home';
+
+  // Bottom Nav Tab Routes & Paths
+  static const String namaz = 'namaz';
+  static const String namazPath = '/namaz';
+
+  static const String dua = 'dua';
+  static const String duaPath = '/dua';
+
+  static const String progress = 'progress';
+  static const String progressPath = '/progress';
+
+  static const String profile = 'profile';
+  static const String profilePath = '/profile';
+
+  // Tab Labels
+  static const String tabHomeLabel = 'Home';
+  static const String tabNamazLabel = 'Namaz';
+  static const String tabDuaLabel = 'Dua';
+  static const String tabProgressLabel = 'Progress';
+  static const String tabProfileLabel = 'Profile';
+
+  // Phase 3 Routes
+  static const String settings = 'settings';
+  static const String settingsPath = '/settings';
+
+  static const String qibla = 'qibla';
+  static const String qiblaPath = '/qibla';
+
+  static const String notifications = 'notifications';
+  static const String notificationsPath = '/notifications';
+
+  static const String salah = 'salah';
+  static const String salahPath = '/salah';
+
+  static const String salahDetail = 'salahDetail';
+  static const String salahDetailPath = '/salah/:salahName';
+
+  static const String quran = 'quran';
+  static const String quranPath = '/quran';
+
+  static const String zikr = 'zikr';
+  static const String zikrPath = '/zikr';
+
+  static const String nawafil = 'nawafil';
+  static const String nawafilPath = '/nawafil';
+
+  static const String dailyHabits = 'dailyHabits';
+  static const String dailyHabitsPath = '/daily-habits';
+
+  static const String selfReflection = 'selfReflection';
+  static const String selfReflectionPath = '/self-reflection';
+
+  static const String fasting = 'fasting';
+  static const String fastingPath = '/fasting';
+
+  static const String menstrualMode = 'menstrualMode';
+  static const String menstrualModePath = '/menstrual-mode';
 }

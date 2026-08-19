@@ -7,6 +7,7 @@ class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool isIconLeading;
   final AppButtonVariant variant;
   final bool isFullWidth;
   final double height;
@@ -17,6 +18,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.icon,
+    this.isIconLeading = false,
     this.variant = AppButtonVariant.primary,
     this.isFullWidth = true,
     this.height = 54.0,
@@ -28,6 +30,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.icon,
+    this.isIconLeading = false,
     this.isFullWidth = true,
     this.height = 54.0,
     this.isLoading = false,
@@ -38,6 +41,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.icon,
+    this.isIconLeading = false,
     this.isFullWidth = true,
     this.height = 54.0,
     this.isLoading = false,
@@ -74,6 +78,14 @@ class AppButton extends StatelessWidget {
           ),
           const SizedBox(width: 12),
         ],
+        if (icon != null && !isLoading && isIconLeading) ...[
+          Icon(
+            icon,
+            size: 20,
+            color: foregroundColor,
+          ),
+          const SizedBox(width: 8),
+        ],
         Text(
           text,
           style: TextStyle(
@@ -83,7 +95,7 @@ class AppButton extends StatelessWidget {
             letterSpacing: 0.5,
           ),
         ),
-        if (icon != null && !isLoading) ...[
+        if (icon != null && !isLoading && !isIconLeading) ...[
           const SizedBox(width: 8),
           Icon(
             icon,

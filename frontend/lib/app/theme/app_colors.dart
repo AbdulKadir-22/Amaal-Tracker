@@ -23,4 +23,66 @@ abstract class AppColors {
   static const Color loadingTrackBg = Color(0x66042016);
   static const Color loadingBarBorder = Color(0x33E5C158);
   static const Color cardBg = Color(0xFF043322);
+
+  // Navigation Bar Colors
+  static const Color navBarBackground = Color(0xFF011C13);
+  static const Color navBarActiveBadgeStart = Color(0xFF218C45);
+  static const Color navBarActiveBadgeEnd = Color(0xFF0A7D45);
+  static const Color navBarActiveIcon = Color(0xFF4ADE80);
+  static const Color navBarInactiveIcon = Color(0xFFA0B2A6);
+  static const Color navBarIndicatorDot = Color(0xFFFFFFFF);
+}
+
+/// Dedicated Color Palette for Ramadan Mode
+abstract class RamadanColors {
+  // Primary Ramadan Green
+  static const Color primary = Color(0xFF0A7D45);
+  static const Color primaryDark = Color(0xFF064C32);
+  static const Color primaryMedium = Color(0xFF218C45);
+  static const Color primaryLight = Color(0xFF4CAF50);
+
+  // Ramadan Background & Cards
+  static const Color background = Color(0xFFFFFDF7);
+  static const Color cardBackground = Color(0xFFFFFEFA);
+  static const Color cream = Color(0xFFF8F3E6);
+
+  // Ramadan Gold
+  static const Color accentGold = Color(0xFFE5C158);
+  static const Color goldLight = Color(0xFFF6D982);
+  static const Color goldDark = Color(0xFFB8860B);
+  static const Color goldGlow = Color(0xFFFFD76A);
+
+  // Typography
+  static const Color textPrimary = Color(0xFF17352B);
+  static const Color textSecondary = Color(0xFF53665D);
+  static const Color textMuted = Color(0xFF8A9991);
+
+  // Semantic
+  static const Color success = Color(0xFF2E9B45);
+  static const Color error = Color(0xFFD9534F);
+  static const Color warning = Color(0xFFF0A329);
+
+  // Borders & Dividers
+  static const Color divider = Color(0xFFDDE8DF);
+  static const Color border = Color(0xFFD5E3D8);
+  static const Color goldBorder = Color(0xFFEAD9A8);
+}
+
+/// Dedicated Color Palette for Menstrual Mode
+abstract class MenstrualColors {
+  static const Color menstrual = Color(0xFFB67BE6);
+  static const Color menstrualDark = Color(0xFF7C3FB5);
+  static const Color menstrualLight = Color(0xFFE9D5FF);
+  static const Color menstrualBackground = Color(0xFFF7F2FC);
+  static const Color menstrualCard = Color(0xFFFAF7FF);
+  static const Color menstrualBorder = Color(0xFFD8B4FE);
+  static const Color menstrualIconBg = Color(0xFFEDE0FA);
+  static const Color menstrualTextPrimary = Color(0xFF4C1D6F);
+  static const Color menstrualTextSecondary = Color(0xFF6B5A78);
+  static const Color menstrualDisabled = Color(0xFFC9BED2);
+  static const Color menstrualDisabledText = Color(0xFF8F8496);
+
+  // Non-menstrual ibadah colors retain normal emerald
+  static const Color success = Color(0xFF0A7D45);
+  static const Color goldAccent = Color(0xFFE5C158);
 }
