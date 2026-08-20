@@ -1,0 +1,68 @@
+/**
+ * Cloudflare Workers Configuration for Amaal Tracker Backend
+ * For documentation, see: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "amaal-tracker",
+  "main": "app/main.py",
+  "compatibility_date": "2025-02-14",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+
+  // Observability & Telemetry configuration
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1.0
+  },
+
+  // Public non-sensitive environment variables
+  "vars": {
+    "PROJECT_NAME": "Amaal Tracker API",
+    "API_V1_STR": "/api/v1",
+    "ENVIRONMENT": "production",
+    "DEBUG": "false",
+    "HOST": "0.0.0.0",
+    "PORT": "8000",
+    "JWT_ALGORITHM": "HS256",
+    "ACCESS_TOKEN_EXPIRE_MINUTES": "30",
+    "REFRESH_TOKEN_EXPIRE_DAYS": "30",
+    "RESET_TOKEN_EXPIRE_MINUTES": "15",
+    "OTP_EXPIRE_MINUTES": "10",
+    "OTP_RATE_LIMIT_SECONDS": "60",
+    "OTP_MAX_ATTEMPTS": "5",
+    "RESEND_FROM_EMAIL": "noreply@amaaltracker.com"
+  },
+
+  // Environment overrides for staging and production
+  "env": {
+    "production": {
+      "name": "amaal-tracker-backend-prod",
+      "vars": {
+        "ENVIRONMENT": "production",
+        "DEBUG": "false"
+      }
+    },
+    "staging": {
+      "name": "amaal-tracker-backend-staging",
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "DEBUG": "true"
+      }
+    }
+  }
+
+  /**
+   * SECRETS NOTE:
+   * Do NOT put secret tokens, API keys, or connection strings in this file.
+   * Add sensitive credentials via wrangler secret put command or Cloudflare Dashboard:
+   *
+   *   npx wrangler secret put DATABASE_URL
+   *   npx wrangler secret put JWT_SECRET
+   *   npx wrangler secret put RESEND_API_KEY
+   *   npx wrangler secret put SUPABASE_URL
+   *   npx wrangler secret put SUPABASE_KEY
+   *   npx wrangler secret put SUPABASE_JWT_SECRET
+   */
+}
