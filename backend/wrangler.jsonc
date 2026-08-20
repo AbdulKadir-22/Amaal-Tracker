@@ -64,5 +64,6 @@
    *   npx wrangler secret put SUPABASE_URL
    *   npx wrangler secret put SUPABASE_KEY
    *   npx wrangler secret put SUPABASE_JWT_SECRET
+   npx wrangler secret bulk .env --name amaal-tracker
    */
 }

@@ -60,9 +60,22 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 
 @app.get("/", tags=["Health Check"])
-def health_check():
+async def health_check():
     """Health check endpoint to verify backend operational status."""
     return {"status": "ok", "message": f"{settings.PROJECT_NAME} is healthy and running"}
+
+
+# Cloudflare Workers Python runtime entrypoint adapter
+try:
+    from workers import WorkerEntrypoint
+    import asgi
+
+    class Default(WorkerEntrypoint):
+        async def fetch(self, request):
+            return await asgi.fetch(app, request.js_object, self.env)
+except ImportError:
+    # Standard Python execution (e.g. Uvicorn, local dev, Docker)
+    pass
 
 
 if __name__ == "__main__":
