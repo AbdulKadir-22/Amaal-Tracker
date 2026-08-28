@@ -6,7 +6,8 @@ import '../../../../constants/assets/icon_assets.dart';
 
 /// Home screen app bar with hamburger menu, logo, Qibla and notification icons.
 class HomeAppBar extends StatelessWidget {
-  const HomeAppBar({super.key});
+  final bool isDark;
+  const HomeAppBar({super.key, this.isDark = true});
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +20,7 @@ class HomeAppBar extends StatelessWidget {
           _IconCircleButton(
             icon: Icons.menu_rounded,
             onTap: () => Scaffold.of(context).openDrawer(),
+            isDark: isDark,
           ),
 
           // Center logo + wordmark
@@ -29,9 +31,9 @@ class HomeAppBar extends StatelessWidget {
                 IconAssets.appIconForeground,
                 width: 34,
                 height: 34,
-                errorBuilder: (context, error, stackTrace) => const Icon(
+                errorBuilder: (context, error, stackTrace) => Icon(
                   Icons.mosque_rounded,
-                  color: AppColors.accentGold,
+                  color: isDark ? AppColors.accentGold : AppColors.primaryMedium,
                   size: 34,
                 ),
               ),
@@ -46,7 +48,7 @@ class HomeAppBar extends StatelessWidget {
                       fontFamily: 'PlayfairDisplay',
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
                       height: 1.0,
                       letterSpacing: 0.5,
                     ),
@@ -77,12 +79,13 @@ class HomeAppBar extends StatelessWidget {
                 children: [
                   _QiblaButton(
                     onTap: () => context.push(RouteNames.qiblaPath),
+                    isDark: isDark,
                   ),
                   const SizedBox(height: 2),
-                  const Text(
+                  Text(
                     'Qibla',
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: isDark ? AppColors.textSecondary : const Color(0xFF53665D),
                       fontSize: 9,
                       fontWeight: FontWeight.w500,
                     ),
@@ -94,6 +97,7 @@ class HomeAppBar extends StatelessWidget {
               _NotificationButton(
                 hasUnread: true,
                 onTap: () => context.push(RouteNames.notificationsPath),
+                isDark: isDark,
               ),
             ],
           ),
@@ -107,10 +111,12 @@ class HomeAppBar extends StatelessWidget {
 class _IconCircleButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
+  final bool isDark;
 
   const _IconCircleButton({
     required this.icon,
     required this.onTap,
+    this.isDark = true,
   });
 
   @override
@@ -122,9 +128,15 @@ class _IconCircleButton extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withValues(alpha: 0.1),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.1)
+              : Colors.black.withValues(alpha: 0.06),
         ),
-        child: Icon(icon, color: AppColors.textPrimary, size: 18),
+        child: Icon(
+          icon,
+          color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
+          size: 18,
+        ),
       ),
     );
   }
@@ -133,7 +145,8 @@ class _IconCircleButton extends StatelessWidget {
 /// Qibla compass icon button — round outlined style matching screenshot.
 class _QiblaButton extends StatelessWidget {
   final VoidCallback onTap;
-  const _QiblaButton({required this.onTap});
+  final bool isDark;
+  const _QiblaButton({required this.onTap, this.isDark = true});
 
   @override
   Widget build(BuildContext context) {
@@ -144,15 +157,19 @@ class _QiblaButton extends StatelessWidget {
         height: 38,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withValues(alpha: 0.12),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.12)
+              : Colors.black.withValues(alpha: 0.06),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.2),
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.2)
+                : Colors.black.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.explore_rounded,
-          color: AppColors.textPrimary,
+          color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
           size: 17,
         ),
       ),
@@ -164,7 +181,12 @@ class _QiblaButton extends StatelessWidget {
 class _NotificationButton extends StatelessWidget {
   final bool hasUnread;
   final VoidCallback onTap;
-  const _NotificationButton({required this.hasUnread, required this.onTap});
+  final bool isDark;
+  const _NotificationButton({
+    required this.hasUnread,
+    required this.onTap,
+    this.isDark = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -175,18 +197,22 @@ class _NotificationButton extends StatelessWidget {
         height: 38,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withValues(alpha: 0.12),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.12)
+              : Colors.black.withValues(alpha: 0.06),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.2),
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.2)
+                : Colors.black.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
         child: Stack(
           alignment: Alignment.center,
           children: [
-            const Icon(
+            Icon(
               Icons.notifications_outlined,
-              color: AppColors.textPrimary,
+              color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
               size: 17,
             ),
             if (hasUnread)

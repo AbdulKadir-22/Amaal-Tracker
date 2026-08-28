@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hijri/hijri_calendar.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../constants/enums/gender.dart';
@@ -8,6 +9,41 @@ import '../../data/datasources/dua_local_datasource.dart';
 import '../../data/models/daily_progress_model.dart';
 import '../../data/models/menstrual_cycle_model.dart';
 import '../../domain/entities/dua_entity.dart';
+
+// ---------------------------------------------------------------------------
+// Real-date helpers
+// ---------------------------------------------------------------------------
+
+String _computeHijriDate() {
+  try {
+    final hijri = HijriCalendar.now();
+    final monthNames = [
+      'Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani",
+      'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', "Sha'ban",
+      'Ramadan', 'Shawwal', "Dhu al-Qi'dah", 'Dhu al-Hijjah',
+    ];
+    final month = hijri.hMonth >= 1 && hijri.hMonth <= 12
+        ? monthNames[hijri.hMonth - 1]
+        : 'Month';
+    return '${hijri.hDay} $month ${hijri.hYear} AH';
+  } catch (_) {
+    return 'Islamic Date';
+  }
+}
+
+String _computeGregorianDate() {
+  final now = DateTime.now();
+  const days = [
+    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
+  ];
+  const months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  final dayName = days[(now.weekday - 1) % 7];
+  final monthName = months[now.month - 1];
+  return '$dayName, ${now.day} $monthName ${now.year}';
+}
 
 // ---------------------------------------------------------------------------
 // View-model data classes
@@ -89,7 +125,7 @@ class HomeState {
   const HomeState({
     this.greetingSmall = 'Assalamu Alaikum 🌿',
     this.greetingLarge = 'Alhamdulillah!',
-    this.greetingSubtext = "Let's make today better\nthan yesterday.",
+    this.greetingSubtext = "Let's make today better than yesterday.",
     this.hijriDate = '24 Shawwal 1446 AH',
     this.gregorianDate = 'Saturday, 2 May 2025',
     this.completedTasks = 13,
@@ -106,11 +142,12 @@ class HomeState {
     this.isLoadingDua = true,
   });
 
-  double get progressPercent =>
-      totalTasks > 0 ? (completedTasks / totalTasks) : 0.0;
-
+  /// True when ALL 5 salah prayers for today are marked as completed.
   bool get isAllSalahCompleted =>
       salahList.isNotEmpty && salahList.every((s) => s.isCompleted);
+
+  double get progressPercent =>
+      totalTasks > 0 ? (completedTasks / totalTasks) : 0.0;
 
   HomeState copyWith({
     String? greetingSmall,
@@ -195,6 +232,8 @@ class HomeNotifier extends StateNotifier<HomeState> {
       isMenstrualModeActive: isMenstrualActive,
       menstrualStartDate: menstrualCycle?.startDate,
       menstrualExpectedEndDate: menstrualCycle?.expectedEndDate,
+      hijriDate: _computeHijriDate(),
+      gregorianDate: _computeGregorianDate(),
       salahList: _mockSalahList(),
       ibadahList: _mockIbadahList(),
     );
@@ -218,8 +257,8 @@ class HomeNotifier extends StateNotifier<HomeState> {
         greetingLarge: 'Ramadan Mubarak! 🌙',
         greetingSubtext:
             'May this Ramadan bring you\nbarakah, peace and endless rewards. 💚',
-        hijriDate: '24 Ramadan 1446 AH',
-        gregorianDate: 'Saturday, 2 March 2025',
+        hijriDate: _computeHijriDate(),
+        gregorianDate: _computeGregorianDate(),
         completedTasks: 15,
         totalTasks: 18,
         streakDays: 12,
@@ -234,9 +273,9 @@ class HomeNotifier extends StateNotifier<HomeState> {
         isRamadanMode: false,
         greetingSmall: 'Assalamu Alaikum 🌿',
         greetingLarge: 'Alhamdulillah!',
-        greetingSubtext: "Let's make today better\nthan yesterday.",
-        hijriDate: '24 Shawwal 1446 AH',
-        gregorianDate: 'Saturday, 2 May 2025',
+        greetingSubtext: "Let's make today better than yesterday.",
+        hijriDate: _computeHijriDate(),
+        gregorianDate: _computeGregorianDate(),
         completedTasks: progressModel?.completedCount ?? 13,
         totalTasks: progressModel?.totalCount ?? 18,
         streakDays: progressModel?.streakCount ?? 7,

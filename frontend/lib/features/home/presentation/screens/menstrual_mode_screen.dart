@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
 import '../providers/home_state_provider.dart';
+import '../widgets/home_background.dart';
+import '../widgets/ibadah_small_tile.dart';
 import '../widgets/salah_card.dart';
 
 /// Real Menstrual Mode screen matching design specifications.
@@ -19,26 +20,12 @@ class MenstrualModeScreen extends ConsumerWidget {
     final isActive = state.isMenstrualModeActive;
 
     return Scaffold(
-      backgroundColor: MenstrualColors.menstrualBackground,
-      body: Stack(
-        children: [
-          // ── Background top header image ──
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 180,
-            child: Image.asset(
-              ImageAssets.menstrualBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) =>
-                  Container(color: MenstrualColors.menstrualBackground),
-            ),
-          ),
-
-          SafeArea(
-            child: Column(
+      backgroundColor: Colors.transparent,
+      body: HomeBackground(
+        mode: HomeBackgroundMode.menstrual,
+        child: Stack(
+          children: [
+            SafeArea(child: Column(
               children: [
                 // ── App bar header ──
                 Padding(
@@ -129,9 +116,9 @@ class MenstrualModeScreen extends ConsumerWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-        ],
+            )),
+          ],
+        ),
       ),
     );
   }
@@ -504,36 +491,34 @@ class MenstrualModeScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
 
-        // 6 tiles in 2 rows x 3 columns
         Row(
           children: [
             Expanded(
-              child: _buildSmallIbadahTile(
-                context: context,
+              child: IbadahSmallTile(
                 icon: Icons.menu_book_rounded,
                 title: "Qur'an",
                 subtitle: 'Continue reading',
                 route: RouteNames.quranPath,
+                style: IbadahSmallTileStyle.menstrual,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _buildSmallIbadahTile(
-                context: context,
+              child: IbadahSmallTile(
                 icon: Icons.auto_awesome,
                 title: 'Zikr',
                 subtitle: 'Continue your zikr',
                 route: RouteNames.zikrPath,
+                style: IbadahSmallTileStyle.menstrual,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _buildSmallIbadahTile(
-                context: context,
+              child: IbadahSmallTile(
                 icon: Icons.record_voice_over_rounded,
                 title: "Du'a",
                 subtitle: "Keep making du'a",
-                route: null,
+                style: IbadahSmallTileStyle.menstrual,
               ),
             ),
           ],
@@ -542,32 +527,30 @@ class MenstrualModeScreen extends ConsumerWidget {
         Row(
           children: [
             Expanded(
-              child: _buildSmallIbadahTile(
-                context: context,
+              child: IbadahSmallTile(
                 icon: Icons.checklist_rounded,
                 title: 'Daily Habits',
                 subtitle: 'Build good habits',
                 route: RouteNames.dailyHabitsPath,
+                style: IbadahSmallTileStyle.menstrual,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _buildSmallIbadahTile(
-                context: context,
+              child: IbadahSmallTile(
                 icon: Icons.assignment_rounded,
                 title: 'Ibadah Log',
                 subtitle: 'Track your ibadah',
-                route: null,
+                style: IbadahSmallTileStyle.menstrual,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _buildSmallIbadahTile(
-                context: context,
+              child: IbadahSmallTile(
                 icon: Icons.edit_note_rounded,
                 title: 'Notes',
                 subtitle: 'Write reflections',
-                route: null,
+                style: IbadahSmallTileStyle.menstrual,
               ),
             ),
           ],
@@ -576,81 +559,7 @@ class MenstrualModeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSmallIbadahTile({
-    required BuildContext context,
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required String? route,
-  }) {
-    return GestureDetector(
-      onTap: () {
-        if (route != null) {
-          context.push(route);
-        }
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: MenstrualColors.menstrualBorder.withValues(alpha: 0.4),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Icon(
-                  icon,
-                  color: MenstrualColors.menstrual,
-                  size: 20,
-                ),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: MenstrualColors.menstrualDisabledText,
-                  size: 14,
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: MenstrualColors.menstrualTextPrimary,
-                fontSize: 11.5,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: MenstrualColors.menstrualTextSecondary,
-                fontSize: 9.5,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+
 
   /// 5. Reassurance Card
   Widget _buildReassuranceCard() {

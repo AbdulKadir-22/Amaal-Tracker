@@ -130,6 +130,62 @@ class LocalizedStrings {
   final String locationPermissionDenied;
   final String sensorUnavailable;
 
+  // Home Screen
+  final String homeGreetingSmall;
+  final String homeGreetingLarge;
+  final String homeGreetingSubtext;
+  final String homeRamadanGreetingLarge;
+  final String homeRamadanGreetingSubtext;
+  final String homeDailyProgress;
+  final String homeKeepGoing;
+  final String homeRamadanKeepGoing;
+  final String homeComplete;
+  final String homeStreak;
+  final String homeMashaAllah;
+  final String homeTodaysSalah;
+  final String homeSalahPaused;
+  final String homeSalahPausedInfo;
+  final String homeViewAll;
+  final String homeTodaysIbadah;
+  final String homeOtherIbadahActive;
+  final String homeActive;
+  final String homeRamadanProgress;
+  final String homeFastingDay;
+  final String homeSuhoorEnd;
+  final String homeIftarTime;
+  final String homeTimeLeft;
+  final String homeQuran;
+  final String homeQuranSubtitle;
+  final String homeZikr;
+  final String homeZikrSubtitle;
+  final String homeDua;
+  final String homeDuaSubtitle;
+  final String homeDailyHabits;
+  final String homeDailyHabitsSubtitle;
+  final String homeIbadahLog;
+  final String homeIbadahLogSubtitle;
+  final String homeNotes;
+  final String homeNotesSubtitle;
+  final String homeMenstrualMode;
+  final String homeMenstrualModeSubtitle;
+  final String homeMenstrualActiveLabel;
+  final String homeMenstrualStarted;
+  final String homeMenstrualExpectedEnd;
+  final String homeMenstrualDaysTotal;
+  final String homeMenstrualSalahPaused;
+  final String homeMenstrualSalahPausedDetail;
+  final String homeMenstrualSalahWillResume;
+  final String homeMenstrualRemember;
+  final String homeMenstrualRememberText;
+  final String homeMenstrualPeriodEnded;
+  final String homeMenstrualPeriodEndedSubtitle;
+  final String homeMenstrualEndMode;
+  final String homeMenstrualViewCalendar;
+  final String homeRamadanMode;
+  final String homeRamadanModeSubtitle;
+  final String homeRamadanModeActive;
+  final String homeEndDay;
+  final String homeEndDaySummary;
 
   const LocalizedStrings({
     required this.welcomeTitle,
@@ -243,6 +299,61 @@ class LocalizedStrings {
     required this.accuracyLow,
     required this.locationPermissionDenied,
     required this.sensorUnavailable,
+    required this.homeGreetingSmall,
+    required this.homeGreetingLarge,
+    required this.homeGreetingSubtext,
+    required this.homeRamadanGreetingLarge,
+    required this.homeRamadanGreetingSubtext,
+    required this.homeDailyProgress,
+    required this.homeKeepGoing,
+    required this.homeRamadanKeepGoing,
+    required this.homeComplete,
+    required this.homeStreak,
+    required this.homeMashaAllah,
+    required this.homeTodaysSalah,
+    required this.homeSalahPaused,
+    required this.homeSalahPausedInfo,
+    required this.homeViewAll,
+    required this.homeTodaysIbadah,
+    required this.homeOtherIbadahActive,
+    required this.homeActive,
+    required this.homeRamadanProgress,
+    required this.homeFastingDay,
+    required this.homeSuhoorEnd,
+    required this.homeIftarTime,
+    required this.homeTimeLeft,
+    required this.homeQuran,
+    required this.homeQuranSubtitle,
+    required this.homeZikr,
+    required this.homeZikrSubtitle,
+    required this.homeDua,
+    required this.homeDuaSubtitle,
+    required this.homeDailyHabits,
+    required this.homeDailyHabitsSubtitle,
+    required this.homeIbadahLog,
+    required this.homeIbadahLogSubtitle,
+    required this.homeNotes,
+    required this.homeNotesSubtitle,
+    required this.homeMenstrualMode,
+    required this.homeMenstrualModeSubtitle,
+    required this.homeMenstrualActiveLabel,
+    required this.homeMenstrualStarted,
+    required this.homeMenstrualExpectedEnd,
+    required this.homeMenstrualDaysTotal,
+    required this.homeMenstrualSalahPaused,
+    required this.homeMenstrualSalahPausedDetail,
+    required this.homeMenstrualSalahWillResume,
+    required this.homeMenstrualRemember,
+    required this.homeMenstrualRememberText,
+    required this.homeMenstrualPeriodEnded,
+    required this.homeMenstrualPeriodEndedSubtitle,
+    required this.homeMenstrualEndMode,
+    required this.homeMenstrualViewCalendar,
+    required this.homeRamadanMode,
+    required this.homeRamadanModeSubtitle,
+    required this.homeRamadanModeActive,
+    required this.homeEndDay,
+    required this.homeEndDaySummary,
   });
 
 
@@ -363,6 +474,61 @@ class LocalizedStrings {
       accuracyLow: 'Low',
       locationPermissionDenied: 'Location permission is required to calculate Qibla direction.',
       sensorUnavailable: 'Compass sensor is not available on this device.',
+      homeGreetingSmall: 'Assalamu Alaikum 🌿',
+      homeGreetingLarge: 'Alhamdulillah!',
+      homeGreetingSubtext: "Let's make today better than yesterday.",
+      homeRamadanGreetingLarge: 'Ramadan Mubarak! 🌙',
+      homeRamadanGreetingSubtext: 'May this Ramadan bring you barakah, peace and endless rewards. 💚',
+      homeDailyProgress: 'Daily Progress',
+      homeKeepGoing: 'Keep going',
+      homeRamadanKeepGoing: "Let's make every moment count this Ramadan.",
+      homeComplete: 'Complete',
+      homeStreak: 'Streak',
+      homeMashaAllah: 'MashaAllah!',
+      homeTodaysSalah: "Today's Salah",
+      homeSalahPaused: 'Salah Prayers (Paused)',
+      homeSalahPausedInfo: 'Salah is paused during your period.',
+      homeViewAll: 'View All',
+      homeTodaysIbadah: "Today's Ibadah",
+      homeOtherIbadahActive: 'Other Ibadah (Active)',
+      homeActive: 'Active',
+      homeRamadanProgress: 'Ramadan Progress',
+      homeFastingDay: 'Fasting Day',
+      homeSuhoorEnd: 'Suhoor End',
+      homeIftarTime: 'Iftar Time',
+      homeTimeLeft: 'Time left',
+      homeQuran: "Qur'an",
+      homeQuranSubtitle: 'Continue reading',
+      homeZikr: 'Zikr',
+      homeZikrSubtitle: 'Continue your zikr',
+      homeDua: "Du'a",
+      homeDuaSubtitle: "Keep making du'a",
+      homeDailyHabits: 'Daily Habits',
+      homeDailyHabitsSubtitle: 'Build good habits',
+      homeIbadahLog: 'Ibadah Log',
+      homeIbadahLogSubtitle: 'Track your ibadah',
+      homeNotes: 'Notes',
+      homeNotesSubtitle: 'Write reflections',
+      homeMenstrualMode: 'Menstrual Mode',
+      homeMenstrualModeSubtitle: 'Salah tracking is paused. Other ibadah tracking will continue.',
+      homeMenstrualActiveLabel: '♥ Active',
+      homeMenstrualStarted: 'Started on',
+      homeMenstrualExpectedEnd: 'Expected to end on',
+      homeMenstrualDaysTotal: 'Days Total',
+      homeMenstrualSalahPaused: 'Salah is paused',
+      homeMenstrualSalahPausedDetail: 'During this time, Salah prayers are disabled and will not be counted in your streak or completion.',
+      homeMenstrualSalahWillResume: 'Salah will be automatically enabled after your period ends.',
+      homeMenstrualRemember: 'Remember',
+      homeMenstrualRememberText: 'This is a natural process. Take care of yourself and focus on other acts of worship. Allah understands and rewards your intention.',
+      homeMenstrualPeriodEnded: 'Period ended?',
+      homeMenstrualPeriodEndedSubtitle: 'Enable Salah tracking and resume your streak.',
+      homeMenstrualEndMode: 'End Menstrual Mode',
+      homeMenstrualViewCalendar: 'View Period Calendar',
+      homeRamadanMode: 'Ramadan Mode',
+      homeRamadanModeSubtitle: 'Ramadan Mubarak! Track your fasting and ibadah.',
+      homeRamadanModeActive: '🌙 Active',
+      homeEndDay: 'End your day with gratitude',
+      homeEndDaySummary: 'End Day & See Summary',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -480,6 +646,61 @@ class LocalizedStrings {
       accuracyLow: 'منخفضة',
       locationPermissionDenied: 'إذن الموقع مطلوب لحساب اتجاه القبلة.',
       sensorUnavailable: 'مستشعر البوصلة غير متوفر على هذا الجهاز.',
+      homeGreetingSmall: 'السلام عليكم 🌿',
+      homeGreetingLarge: 'الحمد لله!',
+      homeGreetingSubtext: 'لنجعل اليوم أفضل من الأمس.',
+      homeRamadanGreetingLarge: 'رمضان مبارك! 🌙',
+      homeRamadanGreetingSubtext: 'أسأل الله أن يجعل رمضانك مليئاً بالبركة والسلام والثواب. 💚',
+      homeDailyProgress: 'التقدم اليومي',
+      homeKeepGoing: 'استمر',
+      homeRamadanKeepGoing: 'لنجعل كل لحظة تستحق في رمضان.',
+      homeComplete: 'مكتمل',
+      homeStreak: 'سلسلة',
+      homeMashaAllah: 'ماشاء الله!',
+      homeTodaysSalah: 'صلاة اليوم',
+      homeSalahPaused: 'الصلاة (موقوفة)',
+      homeSalahPausedInfo: 'الصلاة موقوفة خلال الدورة الشهرية.',
+      homeViewAll: 'عرض الكل',
+      homeTodaysIbadah: 'عبادات اليوم',
+      homeOtherIbadahActive: 'عبادات أخرى (نشطة)',
+      homeActive: 'نشط',
+      homeRamadanProgress: 'تقدم رمضان',
+      homeFastingDay: 'يوم الصيام',
+      homeSuhoorEnd: 'انتهاء السحور',
+      homeIftarTime: 'وقت الإفطار',
+      homeTimeLeft: 'الوقت المتبقي',
+      homeQuran: 'القرآن',
+      homeQuranSubtitle: 'تابع القراءة',
+      homeZikr: 'الذكر',
+      homeZikrSubtitle: 'تابع ذكرك',
+      homeDua: 'الدعاء',
+      homeDuaSubtitle: 'استمر في الدعاء',
+      homeDailyHabits: 'العادات اليومية',
+      homeDailyHabitsSubtitle: 'ابنِ عادات جيدة',
+      homeIbadahLog: 'سجل العبادات',
+      homeIbadahLogSubtitle: 'تتبع عبادتك',
+      homeNotes: 'الملاحظات',
+      homeNotesSubtitle: 'اكتب تأملاتك',
+      homeMenstrualMode: 'وضع الحيض',
+      homeMenstrualModeSubtitle: 'تتبع الصلاة موقوف. سيستمر تتبع العبادات الأخرى.',
+      homeMenstrualActiveLabel: '♥ نشط',
+      homeMenstrualStarted: 'بدأ في',
+      homeMenstrualExpectedEnd: 'ينتهي متوقعاً في',
+      homeMenstrualDaysTotal: 'أيام إجمالاً',
+      homeMenstrualSalahPaused: 'الصلاة موقوفة',
+      homeMenstrualSalahPausedDetail: 'خلال هذه الفترة، تكون صلاة الفريضة معطلة ولن تحتسب في سلسلتك أو اكتمالك.',
+      homeMenstrualSalahWillResume: 'ستُفعَّل الصلاة تلقائياً بعد انتهاء الدورة الشهرية.',
+      homeMenstrualRemember: 'تذكري',
+      homeMenstrualRememberText: 'هذه عملية طبيعية. اعتني بنفسك وركزي على أعمال العبادة الأخرى. الله يفهم ويكافئ نيتك.',
+      homeMenstrualPeriodEnded: 'انتهت الدورة؟',
+      homeMenstrualPeriodEndedSubtitle: 'فعّلي تتبع الصلاة واستأنفي سلسلتك.',
+      homeMenstrualEndMode: 'إنهاء وضع الحيض',
+      homeMenstrualViewCalendar: 'عرض تقويم الدورة',
+      homeRamadanMode: 'وضع رمضان',
+      homeRamadanModeSubtitle: 'رمضان مبارك! تتبع صيامك وعباداتك.',
+      homeRamadanModeActive: '🌙 نشط',
+      homeEndDay: 'أنهِ يومك بالامتنان',
+      homeEndDaySummary: 'إنهاء اليوم ورؤية الملخص',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -597,6 +818,61 @@ class LocalizedStrings {
       accuracyLow: 'کم',
       locationPermissionDenied: 'قبلہ کی سمت معلوم کرنے کے لیے مقام کی اجازت ضروری ہے۔',
       sensorUnavailable: 'اس ڈیوائس پر قطب نما سنسر دستیاب نہیں ہے۔',
+      homeGreetingSmall: 'السلام علیکم 🌿',
+      homeGreetingLarge: 'الحمدللہ!',
+      homeGreetingSubtext: 'آئیں آج کو کل سے بہتر بنائیں۔',
+      homeRamadanGreetingLarge: 'رمضان مبارک! 🌙',
+      homeRamadanGreetingSubtext: 'اللہ کرے یہ رمضان برکت، سکون اور لامتناہی اجر لائے۔ 💚',
+      homeDailyProgress: 'روزانہ کی پیش رفت',
+      homeKeepGoing: 'جاری رکھیں',
+      homeRamadanKeepGoing: 'آئیں اس رمضان کا ہر لمحہ قیمتی بنائیں۔',
+      homeComplete: 'مکمل',
+      homeStreak: 'سلسلہ',
+      homeMashaAllah: 'ماشاء اللہ!',
+      homeTodaysSalah: 'آج کی نماز',
+      homeSalahPaused: 'نماز (معطل)',
+      homeSalahPausedInfo: 'حیض کے دوران نماز معطل ہے۔',
+      homeViewAll: 'سب دیکھیں',
+      homeTodaysIbadah: 'آج کی عبادت',
+      homeOtherIbadahActive: 'دیگر عبادات (فعال)',
+      homeActive: 'فعال',
+      homeRamadanProgress: 'رمضان کی پیش رفت',
+      homeFastingDay: 'روزے کا دن',
+      homeSuhoorEnd: 'سحری ختم',
+      homeIftarTime: 'افطار کا وقت',
+      homeTimeLeft: 'باقی وقت',
+      homeQuran: 'قرآن',
+      homeQuranSubtitle: 'پڑھنا جاری رکھیں',
+      homeZikr: 'ذکر',
+      homeZikrSubtitle: 'ذکر جاری رکھیں',
+      homeDua: 'دعا',
+      homeDuaSubtitle: 'دعا کرتے رہیں',
+      homeDailyHabits: 'روزانہ کی عادات',
+      homeDailyHabitsSubtitle: 'اچھی عادات بنائیں',
+      homeIbadahLog: 'عبادت کا ریکارڈ',
+      homeIbadahLogSubtitle: 'اپنی عبادت ریکارڈ کریں',
+      homeNotes: 'نوٹس',
+      homeNotesSubtitle: 'تأملات لکھیں',
+      homeMenstrualMode: 'حیض موڈ',
+      homeMenstrualModeSubtitle: 'نماز کا ریکارڈ معطل ہے۔ دیگر عبادات کا ریکارڈ جاری رہے گا۔',
+      homeMenstrualActiveLabel: '♥ فعال',
+      homeMenstrualStarted: 'شروع ہوا',
+      homeMenstrualExpectedEnd: 'متوقع اختتام',
+      homeMenstrualDaysTotal: 'کل دن',
+      homeMenstrualSalahPaused: 'نماز معطل ہے',
+      homeMenstrualSalahPausedDetail: 'اس دوران فرض نمازیں معطل رہیں گی اور سلسلے یا تکمیل میں نہیں گنی جائیں گی۔',
+      homeMenstrualSalahWillResume: 'حیض ختم ہونے کے بعد نماز خودبخود فعال ہو جائے گی۔',
+      homeMenstrualRemember: 'یاد رکھیں',
+      homeMenstrualRememberText: 'یہ ایک فطری عمل ہے۔ اپنا خیال رکھیں اور دیگر عبادات پر توجہ دیں۔ اللہ آپ کی نیت کو سمجھتا اور اجر دیتا ہے۔',
+      homeMenstrualPeriodEnded: 'حیض ختم ہوگیا؟',
+      homeMenstrualPeriodEndedSubtitle: 'نماز کا ریکارڈ فعال کریں اور اپنا سلسلہ دوبارہ شروع کریں۔',
+      homeMenstrualEndMode: 'حیض موڈ ختم کریں',
+      homeMenstrualViewCalendar: 'حیض کیلنڈر دیکھیں',
+      homeRamadanMode: 'رمضان موڈ',
+      homeRamadanModeSubtitle: 'رمضان مبارک! اپنے روزے اور عبادات ریکارڈ کریں۔',
+      homeRamadanModeActive: '🌙 فعال',
+      homeEndDay: 'شکرگزاری کے ساتھ دن ختم کریں',
+      homeEndDaySummary: 'دن ختم کریں اور خلاصہ دیکھیں',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -714,6 +990,61 @@ class LocalizedStrings {
       accuracyLow: 'कम',
       locationPermissionDenied: 'क़िबला दिशा की गणना के लिए स्थान अनुमति आवश्यक है।',
       sensorUnavailable: 'इस उपकरण पर कंपास सेंसर उपलब्ध नहीं है।',
+      homeGreetingSmall: 'अस्सलामु अलैकुम 🌿',
+      homeGreetingLarge: 'अलहम्दुलिल्लाह!',
+      homeGreetingSubtext: 'आइए आज को कल से बेहतर बनाएं।',
+      homeRamadanGreetingLarge: 'रमज़ान मुबारक! 🌙',
+      homeRamadanGreetingSubtext: 'अल्लाह करे यह रमज़ान बरकत, शांति और अनंत सवाब लाए। 💚',
+      homeDailyProgress: 'दैनिक प्रगति',
+      homeKeepGoing: 'जारी रखें',
+      homeRamadanKeepGoing: 'इस रमज़ान का हर पल कीमती बनाएं।',
+      homeComplete: 'पूर्ण',
+      homeStreak: 'स्ट्रीक',
+      homeMashaAllah: 'माशाअल्लाह!',
+      homeTodaysSalah: 'आज की नमाज़',
+      homeSalahPaused: 'नमाज़ (रुकी हुई)',
+      homeSalahPausedInfo: 'माहवारी के दौरान नमाज़ रुकी हुई है।',
+      homeViewAll: 'सभी देखें',
+      homeTodaysIbadah: 'आज की इबादत',
+      homeOtherIbadahActive: 'अन्य इबादत (सक्रिय)',
+      homeActive: 'सक्रिय',
+      homeRamadanProgress: 'रमज़ान प्रगति',
+      homeFastingDay: 'रोज़े का दिन',
+      homeSuhoorEnd: 'सहरी समाप्ति',
+      homeIftarTime: 'इफ्तार का समय',
+      homeTimeLeft: 'बचा समय',
+      homeQuran: 'क़ुरान',
+      homeQuranSubtitle: 'पढ़ना जारी रखें',
+      homeZikr: 'ज़िक्र',
+      homeZikrSubtitle: 'ज़िक्र जारी रखें',
+      homeDua: 'दुआ',
+      homeDuaSubtitle: 'दुआ करते रहें',
+      homeDailyHabits: 'दैनिक आदतें',
+      homeDailyHabitsSubtitle: 'अच्छी आदतें बनाएं',
+      homeIbadahLog: 'इबादत लॉग',
+      homeIbadahLogSubtitle: 'अपनी इबादत रिकॉर्ड करें',
+      homeNotes: 'नोट्स',
+      homeNotesSubtitle: 'विचार लिखें',
+      homeMenstrualMode: 'माहवारी मोड',
+      homeMenstrualModeSubtitle: 'नमाज़ ट्रैकिंग रुकी हुई है। अन्य इबादत ट्रैकिंग जारी रहेगी।',
+      homeMenstrualActiveLabel: '♥ सक्रिय',
+      homeMenstrualStarted: 'शुरू हुई',
+      homeMenstrualExpectedEnd: 'अपेक्षित समाप्ति',
+      homeMenstrualDaysTotal: 'कुल दिन',
+      homeMenstrualSalahPaused: 'नमाज़ रुकी हुई है',
+      homeMenstrualSalahPausedDetail: 'इस दौरान फर्ज़ नमाज़ें अक्षम हैं और आपकी स्ट्रीक में नहीं गिनी जाएंगी।',
+      homeMenstrualSalahWillResume: 'माहवारी समाप्त होने के बाद नमाज़ स्वतः सक्रिय हो जाएगी।',
+      homeMenstrualRemember: 'याद रखें',
+      homeMenstrualRememberText: 'यह एक प्राकृतिक प्रक्रिया है। अपना ख्याल रखें और अन्य इबादत पर ध्यान दें। अल्लाह आपकी नीयत को समझता और सवाब देता है।',
+      homeMenstrualPeriodEnded: 'माहवारी खत्म?',
+      homeMenstrualPeriodEndedSubtitle: 'नमाज़ ट्रैकिंग सक्रिय करें और अपनी स्ट्रीक फिर शुरू करें।',
+      homeMenstrualEndMode: 'माहवारी मोड समाप्त करें',
+      homeMenstrualViewCalendar: 'माहवारी कैलेंडर देखें',
+      homeRamadanMode: 'रमज़ान मोड',
+      homeRamadanModeSubtitle: 'रमज़ान मुबारक! अपना रोज़ा और इबादत ट्रैक करें।',
+      homeRamadanModeActive: '🌙 सक्रिय',
+      homeEndDay: 'शुक्रगुज़ारी के साथ दिन समाप्त करें',
+      homeEndDaySummary: 'दिन समाप्त करें और सारांश देखें',
     ),
 
   };

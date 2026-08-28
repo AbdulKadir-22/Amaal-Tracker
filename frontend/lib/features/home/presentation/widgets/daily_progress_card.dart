@@ -10,6 +10,11 @@ class DailyProgressCard extends StatelessWidget {
   final int totalTasks;
   final int streakDays;
   final bool isRamadanMode;
+  final String dailyProgressLabel;
+  final String keepGoingLabel;
+  final String completeLabel;
+  final String streakLabel;
+  final String mashaAllahLabel;
 
   const DailyProgressCard({
     super.key,
@@ -17,6 +22,11 @@ class DailyProgressCard extends StatelessWidget {
     required this.totalTasks,
     required this.streakDays,
     this.isRamadanMode = false,
+    this.dailyProgressLabel = 'Daily Progress',
+    this.keepGoingLabel = 'Keep going',
+    this.completeLabel = 'Complete',
+    this.streakLabel = 'Streak',
+    this.mashaAllahLabel = 'MashaAllah!',
   });
 
   double get _progressPercent =>
@@ -54,7 +64,7 @@ class DailyProgressCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Daily Progress',
+                  dailyProgressLabel,
                   style: TextStyle(
                     color: isRamadanMode
                         ? RamadanColors.textPrimary
@@ -66,8 +76,8 @@ class DailyProgressCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   isRamadanMode
-                      ? "Let's make every moment\ncount this Ramadan."
-                      : 'Keep going',
+                      ? keepGoingLabel
+                      : keepGoingLabel,
                   style: TextStyle(
                     color: isRamadanMode
                         ? RamadanColors.textSecondary
@@ -122,7 +132,7 @@ class DailyProgressCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Complete',
+                    completeLabel,
                     style: TextStyle(
                       color: isRamadanMode
                           ? RamadanColors.textSecondary
@@ -179,7 +189,7 @@ class DailyProgressCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Streak',
+                    streakLabel,
                     style: TextStyle(
                       color: isRamadanMode
                           ? RamadanColors.textSecondary
@@ -211,9 +221,9 @@ class DailyProgressCard extends StatelessWidget {
                   ),
                   if (isRamadanMode) ...[
                     const SizedBox(height: 2),
-                    const Text(
-                      'MashaAllah!',
-                      style: TextStyle(
+                    Text(
+                      mashaAllahLabel,
+                      style: const TextStyle(
                         color: RamadanColors.success,
                         fontSize: 9.5,
                         fontWeight: FontWeight.w700,

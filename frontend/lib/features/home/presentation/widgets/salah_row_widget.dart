@@ -10,11 +10,15 @@ import 'salah_card.dart';
 class SalahRowWidget extends StatelessWidget {
   final List<SalahItem> salahList;
   final bool isLocked;
+  final String todaysSalahLabel;
+  final String viewAllLabel;
 
   const SalahRowWidget({
     super.key,
     required this.salahList,
     this.isLocked = false,
+    this.todaysSalahLabel = "Today's Salah",
+    this.viewAllLabel = 'View All',
   });
 
   @override
@@ -29,11 +33,11 @@ class SalahRowWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                isLocked ? "Salah Prayers (Paused)" : "Today's Salah",
+                isLocked ? 'Salah Prayers (Paused)' : todaysSalahLabel,
                 style: TextStyle(
                   color: isLocked
                       ? MenstrualColors.menstrualTextPrimary
-                      : AppColors.textPrimary,
+                      : const Color(0xFF17352B),
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                 ),
@@ -45,7 +49,7 @@ class SalahRowWidget extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'View All',
+                        viewAllLabel,
                         style: TextStyle(
                           color: AppColors.textMuted.withValues(alpha: 0.8),
                           fontSize: 13,

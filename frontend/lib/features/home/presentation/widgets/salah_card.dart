@@ -38,17 +38,24 @@ class SalahCard extends StatelessWidget {
           color: isLocked
               ? MenstrualColors.menstrualCard
               : isCompleted
-                  ? AppColors.primaryLight.withValues(alpha: 0.15)
-                  : Colors.white.withValues(alpha: 0.06),
+                  ? const Color(0xFFE8F5E9)
+                  : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isLocked
                 ? MenstrualColors.menstrualBorder
                 : isCompleted
-                    ? AppColors.primaryLight.withValues(alpha: 0.3)
-                    : Colors.white.withValues(alpha: 0.1),
+                    ? const Color(0xFFA5D6A7)
+                    : const Color(0xFFE0EAE4),
             width: 1,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Stack(
           children: [
@@ -84,8 +91,8 @@ class SalahCard extends StatelessWidget {
                     color: isLocked
                         ? MenstrualColors.menstrualDisabledText
                         : isCompleted
-                            ? AppColors.textPrimary
-                            : AppColors.textMuted,
+                            ? const Color(0xFF1B5E20)
+                            : const Color(0xFF17352B),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -99,8 +106,8 @@ class SalahCard extends StatelessWidget {
                     color: isLocked
                         ? MenstrualColors.menstrualDisabledText
                         : isCompleted
-                            ? AppColors.textSecondary.withValues(alpha: 0.8)
-                            : AppColors.textMuted.withValues(alpha: 0.6),
+                            ? const Color(0xFF2E7D32)
+                            : const Color(0xFF53665D),
                     fontSize: 9.5,
                     fontWeight: FontWeight.w400,
                   ),

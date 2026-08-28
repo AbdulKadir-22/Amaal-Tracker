@@ -166,10 +166,10 @@ class _DatePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color bg = AppColors.accentGold.withValues(alpha: 0.15);
-    Color border = AppColors.accentGold.withValues(alpha: 0.3);
+    Color border = AppColors.accentGold.withValues(alpha: 0.35);
     Color hijriColor = AppColors.accentGold;
-    Color gregColor = AppColors.textPrimary.withValues(alpha: 0.7);
-    Color iconColor = AppColors.accentGold.withValues(alpha: 0.8);
+    Color gregColor = AppColors.textPrimary.withValues(alpha: 0.8);
+    Color iconColor = AppColors.accentGold;
 
     if (isMenstrualMode) {
       bg = MenstrualColors.menstrualCard;

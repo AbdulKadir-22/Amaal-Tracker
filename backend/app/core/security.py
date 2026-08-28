@@ -5,7 +5,11 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 
-import bcrypt
+try:
+    import bcrypt
+except ImportError:
+    bcrypt = None
+
 import jwt
 
 from app.core.config import settings
@@ -18,20 +22,36 @@ logger = logging.getLogger(__name__)
 # --- Password Security ---
 
 def hash_password(password: str) -> str:
-    """Hash plain text password using bcrypt, safely truncating to 72 bytes max."""
+    """Hash plain text password using bcrypt, safely falling back if bcrypt C module is unavailable."""
     pwd_bytes = password.encode("utf-8")[:72]
-    salt = bcrypt.gensalt()
-    return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
+    if bcrypt is not None:
+        salt = bcrypt.gensalt()
+        return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
+    else:
+        import hashlib, base64
+        salt = hmac.new(settings.JWT_SECRET.encode(), b"salt", hashlib.sha256).digest()[:16]
+        hashed = hashlib.pbkdf2_hmac("sha256", pwd_bytes, salt, 100000)
+        return f"pbkdf2_sha256${base64.b64encode(salt).decode()}${base64.b64encode(hashed).decode()}"
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify plain text password against stored bcrypt hash."""
+    """Verify plain text password against stored bcrypt or pbkdf2 hash."""
     if not plain_password or not hashed_password:
         return False
     try:
         pwd_bytes = plain_password.encode("utf-8")[:72]
-        hash_bytes = hashed_password.encode("utf-8")
-        return bcrypt.checkpw(pwd_bytes, hash_bytes)
+        if bcrypt is not None and not hashed_password.startswith("pbkdf2_"):
+            hash_bytes = hashed_password.encode("utf-8")
+            return bcrypt.checkpw(pwd_bytes, hash_bytes)
+        elif hashed_password.startswith("pbkdf2_"):
+            import hashlib, base64
+            parts = hashed_password.split("$")
+            if len(parts) == 3:
+                salt = base64.b64decode(parts[1])
+                expected = base64.b64decode(parts[2])
+                computed = hashlib.pbkdf2_hmac("sha256", pwd_bytes, salt, 100000)
+                return hmac.compare_digest(computed, expected)
+        return False
     except Exception:
         return False
 
