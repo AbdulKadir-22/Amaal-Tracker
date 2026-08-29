@@ -22,6 +22,7 @@ abstract class DuaLocalDatasource {
   Future<void> recordDuaRecitation(int duaId, {bool isCustom = false});
   Future<int> getRecitationStreak(int duaId, {bool isCustom = false});
   Future<DateTime?> getLastRecitedAt(int duaId, {bool isCustom = false});
+  Future<List<DuaModel>> getRecentlyRead({int limit = 3});
 }
 
 class DuaLocalDatasourceImpl implements DuaLocalDatasource {
@@ -252,5 +253,19 @@ class DuaLocalDatasourceImpl implements DuaLocalDatasource {
     }
 
     return streak;
+  }
+
+  @override
+  Future<List<DuaModel>> getRecentlyRead({int limit = 3}) async {
+    final db = await _duaDatabase.database;
+    final maps = await db.rawQuery('''
+      SELECT d.*, MAX(r.recited_at) as max_recited FROM duas d
+      INNER JOIN recitations r ON d.id = r.dua_id
+      WHERE r.is_custom = 0
+      GROUP BY d.id
+      ORDER BY max_recited DESC
+      LIMIT ?
+    ''', [limit]);
+    return maps.map((map) => DuaModel.fromMap(map)).toList();
   }
 }

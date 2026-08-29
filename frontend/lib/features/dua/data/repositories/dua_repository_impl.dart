@@ -108,4 +108,9 @@ class DuaRepositoryImpl implements DuaRepository {
   Future<DateTime?> getLastRecitedAt(int duaId, {bool isCustom = false}) async {
     return await localDatasource.getLastRecitedAt(duaId, isCustom: isCustom);
   }
+
+  @override
+  Future<List<DuaEntity>> getRecentlyRead({int limit = 3}) async {
+    return await localDatasource.getRecentlyRead(limit: limit);
+  }
 }

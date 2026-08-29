@@ -21,4 +21,5 @@ abstract class DuaRepository {
   Future<void> recordDuaRecitation(int duaId, {bool isCustom = false});
   Future<int> getRecitationStreak(int duaId, {bool isCustom = false});
   Future<DateTime?> getLastRecitedAt(int duaId, {bool isCustom = false});
+  Future<List<DuaEntity>> getRecentlyRead({int limit = 3});
 }

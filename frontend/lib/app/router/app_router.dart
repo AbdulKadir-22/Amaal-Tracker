@@ -24,6 +24,11 @@ import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
 import '../../features/salah/presentation/screens/salah_detail_screen.dart';
 import '../../features/salah/presentation/screens/salah_overview_screen.dart';
+import '../../features/dua/domain/entities/category_entity.dart';
+import '../../features/dua/domain/entities/dua_entity.dart';
+import '../../features/dua/presentation/screens/dua_categories_screen.dart';
+import '../../features/dua/presentation/screens/dua_detail_screen.dart';
+import '../../features/dua/presentation/screens/dua_list_screen.dart';
 import '../../features/self_reflection/presentation/screens/self_reflection_placeholder_screen.dart';
 import '../../features/zikr/presentation/screens/zikr_placeholder_screen.dart';
 import 'route_names.dart';
@@ -178,7 +183,35 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.dua,
                 path: RouteNames.duaPath,
-                builder: (context, state) => const ZikrPlaceholderScreen(),
+                builder: (context, state) => const DuaCategoriesScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.duaList,
+                path: RouteNames.duaListPath,
+                builder: (context, state) {
+                  CategoryEntity? category;
+                  String? initialQuery;
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    category = map['category'] as CategoryEntity?;
+                    initialQuery = map['initialQuery'] as String?;
+                  }
+                  return DuaListScreen(category: category, initialQuery: initialQuery);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.duaDetail,
+                path: RouteNames.duaDetailPath,
+                builder: (context, state) {
+                  int duaId = 0;
+                  List<DuaEntity> siblingList = const [];
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    duaId = map['duaId'] as int? ?? 0;
+                    siblingList = map['siblingList'] as List<DuaEntity>? ?? const [];
+                  }
+                  return DuaDetailScreen(duaId: duaId, siblingList: siblingList);
+                },
               ),
               GoRoute(
                 name: RouteNames.zikr,
