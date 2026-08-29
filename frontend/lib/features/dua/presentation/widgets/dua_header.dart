@@ -8,6 +8,7 @@ class DuaHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
   final bool showBackButton;
+  final Widget? leading;
   final List<Widget>? actions;
   final Widget? child;
 
@@ -16,6 +17,7 @@ class DuaHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.showBackButton = false,
+    this.leading,
     this.actions,
     this.child,
   });
@@ -71,13 +73,18 @@ class DuaHeader extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top Action Bar (Back button, Title / Subtitle, Actions)
+                // Top Action Bar (Back button / leading, Title / Subtitle, Actions)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (showBackButton)
+                      if (leading != null)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 12.0, top: 4.0),
+                          child: leading!,
+                        )
+                      else if (showBackButton)
                         Padding(
                           padding: const EdgeInsets.only(right: 12.0, top: 4.0),
                           child: InkWell(

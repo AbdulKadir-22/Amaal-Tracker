@@ -45,6 +45,12 @@ abstract class RouteNames {
   static const String duaDetail = 'duaDetail';
   static const String duaDetailPath = '/dua/detail';
 
+  static const String myDuas = 'myDuas';
+  static const String myDuasPath = '/dua/my-duas';
+
+  static const String addCustomDua = 'addCustomDua';
+  static const String addCustomDuaPath = '/dua/my-duas/add';
+
   static const String progress = 'progress';
   static const String progressPath = '/progress';
 

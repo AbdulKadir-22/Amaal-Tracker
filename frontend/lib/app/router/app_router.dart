@@ -25,10 +25,13 @@ import '../../features/salah/presentation/screens/prayer_history_screen.dart';
 import '../../features/salah/presentation/screens/salah_detail_screen.dart';
 import '../../features/salah/presentation/screens/salah_overview_screen.dart';
 import '../../features/dua/domain/entities/category_entity.dart';
+import '../../features/dua/domain/entities/custom_dua_entity.dart';
 import '../../features/dua/domain/entities/dua_entity.dart';
+import '../../features/dua/presentation/screens/add_custom_dua_screen.dart';
 import '../../features/dua/presentation/screens/dua_categories_screen.dart';
 import '../../features/dua/presentation/screens/dua_detail_screen.dart';
 import '../../features/dua/presentation/screens/dua_list_screen.dart';
+import '../../features/dua/presentation/screens/my_duas_screen.dart';
 import '../../features/self_reflection/presentation/screens/self_reflection_placeholder_screen.dart';
 import '../../features/zikr/presentation/screens/zikr_placeholder_screen.dart';
 import 'route_names.dart';
@@ -211,6 +214,19 @@ abstract class AppRouter {
                     siblingList = map['siblingList'] as List<DuaEntity>? ?? const [];
                   }
                   return DuaDetailScreen(duaId: duaId, siblingList: siblingList);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.myDuas,
+                path: RouteNames.myDuasPath,
+                builder: (context, state) => const MyDuasScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.addCustomDua,
+                path: RouteNames.addCustomDuaPath,
+                builder: (context, state) {
+                  final existingDua = state.extra as CustomDuaEntity?;
+                  return AddCustomDuaScreen(existingDua: existingDua);
                 },
               ),
               GoRoute(

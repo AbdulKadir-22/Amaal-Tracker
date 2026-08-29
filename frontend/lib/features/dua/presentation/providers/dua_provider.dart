@@ -6,10 +6,18 @@ import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/dua_entity.dart';
 import '../../domain/repositories/dua_repository.dart';
 
+import '../../domain/entities/custom_dua_entity.dart';
+
 enum DuaSortOption {
   popular,
   title,
   category,
+}
+
+enum MyDuaTab {
+  bookmarks,
+  favorites,
+  custom,
 }
 
 extension DuaSortOptionExtension on DuaSortOption {
@@ -36,6 +44,10 @@ class DuaState {
   final Set<int> bookmarkedIds;
   final Set<int> favoriteIds;
   final List<DuaEntity> recentlyRead;
+  final MyDuaTab activeTab;
+  final List<DuaEntity> bookmarkedDuas;
+  final List<DuaEntity> favoriteDuas;
+  final List<CustomDuaEntity> customDuas;
 
   const DuaState({
     this.duas = const [],
@@ -48,6 +60,10 @@ class DuaState {
     this.bookmarkedIds = const {},
     this.favoriteIds = const {},
     this.recentlyRead = const [],
+    this.activeTab = MyDuaTab.bookmarks,
+    this.bookmarkedDuas = const [],
+    this.favoriteDuas = const [],
+    this.customDuas = const [],
   });
 
   DuaState copyWith({
@@ -62,6 +78,10 @@ class DuaState {
     Set<int>? bookmarkedIds,
     Set<int>? favoriteIds,
     List<DuaEntity>? recentlyRead,
+    MyDuaTab? activeTab,
+    List<DuaEntity>? bookmarkedDuas,
+    List<DuaEntity>? favoriteDuas,
+    List<CustomDuaEntity>? customDuas,
   }) {
     return DuaState(
       duas: duas ?? this.duas,
@@ -74,6 +94,10 @@ class DuaState {
       bookmarkedIds: bookmarkedIds ?? this.bookmarkedIds,
       favoriteIds: favoriteIds ?? this.favoriteIds,
       recentlyRead: recentlyRead ?? this.recentlyRead,
+      activeTab: activeTab ?? this.activeTab,
+      bookmarkedDuas: bookmarkedDuas ?? this.bookmarkedDuas,
+      favoriteDuas: favoriteDuas ?? this.favoriteDuas,
+      customDuas: customDuas ?? this.customDuas,
     );
   }
 
@@ -150,6 +174,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
       final duas = await _repository.getDuas();
       final bookmarkedList = await _repository.getBookmarkedDuas();
       final favoriteList = await _repository.getFavoriteDuas();
+      final customList = await _repository.getCustomDuas();
       final recentlyRead = await _repository.getRecentlyRead(limit: 3);
 
       final bookmarkedIds = bookmarkedList.map((d) => d.id).toSet();
@@ -160,6 +185,9 @@ class DuaNotifier extends StateNotifier<DuaState> {
         duas: duas,
         bookmarkedIds: bookmarkedIds,
         favoriteIds: favoriteIds,
+        bookmarkedDuas: bookmarkedList,
+        favoriteDuas: favoriteList,
+        customDuas: customList,
         recentlyRead: recentlyRead,
         isLoading: false,
       );
@@ -168,6 +196,38 @@ class DuaNotifier extends StateNotifier<DuaState> {
         isLoading: false,
         error: e.toString(),
       );
+    }
+  }
+
+  void setActiveTab(MyDuaTab tab) {
+    state = state.copyWith(activeTab: tab);
+  }
+
+  Future<void> loadMyDuas() async {
+    try {
+      final bookmarkedList = await _repository.getBookmarkedDuas();
+      final favoriteList = await _repository.getFavoriteDuas();
+      final customList = await _repository.getCustomDuas();
+
+      final bookmarkedIds = bookmarkedList.map((d) => d.id).toSet();
+      final favoriteIds = favoriteList.map((d) => d.id).toSet();
+
+      state = state.copyWith(
+        bookmarkedIds: bookmarkedIds,
+        favoriteIds: favoriteIds,
+        bookmarkedDuas: bookmarkedList,
+        favoriteDuas: favoriteList,
+        customDuas: customList,
+      );
+    } catch (_) {}
+  }
+
+  Future<void> deleteCustomDua(int id) async {
+    try {
+      await _repository.deleteCustomDua(id);
+      await loadMyDuas();
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
     }
   }
 
@@ -204,6 +264,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
 
     try {
       await _repository.toggleBookmark(duaId);
+      await loadMyDuas();
     } catch (e) {
       // Revert on error
       if (isCurrentlyBookmarked) {
@@ -229,6 +290,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
 
     try {
       await _repository.toggleFavorite(duaId);
+      await loadMyDuas();
     } catch (e) {
       // Revert on error
       if (isCurrentlyFavorited) {

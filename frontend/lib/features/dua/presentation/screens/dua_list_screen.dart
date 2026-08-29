@@ -60,15 +60,10 @@ class _DuaListScreenState extends ConsumerState<DuaListScreen> {
                 subtitle: 'Browse beautiful duas from different categories. 💚',
                 showBackButton: true,
                 actions: [
-                  // Bookmark action icon
+                  // Bookmark action icon (routes to My Duas)
                   InkWell(
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Bookmarks list coming in Phase 3!'),
-                          duration: Duration(seconds: 2),
-                        ),
-                      );
+                      context.pushNamed(RouteNames.myDuas);
                     },
                     borderRadius: BorderRadius.circular(20),
                     child: Container(

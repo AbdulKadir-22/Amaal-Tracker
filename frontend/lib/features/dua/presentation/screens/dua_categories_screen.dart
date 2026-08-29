@@ -33,15 +33,10 @@ class DuaCategoriesScreen extends ConsumerWidget {
                 subtitle: 'Explore beautiful duas for every moment of your life. 💚',
                 showBackButton: true,
                 actions: [
-                  // Book / Collection icon (routes to My Duas in Phase 3)
+                  // Book / Collection icon (routes to My Duas)
                   InkWell(
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('My Duas collection coming in Phase 3!'),
-                          duration: Duration(seconds: 2),
-                        ),
-                      );
+                      context.pushNamed(RouteNames.myDuas);
                     },
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
