@@ -5,10 +5,10 @@ import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../../core/storage/hive_storage_service.dart';
-import '../../data/datasources/dua_local_datasource.dart';
+import '../../../dua/domain/entities/dua_entity.dart';
+import '../../../dua/domain/repositories/dua_repository.dart';
 import '../../data/models/daily_progress_model.dart';
 import '../../data/models/menstrual_cycle_model.dart';
-import '../../domain/entities/dua_entity.dart';
 
 // ---------------------------------------------------------------------------
 // Real-date helpers
@@ -197,10 +197,10 @@ class HomeState {
 // ---------------------------------------------------------------------------
 
 class HomeNotifier extends StateNotifier<HomeState> {
-  final DuaLocalDatasource _duaDatasource;
+  final DuaRepository _duaRepository;
   final HiveStorageService _hiveStorageService;
 
-  HomeNotifier(this._duaDatasource, this._hiveStorageService)
+  HomeNotifier(this._duaRepository, this._hiveStorageService)
       : super(const HomeState()) {
     _init();
   }
@@ -240,8 +240,16 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
     // 3. Load Dua of the Day
     try {
-      final dua = await _duaDatasource.getDuaOfTheDay();
-      state = state.copyWith(duaOfTheDay: dua, isLoadingDua: false);
+      final duas = await _duaRepository.getDuas();
+      if (duas.isNotEmpty) {
+        final dayOfYear = DateTime.now()
+            .difference(DateTime(DateTime.now().year, 1, 1))
+            .inDays;
+        final dua = duas[dayOfYear % duas.length];
+        state = state.copyWith(duaOfTheDay: dua, isLoadingDua: false);
+      } else {
+        state = state.copyWith(isLoadingDua: false);
+      }
     } catch (e) {
       state = state.copyWith(isLoadingDua: false);
       debugPrint('Failed to load Dua of the Day: $e');
@@ -538,13 +546,9 @@ class HomeNotifier extends StateNotifier<HomeState> {
 // Riverpod providers
 // ---------------------------------------------------------------------------
 
-final duaLocalDatasourceProvider = Provider<DuaLocalDatasource>((ref) {
-  return DuaLocalDatasource();
-});
-
 final homeStateProvider =
     StateNotifierProvider<HomeNotifier, HomeState>((ref) {
-  final duaDatasource = ref.watch(duaLocalDatasourceProvider);
+  final duaRepo = ref.watch(duaRepositoryProvider);
   final hiveStorageService = ref.watch(hiveStorageServiceProvider);
-  return HomeNotifier(duaDatasource, hiveStorageService);
+  return HomeNotifier(duaRepo, hiveStorageService);
 });

@@ -29,6 +29,10 @@ import '../../features/salah/domain/usecases/calculate_streak_usecase.dart';
 import '../../features/salah/presentation/providers/salah_calendar_provider.dart';
 import '../../features/salah/presentation/providers/salah_history_provider.dart';
 import '../../features/salah/presentation/providers/salah_state_provider.dart';
+import '../../features/dua/data/datasources/dua_database.dart';
+import '../../features/dua/data/datasources/dua_local_datasource.dart';
+import '../../features/dua/data/repositories/dua_repository_impl.dart';
+import '../../features/dua/domain/repositories/dua_repository.dart';
 
 /// SharedPreferences instance provider (overridden in main.dart)
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -232,3 +236,19 @@ final salahHistoryNotifierProvider =
   final repo = ref.watch(salahRepositoryProvider);
   return SalahHistoryNotifier(repo);
 });
+
+/// ── Dua Providers ──
+final duaDatabaseProvider = Provider<DuaDatabase>((ref) {
+  return DuaDatabase.instance;
+});
+
+final duaLocalDatasourceProvider = Provider<DuaLocalDatasource>((ref) {
+  final db = ref.watch(duaDatabaseProvider);
+  return DuaLocalDatasourceImpl(db);
+});
+
+final duaRepositoryProvider = Provider<DuaRepository>((ref) {
+  final localDatasource = ref.watch(duaLocalDatasourceProvider);
+  return DuaRepositoryImpl(localDatasource: localDatasource);
+});
+
