@@ -32,6 +32,7 @@ class ZikrRemindersScreen extends ConsumerWidget {
   void _openAddReminderSheet(BuildContext context, {ZikrReminderEntity? existing}) {
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => AddZikrSheet(
@@ -49,6 +50,7 @@ class ZikrRemindersScreen extends ConsumerWidget {
   }) {
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => AddZikrSheet(

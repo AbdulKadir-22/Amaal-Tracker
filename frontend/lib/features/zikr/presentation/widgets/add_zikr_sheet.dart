@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/di/providers.dart';
@@ -205,6 +206,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
     final isEdit = widget.existingReminder != null;
 
     return Container(
@@ -216,7 +218,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
         left: 20,
         right: 20,
         top: 12,
-        bottom: 24 + bottomInset,
+        bottom: 28 + math.max(bottomPadding, bottomInset),
       ),
       child: SingleChildScrollView(
         child: Form(
@@ -547,6 +549,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
                         ),
                 ),
               ),
+              const SizedBox(height: 20),
             ],
           ),
         ),

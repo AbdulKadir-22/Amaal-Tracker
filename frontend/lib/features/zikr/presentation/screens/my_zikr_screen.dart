@@ -46,6 +46,7 @@ class _MyZikrScreenState extends ConsumerState<MyZikrScreen> {
   void _openAddSheet() {
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => const AddZikrSheet(),
