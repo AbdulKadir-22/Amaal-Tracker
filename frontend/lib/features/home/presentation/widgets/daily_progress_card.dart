@@ -7,6 +7,7 @@ import '../../../../app/theme/app_colors.dart';
 /// Supports [isRamadanMode] using designer [RamadanColors] palette.
 class DailyProgressCard extends StatelessWidget {
   final int completedTasks;
+  final int qadhaTasks;
   final int totalTasks;
   final int streakDays;
   final bool isRamadanMode;
@@ -25,6 +26,7 @@ class DailyProgressCard extends StatelessWidget {
   const DailyProgressCard({
     super.key,
     required this.completedTasks,
+    this.qadhaTasks = 0,
     required this.totalTasks,
     required this.streakDays,
     this.isRamadanMode = false,
@@ -37,8 +39,10 @@ class DailyProgressCard extends StatelessWidget {
     this.mashaAllahLabel = 'MashaAllah!',
   });
 
-  double get _progressPercent =>
-      totalTasks > 0 ? (completedTasks / totalTasks) : 0.0;
+  double get _completedPercent =>
+      totalTasks > 0 ? (completedTasks / totalTasks).clamp(0.0, 1.0) : 0.0;
+  double get _qadhaPercent =>
+      totalTasks > 0 ? (qadhaTasks / totalTasks).clamp(0.0, 1.0) : 0.0;
 
   @override
   Widget build(BuildContext context) {
@@ -104,12 +108,14 @@ class DailyProgressCard extends StatelessWidget {
             margin: const EdgeInsets.only(right: 14),
             child: CustomPaint(
               painter: _CircularProgressPainter(
-                progress: isPeriodMode ? 1.0 : _progressPercent,
+                completedProgress: isPeriodMode ? 1.0 : _completedPercent,
+                qadhaProgress: isPeriodMode ? 0.0 : _qadhaPercent,
                 progressColor: isPeriodMode
                     ? MenstrualColors.menstrual
                     : isRamadanMode
                         ? RamadanColors.primary
                         : AppColors.emerald,
+                qadhaColor: const Color(0xFF2563EB),
                 backgroundColor: isRamadanMode
                     ? RamadanColors.cream
                     : AppColors.surfaceMuted,
@@ -119,7 +125,7 @@ class DailyProgressCard extends StatelessWidget {
                 child: Text(
                   isPeriodMode
                       ? '🌸'
-                      : '${(_progressPercent * 100).round()}%',
+                      : '${(_completedPercent * 100).round()}%',
                   style: TextStyle(
                     color: isRamadanMode
                         ? RamadanColors.textPrimary
@@ -179,6 +185,31 @@ class DailyProgressCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (!isPeriodMode && qadhaTasks > 0) ...[
+                    const SizedBox(height: 2),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 6,
+                          height: 6,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF2563EB),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '$qadhaTasks Qadha',
+                          style: const TextStyle(
+                            color: Color(0xFF2563EB),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
 
@@ -251,16 +282,20 @@ class DailyProgressCard extends StatelessWidget {
   }
 }
 
-/// Custom painter for the circular progress ring.
+/// Custom painter for the circular progress ring supporting completed (green) and Qadha (blue) segments.
 class _CircularProgressPainter extends CustomPainter {
-  final double progress;
+  final double completedProgress;
+  final double qadhaProgress;
   final Color progressColor;
+  final Color qadhaColor;
   final Color backgroundColor;
   final double strokeWidth;
 
   _CircularProgressPainter({
-    required this.progress,
+    required this.completedProgress,
+    required this.qadhaProgress,
     required this.progressColor,
+    this.qadhaColor = const Color(0xFF2563EB),
     required this.backgroundColor,
     required this.strokeWidth,
   });
@@ -270,7 +305,7 @@ class _CircularProgressPainter extends CustomPainter {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
 
-    // Background track
+    // 1. Background track
     final bgPaint = Paint()
       ..color = backgroundColor
       ..style = PaintingStyle.stroke
@@ -278,25 +313,51 @@ class _CircularProgressPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawCircle(center, radius, bgPaint);
 
-    // Progress arc
-    final progressPaint = Paint()
-      ..color = progressColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
+    double startAngle = -math.pi / 2;
 
-    final sweepAngle = 2 * math.pi * progress;
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      -math.pi / 2,
-      sweepAngle,
-      false,
-      progressPaint,
-    );
+    // 2. Completed arc (Green)
+    if (completedProgress > 0) {
+      final completedPaint = Paint()
+        ..color = progressColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth
+        ..strokeCap = StrokeCap.round;
+
+      final sweepAngle = 2 * math.pi * completedProgress;
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        startAngle,
+        sweepAngle,
+        false,
+        completedPaint,
+      );
+      startAngle += sweepAngle;
+    }
+
+    // 3. Qadha arc (Blue)
+    if (qadhaProgress > 0) {
+      final qadhaPaint = Paint()
+        ..color = qadhaColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth
+        ..strokeCap = StrokeCap.round;
+
+      final sweepAngle = 2 * math.pi * qadhaProgress;
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        startAngle,
+        sweepAngle,
+        false,
+        qadhaPaint,
+      );
+    }
   }
 
   @override
   bool shouldRepaint(covariant _CircularProgressPainter oldDelegate) {
-    return oldDelegate.progress != progress;
+    return oldDelegate.completedProgress != completedProgress ||
+        oldDelegate.qadhaProgress != qadhaProgress ||
+        oldDelegate.progressColor != progressColor ||
+        oldDelegate.qadhaColor != qadhaColor;
   }
 }

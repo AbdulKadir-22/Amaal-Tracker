@@ -72,60 +72,41 @@ class HistoryFilterBar extends StatelessWidget {
   }
 
   Widget _buildPrayerTypeDropdown(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1,
-        ),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<PrayerType?>(
-          value: selectedPrayerType,
-          isDense: true,
-          icon: const Icon(
-            Icons.keyboard_arrow_down_rounded,
-            size: 16,
-            color: Color(0xFF6B7280),
+    final String label = selectedPrayerType == null
+        ? 'All Prayers'
+        : prayerDisplayName(selectedPrayerType!);
+
+    return PopupMenuButton<PrayerType?>(
+      initialValue: selectedPrayerType,
+      onSelected: onPrayerTypeChanged,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      itemBuilder: (context) => [
+        const PopupMenuItem<PrayerType?>(
+          value: null,
+          child: Text(
+            'All Prayers',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
           ),
-          onChanged: onPrayerTypeChanged,
-          items: [
-            DropdownMenuItem<PrayerType?>(
-              value: null,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Icon(Icons.filter_list_rounded, size: 14, color: AppColors.primaryDark),
-                  SizedBox(width: 6),
-                  Text(
-                    'All Prayers',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primaryDark,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            ...PrayerType.values.map(
-              (t) => DropdownMenuItem<PrayerType?>(
-                value: t,
-                child: Text(
-                  prayerDisplayName(t),
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primaryDark,
-                  ),
-                ),
-              ),
-            ),
-          ],
         ),
+        ...PrayerType.values.map(
+          (t) => PopupMenuItem<PrayerType?>(
+            value: t,
+            child: Text(
+              prayerDisplayName(t),
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+      ],
+      child: _buildFilterPill(
+        icon: Icons.filter_list_rounded,
+        label: label,
       ),
     );
   }

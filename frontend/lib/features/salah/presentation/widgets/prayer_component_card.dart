@@ -7,6 +7,7 @@ import '../../data/models/prayer_component_entry.dart';
 class PrayerComponentCard extends StatelessWidget {
   final int index;
   final PrayerComponentEntry component;
+  final String? labelOverride;
   final ValueChanged<bool> onCompletedChanged;
   final ValueChanged<bool> onPerformedAloneChanged;
 
@@ -14,6 +15,7 @@ class PrayerComponentCard extends StatelessWidget {
     super.key,
     required this.index,
     required this.component,
+    this.labelOverride,
     required this.onCompletedChanged,
     required this.onPerformedAloneChanged,
   });
@@ -21,9 +23,10 @@ class PrayerComponentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isCompleted = component.completedRakats >= component.totalRakats;
-    final String labelTitle = component.isSunnah
-        ? '$index. Sunnah ${index == 1 ? '(Before Fard)' : '(After Fard)'}'
-        : '$index. Fard (Obligatory)';
+    final String labelTitle = labelOverride ??
+        (component.isSunnah
+            ? '$index. Sunnah ${index == 1 ? '(Before Fard)' : '(After Fard)'}'
+            : '$index. Fard (Obligatory)');
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12.0),

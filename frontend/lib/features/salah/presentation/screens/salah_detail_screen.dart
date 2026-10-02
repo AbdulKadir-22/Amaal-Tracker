@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../../core/utils/date_time_formatter.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../salah_labels.dart';
 import '../../data/models/prayer_component_entry.dart';
 import '../../data/models/prayer_entry.dart';
@@ -89,59 +89,83 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
         effectiveStatus == PrayerStatus.qadha ||
         effectiveStatus == PrayerStatus.exempted;
 
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (isPeriodMode) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
+
+    final Color headerTextColor = bgMode != HomeBackgroundMode.defaultMode
+        ? Colors.white
+        : AppColors.onSurface;
+    final Color headerSubtextColor = bgMode == HomeBackgroundMode.menstrual
+        ? MenstrualColors.menstrualTextPrimary
+        : bgMode == HomeBackgroundMode.ramadan
+            ? RamadanColors.textPrimary
+            : AppColors.onSurfaceMuted;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Background Image ──
-          Positioned.fill(
-            child: Image.asset(
-              ImageAssets.mainBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.primaryDark,
-              ),
-            ),
-          ),
+      body: HomeBackground(
+        mode: bgMode,
+        isScrollable: false,
+        child: SafeArea(
+          child: Column(
+            children: [
+              // Top App Bar
+              _buildTopAppBar(context, entry, homeState.gender, bgMode, headerTextColor, headerSubtextColor),
 
-          // ── 2. Content ──
-          SafeArea(
-            child: Column(
-              children: [
-                // Top App Bar
-                _buildTopAppBar(context, entry),
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Sub-header Card with Scheduled Time & Quranic Ayah
+                      _buildSubHeaderCard(entry, effectiveStatus, homeState.gender),
 
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Sub-header Card with Scheduled Time & Quranic Ayah
-                        _buildSubHeaderCard(entry, effectiveStatus),
+                      const SizedBox(height: 16),
 
-                        const SizedBox(height: 16),
-
-                        // Salah Components Section
-                        const Text(
-                          'Salah Components',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
+                      // Salah Components Section
+                      Text(
+                        'Salah Components',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: headerTextColor,
                         ),
-                        const SizedBox(height: 10),
+                      ),
+                      const SizedBox(height: 10),
 
                         ..._localComponents!.asMap().entries.map((item) {
                           final idx = item.key + 1;
                           final comp = item.value;
+                          String? customLabel;
+
+                          if (entry!.prayerType == PrayerType.dhuhr) {
+                            if (idx == 1) customLabel = '1. Sunnah (4 Rakats - Before Fard)';
+                            if (idx == 2) customLabel = '2. Fard (4 Rakats - Obligatory)';
+                            if (idx == 3) customLabel = '3. Sunnah (2 Rakats - After Fard)';
+                            if (idx == 4) customLabel = '4. Nafl (2 Rakats)';
+                          } else if (entry.prayerType == PrayerType.maghrib) {
+                            if (idx == 1) customLabel = '1. Fard (3 Rakats - Obligatory)';
+                            if (idx == 2) customLabel = '2. Sunnah (2 Rakats - After Fard)';
+                            if (idx == 3) customLabel = '3. Nafl (2 Rakats)';
+                          } else if (entry.prayerType == PrayerType.isha) {
+                            if (idx == 1) customLabel = '1. Sunnah Ghair Muakkadah (4 Rakats)';
+                            if (idx == 2) customLabel = '2. Fard (4 Rakats - Obligatory)';
+                            if (idx == 3) customLabel = '3. Sunnah (2 Rakats - After Fard)';
+                            if (idx == 4) customLabel = '4. Nafl (2 Rakats)';
+                            if (idx == 5) customLabel = '5. Witr Wajib (3 Rakats)';
+                            if (idx == 6) customLabel = '6. Nafl (2 Rakats)';
+                          }
+
                           return PrayerComponentCard(
                             index: idx,
                             component: comp,
+                            labelOverride: customLabel,
                             onCompletedChanged: (completed) {
                               setState(() {
                                 _localComponents![item.key] = comp.copyWith(
@@ -171,7 +195,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                         const SizedBox(height: 14),
 
                         // Prayer Reminder Row
-                        _buildReminderCard(entry),
+                        _buildReminderCard(entry, homeState.gender),
 
                         const SizedBox(height: 24),
                       ],
@@ -180,18 +204,25 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                 ),
 
                 // Bottom Action Buttons
-                _buildBottomActionBar(entry, isCompleteButtonDisabled, isQadhaButtonDisabled),
+                _buildBottomActionBar(entry, isCompleteButtonDisabled, isQadhaButtonDisabled, homeState.gender),
               ],
             ),
           ),
-        ],
-      ),
+        ),
     );
   }
 
-  Widget _buildTopAppBar(BuildContext context, PrayerEntry entry) {
-    final displayName = prayerDisplayName(entry.prayerType);
+  Widget _buildTopAppBar(
+    BuildContext context,
+    PrayerEntry entry,
+    Gender gender,
+    HomeBackgroundMode bgMode,
+    Color titleColor,
+    Color subtitleColor,
+  ) {
+    final displayName = prayerDisplayName(entry.prayerType, null, entry.date, gender);
     final subtitle = _getPrayerSubtitle(entry.prayerType);
+    final bool isDark = bgMode != HomeBackgroundMode.defaultMode;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
@@ -205,10 +236,16 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
               height: 38,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.12),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                color: isDark ? Colors.white.withValues(alpha: 0.12) : AppColors.surface,
+                border: Border.all(
+                  color: isDark ? Colors.white.withValues(alpha: 0.2) : AppColors.surfaceBorder,
+                ),
               ),
-              child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 18),
+              child: Icon(
+                Icons.arrow_back_rounded,
+                color: isDark ? Colors.white : AppColors.onSurface,
+                size: 18,
+              ),
             ),
           ),
 
@@ -220,7 +257,8 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
             height: 38,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: 0.15),
+              color: isDark ? Colors.white.withValues(alpha: 0.15) : AppColors.surfaceCream,
+              border: isDark ? null : Border.all(color: AppColors.goldBorder),
             ),
             child: Icon(
               iconForPrayer(entry.prayerType),
@@ -239,17 +277,17 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
               children: [
                 Text(
                   displayName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: titleColor,
                   ),
                 ),
                 Text(
                   subtitle,
                   style: TextStyle(
                     fontSize: 11,
-                    color: Colors.white.withValues(alpha: 0.8),
+                    color: subtitleColor,
                   ),
                 ),
               ],
@@ -264,10 +302,16 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
               height: 38,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.12),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                color: isDark ? Colors.white.withValues(alpha: 0.12) : AppColors.surface,
+                border: Border.all(
+                  color: isDark ? Colors.white.withValues(alpha: 0.2) : AppColors.surfaceBorder,
+                ),
               ),
-              child: const Icon(Icons.notifications_outlined, color: Colors.white, size: 18),
+              child: Icon(
+                Icons.notifications_outlined,
+                color: isDark ? Colors.white : AppColors.onSurface,
+                size: 18,
+              ),
             ),
           ),
         ],
@@ -275,7 +319,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     );
   }
 
-  Widget _buildSubHeaderCard(PrayerEntry entry, PrayerStatus status) {
+  Widget _buildSubHeaderCard(PrayerEntry entry, PrayerStatus status, Gender gender) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14.0),
@@ -314,7 +358,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      prayerDisplayName(entry.prayerType),
+                      prayerDisplayName(entry.prayerType, null, entry.date, gender),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -430,8 +474,8 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     );
   }
 
-  Widget _buildReminderCard(PrayerEntry entry) {
-    final displayName = prayerDisplayName(entry.prayerType);
+  Widget _buildReminderCard(PrayerEntry entry, Gender gender) {
+    final displayName = prayerDisplayName(entry.prayerType, null, entry.date, gender);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -503,8 +547,9 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     PrayerEntry entry,
     bool isCompleteDisabled,
     bool isQadhaDisabled,
+    Gender gender,
   ) {
-    final displayName = prayerDisplayName(entry.prayerType);
+    final displayName = prayerDisplayName(entry.prayerType, null, entry.date, gender);
 
     return Container(
       padding: const EdgeInsets.all(14.0),
@@ -527,7 +572,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
             child: ElevatedButton(
               onPressed: (isCompleteDisabled || _isSaving)
                   ? null
-                  : () => _handleStatusUpdate(entry, PrayerStatus.completed),
+                  : () => _handleStatusUpdate(entry, PrayerStatus.completed, gender),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF16A34A),
                 disabledBackgroundColor: const Color(0xFFE5E7EB),
@@ -567,7 +612,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
             child: OutlinedButton(
               onPressed: (isQadhaDisabled || _isSaving)
                   ? null
-                  : () => _handleStatusUpdate(entry, PrayerStatus.qadha),
+                  : () => _handleStatusUpdate(entry, PrayerStatus.qadha, gender),
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xFFD97706),
                 disabledForegroundColor: const Color(0xFF9CA3AF),
@@ -601,7 +646,8 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     );
   }
 
-  Future<void> _handleStatusUpdate(PrayerEntry entry, PrayerStatus newStatus) async {
+  Future<void> _handleStatusUpdate(PrayerEntry entry, PrayerStatus newStatus, Gender gender) async {
+    final nameStr = prayerDisplayName(entry.prayerType, null, entry.date, gender);
     setState(() => _isSaving = true);
     try {
       await ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
@@ -616,8 +662,8 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
           SnackBar(
             content: Text(
               newStatus == PrayerStatus.completed
-                  ? '${prayerDisplayName(entry.prayerType)} Prayer marked as Completed!'
-                  : '${prayerDisplayName(entry.prayerType)} Prayer marked as Qadha.',
+                  ? '$nameStr Prayer marked as Completed!'
+                  : '$nameStr Prayer marked as Qadha.',
             ),
             backgroundColor: newStatus == PrayerStatus.completed
                 ? const Color(0xFF16A34A)

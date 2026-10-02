@@ -71,9 +71,11 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
           child: Column(
             children: [
               // Top App Bar
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
-                child: HomeAppBar(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+                child: HomeAppBar(
+                  isDark: bgMode != HomeBackgroundMode.defaultMode,
+                ),
               ),
 
               Expanded(
@@ -84,7 +86,7 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Title, Subtitle & Date Pill Row
-                      _buildHeaderRow(homeState),
+                      _buildHeaderRow(homeState, bgMode),
 
                         const SizedBox(height: 16),
 
@@ -108,12 +110,14 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text(
+                            Text(
                               "Today's Prayers",
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: bgMode != HomeBackgroundMode.defaultMode
+                                    ? Colors.white
+                                    : AppColors.onSurface,
                               ),
                             ),
 
@@ -203,7 +207,14 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
     );
   }
 
-  Widget _buildHeaderRow(HomeState homeState) {
+  Widget _buildHeaderRow(HomeState homeState, HomeBackgroundMode bgMode) {
+    final Color titleColor = bgMode != HomeBackgroundMode.defaultMode ? AppColors.textPrimary : AppColors.onSurface;
+    final Color subtitleColor = bgMode == HomeBackgroundMode.menstrual
+        ? MenstrualColors.menstrualTextPrimary
+        : bgMode == HomeBackgroundMode.ramadan
+            ? RamadanColors.textPrimary
+            : AppColors.onSurfaceMuted;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -211,23 +222,23 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text(
                 'Salah Overview',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: Colors.white,
+                  color: titleColor,
                   letterSpacing: 0.2,
                 ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Text(
                 'Track your 5 daily prayers\nand strengthen your connection\nwith Allah. 💚',
                 style: TextStyle(
                   fontSize: 12.5,
                   height: 1.35,
-                  color: Color(0xFFD1FAE5),
+                  color: subtitleColor,
                 ),
               ),
             ],
@@ -235,56 +246,82 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
         ),
 
         // Date Pill
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.25),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: AppColors.accentGold.withValues(alpha: 0.35),
-            ),
+        _buildDatePill(homeState, bgMode),
+      ],
+    );
+  }
+
+  Widget _buildDatePill(HomeState homeState, HomeBackgroundMode bgMode) {
+    Color bg = AppColors.surfaceCream;
+    Color border = AppColors.goldBorder;
+    Color hijriColor = AppColors.goldDark;
+    Color gregColor = AppColors.onSurfaceMuted;
+    Color iconColor = AppColors.goldDark;
+
+    if (bgMode == HomeBackgroundMode.menstrual) {
+      bg = MenstrualColors.menstrualCard;
+      border = MenstrualColors.menstrualBorder;
+      hijriColor = MenstrualColors.menstrualTextPrimary;
+      gregColor = MenstrualColors.menstrualTextSecondary;
+      iconColor = MenstrualColors.menstrual;
+    } else if (bgMode == HomeBackgroundMode.ramadan) {
+      bg = RamadanColors.cream;
+      border = RamadanColors.goldBorder;
+      hijriColor = RamadanColors.goldDark;
+      gregColor = RamadanColors.textSecondary;
+      iconColor = RamadanColors.accentGold;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: border,
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
-          child: Row(
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.calendar_today_rounded,
+            color: iconColor,
+            size: 15,
+          ),
+          const SizedBox(width: 6),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.calendar_today_rounded,
-                color: AppColors.accentGold,
-                size: 15,
+              Text(
+                homeState.hijriDate,
+                style: TextStyle(
+                  color: hijriColor,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-              const SizedBox(width: 6),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    homeState.hijriDate,
-                    style: const TextStyle(
-                      color: AppColors.accentGold,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    homeState.gregorianDate,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
-                      fontSize: 9.5,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(width: 4),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: Colors.white.withValues(alpha: 0.7),
-                size: 16,
+              Text(
+                homeState.gregorianDate,
+                style: TextStyle(
+                  color: gregColor,
+                  fontSize: 9.5,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

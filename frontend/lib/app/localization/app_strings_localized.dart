@@ -541,7 +541,7 @@ class LocalizedStrings {
       homeMenstrualPeriodEnded: 'Period ended?',
       homeMenstrualPeriodEndedSubtitle: 'Enable Salah tracking and resume your streak.',
       homeMenstrualEndMode: 'End Menstrual Mode',
-      homeMenstrualViewCalendar: 'View Period Calendar',
+      homeMenstrualViewCalendar: 'View Calendar',
       homeRamadanMode: 'Ramadan Mode',
       homeRamadanModeSubtitle: 'Ramadan Mubarak! Track your fasting and ibadah.',
       homeRamadanModeActive: '🌙 Active',

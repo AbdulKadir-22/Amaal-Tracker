@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../core/utils/date_time_formatter.dart';
+import '../providers/home_state_provider.dart';
 import '../../../salah/data/models/prayer_entry.dart';
 import '../../../salah/presentation/salah_labels.dart';
 import 'salah_card.dart';
@@ -9,7 +11,7 @@ import 'salah_card.dart';
 ///
 /// Shared by Home's "Today's Salah" section and by the Menstrual Mode screens,
 /// which render the same row in a locked state.
-class SalahCardsRow extends StatelessWidget {
+class SalahCardsRow extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final LocalizedStrings strings;
   final bool isLocked;
@@ -22,7 +24,10 @@ class SalahCardsRow extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final homeState = ref.watch(homeStateProvider);
+    final userGender = homeState.gender;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: prayers
@@ -32,7 +37,7 @@ class SalahCardsRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 3.0),
                 child: SalahCard(
                   prayerType: prayer.prayerType,
-                  name: prayerDisplayName(prayer.prayerType, strings),
+                  name: prayerDisplayName(prayer.prayerType, strings, prayer.date, userGender),
                   time: DateTimeFormatter.time(prayer.scheduledTime),
                   icon: iconForPrayer(prayer.prayerType),
                   isCompleted: prayer.isPerformed,

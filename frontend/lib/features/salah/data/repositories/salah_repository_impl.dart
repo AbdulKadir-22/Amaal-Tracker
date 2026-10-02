@@ -93,9 +93,13 @@ class SalahRepositoryImpl implements SalahRepository {
     // Generate today's 5 prayer entries
     final isPeriod = await isTodayPeriodMode();
     final isFriday = today.weekday == DateTime.friday;
-    final userGender = _storageService.getUserData()?['gender'] == 'female'
-        ? Gender.female
-        : Gender.male;
+    Gender userGender = Gender.male;
+    try {
+      final userData = _storageService.getUserData();
+      if (userData != null && userData['gender'] == 'female') {
+        userGender = Gender.female;
+      }
+    } catch (_) {}
 
     final prayerTimes = _calculatePrayerTimes(today, lat, lng);
 

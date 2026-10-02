@@ -6,6 +6,7 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../salah/data/models/prayer_entry.dart';
+import '../../../salah/data/models/prayer_status.dart';
 import '../../../salah/data/models/prayer_type.dart';
 import '../providers/home_state_provider.dart';
 import '../widgets/daily_progress_card.dart';
@@ -44,9 +45,10 @@ class HomeScreen extends ConsumerWidget {
     // Salah detail screen also writes to.
     final salahState = ref.watch(salahStateNotifierProvider);
     final prayers = salahState.todayPrayers;
-    final completedCount = prayers.where((p) => p.isPerformed).length;
+    final completedCount = prayers.where((p) => p.status == PrayerStatus.completed).length;
+    final qadhaCount = prayers.where((p) => p.status == PrayerStatus.qadha).length;
     final isAllSalahPerformed =
-        prayers.isNotEmpty && completedCount == prayers.length;
+        prayers.isNotEmpty && (completedCount + qadhaCount) == prayers.length;
 
     HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
     if (state.isRamadanMode) {
@@ -99,6 +101,7 @@ class HomeScreen extends ConsumerWidget {
                   // ── Daily Progress Card ──
                   DailyProgressCard(
                     completedTasks: completedCount,
+                    qadhaTasks: qadhaCount,
                     totalTasks: PrayerType.values.length,
                     streakDays: salahState.streakResult.currentStreak,
                     isRamadanMode: state.isRamadanMode,
