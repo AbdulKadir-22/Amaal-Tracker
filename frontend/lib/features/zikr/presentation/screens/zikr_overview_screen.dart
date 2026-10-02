@@ -51,6 +51,7 @@ class ZikrOverviewScreen extends ConsumerWidget {
       drawer: const Drawer(),
       body: HomeBackground(
         mode: HomeBackgroundMode.defaultMode,
+        isScrollable: false,
         child: SafeArea(
           child: Column(
             children: [

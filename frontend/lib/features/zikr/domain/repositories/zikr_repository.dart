@@ -24,6 +24,13 @@ abstract class ZikrRepository {
   Future<int> getAllTimeTotalDhikr();
   Future<int> getDailyGoal();
 
-  Future<List<ZikrHistoryEntity>> getHistory();
+  Future<List<ZikrHistoryEntity>> getAllHistory();
+  Future<List<ZikrHistoryEntity>> getHistoryForDate(DateTime date);
+  Future<List<ZikrHistoryEntity>> getHistoryForZikr(String zikrId);
+
   Future<List<ZikrReminderEntity>> getReminders();
+  Future<void> addReminder(ZikrReminderEntity reminder);
+  Future<void> updateReminder(ZikrReminderEntity reminder);
+  Future<void> deleteReminder(String id);
+  Future<void> toggleReminder(String id, bool enabled);
 }

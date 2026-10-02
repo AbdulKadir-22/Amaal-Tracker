@@ -32,6 +32,7 @@ class MenstrualModeScreen extends ConsumerWidget {
         mode: isActive
             ? HomeBackgroundMode.menstrual
             : HomeBackgroundMode.defaultMode,
+        isScrollable: false,
         child: Stack(
           children: [
             SafeArea(child: Column(

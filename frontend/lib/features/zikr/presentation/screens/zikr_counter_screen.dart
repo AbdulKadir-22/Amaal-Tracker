@@ -223,6 +223,7 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
     return Scaffold(
       body: HomeBackground(
         mode: HomeBackgroundMode.defaultMode,
+        isScrollable: false,
         child: SafeArea(
           child: Column(
             children: [

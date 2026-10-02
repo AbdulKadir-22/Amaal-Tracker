@@ -3,9 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../domain/entities/zikr_entity.dart';
+import '../../domain/entities/zikr_reminder_entity.dart';
 
 class AddZikrSheet extends ConsumerStatefulWidget {
-  const AddZikrSheet({super.key});
+  final bool isReminderMode;
+  final ZikrReminderEntity? existingReminder;
+  final String? initialTitle;
+  final String? initialDescription;
+  final String? initialTime;
+
+  const AddZikrSheet({
+    super.key,
+    this.isReminderMode = false,
+    this.existingReminder,
+    this.initialTitle,
+    this.initialDescription,
+    this.initialTime,
+  });
 
   @override
   ConsumerState<AddZikrSheet> createState() => _AddZikrSheetState();
@@ -16,19 +30,60 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
   final _titleController = TextEditingController();
   final _arabicController = TextEditingController();
   final _targetCountController = TextEditingController(text: '100');
+  final _descriptionController = TextEditingController();
   final _reminderLabelController = TextEditingController();
 
   TimeOfDay _selectedTime = const TimeOfDay(hour: 7, minute: 0);
   final List<String> _weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  final Set<String> _selectedDays = {'Mon', 'Tue', 'Wed', 'Thu', 'Fri'};
+  late Set<String> _selectedDays;
 
   bool _isSubmitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDays = {'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'};
+
+    if (widget.existingReminder != null) {
+      final rem = widget.existingReminder!;
+      _titleController.text = rem.title;
+      _descriptionController.text = rem.description ?? '';
+      _reminderLabelController.text = rem.label ?? '';
+      _selectedDays = Set.from(rem.repeatDays.isEmpty ? _weekDays : rem.repeatDays);
+      _selectedTime = _parseTimeOfDay(rem.time) ?? _selectedTime;
+    } else {
+      if (widget.initialTitle != null) _titleController.text = widget.initialTitle!;
+      if (widget.initialDescription != null) _descriptionController.text = widget.initialDescription!;
+      if (widget.initialTime != null) {
+        _selectedTime = _parseTimeOfDay(widget.initialTime!) ?? _selectedTime;
+      }
+    }
+  }
+
+  TimeOfDay? _parseTimeOfDay(String timeStr) {
+    try {
+      final parts = timeStr.trim().split(' ');
+      if (parts.length != 2) return null;
+      final timeComp = parts[0].split(':');
+      var hour = int.parse(timeComp[0]);
+      final minute = int.parse(timeComp[1]);
+      final period = parts[1].toUpperCase();
+
+      if (period == 'PM' && hour < 12) hour += 12;
+      if (period == 'AM' && hour == 12) hour = 0;
+
+      return TimeOfDay(hour: hour, minute: minute);
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   void dispose() {
     _titleController.dispose();
     _arabicController.dispose();
     _targetCountController.dispose();
+    _descriptionController.dispose();
     _reminderLabelController.dispose();
     super.dispose();
   }
@@ -81,29 +136,56 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
     if (!_formKey.currentState!.validate()) return;
 
     final title = _titleController.text.trim();
-    final arabic = _arabicController.text.trim();
-    final targetCount = int.tryParse(_targetCountController.text.trim()) ?? 100;
     final reminderLabel = _reminderLabelController.text.trim();
+    final description = _descriptionController.text.trim();
 
     setState(() {
       _isSubmitting = true;
     });
 
     try {
-      final newZikr = ZikrEntity(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
-        title: title,
-        arabic: arabic.isNotEmpty ? arabic : null,
-        targetCount: targetCount,
-        currentCount: 0,
-        reminderTime: _formatTimeOfDay(_selectedTime),
-        repeatDays: _selectedDays.toList(),
-        reminderLabel: reminderLabel.isNotEmpty ? reminderLabel : null,
-        createdAt: DateTime.now(),
-        isCustom: true,
-      );
+      if (widget.isReminderMode) {
+        final reminderId = widget.existingReminder?.id ??
+            'rem_${DateTime.now().millisecondsSinceEpoch}';
 
-      await ref.read(zikrStateNotifierProvider.notifier).addCustomZikr(newZikr);
+        final reminder = ZikrReminderEntity(
+          id: reminderId,
+          zikrId: widget.existingReminder?.zikrId ?? 'default_subhanallah',
+          title: title,
+          description: description.isNotEmpty ? description : 'Daily Dhikr Reminder',
+          time: _formatTimeOfDay(_selectedTime),
+          repeatDays: _selectedDays.toList(),
+          label: reminderLabel.isNotEmpty
+              ? reminderLabel
+              : (_selectedDays.length == 7 ? 'Daily' : 'Custom'),
+          enabled: widget.existingReminder?.enabled ?? true,
+          iconName: widget.existingReminder?.iconName ?? 'sun_horizon',
+        );
+
+        if (widget.existingReminder != null) {
+          await ref.read(zikrReminderStateNotifierProvider.notifier).updateReminder(reminder);
+        } else {
+          await ref.read(zikrReminderStateNotifierProvider.notifier).addReminder(reminder);
+        }
+      } else {
+        final arabic = _arabicController.text.trim();
+        final targetCount = int.tryParse(_targetCountController.text.trim()) ?? 100;
+
+        final newZikr = ZikrEntity(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          title: title,
+          arabic: arabic.isNotEmpty ? arabic : null,
+          targetCount: targetCount,
+          currentCount: 0,
+          reminderTime: _formatTimeOfDay(_selectedTime),
+          repeatDays: _selectedDays.toList(),
+          reminderLabel: reminderLabel.isNotEmpty ? reminderLabel : null,
+          createdAt: DateTime.now(),
+          isCustom: true,
+        );
+
+        await ref.read(zikrStateNotifierProvider.notifier).addCustomZikr(newZikr);
+      }
 
       if (mounted) {
         Navigator.of(context).pop();
@@ -114,7 +196,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
           _isSubmitting = false;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to add dhikr: $e')),
+          SnackBar(content: Text('Failed to save: $e')),
         );
       }
     }
@@ -123,6 +205,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    final isEdit = widget.existingReminder != null;
 
     return Container(
       decoration: const BoxDecoration(
@@ -159,9 +242,11 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Add New Custom Dhikr',
-                    style: TextStyle(
+                  Text(
+                    widget.isReminderMode
+                        ? (isEdit ? 'Edit Dhikr Reminder' : 'Add New Reminder')
+                        : 'Add New Custom Dhikr',
+                    style: const TextStyle(
                       color: AppColors.onSurfaceStrong,
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
@@ -196,8 +281,10 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
                         color: AppColors.primaryMedium,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
-                        Icons.info_outline_rounded,
+                      child: Icon(
+                        widget.isReminderMode
+                            ? Icons.notifications_active_outlined
+                            : Icons.info_outline_rounded,
                         color: Colors.white,
                         size: 16,
                       ),
@@ -206,19 +293,23 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
+                        children: [
                           Text(
-                            'Create a dhikr that\'s meaningful to you',
-                            style: TextStyle(
+                            widget.isReminderMode
+                                ? 'Stay consistent with dhikr'
+                                : 'Create a dhikr that\'s meaningful to you',
+                            style: const TextStyle(
                               color: AppColors.onSurfaceStrong,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          SizedBox(height: 2),
+                          const SizedBox(height: 2),
                           Text(
-                            'Set a target and we\'ll help you stay consistent.',
-                            style: TextStyle(
+                            widget.isReminderMode
+                                ? 'We\'ll remind you at the best times.'
+                                : 'Set a target and we\'ll help you stay consistent.',
+                            style: const TextStyle(
                               color: AppColors.onSurfaceMuted,
                               fontSize: 11.5,
                             ),
@@ -234,71 +325,84 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
               const SizedBox(height: 18),
 
               // ── Dhikr Title (Required) ──
-              _buildFieldLabel('Dhikr Title', isRequired: true),
+              _buildFieldLabel(widget.isReminderMode ? 'Reminder Title' : 'Dhikr Title', isRequired: true),
               const SizedBox(height: 6),
               TextFormField(
                 controller: _titleController,
                 style: const TextStyle(color: AppColors.onSurfaceStrong, fontSize: 14),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty) {
-                    return 'Please enter a title for your dhikr';
+                    return 'Please enter a title';
                   }
                   return null;
                 },
                 decoration: _inputDecoration(
-                  hintText: 'e.g. SubhanAllah, Alhamdulillah',
+                  hintText: widget.isReminderMode
+                      ? 'e.g. Morning Dhikr, After Fajr'
+                      : 'e.g. SubhanAllah, Alhamdulillah',
                   suffixIcon: _buildBadgeIcon('ع'),
                 ),
               ),
               const SizedBox(height: 14),
 
-              // ── Dhikr in Arabic (Optional) ──
-              _buildFieldLabel('Dhikr in Arabic (Optional)'),
-              const SizedBox(height: 6),
-              TextFormField(
-                controller: _arabicController,
-                textDirection: TextDirection.rtl,
-                style: const TextStyle(
-                  fontFamily: 'Amiri',
-                  color: AppColors.onSurfaceStrong,
-                  fontSize: 16,
+              // ── Optional Fields depending on mode ──
+              if (widget.isReminderMode) ...[
+                _buildFieldLabel('Description (Optional)'),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _descriptionController,
+                  style: const TextStyle(color: AppColors.onSurfaceStrong, fontSize: 14),
+                  decoration: _inputDecoration(
+                    hintText: 'e.g. Start your day with remembrance',
+                    suffixIcon: const Icon(Icons.description_outlined,
+                        color: AppColors.primaryMedium, size: 20),
+                  ),
                 ),
-                decoration: _inputDecoration(
-                  hintText: 'اكتب الذكر هنا (اختياري)',
-                  suffixIcon: _buildBadgeIcon('ع'),
+                const SizedBox(height: 14),
+              ] else ...[
+                _buildFieldLabel('Dhikr in Arabic (Optional)'),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _arabicController,
+                  textDirection: TextDirection.rtl,
+                  style: const TextStyle(
+                    fontFamily: 'Amiri',
+                    color: AppColors.onSurfaceStrong,
+                    fontSize: 16,
+                  ),
+                  decoration: _inputDecoration(
+                    hintText: 'اكتب الذكر هنا (اختياري)',
+                    suffixIcon: _buildBadgeIcon('ع'),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 14),
+                const SizedBox(height: 14),
 
-              // ── Target Count ──
-              _buildFieldLabel('Target Count'),
-              const SizedBox(height: 6),
-              TextFormField(
-                controller: _targetCountController,
-                keyboardType: TextInputType.number,
-                style: const TextStyle(color: AppColors.onSurfaceStrong, fontSize: 14),
-                validator: (val) {
-                  if (val != null && val.isNotEmpty) {
-                    final num = int.tryParse(val);
-                    if (num == null || num <= 0) {
-                      return 'Please enter a valid count';
+                _buildFieldLabel('Target Count'),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _targetCountController,
+                  keyboardType: TextInputType.number,
+                  style: const TextStyle(color: AppColors.onSurfaceStrong, fontSize: 14),
+                  validator: (val) {
+                    if (val != null && val.isNotEmpty) {
+                      final num = int.tryParse(val);
+                      if (num == null || num <= 0) {
+                        return 'Please enter a valid count';
+                      }
                     }
-                  }
-                  return null;
-                },
-                decoration: _inputDecoration(
-                  hintText: 'e.g. 100, 500, 1000',
-                  suffixIcon: Container(
-                    padding: const EdgeInsets.all(8),
-                    child: const Icon(
+                    return null;
+                  },
+                  decoration: _inputDecoration(
+                    hintText: 'e.g. 100, 500, 1000',
+                    suffixIcon: const Icon(
                       Icons.track_changes_rounded,
                       color: AppColors.primaryMedium,
                       size: 20,
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 14),
+                const SizedBox(height: 14),
+              ],
 
               // ── Reminder Time Picker ──
               _buildFieldLabel('Reminder Time'),
@@ -341,7 +445,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
               ),
               const SizedBox(height: 14),
 
-              // ── Repeat Day Toggle Buttons ──
+              // ── Repeat Day Toggles ──
               _buildFieldLabel('Repeat'),
               const SizedBox(height: 8),
               Row(
@@ -391,20 +495,17 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
                 controller: _reminderLabelController,
                 style: const TextStyle(color: AppColors.onSurfaceStrong, fontSize: 14),
                 decoration: _inputDecoration(
-                  hintText: 'e.g. Morning, After Fajr',
-                  suffixIcon: Container(
-                    padding: const EdgeInsets.all(8),
-                    child: const Icon(
-                      Icons.local_offer_outlined,
-                      color: AppColors.primaryMedium,
-                      size: 20,
-                    ),
+                  hintText: 'e.g. Daily, Weekdays, Morning',
+                  suffixIcon: const Icon(
+                    Icons.local_offer_outlined,
+                    color: AppColors.primaryMedium,
+                    size: 20,
                   ),
                 ),
               ),
               const SizedBox(height: 22),
 
-              // ── Primary Button: + Add Dhikr Reminder ──
+              // ── Primary Button ──
               SizedBox(
                 width: double.infinity,
                 height: 52,
@@ -429,12 +530,14 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
                         )
                       : Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(Icons.add_rounded, size: 20),
-                            SizedBox(width: 8),
+                          children: [
+                            const Icon(Icons.add_rounded, size: 20),
+                            const SizedBox(width: 8),
                             Text(
-                              'Add Dhikr Reminder',
-                              style: TextStyle(
+                              widget.isReminderMode
+                                  ? (isEdit ? 'Save Reminder' : 'Add Dhikr Reminder')
+                                  : 'Add Dhikr Reminder',
+                              style: const TextStyle(
                                 fontSize: 15.5,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.3,

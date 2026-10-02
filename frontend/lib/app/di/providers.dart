@@ -297,7 +297,9 @@ final zikrStateNotifierProvider =
 final zikrHistoryStateNotifierProvider =
     StateNotifierProvider<ZikrHistoryNotifier, ZikrHistoryState>((ref) {
   final repo = ref.watch(zikrRepositoryProvider);
-  return ZikrHistoryNotifier(repo);
+  final notifier = ZikrHistoryNotifier(repo);
+  ref.listen(zikrStateNotifierProvider, (previous, next) => notifier.loadHistory());
+  return notifier;
 });
 
 final zikrReminderStateNotifierProvider =

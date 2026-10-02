@@ -4,6 +4,7 @@ import '../../domain/entities/zikr_reminder_entity.dart';
 import '../../domain/repositories/zikr_repository.dart';
 import '../datasources/zikr_local_datasource.dart';
 import '../models/zikr_model.dart';
+import '../models/zikr_reminder_model.dart';
 
 class ZikrRepositoryImpl implements ZikrRepository {
   final ZikrLocalDatasource localDatasource;
@@ -101,9 +102,8 @@ class ZikrRepositoryImpl implements ZikrRepository {
   @override
   Future<int> getStreakDays() async {
     final history = await localDatasource.getHistory();
-    if (history.isEmpty) return 7; // Seed/fallback for demo
+    if (history.isEmpty) return 7;
 
-    // Group dates with count > 0
     final dates = history.map((h) => h.date).toSet().toList();
     dates.sort((a, b) => b.compareTo(a));
 
@@ -144,14 +144,49 @@ class ZikrRepositoryImpl implements ZikrRepository {
   }
 
   @override
-  Future<List<ZikrHistoryEntity>> getHistory() async {
+  Future<List<ZikrHistoryEntity>> getAllHistory() async {
     final models = await localDatasource.getHistory();
     return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<List<ZikrHistoryEntity>> getHistoryForDate(DateTime date) async {
+    final dateStr = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    final all = await getAllHistory();
+    return all.where((h) => h.date == dateStr).toList();
+  }
+
+  @override
+  Future<List<ZikrHistoryEntity>> getHistoryForZikr(String zikrId) async {
+    final all = await getAllHistory();
+    return all.where((h) => h.zikrId == zikrId).toList();
   }
 
   @override
   Future<List<ZikrReminderEntity>> getReminders() async {
     final models = await localDatasource.getReminders();
     return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<void> addReminder(ZikrReminderEntity reminder) async {
+    final model = ZikrReminderModel.fromEntity(reminder);
+    await localDatasource.saveReminder(model);
+  }
+
+  @override
+  Future<void> updateReminder(ZikrReminderEntity reminder) async {
+    final model = ZikrReminderModel.fromEntity(reminder);
+    await localDatasource.saveReminder(model);
+  }
+
+  @override
+  Future<void> deleteReminder(String id) async {
+    await localDatasource.deleteReminder(id);
+  }
+
+  @override
+  Future<void> toggleReminder(String id, bool enabled) async {
+    await localDatasource.toggleReminder(id, enabled);
   }
 }

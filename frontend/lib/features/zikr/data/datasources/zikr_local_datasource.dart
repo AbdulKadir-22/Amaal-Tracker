@@ -23,8 +23,11 @@ abstract class ZikrLocalDatasource {
 
   Future<List<ZikrHistoryModel>> getHistory();
   Future<void> saveHistory(ZikrHistoryModel history);
+
   Future<List<ZikrReminderModel>> getReminders();
   Future<void> saveReminder(ZikrReminderModel reminder);
+  Future<void> deleteReminder(String id);
+  Future<void> toggleReminder(String id, bool enabled);
 }
 
 class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
@@ -47,9 +50,8 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
     return _reminderBox!;
   }
 
-  String _formatTodayDate() {
-    final now = DateTime.now();
-    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  String _formatDate(DateTime dt) {
+    return '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -90,7 +92,6 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
 
   Future<void> _seedInitialZikrs() async {
     final seedData = [
-      // Default Dhikrs
       ZikrModel(
         id: 'default_subhanallah',
         title: 'SubhanAllah',
@@ -131,8 +132,6 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         createdAt: DateTime.now(),
         isCustom: false,
       ),
-
-      // Custom Dhikrs
       ZikrModel(
         id: 'seed_astaghfirullah',
         title: 'Astaghfirullah',
@@ -167,6 +166,170 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
 
     for (final item in seedData) {
       await zikrBox.put(item.id, item);
+    }
+  }
+
+  Future<void> _seedInitialHistory() async {
+    final now = DateTime.now();
+    final todayStr = _formatDate(now);
+    final yesterday = now.subtract(const Duration(days: 1));
+    final yesterdayStr = _formatDate(yesterday);
+    final olderDay = now.subtract(const Duration(days: 2));
+    final olderDayStr = _formatDate(olderDay);
+
+    final seedHistory = [
+      ZikrHistoryModel(
+        id: 'hist_t1',
+        zikrId: 'seed_hasbiyallah',
+        title: 'Hasbiyal lahu la ilaha illa Huwa',
+        arabic: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
+        count: 50,
+        targetCount: 50,
+        timestamp: DateTime(now.year, now.month, now.day, 7, 15),
+        date: todayStr,
+      ),
+      ZikrHistoryModel(
+        id: 'hist_t2',
+        zikrId: 'seed_astaghfirullah',
+        title: 'Astaghfirullah',
+        arabic: 'أَسْتَغْفِرُ ٱللَّٰه',
+        count: 100,
+        targetCount: 100,
+        timestamp: DateTime(now.year, now.month, now.day, 7, 10),
+        date: todayStr,
+      ),
+      ZikrHistoryModel(
+        id: 'hist_t3',
+        zikrId: 'seed_ya_allah',
+        title: 'Ya Allah, guide me',
+        arabic: 'يَا أَللَّهُ اهْدِنِي',
+        count: 45,
+        targetCount: 100,
+        timestamp: DateTime(now.year, now.month, now.day, 6, 45),
+        date: todayStr,
+      ),
+      ZikrHistoryModel(
+        id: 'hist_y1',
+        zikrId: 'seed_before_sleep',
+        title: 'Before Sleep Dhikr',
+        arabic: 'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ',
+        count: 33,
+        targetCount: 33,
+        timestamp: DateTime(yesterday.year, yesterday.month, yesterday.day, 22, 30),
+        date: yesterdayStr,
+      ),
+      ZikrHistoryModel(
+        id: 'hist_y2',
+        zikrId: 'seed_gratitude',
+        title: 'Gratitude Dhikr',
+        arabic: 'أَلْحَمْدُ لِلَّٰهِ عَلَىٰ كُلِّ حَالٍ',
+        count: 50,
+        targetCount: 50,
+        timestamp: DateTime(yesterday.year, yesterday.month, yesterday.day, 21, 45),
+        date: yesterdayStr,
+      ),
+      ZikrHistoryModel(
+        id: 'hist_y3',
+        zikrId: 'seed_protection',
+        title: 'Protection Dhikr',
+        arabic: 'أَعُوذُ بِٱللَّٰهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ',
+        count: 20,
+        targetCount: 20,
+        timestamp: DateTime(yesterday.year, yesterday.month, yesterday.day, 20, 30),
+        date: yesterdayStr,
+      ),
+      ZikrHistoryModel(
+        id: 'hist_o1',
+        zikrId: 'default_subhanallah',
+        title: 'After Salah Dhikr',
+        arabic: 'سُبْحَانَ ٱللَّٰهِ',
+        count: 12,
+        targetCount: 12,
+        timestamp: DateTime(olderDay.year, olderDay.month, olderDay.day, 19, 20),
+        date: olderDayStr,
+      ),
+    ];
+
+    for (final item in seedHistory) {
+      await historyBox.put(item.id, item);
+    }
+  }
+
+  Future<void> _seedInitialReminders() async {
+    const dailyDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const weekdayDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+
+    final seedReminders = [
+      const ZikrReminderModel(
+        id: 'rem_morning',
+        zikrId: 'default_subhanallah',
+        title: 'Morning Dhikr',
+        description: 'Start your day with remembrance',
+        time: '07:00 AM',
+        repeatDays: dailyDays,
+        label: 'Daily',
+        enabled: true,
+        iconName: 'sun_horizon',
+      ),
+      const ZikrReminderModel(
+        id: 'rem_evening',
+        zikrId: 'default_alhamdulillah',
+        title: 'Evening Dhikr',
+        description: 'End your day with gratitude',
+        time: '06:30 PM',
+        repeatDays: dailyDays,
+        label: 'Daily',
+        enabled: true,
+        iconName: 'sun',
+      ),
+      const ZikrReminderModel(
+        id: 'rem_after_fajr',
+        zikrId: 'default_allahuakbar',
+        title: 'After Fajr',
+        description: 'Dhikr after Fajr prayer',
+        time: '05:45 AM',
+        repeatDays: dailyDays,
+        label: 'Daily',
+        enabled: true,
+        iconName: 'pray',
+      ),
+      const ZikrReminderModel(
+        id: 'rem_before_sleep',
+        zikrId: 'default_lailahaillallah',
+        title: 'Before Sleep',
+        description: 'Dhikr before going to sleep',
+        time: '10:30 PM',
+        repeatDays: dailyDays,
+        label: 'Daily',
+        enabled: true,
+        iconName: 'moon',
+      ),
+      const ZikrReminderModel(
+        id: 'rem_daily_adhkar',
+        zikrId: 'seed_astaghfirullah',
+        title: 'Daily Adhkar',
+        description: 'General daily adhkar reminder',
+        time: '08:00 AM',
+        repeatDays: weekdayDays,
+        label: 'Weekdays',
+        enabled: false,
+        iconName: 'book',
+      ),
+      const ZikrReminderModel(
+        id: 'rem_protection',
+        zikrId: 'seed_hasbiyallah',
+        title: 'Protection Dhikr',
+        description: 'Seek protection throughout the day',
+        time: '09:00 AM',
+        repeatDays: dailyDays,
+        label: 'Daily',
+        enabled: true,
+        iconName: 'shield',
+      ),
+    ];
+
+    for (final item in seedReminders) {
+      await reminderBox.put(item.id, item);
     }
   }
 
@@ -211,14 +374,16 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
       final newCount = zikr.currentCount + 1;
       await updateZikrCount(zikrId, newCount);
 
-      // Log history entry for today
       final historyId = '${zikrId}_${DateTime.now().millisecondsSinceEpoch}';
       final history = ZikrHistoryModel(
         id: historyId,
         zikrId: zikrId,
-        count: 1,
+        title: zikr.title,
+        arabic: zikr.arabic,
+        count: newCount,
+        targetCount: zikr.targetCount,
         timestamp: DateTime.now(),
-        date: _formatTodayDate(),
+        date: _formatDate(DateTime.now()),
       );
       await saveHistory(history);
     }
@@ -230,8 +395,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
     if (zikr != null && zikr.currentCount > 0) {
       await updateZikrCount(zikrId, zikr.currentCount - 1);
 
-      // Find and remove the latest history entry for this zikr today
-      final todayDate = _formatTodayDate();
+      final todayDate = _formatDate(DateTime.now());
       final historyList = historyBox.values
           .where((h) => h.zikrId == zikrId && h.date == todayDate)
           .toList();
@@ -251,20 +415,20 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
   Future<void> setCount(String zikrId, int count) async {
     final zikr = zikrBox.get(zikrId);
     if (zikr != null) {
-      final added = count - zikr.currentCount;
       await updateZikrCount(zikrId, count);
 
-      if (added > 0) {
-        final historyId = '${zikrId}_${DateTime.now().millisecondsSinceEpoch}';
-        final history = ZikrHistoryModel(
-          id: historyId,
-          zikrId: zikrId,
-          count: added,
-          timestamp: DateTime.now(),
-          date: _formatTodayDate(),
-        );
-        await saveHistory(history);
-      }
+      final historyId = '${zikrId}_${DateTime.now().millisecondsSinceEpoch}';
+      final history = ZikrHistoryModel(
+        id: historyId,
+        zikrId: zikrId,
+        title: zikr.title,
+        arabic: zikr.arabic,
+        count: count,
+        targetCount: zikr.targetCount,
+        timestamp: DateTime.now(),
+        date: _formatDate(DateTime.now()),
+      );
+      await saveHistory(history);
     }
   }
 
@@ -301,7 +465,13 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
   @override
   Future<List<ZikrHistoryModel>> getHistory() async {
     try {
-      return historyBox.values.toList();
+      final box = historyBox;
+      if (box.isEmpty) {
+        await _seedInitialHistory();
+      }
+      final list = box.values.toList();
+      list.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      return list;
     } catch (e) {
       debugPrint('Error loading zikr history from Hive: $e');
       return [];
@@ -320,7 +490,11 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
   @override
   Future<List<ZikrReminderModel>> getReminders() async {
     try {
-      return reminderBox.values.toList();
+      final box = reminderBox;
+      if (box.isEmpty) {
+        await _seedInitialReminders();
+      }
+      return box.values.toList();
     } catch (e) {
       debugPrint('Error loading zikr reminders from Hive: $e');
       return [];
@@ -333,6 +507,38 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
       await reminderBox.put(reminder.id, reminder);
     } catch (e) {
       debugPrint('Error saving zikr reminder to Hive: $e');
+    }
+  }
+
+  @override
+  Future<void> deleteReminder(String id) async {
+    try {
+      await reminderBox.delete(id);
+    } catch (e) {
+      debugPrint('Error deleting zikr reminder from Hive: $e');
+    }
+  }
+
+  @override
+  Future<void> toggleReminder(String id, bool enabled) async {
+    try {
+      final rem = reminderBox.get(id);
+      if (rem != null) {
+        final updated = ZikrReminderModel(
+          id: rem.id,
+          zikrId: rem.zikrId,
+          title: rem.title,
+          description: rem.description,
+          time: rem.time,
+          repeatDays: rem.repeatDays,
+          label: rem.label,
+          enabled: enabled,
+          iconName: rem.iconName,
+        );
+        await reminderBox.put(id, updated);
+      }
+    } catch (e) {
+      debugPrint('Error toggling zikr reminder in Hive: $e');
     }
   }
 }

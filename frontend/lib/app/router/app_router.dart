@@ -242,7 +242,16 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.myZikr,
                 path: RouteNames.myZikrPath,
-                builder: (context, state) => const MyZikrScreen(),
+                builder: (context, state) {
+                  int tabIndex = 0;
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    tabIndex = map['tabIndex'] as int? ?? 0;
+                  } else if (state.extra is int) {
+                    tabIndex = state.extra as int;
+                  }
+                  return MyZikrScreen(initialTabIndex: tabIndex);
+                },
               ),
               GoRoute(
                 name: RouteNames.zikrCounter,
