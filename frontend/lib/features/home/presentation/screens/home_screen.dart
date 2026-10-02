@@ -5,6 +5,8 @@ import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
+import '../../../salah/data/models/prayer_entry.dart';
+import '../../../salah/data/models/prayer_type.dart';
 import '../providers/home_state_provider.dart';
 import '../widgets/daily_progress_card.dart';
 import '../widgets/dua_of_the_day_card.dart';
@@ -15,7 +17,7 @@ import '../widgets/home_sidebar.dart';
 import '../widgets/ibadah_small_tile.dart';
 import '../widgets/menstrual_mode_banner.dart';
 import '../widgets/ramadan_progress_card.dart';
-import '../widgets/salah_card.dart';
+import '../widgets/salah_cards_row.dart';
 import '../widgets/salah_completion_banner.dart';
 import '../widgets/salah_row_widget.dart';
 import '../widgets/section_header_widget.dart';
@@ -37,6 +39,14 @@ class HomeScreen extends ConsumerWidget {
 
     final isFemale = state.gender == Gender.female;
     final isMenstrualActive = isFemale && state.isMenstrualModeActive;
+
+    // Today's real prayers and streak — the single source of truth that the
+    // Salah detail screen also writes to.
+    final salahState = ref.watch(salahStateNotifierProvider);
+    final prayers = salahState.todayPrayers;
+    final completedCount = prayers.where((p) => p.isPerformed).length;
+    final isAllSalahPerformed =
+        prayers.isNotEmpty && completedCount == prayers.length;
 
     HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
     if (state.isRamadanMode) {
@@ -65,7 +75,7 @@ class HomeScreen extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4.0),
                     child: HomeAppBar(
-                      isDark: bgMode == HomeBackgroundMode.defaultMode,
+                      isDark: bgMode != HomeBackgroundMode.defaultMode,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -88,18 +98,26 @@ class HomeScreen extends ConsumerWidget {
 
                   // ── Daily Progress Card ──
                   DailyProgressCard(
-                    completedTasks: state.completedTasks,
-                    totalTasks: state.totalTasks,
-                    streakDays: state.streakDays,
+                    completedTasks: completedCount,
+                    totalTasks: PrayerType.values.length,
+                    streakDays: salahState.streakResult.currentStreak,
                     isRamadanMode: state.isRamadanMode,
+                    isPeriodMode: isMenstrualActive,
                     completeLabel: s.homeComplete,
                     streakLabel: s.homeStreak,
+                    daysLabel: s.homeStreakDays,
                     keepGoingLabel: state.isRamadanMode
                         ? s.homeRamadanKeepGoing
                         : s.homeKeepGoing,
                     dailyProgressLabel: s.homeDailyProgress,
                     mashaAllahLabel: s.homeMashaAllah,
                   ),
+
+                  // ── Location notice (times fall back to the Kaaba) ──
+                  if (!salahState.hasLocation) ...[
+                    const SizedBox(height: 12),
+                    _LocationNotice(s: s),
+                  ],
                   const SizedBox(height: 20),
 
                   // ── Female-Only Menstrual Mode Banner (when not active) ──
@@ -111,11 +129,23 @@ class HomeScreen extends ConsumerWidget {
                   // ── Mode-aware main content ──
                   if (isMenstrualActive)
                     _MenstrualModeContent(
-                        state: state, notifier: notifier, s: s)
+                      state: state,
+                      notifier: notifier,
+                      prayers: prayers,
+                      s: s,
+                    )
                   else if (state.isRamadanMode)
-                    _RamadanModeContent(state: state, s: s)
+                    _RamadanModeContent(
+                      prayers: prayers,
+                      isAllSalahPerformed: isAllSalahPerformed,
+                      s: s,
+                    )
                   else
-                    _DefaultModeContent(state: state, s: s),
+                    _DefaultModeContent(
+                      prayers: prayers,
+                      isAllSalahPerformed: isAllSalahPerformed,
+                      s: s,
+                    ),
 
                   const SizedBox(height: 20),
 
@@ -141,14 +171,86 @@ class HomeScreen extends ConsumerWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
+// Location Notice
+// ─────────────────────────────────────────────────────────────
+
+/// Shown when the device position is unavailable, so the prayer times fall back
+/// to the Kaaba. Offers a retry that re-requests the permission.
+class _LocationNotice extends ConsumerWidget {
+  final LocalizedStrings s;
+
+  const _LocationNotice({required this.s});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.surfaceBorder, width: 1),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.location_off_rounded,
+            color: AppColors.onSurfaceMuted,
+            size: 18,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              s.homeLocationNotice,
+              style: const TextStyle(
+                color: AppColors.onSurfaceMuted,
+                fontSize: 11.5,
+                height: 1.3,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          GestureDetector(
+            onTap: () => ref
+                .read(salahStateNotifierProvider.notifier)
+                .retryLocation(),
+            child: Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: AppColors.primaryMedium,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                s.homeEnableLocation,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
 // Default Mode Content
 // ─────────────────────────────────────────────────────────────
 
 class _DefaultModeContent extends StatelessWidget {
-  final HomeState state;
+  final List<PrayerEntry> prayers;
+  final bool isAllSalahPerformed;
   final LocalizedStrings s;
 
-  const _DefaultModeContent({required this.state, required this.s});
+  const _DefaultModeContent({
+    required this.prayers,
+    required this.isAllSalahPerformed,
+    required this.s,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -157,13 +259,13 @@ class _DefaultModeContent extends StatelessWidget {
       children: [
         // Today's Salah
         SalahRowWidget(
-          salahList: state.salahList,
-          isLocked: false,
+          prayers: prayers,
+          strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
         ),
 
-        if (state.isAllSalahCompleted) ...[
+        if (isAllSalahPerformed) ...[
           const SizedBox(height: 14),
           const SalahCompletionBanner(),
         ],
@@ -173,7 +275,7 @@ class _DefaultModeContent extends StatelessWidget {
         // Today's Ibadah Header + 3-Column Grid (single clean ibadah section)
         SectionHeaderWidget(
           title: s.homeTodaysIbadah,
-          titleColor: const Color(0xFF17352B),
+          titleColor: AppColors.onSurface,
         ),
         const SizedBox(height: 12),
         _IbadahQuickGrid(s: s, style: IbadahSmallTileStyle.defaultStyle),
@@ -187,10 +289,15 @@ class _DefaultModeContent extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────
 
 class _RamadanModeContent extends StatelessWidget {
-  final HomeState state;
+  final List<PrayerEntry> prayers;
+  final bool isAllSalahPerformed;
   final LocalizedStrings s;
 
-  const _RamadanModeContent({required this.state, required this.s});
+  const _RamadanModeContent({
+    required this.prayers,
+    required this.isAllSalahPerformed,
+    required this.s,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -199,13 +306,13 @@ class _RamadanModeContent extends StatelessWidget {
       children: [
         // Today's Salah
         SalahRowWidget(
-          salahList: state.salahList,
-          isLocked: false,
+          prayers: prayers,
+          strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
         ),
 
-        if (state.isAllSalahCompleted) ...[
+        if (isAllSalahPerformed) ...[
           const SizedBox(height: 14),
           const SalahCompletionBanner(),
         ],
@@ -238,11 +345,13 @@ class _RamadanModeContent extends StatelessWidget {
 class _MenstrualModeContent extends StatelessWidget {
   final HomeState state;
   final HomeNotifier notifier;
+  final List<PrayerEntry> prayers;
   final LocalizedStrings s;
 
   const _MenstrualModeContent({
     required this.state,
     required this.notifier,
+    required this.prayers,
     required this.s,
   });
 
@@ -284,25 +393,7 @@ class _MenstrualModeContent extends StatelessWidget {
           prefixIconColor: MenstrualColors.menstrualDisabledText,
         ),
         const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: state.salahList
-              .map(
-                (salah) => Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3.0),
-                    child: SalahCard(
-                      name: salah.name,
-                      time: salah.time,
-                      icon: salah.icon,
-                      isCompleted: salah.isCompleted,
-                      isLocked: true,
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-        ),
+        SalahCardsRow(prayers: prayers, strings: s, isLocked: true),
         const SizedBox(height: 6),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4.0),
@@ -663,7 +754,7 @@ class _EndMenstrualBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: AppColors.surfaceCream,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: RamadanColors.goldBorder, width: 1),
       ),
@@ -675,7 +766,7 @@ class _EndMenstrualBanner extends StatelessWidget {
               children: [
                 Text(s.homeMenstrualPeriodEnded,
                     style: const TextStyle(
-                        color: Color(0xFF17352B),
+                        color: AppColors.onSurface,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
@@ -824,7 +915,7 @@ class _EndDayBanner extends StatelessWidget {
             child: Text(
               s.homeEndDay,
               style: const TextStyle(
-                color: Color(0xFF17352B),
+                color: AppColors.onSurface,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),

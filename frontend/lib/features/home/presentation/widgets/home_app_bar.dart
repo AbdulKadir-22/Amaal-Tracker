@@ -48,7 +48,7 @@ class HomeAppBar extends StatelessWidget {
                       fontFamily: 'PlayfairDisplay',
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
+                      color: isDark ? AppColors.textPrimary : AppColors.onSurface,
                       height: 1.0,
                       letterSpacing: 0.5,
                     ),
@@ -85,7 +85,7 @@ class HomeAppBar extends StatelessWidget {
                   Text(
                     'Qibla',
                     style: TextStyle(
-                      color: isDark ? AppColors.textSecondary : const Color(0xFF53665D),
+                      color: isDark ? AppColors.textSecondary : AppColors.onSurfaceMuted,
                       fontSize: 9,
                       fontWeight: FontWeight.w500,
                     ),
@@ -134,7 +134,7 @@ class _IconCircleButton extends StatelessWidget {
         ),
         child: Icon(
           icon,
-          color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
+          color: isDark ? AppColors.textPrimary : AppColors.onSurface,
           size: 18,
         ),
       ),
@@ -169,7 +169,7 @@ class _QiblaButton extends StatelessWidget {
         ),
         child: Icon(
           Icons.explore_rounded,
-          color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
+          color: isDark ? AppColors.textPrimary : AppColors.onSurface,
           size: 17,
         ),
       ),
@@ -212,7 +212,7 @@ class _NotificationButton extends StatelessWidget {
           children: [
             Icon(
               Icons.notifications_outlined,
-              color: isDark ? AppColors.textPrimary : const Color(0xFF17352B),
+              color: isDark ? AppColors.textPrimary : AppColors.onSurface,
               size: 17,
             ),
             if (hasUnread)

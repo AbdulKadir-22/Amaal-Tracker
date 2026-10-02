@@ -25,17 +25,17 @@ class HomeBackground extends StatelessWidget {
     switch (mode) {
       case HomeBackgroundMode.ramadan:
         bgAsset = ImageAssets.ramadanBg;
-        overlayColor = const Color(0xFFFAF3E6); // Warm golden cream for Ramadan Mode
+        overlayColor = AppColors.homeBackgroundRamadan;
         break;
 
       case HomeBackgroundMode.menstrual:
         bgAsset = ImageAssets.menstrualBg;
-        overlayColor = const Color(0xFFF6F0FA); // Soft lavender purple for Menstrual Mode
+        overlayColor = AppColors.homeBackgroundMenstrual;
         break;
 
       case HomeBackgroundMode.defaultMode:
         bgAsset = ImageAssets.mainBg;
-        overlayColor = const Color(0xFFF2F6F4); // Soft emerald-tinted light bg for Default Mode
+        overlayColor = AppColors.homeBackgroundDefault;
         break;
     }
 
@@ -59,14 +59,7 @@ class HomeBackground extends StatelessWidget {
                 SizedBox(
                   height: topBgHeight,
                   width: double.infinity,
-                  child: Image.asset(
-                    bgAsset,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(color: _fallbackColor(mode));
-                    },
-                  ),
+                  child: _buildTopImage(bgAsset, overlayColor),
                 ),
 
                 // Bottom overlay extending down to the very end of scroll content
@@ -93,6 +86,40 @@ class HomeBackground extends StatelessWidget {
     );
   }
 
+  /// The header image, veiled and faded into [overlayColor] in default mode.
+  ///
+  /// The default-mode image is dark, while its text is dark emerald on a light
+  /// background, so the veil keeps the greeting legible and blends the image
+  /// into the page instead of ending on a hard edge.
+  Widget _buildTopImage(String bgAsset, Color overlayColor) {
+    final image = Image.asset(
+      bgAsset,
+      fit: BoxFit.cover,
+      alignment: Alignment.topCenter,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(color: _fallbackColor(mode));
+      },
+    );
+
+    if (mode != HomeBackgroundMode.defaultMode) return image;
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        image,
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [AppColors.homeHeaderScrim, overlayColor],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Color _fallbackColor(HomeBackgroundMode mode) {
     switch (mode) {
       case HomeBackgroundMode.ramadan:
@@ -102,7 +129,7 @@ class HomeBackground extends StatelessWidget {
         return MenstrualColors.menstrualBackground;
 
       case HomeBackgroundMode.defaultMode:
-        return const Color(0xFFF7F7F5);
+        return AppColors.homeBackgroundFallback;
     }
   }
 }

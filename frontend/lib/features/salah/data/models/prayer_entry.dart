@@ -28,6 +28,12 @@ class PrayerEntry {
     required this.updatedAt,
   });
 
+  /// True when the prayer counts as performed for daily progress and streak
+  /// purposes — offered on time ([PrayerStatus.completed]) or made up later
+  /// ([PrayerStatus.qadha]).
+  bool get isPerformed =>
+      status == PrayerStatus.completed || status == PrayerStatus.qadha;
+
   PrayerEntry copyWith({
     String? id,
     DateTime? date,

@@ -1,5 +1,6 @@
 import 'package:adhan/adhan.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import '../../../../constants/app_constants.dart';
 import '../../../../constants/storage/storage_keys.dart';
 import '../../../../core/storage/hive_storage_service.dart';
 import '../../domain/models/streak_result.dart';
@@ -17,9 +18,9 @@ class SalahRepositoryImpl implements SalahRepository {
   final Box<PrayerEntry>? _entriesBoxOverride;
   final Box<DailyPrayerLog>? _logsBoxOverride;
 
-  // Default fallback coordinates (Mecca) if device location is unavailable
-  static const double defaultLat = 21.4225;
-  static const double defaultLng = 39.8262;
+  // Fallback coordinates (Mecca) when device location is unavailable.
+  static const double defaultLat = AppConstants.kaabaLatitude;
+  static const double defaultLng = AppConstants.kaabaLongitude;
 
   SalahRepositoryImpl({
     required HiveStorageService storageService,
@@ -63,6 +64,13 @@ class SalahRepositoryImpl implements SalahRepository {
     final dateStr = _dateKey(today);
 
     final log = _logsBox.get(dateStr);
+
+    // Coordinates already stored for today win over a null argument, so
+    // callers that only want a refresh (e.g. after marking a prayer) never
+    // yank a located user back to the Kaaba fallback.
+    final lat = latitude ?? log?.latitude ?? defaultLat;
+    final lng = longitude ?? log?.longitude ?? defaultLng;
+
     if (log != null && log.prayerEntryIds.isNotEmpty) {
       final entries = <PrayerEntry>[];
       for (final id in log.prayerEntryIds) {
@@ -72,15 +80,18 @@ class SalahRepositoryImpl implements SalahRepository {
         }
       }
       if (entries.length == 5) {
-        return entries;
+        if (_sameLocation(log.latitude, log.longitude, lat, lng)) {
+          return entries;
+        }
+        // The day was generated for a different place (or before location was
+        // known) — re-time it. Status, components and completedAt are kept.
+        return _retimeEntries(entries, log, dateStr, today, lat, lng);
       }
     }
 
     // Generate today's 5 prayer entries
     final isPeriod = await isTodayPeriodMode();
 
-    final lat = latitude ?? defaultLat;
-    final lng = longitude ?? defaultLng;
     final prayerTimes = _calculatePrayerTimes(today, lat, lng);
 
     final generatedEntries = <PrayerEntry>[];
@@ -111,12 +122,64 @@ class SalahRepositoryImpl implements SalahRepository {
       date: today,
       prayerEntryIds: entryIds,
       isPeriodMode: isPeriod,
+      latitude: lat,
+      longitude: lng,
     );
 
     await _logsBox.put(dateStr, newLog);
 
     return generatedEntries;
   }
+
+  /// Recomputes today's scheduled times for [lat]/[lng] without touching any
+  /// logged state, then records the coordinates on the day's log.
+  Future<List<PrayerEntry>> _retimeEntries(
+    List<PrayerEntry> entries,
+    DailyPrayerLog log,
+    String dateStr,
+    DateTime today,
+    double lat,
+    double lng,
+  ) async {
+    final prayerTimes = _calculatePrayerTimes(today, lat, lng);
+    final retimed = <PrayerEntry>[];
+
+    for (final entry in entries) {
+      final scheduledTime = prayerTimes[entry.prayerType];
+      if (scheduledTime == null) {
+        retimed.add(entry);
+        continue;
+      }
+      final updated = entry.copyWith(
+        scheduledTime: scheduledTime,
+        isDirty: true,
+        updatedAt: DateTime.now(),
+      );
+      await _entriesBox.put(updated.id, updated);
+      retimed.add(updated);
+    }
+
+    await _logsBox.put(
+      dateStr,
+      log.copyWith(latitude: lat, longitude: lng),
+    );
+
+    return retimed;
+  }
+
+  /// True when both stored and incoming coordinates point at the same place.
+  /// Rounded to 2 decimals (≈1 km) so GPS jitter does not rewrite the day.
+  bool _sameLocation(
+    double? storedLat,
+    double? storedLng,
+    double lat,
+    double lng,
+  ) {
+    if (storedLat == null || storedLng == null) return false;
+    return _round(storedLat) == _round(lat) && _round(storedLng) == _round(lng);
+  }
+
+  double _round(double value) => (value * 100).roundToDouble() / 100;
 
   @override
   Future<PrayerEntry?> getPrayerEntry(String id) async {

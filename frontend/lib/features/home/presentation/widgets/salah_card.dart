@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../salah/data/models/prayer_type.dart';
 
 /// A single salah card showing icon, name, time, and completion status.
 /// Supports [isLocked] state for Menstrual Mode when Salah tracking is paused using [MenstrualColors].
+///
+/// [name] is the localized display label; the detail route is keyed by the
+/// [prayerType] enum name so navigation survives translation.
 class SalahCard extends StatelessWidget {
+  final PrayerType prayerType;
   final String name;
   final String time;
   final IconData icon;
@@ -14,6 +19,7 @@ class SalahCard extends StatelessWidget {
 
   const SalahCard({
     super.key,
+    required this.prayerType,
     required this.name,
     required this.time,
     required this.icon,
@@ -28,7 +34,7 @@ class SalahCard extends StatelessWidget {
         if (isLocked) return;
         context.pushNamed(
           RouteNames.salahDetail,
-          pathParameters: {'salahName': name},
+          pathParameters: {'salahName': prayerType.name},
         );
       },
       child: Container(

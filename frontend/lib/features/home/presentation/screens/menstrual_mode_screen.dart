@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../salah/data/models/prayer_entry.dart';
 import '../providers/home_state_provider.dart';
 import '../widgets/home_background.dart';
 import '../widgets/ibadah_small_tile.dart';
-import '../widgets/salah_card.dart';
+import '../widgets/salah_cards_row.dart';
 
 /// Real Menstrual Mode screen matching design specifications.
 /// Fully wired to Hive via [HomeNotifier] and [HomeState].
@@ -18,11 +21,17 @@ class MenstrualModeScreen extends ConsumerWidget {
     final state = ref.watch(homeStateProvider);
     final notifier = ref.read(homeStateProvider.notifier);
     final isActive = state.isMenstrualModeActive;
+    final prayers = ref.watch(salahTodayPrayersProvider);
+    final s = LocalizedStrings.of(ref.watch(languageProvider));
 
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: HomeBackground(
-        mode: HomeBackgroundMode.menstrual,
+        // Only an active cycle paints the screen; the management view for a
+        // dormant cycle stays on the default light background.
+        mode: isActive
+            ? HomeBackgroundMode.menstrual
+            : HomeBackgroundMode.defaultMode,
         child: Stack(
           children: [
             SafeArea(child: Column(
@@ -97,7 +106,7 @@ class MenstrualModeScreen extends ConsumerWidget {
                         const SizedBox(height: 20),
 
                         // ── 3. Salah Prayers (Paused) Section ──
-                        _buildSalahPausedSection(state),
+                        _buildSalahPausedSection(prayers, s),
                         const SizedBox(height: 20),
 
                         // ── 4. Other Ibadah (Active) Section ──
@@ -400,7 +409,10 @@ class MenstrualModeScreen extends ConsumerWidget {
   }
 
   /// 3. Salah Prayers (Paused) Section
-  Widget _buildSalahPausedSection(HomeState state) {
+  Widget _buildSalahPausedSection(
+    List<PrayerEntry> prayers,
+    LocalizedStrings s,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -425,25 +437,7 @@ class MenstrualModeScreen extends ConsumerWidget {
         const SizedBox(height: 12),
 
         // Row of 5 locked Salah cards
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: state.salahList
-              .map(
-                (salah) => Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3.0),
-                    child: SalahCard(
-                      name: salah.name,
-                      time: salah.time,
-                      icon: salah.icon,
-                      isCompleted: salah.isCompleted,
-                      isLocked: true,
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-        ),
+        SalahCardsRow(prayers: prayers, strings: s, isLocked: true),
         const SizedBox(height: 8),
         const Text(
           'Salah will be automatically enabled after your period ends.',

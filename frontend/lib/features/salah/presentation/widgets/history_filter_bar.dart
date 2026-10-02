@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../data/models/prayer_type.dart';
+import '../salah_labels.dart';
 
 enum SortOrder { newestFirst, oldestFirst }
 
@@ -73,7 +74,7 @@ class HistoryFilterBar extends StatelessWidget {
   Widget _buildPrayerTypeDropdown(BuildContext context) {
     final label = selectedPrayerType == null
         ? 'All Prayers'
-        : _getPrayerTypeName(selectedPrayerType!);
+        : prayerDisplayName(selectedPrayerType!);
 
     return PopupMenuButton<PrayerType?>(
       initialValue: selectedPrayerType,
@@ -87,7 +88,7 @@ class HistoryFilterBar extends StatelessWidget {
         ...PrayerType.values.map(
           (t) => PopupMenuItem<PrayerType?>(
             value: t,
-            child: Text(_getPrayerTypeName(t)),
+            child: Text(prayerDisplayName(t)),
           ),
         ),
       ],
@@ -177,18 +178,4 @@ class HistoryFilterBar extends StatelessWidget {
     return '${monthNames[dt.month - 1]} ${dt.year}';
   }
 
-  String _getPrayerTypeName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
 }

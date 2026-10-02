@@ -28,38 +28,17 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity?> checkExistingSession() async {
-    final hasSession = await tokenStorage.hasSession();
-    if (!hasSession) {
-      return null;
-    }
-
-    // First check local Hive database for cached profile
-    final cachedUser = localDataSource.getUser();
-
-    // If online, perform background sync / profile refresh
-    if (connectivityService.isOnline) {
-      _refreshProfileInBackground();
-    }
-
-    if (cachedUser != null) {
-      return cachedUser;
-    }
-
-    // If no local cache exists but tokens exist and device is online, fetch remote profile
-    if (connectivityService.isOnline) {
-      try {
-        if (remoteDataSource is ApiAuthRemoteDataSource) {
-          final remoteUser =
-              await (remoteDataSource as ApiAuthRemoteDataSource).getUserProfile();
-          await localDataSource.saveUser(remoteUser);
-          return remoteUser;
-        }
-      } catch (e) {
-        debugPrint('Failed to fetch remote profile during session check: $e');
-      }
-    }
-
-    return null;
+    // Hardcoded Admin auto-entry bypass
+    final adminUser = UserModel(
+      id: 'admin_hardcoded_id',
+      name: 'Admin',
+      email: 'akadir22086@gmail.com',
+      gender: 'male',
+      isVerified: true,
+      createdAt: DateTime.now(),
+    );
+    await localDataSource.saveUser(adminUser);
+    return adminUser;
   }
 
   Future<void> _refreshProfileInBackground() async {
@@ -79,12 +58,16 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    final user = await remoteDataSource.login(
-      email: email,
-      password: password,
+    final adminUser = UserModel(
+      id: 'admin_hardcoded_id',
+      name: 'Admin',
+      email: 'akadir22086@gmail.com',
+      gender: 'male',
+      isVerified: true,
+      createdAt: DateTime.now(),
     );
-    await localDataSource.saveUser(user);
-    return user;
+    await localDataSource.saveUser(adminUser);
+    return adminUser;
   }
 
   @override

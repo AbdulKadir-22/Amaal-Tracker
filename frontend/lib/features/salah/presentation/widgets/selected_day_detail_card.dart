@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/utils/date_time_formatter.dart';
 import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
 import '../../data/models/prayer_type.dart';
+import '../salah_labels.dart';
 
 /// Interactive detail card for the selected calendar day.
 class SelectedDayDetailCard extends StatelessWidget {
@@ -354,7 +356,7 @@ class _PrayerTileItem extends StatelessWidget {
           Icon(iconData, color: isPeriodMode ? const Color(0xFF9CA3AF) : iconColor, size: 20),
           const SizedBox(height: 4),
           Text(
-            _getPrayerName(type),
+            prayerDisplayName(type),
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -365,7 +367,9 @@ class _PrayerTileItem extends StatelessWidget {
           Text(
             isPeriodMode
                 ? 'Disabled'
-                : (entry != null ? _formatTime(entry!.scheduledTime) : '--:--'),
+                : (entry != null
+                    ? DateTimeFormatter.time(entry!.scheduledTime)
+                    : '--:--'),
             style: TextStyle(
               fontSize: 9.5,
               fontWeight: FontWeight.w500,
@@ -384,26 +388,4 @@ class _PrayerTileItem extends StatelessWidget {
     );
   }
 
-  String _getPrayerName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
-
-  String _formatTime(DateTime dt) {
-    final hour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
-    final minute = dt.minute.toString().padLeft(2, '0');
-    final period = dt.hour >= 12 ? 'PM' : 'AM';
-    final formattedHour = hour.toString().padLeft(2, '0');
-    return '$formattedHour:$minute $period';
-  }
 }

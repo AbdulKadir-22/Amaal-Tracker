@@ -7,7 +7,9 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/image_assets.dart';
 import '../../../../constants/enums/gender.dart';
+import '../../../../core/utils/date_time_formatter.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
+import '../salah_labels.dart';
 import '../../data/models/prayer_component_entry.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
@@ -182,7 +184,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
   }
 
   Widget _buildTopAppBar(BuildContext context, PrayerEntry entry) {
-    final displayName = _getDisplayName(entry.prayerType);
+    final displayName = prayerDisplayName(entry.prayerType);
     final subtitle = _getPrayerSubtitle(entry.prayerType);
 
     return Padding(
@@ -215,7 +217,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
               color: Colors.white.withValues(alpha: 0.15),
             ),
             child: Icon(
-              _getPrayerIcon(entry.prayerType),
+              iconForPrayer(entry.prayerType),
               color: AppColors.accentGold,
               size: 20,
             ),
@@ -295,7 +297,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                   color: Color(0xFFE8F5E9),
                 ),
                 child: Icon(
-                  _getPrayerIcon(entry.prayerType),
+                  iconForPrayer(entry.prayerType),
                   color: const Color(0xFF2E7D32),
                   size: 22,
                 ),
@@ -306,7 +308,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _getDisplayName(entry.prayerType),
+                      prayerDisplayName(entry.prayerType),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -350,7 +352,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _formatTime(entry.scheduledTime),
+                          DateTimeFormatter.time(entry.scheduledTime),
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
@@ -423,7 +425,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
   }
 
   Widget _buildReminderCard(PrayerEntry entry) {
-    final displayName = _getDisplayName(entry.prayerType);
+    final displayName = prayerDisplayName(entry.prayerType);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -496,7 +498,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     bool isCompleteDisabled,
     bool isQadhaDisabled,
   ) {
-    final displayName = _getDisplayName(entry.prayerType);
+    final displayName = prayerDisplayName(entry.prayerType);
 
     return Container(
       padding: const EdgeInsets.all(14.0),
@@ -608,8 +610,8 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
           SnackBar(
             content: Text(
               newStatus == PrayerStatus.completed
-                  ? '${_getDisplayName(entry.prayerType)} Prayer marked as Completed!'
-                  : '${_getDisplayName(entry.prayerType)} Prayer marked as Qadha.',
+                  ? '${prayerDisplayName(entry.prayerType)} Prayer marked as Completed!'
+                  : '${prayerDisplayName(entry.prayerType)} Prayer marked as Qadha.',
             ),
             backgroundColor: newStatus == PrayerStatus.completed
                 ? const Color(0xFF16A34A)
@@ -650,21 +652,6 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     );
   }
 
-  String _getDisplayName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
-
   String _getPrayerSubtitle(PrayerType type) {
     switch (type) {
       case PrayerType.fajr:
@@ -680,26 +667,4 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
     }
   }
 
-  IconData _getPrayerIcon(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return Icons.wb_twilight_rounded;
-      case PrayerType.dhuhr:
-        return Icons.wb_sunny_rounded;
-      case PrayerType.asr:
-        return Icons.wb_sunny_outlined;
-      case PrayerType.maghrib:
-        return Icons.wb_twilight_outlined;
-      case PrayerType.isha:
-        return Icons.nightlight_round;
-    }
-  }
-
-  String _formatTime(DateTime dt) {
-    final hour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
-    final minute = dt.minute.toString().padLeft(2, '0');
-    final period = dt.hour >= 12 ? 'PM' : 'AM';
-    final formattedHour = hour.toString().padLeft(2, '0');
-    return '$formattedHour:$minute $period';
-  }
 }

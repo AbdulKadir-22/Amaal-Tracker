@@ -91,8 +91,6 @@ class LocalizedStrings {
   final String nameRequired;
 
   // Home Placeholder
-  final String homePlaceholderTitle;
-  final String homePlaceholderWelcome;
   final String logout;
 
   // Gender Selection Strings
@@ -141,10 +139,18 @@ class LocalizedStrings {
   final String homeRamadanKeepGoing;
   final String homeComplete;
   final String homeStreak;
+  final String homeStreakDays;
+  final String homeEnableLocation;
+  final String homeLocationNotice;
   final String homeMashaAllah;
   final String homeTodaysSalah;
   final String homeSalahPaused;
   final String homeSalahPausedInfo;
+  final String prayerFajr;
+  final String prayerDhuhr;
+  final String prayerAsr;
+  final String prayerMaghrib;
+  final String prayerIsha;
   final String homeViewAll;
   final String homeTodaysIbadah;
   final String homeOtherIbadahActive;
@@ -267,8 +273,6 @@ class LocalizedStrings {
     required this.invalidPassword,
     required this.passwordMismatch,
     required this.nameRequired,
-    required this.homePlaceholderTitle,
-    required this.homePlaceholderWelcome,
     required this.logout,
     required this.chooseYourGenderTitlePrefix,
     required this.chooseYourGenderTitleHighlight,
@@ -309,10 +313,18 @@ class LocalizedStrings {
     required this.homeRamadanKeepGoing,
     required this.homeComplete,
     required this.homeStreak,
+    required this.homeStreakDays,
+    required this.homeEnableLocation,
+    required this.homeLocationNotice,
     required this.homeMashaAllah,
     required this.homeTodaysSalah,
     required this.homeSalahPaused,
     required this.homeSalahPausedInfo,
+    required this.prayerFajr,
+    required this.prayerDhuhr,
+    required this.prayerAsr,
+    required this.prayerMaghrib,
+    required this.prayerIsha,
     required this.homeViewAll,
     required this.homeTodaysIbadah,
     required this.homeOtherIbadahActive,
@@ -442,8 +454,6 @@ class LocalizedStrings {
       invalidPassword: 'Password must be at least 8 characters',
       passwordMismatch: 'Passwords do not match',
       nameRequired: 'Please enter your name',
-      homePlaceholderTitle: 'Home Dashboard',
-      homePlaceholderWelcome: 'Welcome to Amaal Tracker!',
       logout: 'Log Out',
       chooseYourGenderTitlePrefix: 'Choose Your ',
       chooseYourGenderTitleHighlight: 'Gender',
@@ -484,10 +494,18 @@ class LocalizedStrings {
       homeRamadanKeepGoing: "Let's make every moment count this Ramadan.",
       homeComplete: 'Complete',
       homeStreak: 'Streak',
+      homeStreakDays: 'Days',
+      homeEnableLocation: 'Enable',
+      homeLocationNotice: 'Turn on location for accurate prayer times.',
       homeMashaAllah: 'MashaAllah!',
       homeTodaysSalah: "Today's Salah",
       homeSalahPaused: 'Salah Prayers (Paused)',
       homeSalahPausedInfo: 'Salah is paused during your period.',
+      prayerFajr: 'Fajr',
+      prayerDhuhr: 'Dhuhr',
+      prayerAsr: 'Asr',
+      prayerMaghrib: 'Maghrib',
+      prayerIsha: 'Isha',
       homeViewAll: 'View All',
       homeTodaysIbadah: "Today's Ibadah",
       homeOtherIbadahActive: 'Other Ibadah (Active)',
@@ -614,8 +632,6 @@ class LocalizedStrings {
       invalidPassword: 'يجب أن لا تقل كلمة المرور عن 8 أحرف',
       passwordMismatch: 'كلمات المرور غير متطابقة',
       nameRequired: 'يرجى إدخال الاسم',
-      homePlaceholderTitle: 'الشاشة الرئيسية',
-      homePlaceholderWelcome: 'أهلاً بك في تتبع الأعمال!',
       logout: 'تسجيل الخروج',
       chooseYourGenderTitlePrefix: 'اختر ',
       chooseYourGenderTitleHighlight: 'جنسك',
@@ -656,10 +672,18 @@ class LocalizedStrings {
       homeRamadanKeepGoing: 'لنجعل كل لحظة تستحق في رمضان.',
       homeComplete: 'مكتمل',
       homeStreak: 'سلسلة',
+      homeStreakDays: 'أيام',
+      homeEnableLocation: 'تفعيل',
+      homeLocationNotice: 'فعّل الموقع للحصول على أوقات صلاة دقيقة.',
       homeMashaAllah: 'ماشاء الله!',
       homeTodaysSalah: 'صلاة اليوم',
       homeSalahPaused: 'الصلاة (موقوفة)',
       homeSalahPausedInfo: 'الصلاة موقوفة خلال الدورة الشهرية.',
+      prayerFajr: 'الفجر',
+      prayerDhuhr: 'الظهر',
+      prayerAsr: 'العصر',
+      prayerMaghrib: 'المغرب',
+      prayerIsha: 'العشاء',
       homeViewAll: 'عرض الكل',
       homeTodaysIbadah: 'عبادات اليوم',
       homeOtherIbadahActive: 'عبادات أخرى (نشطة)',
@@ -786,8 +810,6 @@ class LocalizedStrings {
       invalidPassword: 'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے',
       passwordMismatch: 'پاس ورڈ مختلف ہیں',
       nameRequired: 'برائے مہربانی اپنا نام درج کریں',
-      homePlaceholderTitle: 'ہوم ڈیش بورڈ',
-      homePlaceholderWelcome: 'اعمال ٹریکر میں خوش آمدید!',
       logout: 'لاگ آؤٹ',
       chooseYourGenderTitlePrefix: 'اپنا جینڈر ',
       chooseYourGenderTitleHighlight: 'منتخب کریں',
@@ -828,10 +850,18 @@ class LocalizedStrings {
       homeRamadanKeepGoing: 'آئیں اس رمضان کا ہر لمحہ قیمتی بنائیں۔',
       homeComplete: 'مکمل',
       homeStreak: 'سلسلہ',
+      homeStreakDays: 'دن',
+      homeEnableLocation: 'فعال کریں',
+      homeLocationNotice: 'درست نماز کے اوقات کے لیے لوکیشن آن کریں۔',
       homeMashaAllah: 'ماشاء اللہ!',
       homeTodaysSalah: 'آج کی نماز',
       homeSalahPaused: 'نماز (معطل)',
       homeSalahPausedInfo: 'حیض کے دوران نماز معطل ہے۔',
+      prayerFajr: 'فجر',
+      prayerDhuhr: 'ظہر',
+      prayerAsr: 'عصر',
+      prayerMaghrib: 'مغرب',
+      prayerIsha: 'عشاء',
       homeViewAll: 'سب دیکھیں',
       homeTodaysIbadah: 'آج کی عبادت',
       homeOtherIbadahActive: 'دیگر عبادات (فعال)',
@@ -958,8 +988,6 @@ class LocalizedStrings {
       invalidPassword: 'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए',
       passwordMismatch: 'पासवर्ड मेल नहीं खाते',
       nameRequired: 'कृपया अपना नाम दर्ज करें',
-      homePlaceholderTitle: 'होम डैशबोर्ड',
-      homePlaceholderWelcome: 'अमाल ट्रैकर में आपका स्वागत है!',
       logout: 'लॉग आउट',
       chooseYourGenderTitlePrefix: 'अपना लिंग ',
       chooseYourGenderTitleHighlight: 'चुनें',
@@ -1000,10 +1028,18 @@ class LocalizedStrings {
       homeRamadanKeepGoing: 'इस रमज़ान का हर पल कीमती बनाएं।',
       homeComplete: 'पूर्ण',
       homeStreak: 'स्ट्रीक',
+      homeStreakDays: 'दिन',
+      homeEnableLocation: 'चालू करें',
+      homeLocationNotice: 'सटीक नमाज़ समय के लिए लोकेशन चालू करें।',
       homeMashaAllah: 'माशाअल्लाह!',
       homeTodaysSalah: 'आज की नमाज़',
       homeSalahPaused: 'नमाज़ (रुकी हुई)',
       homeSalahPausedInfo: 'माहवारी के दौरान नमाज़ रुकी हुई है।',
+      prayerFajr: 'फ़ज्र',
+      prayerDhuhr: 'ज़ुहर',
+      prayerAsr: 'अस्र',
+      prayerMaghrib: 'मग़रिब',
+      prayerIsha: 'ईशा',
       homeViewAll: 'सभी देखें',
       homeTodaysIbadah: 'आज की इबादत',
       homeOtherIbadahActive: 'अन्य इबादत (सक्रिय)',

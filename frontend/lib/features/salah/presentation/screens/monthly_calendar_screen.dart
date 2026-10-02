@@ -9,6 +9,7 @@ import '../../../../constants/assets/image_assets.dart';
 import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_type.dart';
 import '../providers/salah_calendar_provider.dart';
+import '../salah_labels.dart';
 import '../widgets/calendar_grid.dart';
 import '../widgets/calendar_legend_row.dart';
 import '../widgets/monthly_summary_card.dart';
@@ -299,7 +300,7 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
   ) {
     final label = state.selectedPrayerType == null
         ? 'All Prayers'
-        : _getPrayerTypeName(state.selectedPrayerType!);
+        : prayerDisplayName(state.selectedPrayerType!);
 
     return PopupMenuButton<PrayerType?>(
       initialValue: state.selectedPrayerType,
@@ -313,7 +314,7 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
         ...PrayerType.values.map(
           (t) => PopupMenuItem<PrayerType?>(
             value: t,
-            child: Text(_getPrayerTypeName(t)),
+            child: Text(prayerDisplayName(t)),
           ),
         ),
       ],
@@ -379,18 +380,4 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
     return '${monthNames[dt.month - 1]} ${dt.year}';
   }
 
-  String _getPrayerTypeName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
 }

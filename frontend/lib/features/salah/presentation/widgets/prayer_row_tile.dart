@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/utils/date_time_formatter.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
 import '../../data/models/prayer_type.dart';
+import '../salah_labels.dart';
 import 'prayer_status_pill.dart';
 
 /// Single prayer card displaying prayer icon, name, scheduled time,
@@ -62,7 +64,7 @@ class PrayerRowTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _getPrayerDisplayName(entry.prayerType),
+                      prayerDisplayName(entry.prayerType),
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -73,7 +75,7 @@ class PrayerRowTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      _formatTime(entry.scheduledTime),
+                      DateTimeFormatter.time(entry.scheduledTime),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -211,26 +213,4 @@ class PrayerRowTile extends StatelessWidget {
     );
   }
 
-  String _getPrayerDisplayName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
-
-  String _formatTime(DateTime dt) {
-    final hour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
-    final minute = dt.minute.toString().padLeft(2, '0');
-    final period = dt.hour >= 12 ? 'PM' : 'AM';
-    final formattedHour = hour.toString().padLeft(2, '0');
-    return '$formattedHour:$minute $period';
-  }
 }
