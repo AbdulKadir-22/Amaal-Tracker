@@ -35,6 +35,13 @@ import '../../features/dua/data/datasources/dua_database.dart';
 import '../../features/dua/data/datasources/dua_local_datasource.dart';
 import '../../features/dua/data/repositories/dua_repository_impl.dart';
 import '../../features/dua/domain/repositories/dua_repository.dart';
+import '../../features/zikr/data/datasources/zikr_local_datasource.dart';
+import '../../features/zikr/data/repositories/zikr_repository_impl.dart';
+import '../../features/zikr/domain/repositories/zikr_repository.dart';
+import '../../features/zikr/presentation/providers/zikr_history_provider.dart';
+import '../../features/zikr/presentation/providers/zikr_provider.dart';
+import '../../features/zikr/presentation/providers/zikr_reminder_provider.dart';
+
 
 /// SharedPreferences instance provider (overridden in main.dart)
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -270,4 +277,33 @@ final duaRepositoryProvider = Provider<DuaRepository>((ref) {
   final localDatasource = ref.watch(duaLocalDatasourceProvider);
   return DuaRepositoryImpl(localDatasource: localDatasource);
 });
+
+/// ── Zikr Providers ──
+final zikrLocalDatasourceProvider = Provider<ZikrLocalDatasource>((ref) {
+  return ZikrLocalDatasourceImpl();
+});
+
+final zikrRepositoryProvider = Provider<ZikrRepository>((ref) {
+  final localDatasource = ref.watch(zikrLocalDatasourceProvider);
+  return ZikrRepositoryImpl(localDatasource: localDatasource);
+});
+
+final zikrStateNotifierProvider =
+    StateNotifierProvider<ZikrNotifier, ZikrState>((ref) {
+  final repo = ref.watch(zikrRepositoryProvider);
+  return ZikrNotifier(repo);
+});
+
+final zikrHistoryStateNotifierProvider =
+    StateNotifierProvider<ZikrHistoryNotifier, ZikrHistoryState>((ref) {
+  final repo = ref.watch(zikrRepositoryProvider);
+  return ZikrHistoryNotifier(repo);
+});
+
+final zikrReminderStateNotifierProvider =
+    StateNotifierProvider<ZikrReminderNotifier, ZikrReminderState>((ref) {
+  final repo = ref.watch(zikrRepositoryProvider);
+  return ZikrReminderNotifier(repo);
+});
+
 

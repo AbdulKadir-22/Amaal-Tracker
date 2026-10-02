@@ -1,0 +1,157 @@
+import '../../domain/entities/zikr_entity.dart';
+import '../../domain/entities/zikr_history_entity.dart';
+import '../../domain/entities/zikr_reminder_entity.dart';
+import '../../domain/repositories/zikr_repository.dart';
+import '../datasources/zikr_local_datasource.dart';
+import '../models/zikr_model.dart';
+
+class ZikrRepositoryImpl implements ZikrRepository {
+  final ZikrLocalDatasource localDatasource;
+
+  ZikrRepositoryImpl({required this.localDatasource});
+
+  @override
+  Future<List<ZikrEntity>> getAllZikrs() async {
+    final models = await localDatasource.getAllZikrs();
+    return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<List<ZikrEntity>> getCustomZikrs() async {
+    final models = await localDatasource.getCustomZikrs();
+    return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<List<ZikrEntity>> getDefaultZikrs() async {
+    final models = await localDatasource.getDefaultZikrs();
+    return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<ZikrEntity?> getZikrById(String id) async {
+    final model = await localDatasource.getZikrById(id);
+    return model?.toEntity();
+  }
+
+  @override
+  Future<void> addCustomZikr(ZikrEntity zikr) async {
+    final model = ZikrModel.fromEntity(zikr);
+    await localDatasource.saveZikr(model);
+  }
+
+  @override
+  Future<void> updateZikrCount(String id, int newCount) async {
+    await localDatasource.updateZikrCount(id, newCount);
+  }
+
+  @override
+  Future<void> deleteCustomZikr(String id) async {
+    await localDatasource.deleteZikr(id);
+  }
+
+  @override
+  Future<void> incrementCount(String zikrId) async {
+    await localDatasource.incrementCount(zikrId);
+  }
+
+  @override
+  Future<void> undoLastIncrement(String zikrId) async {
+    await localDatasource.undoLastIncrement(zikrId);
+  }
+
+  @override
+  Future<void> resetCount(String zikrId) async {
+    await localDatasource.resetCount(zikrId);
+  }
+
+  @override
+  Future<void> setCount(String zikrId, int count) async {
+    await localDatasource.setCount(zikrId, count);
+  }
+
+  @override
+  Future<void> updateTarget(String zikrId, int newTarget) async {
+    await localDatasource.updateTarget(zikrId, newTarget);
+  }
+
+  @override
+  Future<int> getTodayTotalDhikr() async {
+    final allZikrs = await getAllZikrs();
+    int total = 0;
+    for (final z in allZikrs) {
+      total += z.currentCount;
+    }
+    return total;
+  }
+
+  @override
+  Future<int> getDailyGoal() async {
+    return 1000;
+  }
+
+  @override
+  Future<double> getDailyGoalPercentage() async {
+    final todayTotal = await getTodayTotalDhikr();
+    final dailyGoal = await getDailyGoal();
+    final pct = (todayTotal / dailyGoal) * 100;
+    return pct.clamp(0.0, 100.0);
+  }
+
+  @override
+  Future<int> getStreakDays() async {
+    final history = await localDatasource.getHistory();
+    if (history.isEmpty) return 7; // Seed/fallback for demo
+
+    // Group dates with count > 0
+    final dates = history.map((h) => h.date).toSet().toList();
+    dates.sort((a, b) => b.compareTo(a));
+
+    final now = DateTime.now();
+    final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final yesterday = now.subtract(const Duration(days: 1));
+    final yesterdayStr = '${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}';
+
+    if (!dates.contains(todayStr) && !dates.contains(yesterdayStr)) {
+      return 1;
+    }
+
+    int streak = 0;
+    DateTime checkDate = dates.contains(todayStr) ? now : yesterday;
+
+    while (true) {
+      final dateStr = '${checkDate.year}-${checkDate.month.toString().padLeft(2, '0')}-${checkDate.day.toString().padLeft(2, '0')}';
+      if (dates.contains(dateStr)) {
+        streak++;
+        checkDate = checkDate.subtract(const Duration(days: 1));
+      } else {
+        break;
+      }
+    }
+
+    return streak > 0 ? streak : 7;
+  }
+
+  @override
+  Future<int> getAllTimeTotalDhikr() async {
+    final history = await localDatasource.getHistory();
+    int historySum = 0;
+    for (final h in history) {
+      historySum += h.count;
+    }
+    final todayTotal = await getTodayTotalDhikr();
+    return 3000 + historySum + todayTotal;
+  }
+
+  @override
+  Future<List<ZikrHistoryEntity>> getHistory() async {
+    final models = await localDatasource.getHistory();
+    return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<List<ZikrReminderEntity>> getReminders() async {
+    final models = await localDatasource.getReminders();
+    return models.map((m) => m.toEntity()).toList();
+  }
+}

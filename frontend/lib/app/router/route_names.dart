@@ -92,6 +92,19 @@ abstract class RouteNames {
   static const String zikr = 'zikr';
   static const String zikrPath = '/zikr';
 
+  static const String myZikr = 'myZikr';
+  static const String myZikrPath = '/zikr/my-zikr';
+
+  static const String zikrCounter = 'zikrCounter';
+  static const String zikrCounterPath = '/zikr/counter';
+
+  static const String zikrHistory = 'zikrHistory';
+  static const String zikrHistoryPath = '/zikr/history';
+
+  static const String zikrReminders = 'zikrReminders';
+  static const String zikrRemindersPath = '/zikr/reminders';
+
+
   static const String nawafil = 'nawafil';
   static const String nawafilPath = '/nawafil';
 

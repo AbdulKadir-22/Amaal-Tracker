@@ -33,8 +33,13 @@ import '../../features/dua/presentation/screens/dua_detail_screen.dart';
 import '../../features/dua/presentation/screens/dua_list_screen.dart';
 import '../../features/dua/presentation/screens/my_duas_screen.dart';
 import '../../features/self_reflection/presentation/screens/self_reflection_placeholder_screen.dart';
-import '../../features/zikr/presentation/screens/zikr_placeholder_screen.dart';
+import '../../features/zikr/presentation/screens/my_zikr_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_counter_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_history_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_overview_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_reminders_screen.dart';
 import 'route_names.dart';
+
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
@@ -232,8 +237,46 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.zikr,
                 path: RouteNames.zikrPath,
-                builder: (context, state) => const ZikrPlaceholderScreen(),
+                builder: (context, state) => const ZikrOverviewScreen(),
               ),
+              GoRoute(
+                name: RouteNames.myZikr,
+                path: RouteNames.myZikrPath,
+                builder: (context, state) => const MyZikrScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.zikrCounter,
+                path: RouteNames.zikrCounterPath,
+                builder: (context, state) {
+                  String? zikrId;
+                  String? title;
+                  String? arabic;
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    zikrId = map['zikrId'] as String?;
+                    title = map['title'] as String?;
+                    arabic = map['arabic'] as String?;
+                  } else if (state.extra is String) {
+                    zikrId = state.extra as String;
+                  }
+                  return ZikrCounterScreen(
+                    zikrId: zikrId,
+                    zikrTitle: title,
+                    zikrArabic: arabic,
+                  );
+                },
+              ),
+              GoRoute(
+                name: RouteNames.zikrHistory,
+                path: RouteNames.zikrHistoryPath,
+                builder: (context, state) => const ZikrHistoryScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.zikrReminders,
+                path: RouteNames.zikrRemindersPath,
+                builder: (context, state) => const ZikrRemindersScreen(),
+              ),
+
               GoRoute(
                 name: RouteNames.quran,
                 path: RouteNames.quranPath,

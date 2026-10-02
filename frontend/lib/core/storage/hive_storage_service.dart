@@ -6,6 +6,7 @@ import '../../features/home/data/models/menstrual_cycle_model.dart';
 import '../sync/pending_sync_item.dart';
 
 import '../../features/salah/data/salah_hive_registrar.dart';
+import '../../features/zikr/data/zikr_hive_registrar.dart';
 
 class HiveStorageService {
   static const String userBoxName = 'user_box';
@@ -28,7 +29,9 @@ class HiveStorageService {
     await Hive.openBox<MenstrualCycleModel>(StorageKeys.menstrualCycleBox);
 
     await SalahHiveRegistrar.registerAdaptersAndOpenBoxes();
+    await ZikrHiveRegistrar.registerAdaptersAndOpenBoxes();
   }
+
 
 
   // --- User Profile Local Cache ---

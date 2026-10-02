@@ -5,5 +5,9 @@ abstract class StorageKeys {
   static const String menstrualCycleBox = 'menstrual_cycle_box';
   static const String salahPrayerEntriesBox = 'salah_prayer_entries_box';
   static const String salahDailyLogsBox = 'salah_daily_logs_box';
+  static const String zikrBox = 'zikr_box';
+  static const String zikrHistoryBox = 'zikr_history_box';
+  static const String zikrReminderBox = 'zikr_reminder_box';
 }
+
 
