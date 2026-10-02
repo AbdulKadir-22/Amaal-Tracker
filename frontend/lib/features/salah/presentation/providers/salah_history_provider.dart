@@ -66,7 +66,8 @@ class SalahHistoryNotifier extends StateNotifier<SalahHistoryState> {
   final SalahRepository _repository;
 
   SalahHistoryNotifier(this._repository)
-      : super(SalahHistoryState(selectedMonth: DateTime.now())) {
+      : super(SalahHistoryState(
+            selectedMonth: DateTime(DateTime.now().year, DateTime.now().month, 1))) {
     loadMonthHistory();
   }
 

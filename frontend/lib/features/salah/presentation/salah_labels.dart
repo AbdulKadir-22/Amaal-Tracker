@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/localization/app_strings_localized.dart';
+import '../../../constants/enums/gender.dart';
 import '../data/models/prayer_type.dart';
 
 /// Localized display name for [type].
@@ -9,7 +10,15 @@ import '../data/models/prayer_type.dart';
 /// localized screen). The Salah history/overview screens do not resolve
 /// localization yet, so they call this without [strings] and receive the
 /// English name — still from this single implementation, never a local switch.
-String prayerDisplayName(PrayerType type, [LocalizedStrings? strings]) {
+String prayerDisplayName(PrayerType type, [LocalizedStrings? strings, DateTime? date, Gender? gender]) {
+  final targetDate = date ?? DateTime.now();
+  final isFriday = targetDate.weekday == DateTime.friday;
+  final isMale = gender != Gender.female;
+
+  if (type == PrayerType.dhuhr && isFriday && isMale) {
+    return strings != null ? 'Jumu\'ah' : 'Jumah';
+  }
+
   if (strings != null) {
     switch (type) {
       case PrayerType.fajr:

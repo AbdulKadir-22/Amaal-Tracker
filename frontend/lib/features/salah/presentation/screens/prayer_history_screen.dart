@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
+import '../../../../constants/enums/gender.dart';
+import '../../../home/presentation/providers/home_state_provider.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
@@ -37,28 +39,26 @@ class _PrayerHistoryScreenState extends ConsumerState<PrayerHistoryScreen> {
   Widget build(BuildContext context) {
     final historyState = ref.watch(salahHistoryNotifierProvider);
     final historyNotifier = ref.read(salahHistoryNotifierProvider.notifier);
+    final homeState = ref.watch(homeStateProvider);
+
+    final bool isPeriodMode = (homeState.gender == Gender.female &&
+            homeState.isMenstrualModeActive);
+
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (isPeriodMode) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
 
     final filteredLogs = _filterLogsAndEntries(historyState);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Background Image ──
-          Positioned.fill(
-            child: Image.asset(
-              ImageAssets.mainBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.primaryDark,
-              ),
-            ),
-          ),
-
-          // ── 2. Content ──
-          SafeArea(
+      body: HomeBackground(
+        mode: bgMode,
+        isScrollable: false,
+        child: SafeArea(
             child: Column(
               children: [
                 // Top App Bar
@@ -131,7 +131,6 @@ class _PrayerHistoryScreenState extends ConsumerState<PrayerHistoryScreen> {
               ],
             ),
           ),
-        ],
       ),
     );
   }

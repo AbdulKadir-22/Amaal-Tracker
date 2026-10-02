@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../../../home/presentation/widgets/home_sidebar.dart';
 import '../../data/models/prayer_status.dart';
 import '../widgets/prayer_row_tile.dart';
@@ -54,43 +54,37 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
       }
     }
 
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (isPeriodMode) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       drawer: const HomeSidebar(),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Background image with fallback color ──
-          Positioned.fill(
-            child: Image.asset(
-              ImageAssets.mainBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.primaryDark,
+      body: HomeBackground(
+        mode: bgMode,
+        isScrollable: false,
+        child: SafeArea(
+          child: Column(
+            children: [
+              // Top App Bar
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+                child: HomeAppBar(),
               ),
-            ),
-          ),
 
-          // ── 2. Scrollable Body Content ──
-          SafeArea(
-            child: Column(
-              children: [
-                // Top App Bar
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
-                  child: HomeAppBar(),
-                ),
-
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Title, Subtitle & Date Pill Row
-                        _buildHeaderRow(homeState),
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Title, Subtitle & Date Pill Row
+                      _buildHeaderRow(homeState),
 
                         const SizedBox(height: 16),
 
@@ -205,7 +199,6 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
               ],
             ),
           ),
-        ],
       ),
     );
   }

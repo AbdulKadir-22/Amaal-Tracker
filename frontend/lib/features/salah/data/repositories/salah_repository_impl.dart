@@ -1,6 +1,7 @@
 import 'package:adhan/adhan.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../constants/app_constants.dart';
+import '../../../../constants/enums/gender.dart';
 import '../../../../constants/storage/storage_keys.dart';
 import '../../../../core/storage/hive_storage_service.dart';
 import '../../domain/models/streak_result.dart';
@@ -91,6 +92,10 @@ class SalahRepositoryImpl implements SalahRepository {
 
     // Generate today's 5 prayer entries
     final isPeriod = await isTodayPeriodMode();
+    final isFriday = today.weekday == DateTime.friday;
+    final userGender = _storageService.getUserData()?['gender'] == 'female'
+        ? Gender.female
+        : Gender.male;
 
     final prayerTimes = _calculatePrayerTimes(today, lat, lng);
 
@@ -108,7 +113,7 @@ class SalahRepositoryImpl implements SalahRepository {
         prayerType: type,
         status: initialStatus,
         scheduledTime: scheduledTime,
-        components: _buildDefaultComponents(type),
+        components: _buildDefaultComponents(type, isFriday: isFriday, gender: userGender),
         isDirty: true,
         updatedAt: DateTime.now(),
       );
@@ -266,33 +271,48 @@ class SalahRepositoryImpl implements SalahRepository {
     };
   }
 
-  List<PrayerComponentEntry> _buildDefaultComponents(PrayerType type) {
+  List<PrayerComponentEntry> _buildDefaultComponents(PrayerType type, {bool isFriday = false, Gender gender = Gender.male}) {
+    if (isFriday && type == PrayerType.dhuhr && gender == Gender.male) {
+      return const [
+        PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 0, performedAlone: true),
+        PrayerComponentEntry(isSunnah: false, totalRakats: 2, completedRakats: 0, performedAlone: true), // 2 Fard Jumu'ah (plus Khutbah)
+        PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 0, performedAlone: true),
+        PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true),
+      ];
+    }
+
     switch (type) {
       case PrayerType.fajr:
         return const [
-          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
-          PrayerComponentEntry(isSunnah: false, totalRakats: 2, completedRakats: 2, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 2, completedRakats: 0, performedAlone: true),
         ];
       case PrayerType.dhuhr:
         return const [
-          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 4, performedAlone: true),
-          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 4, performedAlone: true),
-          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true), // 2 Nafl
         ];
       case PrayerType.asr:
         return const [
-          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 4, performedAlone: true),
-          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 4, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 0, performedAlone: true),
         ];
       case PrayerType.maghrib:
         return const [
-          PrayerComponentEntry(isSunnah: false, totalRakats: 3, completedRakats: 3, performedAlone: true),
-          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+          PrayerComponentEntry(isSunnah: false, totalRakats: 3, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true), // 2 Nafl
         ];
       case PrayerType.isha:
         return const [
-          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 4, performedAlone: true),
-          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 2, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 4, completedRakats: 0, performedAlone: true), // 4 Sunnat Ghair Muakkadah
+          PrayerComponentEntry(isSunnah: false, totalRakats: 4, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true),
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true), // 2 Nafl
+          PrayerComponentEntry(isSunnah: true, totalRakats: 3, completedRakats: 0, performedAlone: true), // 3 Witr Wajib
+          PrayerComponentEntry(isSunnah: true, totalRakats: 2, completedRakats: 0, performedAlone: true), // 2 Nafl
         ];
     }
   }

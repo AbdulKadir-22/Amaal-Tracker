@@ -6,6 +6,8 @@ import '../../../../app/theme/app_colors.dart';
 class DuaSearchBar extends StatefulWidget {
   final String hintText;
   final ValueChanged<String>? onChanged;
+  /// Called when the user presses the "Done" / submit key on the keyboard.
+  final VoidCallback? onSubmitted;
   final VoidCallback? onFilterTap;
   final TextEditingController? controller;
   final String? initialValue;
@@ -14,6 +16,7 @@ class DuaSearchBar extends StatefulWidget {
     super.key,
     required this.hintText,
     this.onChanged,
+    this.onSubmitted,
     this.onFilterTap,
     this.controller,
     this.initialValue,
@@ -64,7 +67,7 @@ class _DuaSearchBarState extends State<DuaSearchBar> {
             decoration: BoxDecoration(
               color: const Color(0xFFF4F6F4),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8E4)),
+              border: Border.all(color: RamadanColors.border),
             ),
             child: Row(
               children: [
@@ -79,15 +82,17 @@ class _DuaSearchBarState extends State<DuaSearchBar> {
                   child: TextField(
                     controller: _controller,
                     onChanged: widget.onChanged,
+                    onSubmitted: (_) => widget.onSubmitted?.call(),
+                    textInputAction: TextInputAction.search,
                     style: GoogleFonts.inter(
                       fontSize: 13.5,
-                      color: const Color(0xFF17352B),
+                      color: AppColors.onSurface,
                     ),
                     decoration: InputDecoration(
                       hintText: widget.hintText,
                       hintStyle: GoogleFonts.inter(
                         fontSize: 13,
-                        color: const Color(0xFF98A69F),
+                        color: AppColors.textMuted,
                       ),
                       border: InputBorder.none,
                       isDense: true,

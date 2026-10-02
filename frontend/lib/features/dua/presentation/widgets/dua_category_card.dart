@@ -61,35 +61,38 @@ class DuaCategoryCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(24),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: const Color(0xFFF3F7F4),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: const Color(0xFFE2EDE5)),
+            border: Border.all(color: RamadanColors.border),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 28,
-                height: 28,
+                width: 26,
+                height: 26,
                 decoration: const BoxDecoration(
                   color: Color(0xFFE3EFE6),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   iconData,
-                  size: 15,
+                  size: 14,
                   color: RamadanColors.primaryDark,
                 ),
               ),
-              const SizedBox(width: 8),
-              Text(
-                category.name,
-                style: GoogleFonts.inter(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF17352B),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  category.name,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.onSurface,
+                  ),
                 ),
               ),
             ],
@@ -98,19 +101,20 @@ class DuaCategoryCard extends StatelessWidget {
       );
     }
 
+    // Non-compact grid card — kept compact to avoid overflow at crossAxisCount=4
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
         decoration: BoxDecoration(
           color: const Color(0xFFF8FAF8),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: const Color(0xFFE8EFE9)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 6,
+              blurRadius: 4,
               offset: const Offset(0, 2),
             ),
           ],
@@ -119,8 +123,8 @@ class DuaCategoryCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 38,
+              height: 38,
               decoration: const BoxDecoration(
                 color: Color(0xFFE4EFE6),
                 shape: BoxShape.circle,
@@ -128,29 +132,29 @@ class DuaCategoryCard extends StatelessWidget {
               child: Icon(
                 iconData,
                 color: RamadanColors.primaryDark,
-                size: 22,
+                size: 18,
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 7),
             Text(
               category.name,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.inter(
-                fontSize: 12.5,
+                fontSize: 11,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF17352B),
+                color: AppColors.onSurface,
                 height: 1.2,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 2),
             Text(
               '${category.duaCount} Duas',
               style: GoogleFonts.inter(
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: FontWeight.w500,
-                color: const Color(0xFF2E7D52),
+                color: AppColors.emeraldDeep,
               ),
             ),
           ],

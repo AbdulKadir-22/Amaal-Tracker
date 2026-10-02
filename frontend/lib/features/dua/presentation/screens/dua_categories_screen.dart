@@ -5,6 +5,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../constants/enums/gender.dart';
+import '../../../home/presentation/providers/home_state_provider.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/dua_entity.dart';
 import '../providers/dua_provider.dart';
@@ -20,181 +23,206 @@ class DuaCategoriesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(duaNotifierProvider);
     final notifier = ref.read(duaNotifierProvider.notifier);
+    final homeState = ref.watch(homeStateProvider);
+
+    // Mirror the same bgMode logic used by Home / Salah screens
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (homeState.gender == Gender.female && homeState.isMenstrualModeActive) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
+
+    // Content sheet colour matches the current mode overlay
+    final Color sheetColor = switch (bgMode) {
+      HomeBackgroundMode.ramadan => AppColors.homeBackgroundRamadan,
+      HomeBackgroundMode.menstrual => AppColors.homeBackgroundMenstrual,
+      HomeBackgroundMode.defaultMode => RamadanColors.background,
+    };
 
     return Scaffold(
-      backgroundColor: AppColors.primaryDark,
-      body: Stack(
+      backgroundColor: Colors.transparent,
+      body: Column(
         children: [
-          // Header Background & Navigation Bar
-          Column(
-            children: [
-              DuaHeader(
-                title: 'Dua Categories',
-                subtitle: 'Explore beautiful duas for every moment of your life. 💚',
-                showBackButton: true,
-                actions: [
-                  // Book / Collection icon (routes to My Duas)
-                  InkWell(
-                    onTap: () {
-                      context.pushNamed(RouteNames.myDuas);
-                    },
-                    borderRadius: BorderRadius.circular(20),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.25),
-                        ),
-                      ),
-                      child: const Icon(
-                        Icons.menu_book_rounded,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ],
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-                  child: DuaSearchBar(
-                    hintText: 'Search duas by title, keyword or category...',
-                    onChanged: (query) {
-                      if (query.trim().isNotEmpty) {
-                        notifier.updateSearchQuery(query);
-                        context.pushNamed(
-                          RouteNames.duaList,
-                          extra: {'initialQuery': query},
-                        );
-                      }
-                    },
-                  ),
+          // ── Mode-aware Header with search bar ──
+          DuaHeader(
+            mode: bgMode,
+            title: 'Dua Categories',
+            subtitle: 'Explore beautiful duas for every moment of your life. 💚',
+            // DuaCategoriesScreen is the root of the Dua shell branch so
+            // maybePop() is a no-op. Use a custom leading that navigates to Home.
+            leading: InkWell(
+              onTap: () => context.goNamed(RouteNames.home),
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                ),
+                child: const Icon(
+                  Icons.arrow_back_rounded,
+                  color: Colors.white,
+                  size: 20,
                 ),
               ),
-
-              // Expanded White Content Sheet
-              Expanded(
+            ),
+            actions: [
+              // My Duas shortcut
+              InkWell(
+                onTap: () => context.pushNamed(RouteNames.myDuas),
+                borderRadius: BorderRadius.circular(20),
                 child: Container(
-                  width: double.infinity,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFFFDF7),
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
                   ),
-                  child: state.isLoading
-                      ? const Center(
-                          child: CircularProgressIndicator(color: RamadanColors.primaryDark),
-                        )
-                      : SingleChildScrollView(
-                          physics: const BouncingScrollPhysics(),
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Section 1: All Categories Header
-                              _buildSectionHeader(
-                                title: 'All Categories',
-                                onViewAll: () {
-                                  context.pushNamed(RouteNames.duaList);
-                                },
-                              ),
-                              const SizedBox(height: 12),
-
-                              // Categories Grid
-                              DuaCategoryGrid(
-                                categories: state.categories,
-                                onCategoryTap: (category) {
-                                  notifier.selectCategory(category);
-                                  context.pushNamed(
-                                    RouteNames.duaList,
-                                    extra: {'category': category},
-                                  );
-                                },
-                              ),
-
-                              const SizedBox(height: 24),
-
-                              // Section 2: Popular Categories
-                              if (state.popularCategories.isNotEmpty) ...[
-                                _buildSectionHeader(
-                                  title: 'Popular Categories',
-                                  onViewAll: () {
-                                    context.pushNamed(RouteNames.duaList);
-                                  },
-                                ),
-                                const SizedBox(height: 12),
-                                SizedBox(
-                                  height: 44,
-                                  child: ListView.separated(
-                                    scrollDirection: Axis.horizontal,
-                                    physics: const BouncingScrollPhysics(),
-                                    itemCount: state.popularCategories.length,
-                                    separatorBuilder: (_, i) => const SizedBox(width: 10),
-                                    itemBuilder: (context, index) {
-                                      final cat = state.popularCategories[index];
-                                      return DuaCategoryCard(
-                                        category: cat,
-                                        compact: true,
-                                        onTap: () {
-                                          notifier.selectCategory(cat);
-                                          context.pushNamed(
-                                            RouteNames.duaList,
-                                            extra: {'category': cat},
-                                          );
-                                        },
-                                      );
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(height: 24),
-                              ],
-
-                              // Section 3: Recently Read
-                              if (state.recentlyRead.isNotEmpty) ...[
-                                _buildSectionHeader(
-                                  title: 'Recently Read',
-                                  onViewAll: () {
-                                    context.pushNamed(RouteNames.duaList);
-                                  },
-                                ),
-                                const SizedBox(height: 12),
-                                SizedBox(
-                                  height: 100,
-                                  child: ListView.separated(
-                                    scrollDirection: Axis.horizontal,
-                                    physics: const BouncingScrollPhysics(),
-                                    itemCount: state.recentlyRead.length,
-                                    separatorBuilder: (_, i) => const SizedBox(width: 12),
-                                    itemBuilder: (context, index) {
-                                      final item = state.recentlyRead[index];
-                                      return _RecentlyReadCard(
-                                        dua: item,
-                                        categories: state.categories,
-                                        isBookmarked: state.bookmarkedIds.contains(item.id),
-                                        onBookmarkTap: () {
-                                          notifier.toggleBookmark(item.id);
-                                        },
-                                        onTap: () {
-                                          context.pushNamed(
-                                            RouteNames.duaDetail,
-                                            extra: {
-                                              'duaId': item.id,
-                                              'siblingList': state.recentlyRead,
-                                            },
-                                          );
-                                        },
-                                      );
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(height: 24),
-                              ],
-                            ],
-                          ),
-                        ),
+                  child: const Icon(
+                    Icons.menu_book_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
                 ),
               ),
             ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+              child: DuaSearchBar(
+                hintText: 'Search duas by title, keyword or category...',
+                // Live-update the filter state but do NOT navigate on each keystroke
+                onChanged: (query) => notifier.updateSearchQuery(query),
+                // Navigate to list only when user explicitly submits (presses search key)
+                onSubmitted: () {
+                  if (state.searchQuery.trim().isNotEmpty) {
+                    context.pushNamed(
+                      RouteNames.duaList,
+                      extra: {'initialQuery': state.searchQuery},
+                    );
+                  } else {
+                    context.pushNamed(RouteNames.duaList);
+                  }
+                },
+              ),
+            ),
+          ),
+
+          // ── White / mode-tinted Content Sheet ──
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: sheetColor,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              ),
+              child: state.isLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(color: RamadanColors.primaryDark),
+                    )
+                  : SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Section 1: All Categories
+                          _buildSectionHeader(
+                            title: 'All Categories',
+                            onViewAll: () => context.pushNamed(RouteNames.duaList),
+                          ),
+                          const SizedBox(height: 12),
+
+                          DuaCategoryGrid(
+                            categories: state.categories,
+                            onCategoryTap: (category) {
+                              notifier.selectCategory(category);
+                              context.pushNamed(
+                                RouteNames.duaList,
+                                extra: {'category': category},
+                              );
+                            },
+                          ),
+
+                          const SizedBox(height: 24),
+
+                          // Section 2: Popular Categories
+                          if (state.popularCategories.isNotEmpty) ...[
+                            _buildSectionHeader(
+                              title: 'Popular Categories',
+                              onViewAll: () => context.pushNamed(RouteNames.duaList),
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 44,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                physics: const BouncingScrollPhysics(),
+                                itemCount: state.popularCategories.length,
+                                separatorBuilder: (_, i) => const SizedBox(width: 10),
+                                itemBuilder: (context, index) {
+                                  final cat = state.popularCategories[index];
+                                  return DuaCategoryCard(
+                                    category: cat,
+                                    compact: true,
+                                    onTap: () {
+                                      notifier.selectCategory(cat);
+                                      context.pushNamed(
+                                        RouteNames.duaList,
+                                        extra: {'category': cat},
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+
+                          // Section 3: Recently Read
+                          if (state.recentlyRead.isNotEmpty) ...[
+                            _buildSectionHeader(
+                              title: 'Recently Read',
+                              onViewAll: () => context.pushNamed(RouteNames.duaList),
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 100,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                physics: const BouncingScrollPhysics(),
+                                itemCount: state.recentlyRead.length,
+                                separatorBuilder: (_, i) => const SizedBox(width: 12),
+                                itemBuilder: (context, index) {
+                                  final item = state.recentlyRead[index];
+                                  return _RecentlyReadCard(
+                                    dua: item,
+                                    categories: state.categories,
+                                    isBookmarked: state.bookmarkedIds.contains(item.id),
+                                    onBookmarkTap: () => notifier.toggleBookmark(item.id),
+                                    onTap: () {
+                                      context.pushNamed(
+                                        RouteNames.duaDetail,
+                                        extra: {
+                                          'duaId': item.id,
+                                          'siblingList': state.recentlyRead,
+                                        },
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+
+                          // Bottom safe-area padding
+                          const SizedBox(height: 24),
+                        ],
+                      ),
+                    ),
+            ),
           ),
         ],
       ),
@@ -210,7 +238,7 @@ class DuaCategoriesScreen extends ConsumerWidget {
           style: GoogleFonts.playfairDisplay(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF17352B),
+            color: AppColors.onSurface,
           ),
         ),
         InkWell(
@@ -222,14 +250,14 @@ class DuaCategoriesScreen extends ConsumerWidget {
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF287948),
+                  color: AppColors.primaryLight,
                 ),
               ),
               const SizedBox(width: 2),
               const Icon(
                 Icons.chevron_right_rounded,
                 size: 16,
-                color: Color(0xFF287948),
+                color: AppColors.primaryLight,
               ),
             ],
           ),
@@ -239,6 +267,9 @@ class DuaCategoriesScreen extends ConsumerWidget {
   }
 }
 
+// ─────────────────────────────────────────────────────
+// Recently Read card (local private widget)
+// ─────────────────────────────────────────────────────
 class _RecentlyReadCard extends StatelessWidget {
   final DuaEntity dua;
   final List<CategoryEntity> categories;
@@ -271,7 +302,7 @@ class _RecentlyReadCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFEAF0EB)),
+          border: Border.all(color: RamadanColors.border),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -282,7 +313,7 @@ class _RecentlyReadCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Icon
+            // Category Icon
             Container(
               width: 48,
               height: 48,
@@ -290,11 +321,7 @@ class _RecentlyReadCard extends StatelessWidget {
                 color: RamadanColors.primaryDark,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                iconData,
-                color: Colors.white,
-                size: 22,
-              ),
+              child: Icon(iconData, color: Colors.white, size: 22),
             ),
             const SizedBox(width: 10),
 
@@ -309,7 +336,7 @@ class _RecentlyReadCard extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF17352B),
+                      color: AppColors.onSurface,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -321,18 +348,18 @@ class _RecentlyReadCard extends StatelessWidget {
                     style: GoogleFonts.amiri(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF236544),
+                      color: AppColors.primaryLight,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${dua.id}: ${category?.name ?? "General"}',
+                    category?.name ?? 'General',
                     style: GoogleFonts.inter(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF287948),
+                      color: AppColors.primaryLight,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -348,7 +375,7 @@ class _RecentlyReadCard extends StatelessWidget {
                 padding: const EdgeInsets.all(4.0),
                 child: Icon(
                   isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                  color: isBookmarked ? RamadanColors.primaryDark : const Color(0xFF98A69F),
+                  color: isBookmarked ? RamadanColors.primaryDark : AppColors.textMuted,
                   size: 20,
                 ),
               ),

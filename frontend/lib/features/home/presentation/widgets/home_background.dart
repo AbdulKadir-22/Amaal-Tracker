@@ -10,11 +10,13 @@ import '../../../../constants/assets/image_assets.dart';
 class HomeBackground extends StatelessWidget {
   final HomeBackgroundMode mode;
   final Widget child;
+  final bool isScrollable;
 
   const HomeBackground({
     super.key,
     required this.mode,
     required this.child,
+    this.isScrollable = true,
   });
 
   @override
@@ -43,46 +45,52 @@ class HomeBackground extends StatelessWidget {
     // final topBgHeight = screenHeight * 0.28;
 
     final double topBgHeight = screenHeight *
-    (mode == HomeBackgroundMode.defaultMode ? 0.26 : 0.28);
+        (mode == HomeBackgroundMode.defaultMode ? 0.26 : 0.28);
 
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Stack(
-        children: [
-          // ---------------------------------------------------------
-          // Background layer: top image + bottom overlay extending full scroll length
-          // ---------------------------------------------------------
-          Positioned.fill(
-            child: Column(
-              children: [
-                // Top background image (scrolls up with header)
-                SizedBox(
-                  height: topBgHeight,
-                  width: double.infinity,
-                  child: _buildTopImage(bgAsset, overlayColor),
-                ),
+    final backgroundStack = Stack(
+      children: [
+        // ---------------------------------------------------------
+        // Background layer: top image + bottom overlay extending full height
+        // ---------------------------------------------------------
+        Positioned.fill(
+          child: Column(
+            children: [
+              // Top background image
+              SizedBox(
+                height: topBgHeight,
+                width: double.infinity,
+                child: _buildTopImage(bgAsset, overlayColor),
+              ),
 
-                // Bottom overlay extending down to the very end of scroll content
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: overlayColor,
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(0),
-                      ),
+              // Bottom overlay
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: overlayColor,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(0),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
+        ),
 
-          // ---------------------------------------------------------
-          // Scrollable Content
-          // ---------------------------------------------------------
-          child,
-        ],
-      ),
+        // ---------------------------------------------------------
+        // Content
+        // ---------------------------------------------------------
+        child,
+      ],
+    );
+
+    if (!isScrollable) {
+      return backgroundStack;
+    }
+
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: backgroundStack,
     );
   }
 

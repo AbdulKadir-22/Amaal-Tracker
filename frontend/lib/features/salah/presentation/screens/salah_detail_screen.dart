@@ -67,21 +67,27 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
 
     final effectiveStatus =
         isPeriodMode ? PrayerStatus.exempted : entry.status;
-    final bool isCompleteDisabled = isPeriodMode ||
-        effectiveStatus == PrayerStatus.completed ||
-        effectiveStatus == PrayerStatus.exempted;
-    final bool isQadhaDisabled = isPeriodMode ||
-        effectiveStatus == PrayerStatus.completed ||
-        effectiveStatus == PrayerStatus.qadha ||
-        effectiveStatus == PrayerStatus.exempted;
 
-    // Component rakats calculation
+    // Component rakats calculation & Fard completion check
     int completedRakats = 0;
     int totalRakats = 0;
+    bool isFardhCompleted = true;
     for (final c in _localComponents!) {
       totalRakats += c.totalRakats;
       completedRakats += c.completedRakats;
+      if (!c.isSunnah && c.completedRakats < c.totalRakats) {
+        isFardhCompleted = false;
+      }
     }
+
+    final bool isCompleteButtonDisabled = isPeriodMode ||
+        effectiveStatus == PrayerStatus.completed ||
+        effectiveStatus == PrayerStatus.exempted ||
+        !isFardhCompleted;
+    final bool isQadhaButtonDisabled = isPeriodMode ||
+        effectiveStatus == PrayerStatus.completed ||
+        effectiveStatus == PrayerStatus.qadha ||
+        effectiveStatus == PrayerStatus.exempted;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -174,7 +180,7 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                 ),
 
                 // Bottom Action Buttons
-                _buildBottomActionBar(entry, isCompleteDisabled, isQadhaDisabled),
+                _buildBottomActionBar(entry, isCompleteButtonDisabled, isQadhaButtonDisabled),
               ],
             ),
           ),

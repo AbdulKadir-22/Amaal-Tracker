@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/image_assets.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 
 class DuaHeader extends StatelessWidget {
   final String title;
@@ -11,6 +12,8 @@ class DuaHeader extends StatelessWidget {
   final Widget? leading;
   final List<Widget>? actions;
   final Widget? child;
+  /// Background mode — mirrors the app-wide HomeBackgroundMode (default / ramadan / menstrual).
+  final HomeBackgroundMode mode;
 
   const DuaHeader({
     super.key,
@@ -20,27 +23,34 @@ class DuaHeader extends StatelessWidget {
     this.leading,
     this.actions,
     this.child,
+    this.mode = HomeBackgroundMode.defaultMode,
   });
 
   @override
   Widget build(BuildContext context) {
+    final String bgAsset = switch (mode) {
+      HomeBackgroundMode.ramadan => ImageAssets.ramadanBg,
+      HomeBackgroundMode.menstrual => ImageAssets.menstrualBg,
+      HomeBackgroundMode.defaultMode => ImageAssets.mainBg,
+    };
+
     return Container(
       color: AppColors.primaryDark,
       child: Stack(
         children: [
-          // Background graphic / gradient
+          // ── Background image (mode-aware) ──
           Positioned.fill(
             child: Image.asset(
-              ImageAssets.ramadanBg,
+              bgAsset,
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
               errorBuilder: (context, error, stackTrace) => Container(
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Color(0xFF011C13),
-                      Color(0xFF07452E),
-                      Color(0xFF0E6343),
+                      AppColors.darkBackground,
+                      AppColors.primaryMedium,
+                      AppColors.primaryLight,
                     ],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -50,7 +60,7 @@ class DuaHeader extends StatelessWidget {
             ),
           ),
 
-          // Header Overlay Gradient
+          // ── Darkening overlay gradient for legibility ──
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
@@ -66,14 +76,14 @@ class DuaHeader extends StatelessWidget {
             ),
           ),
 
-          // Main Header Content
+          // ── Main Header Content ──
           SafeArea(
             bottom: false,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top Action Bar (Back button / leading, Title / Subtitle, Actions)
+                // Top Action Bar (Back / leading, Title / Subtitle, Actions)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                   child: Row(
@@ -152,7 +162,7 @@ class DuaHeader extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // Optional slotted child (e.g. search bar overlay) or content container
+                // Optional slotted child (e.g. search bar, filter row)
                 // ignore: use_null_aware_elements
                 if (child != null) child!,
               ],

@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
+import '../../../../constants/enums/gender.dart';
+import '../../../home/presentation/providers/home_state_provider.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_type.dart';
 import '../providers/salah_calendar_provider.dart';
@@ -41,6 +43,18 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
     final calendarNotifier = ref.read(salahCalendarNotifierProvider.notifier);
     final salahState = ref.watch(salahStateNotifierProvider);
 
+    final homeState = ref.watch(homeStateProvider);
+
+    final bool isPeriodMode = (homeState.gender == Gender.female &&
+            homeState.isMenstrualModeActive);
+
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (isPeriodMode) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
+
     final bool hasPeriodDays = calendarState.periodModeDays > 0;
     final int daysInMonth = DateTime(
       calendarState.selectedMonth.year,
@@ -60,23 +74,10 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Background Image ──
-          Positioned.fill(
-            child: Image.asset(
-              ImageAssets.mainBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.primaryDark,
-              ),
-            ),
-          ),
-
-          // ── 2. Content ──
-          SafeArea(
+      body: HomeBackground(
+        mode: bgMode,
+        isScrollable: false,
+        child: SafeArea(
             child: Column(
               children: [
                 // Top App Bar
@@ -149,7 +150,6 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
               ],
             ),
           ),
-        ],
       ),
     );
   }
@@ -198,41 +198,6 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
                   ),
                 ),
               ],
-            ),
-          ),
-
-          // Insights Button Top Right
-          GestureDetector(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Salah Insights feature coming soon!'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: Colors.white.withValues(alpha: 0.15),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Icon(Icons.analytics_outlined, color: Colors.white, size: 14),
-                  SizedBox(width: 5),
-                  Text(
-                    'Insights',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
             ),
           ),
         ],
