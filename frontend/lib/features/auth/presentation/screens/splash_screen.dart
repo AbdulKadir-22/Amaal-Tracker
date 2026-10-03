@@ -7,6 +7,7 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../constants/app_constants.dart';
+import '../providers/auth_state_provider.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -74,6 +75,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     if (!mounted) return;
     try {
       if (_hasExistingSession == true) {
+        final authState = ref.read(authStateNotifierProvider);
+        if (authState is AuthAuthenticated) {
+          final gender = authState.user.gender;
+          if (gender == null) {
+            context.go(RouteNames.chooseGenderPath);
+            return;
+          }
+        }
         context.go(RouteNames.homePath);
       } else {
         context.go(RouteNames.welcomePath);

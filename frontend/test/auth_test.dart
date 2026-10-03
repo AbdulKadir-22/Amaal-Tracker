@@ -92,6 +92,80 @@ class MockConnectivityService extends ConnectivityService {
   bool get isOnline => true;
 }
 
+class MockAuthRemoteDataSource implements AuthRemoteDataSource {
+  @override
+  Future<UserModel> login({required String email, required String password}) async {
+    if (email == 'error@test.com') {
+      throw Exception('Invalid credentials');
+    }
+    return UserModel(
+      id: 'usr_test',
+      name: 'Test User',
+      email: email,
+      gender: Gender.male,
+      isVerified: true,
+      createdAt: DateTime.now(),
+    );
+  }
+
+  @override
+  Future<UserModel> signUp({required String name, required String email, required String password}) async {
+    return UserModel(
+      id: 'usr_new',
+      name: name,
+      email: email,
+      isVerified: false,
+      createdAt: DateTime.now(),
+    );
+  }
+
+  @override
+  Future<UserModel> loginWithGoogle() async {
+    return UserModel(
+      id: 'usr_google',
+      name: 'Google User',
+      email: 'google@test.com',
+      isVerified: true,
+      createdAt: DateTime.now(),
+    );
+  }
+
+  @override
+  Future<UserModel> verifyEmail({required String email, required String code, bool isPasswordReset = false}) async {
+    if (code == '000000') {
+      throw Exception('Invalid code');
+    }
+    return UserModel(
+      id: 'usr_verified',
+      name: 'Verified User',
+      email: email,
+      isVerified: true,
+      createdAt: DateTime.now(),
+    );
+  }
+
+  @override
+  Future<void> resendVerificationCode({required String email}) async {}
+
+  @override
+  Future<void> requestPasswordReset({required String email}) async {}
+
+  @override
+  Future<void> resetPassword({required String email, required String newPassword}) async {}
+
+  @override
+  Future<UserModel> completeProfile({required String gender}) async {
+    return UserModel(
+      id: 'usr_completed',
+      name: 'Completed User',
+      email: 'completed@test.com',
+      gender: Gender.values.firstWhere((g) => g.value == gender, orElse: () => Gender.male),
+      isVerified: true,
+      createdAt: DateTime.now(),
+    );
+  }
+}
+
 class MockSyncService extends SyncService {
   MockSyncService({
     required super.apiClient,

@@ -31,6 +31,7 @@ import '../../features/salah/domain/usecases/calculate_streak_usecase.dart';
 import '../../features/salah/presentation/providers/salah_calendar_provider.dart';
 import '../../features/salah/presentation/providers/salah_history_provider.dart';
 import '../../features/salah/presentation/providers/salah_state_provider.dart';
+import '../../features/home/presentation/providers/home_state_provider.dart';
 import '../../features/dua/data/datasources/dua_database.dart';
 import '../../features/dua/data/datasources/dua_local_datasource.dart';
 import '../../features/dua/data/repositories/dua_repository_impl.dart';
@@ -238,9 +239,19 @@ final salahStateNotifierProvider =
   // Rebuilt when the local day changes, so today's prayers, times and streak
   // roll over at 12 AM.
   ref.watch(dayRolloverProvider);
+  
   final repo = ref.watch(salahRepositoryProvider);
   final locationService = ref.watch(locationServiceProvider);
-  return SalahNotifier(repo, locationService);
+  final notifier = SalahNotifier(repo, locationService);
+
+  // Listen to homeStateProvider to immediately react to menstrual mode changes
+  ref.listen(homeStateProvider, (previous, current) {
+    if (previous?.isMenstrualModeActive != current.isMenstrualModeActive) {
+      notifier.loadTodayData();
+    }
+  });
+
+  return notifier;
 });
 
 final salahTodayPrayersProvider = Provider<List<PrayerEntry>>((ref) {

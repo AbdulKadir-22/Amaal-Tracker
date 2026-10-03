@@ -28,17 +28,19 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity?> checkExistingSession() async {
-    // Hardcoded Admin auto-entry bypass
-    final adminUser = UserModel(
-      id: 'admin_hardcoded_id',
-      name: 'Admin',
-      email: 'akadir22086@gmail.com',
-      gender: 'male',
-      isVerified: true,
-      createdAt: DateTime.now(),
-    );
-    await localDataSource.saveUser(adminUser);
-    return adminUser;
+    final hasToken = await tokenStorage.hasSession();
+    final cachedUser = localDataSource.getUser();
+
+    if (hasToken && cachedUser != null) {
+      // Refresh profile in background asynchronously if online
+      if (connectivityService.isOnline) {
+        _refreshProfileInBackground();
+      }
+      return cachedUser;
+    }
+    
+    // If no valid token or no cached user, return null
+    return null;
   }
 
   Future<void> _refreshProfileInBackground() async {
@@ -58,16 +60,12 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    final adminUser = UserModel(
-      id: 'admin_hardcoded_id',
-      name: 'Admin',
-      email: 'akadir22086@gmail.com',
-      gender: 'male',
-      isVerified: true,
-      createdAt: DateTime.now(),
+    final user = await remoteDataSource.login(
+      email: email,
+      password: password,
     );
-    await localDataSource.saveUser(adminUser);
-    return adminUser;
+    await localDataSource.saveUser(user);
+    return user;
   }
 
   @override
@@ -148,16 +146,21 @@ class AuthRepositoryImpl implements AuthRepository {
     String? name,
     Gender? gender,
   }) async {
+    final currentUser = localDataSource.getUser();
+    
+    // Once gender is set, it becomes immutable locally.
+    final effectiveGender = currentUser?.gender ?? gender;
+    
     final payload = <String, dynamic>{};
     if (name != null) payload['name'] = name;
-    if (gender != null) payload['gender'] = gender.value;
+    if (effectiveGender != null) payload['gender'] = effectiveGender.value;
 
     final isOnline = connectivityService.isOnline;
 
     if (isOnline) {
       try {
         final updatedUser = await remoteDataSource.completeProfile(
-          gender: gender?.value ?? Gender.male.value,
+          gender: effectiveGender?.value ?? Gender.male.value,
         );
         await localDataSource.saveUser(updatedUser);
         return updatedUser;
@@ -166,24 +169,23 @@ class AuthRepositoryImpl implements AuthRepository {
       }
     }
 
-    // --- Offline-First Handling ---
-    final currentUser = localDataSource.getUser() ??
+    final offlineCurrentUser = currentUser ??
         UserModel(
           id: 'usr_local',
           name: name ?? 'User',
           email: 'user@local.app',
-          gender: gender?.value,
+          gender: effectiveGender,
           isVerified: true,
           createdAt: DateTime.now(),
         );
 
     final updatedUser = UserModel(
-      id: currentUser.id,
-      name: name ?? currentUser.name,
-      email: currentUser.email,
-      gender: gender?.value ?? currentUser.gender,
-      isVerified: currentUser.isVerified,
-      createdAt: currentUser.createdAt,
+      id: offlineCurrentUser.id,
+      name: name ?? offlineCurrentUser.name,
+      email: offlineCurrentUser.email,
+      gender: offlineCurrentUser.gender ?? effectiveGender,
+      isVerified: offlineCurrentUser.isVerified,
+      createdAt: offlineCurrentUser.createdAt,
     );
 
     // Save immediately to local Hive database so UI updates instantly offline

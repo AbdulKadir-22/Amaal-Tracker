@@ -1,8 +1,10 @@
+import '../../../../constants/enums/gender.dart';
+
 class UserEntity {
   final String id;
   final String name;
   final String email;
-  final String? gender;
+  final Gender? gender;
   final bool isVerified;
   final DateTime createdAt;
 

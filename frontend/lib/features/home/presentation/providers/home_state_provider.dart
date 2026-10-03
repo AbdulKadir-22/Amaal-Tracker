@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hijri/hijri_calendar.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../constants/enums/gender.dart';
+import '../../../auth/presentation/providers/auth_state_provider.dart';
 import '../../../../core/storage/hive_storage_service.dart';
 import '../../../dua/domain/entities/dua_entity.dart';
 import '../../../dua/domain/repositories/dua_repository.dart';
@@ -83,6 +84,7 @@ class HomeState {
     bool? isMenstrualModeActive,
     DateTime? menstrualStartDate,
     DateTime? menstrualExpectedEndDate,
+    bool clearMenstrualDates = false,
     DuaEntity? duaOfTheDay,
     bool? isLoadingDua,
   }) {
@@ -93,9 +95,12 @@ class HomeState {
       gender: gender ?? this.gender,
       isMenstrualModeActive:
           isMenstrualModeActive ?? this.isMenstrualModeActive,
-      menstrualStartDate: menstrualStartDate ?? this.menstrualStartDate,
-      menstrualExpectedEndDate:
-          menstrualExpectedEndDate ?? this.menstrualExpectedEndDate,
+      menstrualStartDate: clearMenstrualDates
+          ? null
+          : (menstrualStartDate ?? this.menstrualStartDate),
+      menstrualExpectedEndDate: clearMenstrualDates
+          ? null
+          : (menstrualExpectedEndDate ?? this.menstrualExpectedEndDate),
       duaOfTheDay: duaOfTheDay ?? this.duaOfTheDay,
       isLoadingDua: isLoadingDua ?? this.isLoadingDua,
     );
@@ -169,8 +174,8 @@ class HomeNotifier extends StateNotifier<HomeState> {
     state = state.copyWith(isRamadanMode: isRamadan);
   }
 
-  /// Set Gender
-  void setGender(Gender gender) {
+  void syncGender(Gender? gender) {
+    if (gender == null) return;
     if (gender == Gender.male && state.isMenstrualModeActive) {
       toggleMenstrualMode(false);
     }
@@ -179,6 +184,8 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
   /// Toggle Menstrual Mode
   void toggleMenstrualMode(bool isActive) {
+    if (state.gender != Gender.female) return; // Only female users can access menstrual mode
+
     final currentCycle = _hiveStorageService.getMenstrualCycle();
 
     if (isActive) {
@@ -218,8 +225,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
       state = state.copyWith(
         isMenstrualModeActive: false,
-        menstrualStartDate: null,
-        menstrualExpectedEndDate: null,
+        clearMenstrualDates: true,
       );
     }
   }
@@ -239,6 +245,20 @@ final homeStateProvider =
     ref.watch(hiveStorageServiceProvider),
     ref.watch(salahRepositoryProvider),
   );
+  
+  // Synchronously set initial gender from current auth state
+  final currentAuth = ref.read(authStateNotifierProvider);
+  if (currentAuth is AuthAuthenticated) {
+    notifier.syncGender(currentAuth.user.gender);
+  }
+  
+  // Listen to Auth state to automatically sync Gender on subsequent changes
+  ref.listen(authStateNotifierProvider, (previous, current) {
+    if (current is AuthAuthenticated) {
+      notifier.syncGender(current.user.gender);
+    }
+  });
+
   // Refresh the day-scoped content when the clock passes midnight. Listening
   // (rather than watching) keeps the notifier — and with it the user's Ramadan
   // and gender selections — alive across the rollover.

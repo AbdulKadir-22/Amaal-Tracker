@@ -77,6 +77,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         .loginWithGoogle();
 
     if (mounted && success) {
+      final authState = ref.read(authStateNotifierProvider);
+      if (authState is AuthAuthenticated) {
+        final gender = authState.user.gender;
+        if (gender == null) {
+          context.go(RouteNames.chooseGenderPath);
+          return;
+        }
+      }
       context.go(RouteNames.homePath);
     }
   }

@@ -6,7 +6,6 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/icon_assets.dart';
 import '../../../../constants/enums/app_language.dart';
-import '../../../../constants/enums/gender.dart';
 import '../providers/home_state_provider.dart';
 
 /// Drawer sidebar for the Home screen.
@@ -258,73 +257,43 @@ class HomeSidebar extends ConsumerWidget {
                       contentPadding:
                           const EdgeInsets.symmetric(horizontal: 20.0),
                     ),
+                    const SizedBox(height: 16),
 
-                    // Gender Switch
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0,
-                        vertical: 8.0,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Gender',
-                            style: TextStyle(
-                              color: AppColors.textSecondary,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          SizedBox(
-                            width: double.infinity,
-                            child: SegmentedButton<Gender>(
-                              segments: const [
-                                ButtonSegment<Gender>(
-                                  value: Gender.male,
-                                  label: Text('Male'),
-                                  icon: Icon(Icons.male, size: 18),
-                                ),
-                                ButtonSegment<Gender>(
-                                  value: Gender.female,
-                                  label: Text('Female'),
-                                  icon: Icon(Icons.female, size: 18),
-                                ),
-                              ],
-                              selected: {state.gender},
-                              onSelectionChanged: (newSelection) {
-                                if (newSelection.isNotEmpty) {
-                                  notifier.setGender(newSelection.first);
-                                }
-                              },
-                              style: ButtonStyle(
-                                visualDensity: VisualDensity.compact,
-                                backgroundColor:
-                                    WidgetStateProperty.resolveWith(
-                                  (states) {
-                                    if (states.contains(WidgetState.selected)) {
-                                      return AppColors.primaryLight
-                                          .withValues(alpha: 0.3);
-                                    }
-                                    return Colors.transparent;
-                                  },
-                                ),
-                                foregroundColor:
-                                    WidgetStateProperty.resolveWith(
-                                  (states) {
-                                    if (states.contains(WidgetState.selected)) {
-                                      return AppColors.textPrimary;
-                                    }
-                                    return AppColors.textMuted;
-                                  },
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    Divider(
+                      color: Colors.white.withValues(alpha: 0.12),
+                      height: 1,
                     ),
+                    const SizedBox(height: 8),
+
+                    // ── Logout ──
+                    ListTile(
+                      leading: const Icon(
+                        Icons.logout_rounded,
+                        color: Color(0xFFFF6B6B), // A soft red for logout
+                        size: 22,
+                      ),
+                      title: const Text(
+                        'Logout',
+                        style: TextStyle(
+                          color: Color(0xFFFF6B6B),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      onTap: () async {
+                        Navigator.of(context).pop(); // close drawer
+                        await ref.read(authStateNotifierProvider.notifier).logout();
+                        if (context.mounted) {
+                          context.go(RouteNames.welcomePath);
+                        }
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 20),
+                    ),
+                    const SizedBox(height: 12),
                   ],
                 ),
               ),

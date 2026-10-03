@@ -10,4 +10,12 @@ enum Gender {
         return 'female';
     }
   }
+
+  static Gender? fromString(String? val) {
+    if (val == null) return null;
+    final lower = val.trim().toLowerCase();
+    if (lower == 'male') return Gender.male;
+    if (lower == 'female') return Gender.female;
+    return null;
+  }
 }
