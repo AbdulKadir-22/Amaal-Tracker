@@ -19,8 +19,8 @@ class ZikrState {
     this.defaultZikrs = const [],
     this.todayTotal = 0,
     this.dailyGoalPercentage = 0.0,
-    this.streakDays = 7,
-    this.allTimeTotal = 3456,
+    this.streakDays = 0,
+    this.allTimeTotal = 0,
     this.dailyGoal = 1000,
     this.isLoading = false,
   });

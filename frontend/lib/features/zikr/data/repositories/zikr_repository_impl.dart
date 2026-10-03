@@ -102,7 +102,7 @@ class ZikrRepositoryImpl implements ZikrRepository {
   @override
   Future<int> getStreakDays() async {
     final history = await localDatasource.getHistory();
-    if (history.isEmpty) return 7;
+    if (history.isEmpty) return 0;
 
     final dates = history.map((h) => h.date).toSet().toList();
     dates.sort((a, b) => b.compareTo(a));
@@ -113,7 +113,7 @@ class ZikrRepositoryImpl implements ZikrRepository {
     final yesterdayStr = '${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}';
 
     if (!dates.contains(todayStr) && !dates.contains(yesterdayStr)) {
-      return 1;
+      return 0;
     }
 
     int streak = 0;
@@ -129,7 +129,7 @@ class ZikrRepositoryImpl implements ZikrRepository {
       }
     }
 
-    return streak > 0 ? streak : 7;
+    return streak;
   }
 
   @override
@@ -140,7 +140,7 @@ class ZikrRepositoryImpl implements ZikrRepository {
       historySum += h.count;
     }
     final todayTotal = await getTodayTotalDhikr();
-    return 3000 + historySum + todayTotal;
+    return historySum + todayTotal;
   }
 
   @override

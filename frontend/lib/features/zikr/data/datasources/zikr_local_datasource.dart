@@ -98,7 +98,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         arabic: 'سُبْحَانَ ٱللَّٰهِ',
         translation: 'Glory be to Allah',
         targetCount: 100,
-        currentCount: 45,
+        currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
       ),
@@ -108,7 +108,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         arabic: 'ٱلْحَمْدُ لِلَّٰهِ',
         translation: 'Praise be to Allah',
         targetCount: 100,
-        currentCount: 33,
+        currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
       ),
@@ -118,7 +118,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         arabic: 'ٱللَّٰهُ أَكْبَرُ',
         translation: 'Allah is the Greatest',
         targetCount: 100,
-        currentCount: 33,
+        currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
       ),
@@ -128,39 +128,9 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         arabic: 'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ',
         translation: 'There is no deity except Allah',
         targetCount: 100,
-        currentCount: 100,
+        currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
-      ),
-      ZikrModel(
-        id: 'seed_astaghfirullah',
-        title: 'Astaghfirullah',
-        arabic: 'أَسْتَغْفِرُ ٱللَّٰه',
-        translation: 'I seek forgiveness from Allah',
-        targetCount: 1000,
-        currentCount: 300,
-        createdAt: DateTime.now().subtract(const Duration(days: 5)),
-        isCustom: true,
-      ),
-      ZikrModel(
-        id: 'seed_hasbiyallah',
-        title: 'Hasbiyal lahu la ilaha illa Huwa',
-        arabic: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
-        translation: 'Allah is sufficient for me. There is no deity except Him',
-        targetCount: 500,
-        currentCount: 150,
-        createdAt: DateTime.now().subtract(const Duration(days: 3)),
-        isCustom: true,
-      ),
-      ZikrModel(
-        id: 'seed_ya_allah',
-        title: 'Ya Allah, guide me',
-        arabic: 'يَا أَللَّهُ اهْدِنِي',
-        translation: 'O Allah, guide me',
-        targetCount: 100,
-        currentCount: 45,
-        createdAt: DateTime.now().subtract(const Duration(days: 1)),
-        isCustom: true,
       ),
     ];
 
@@ -170,89 +140,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
   }
 
   Future<void> _seedInitialHistory() async {
-    final now = DateTime.now();
-    final todayStr = _formatDate(now);
-    final yesterday = now.subtract(const Duration(days: 1));
-    final yesterdayStr = _formatDate(yesterday);
-    final olderDay = now.subtract(const Duration(days: 2));
-    final olderDayStr = _formatDate(olderDay);
-
-    final seedHistory = [
-      ZikrHistoryModel(
-        id: 'hist_t1',
-        zikrId: 'seed_hasbiyallah',
-        title: 'Hasbiyal lahu la ilaha illa Huwa',
-        arabic: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
-        count: 50,
-        targetCount: 50,
-        timestamp: DateTime(now.year, now.month, now.day, 7, 15),
-        date: todayStr,
-      ),
-      ZikrHistoryModel(
-        id: 'hist_t2',
-        zikrId: 'seed_astaghfirullah',
-        title: 'Astaghfirullah',
-        arabic: 'أَسْتَغْفِرُ ٱللَّٰه',
-        count: 100,
-        targetCount: 100,
-        timestamp: DateTime(now.year, now.month, now.day, 7, 10),
-        date: todayStr,
-      ),
-      ZikrHistoryModel(
-        id: 'hist_t3',
-        zikrId: 'seed_ya_allah',
-        title: 'Ya Allah, guide me',
-        arabic: 'يَا أَللَّهُ اهْدِنِي',
-        count: 45,
-        targetCount: 100,
-        timestamp: DateTime(now.year, now.month, now.day, 6, 45),
-        date: todayStr,
-      ),
-      ZikrHistoryModel(
-        id: 'hist_y1',
-        zikrId: 'seed_before_sleep',
-        title: 'Before Sleep Dhikr',
-        arabic: 'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ',
-        count: 33,
-        targetCount: 33,
-        timestamp: DateTime(yesterday.year, yesterday.month, yesterday.day, 22, 30),
-        date: yesterdayStr,
-      ),
-      ZikrHistoryModel(
-        id: 'hist_y2',
-        zikrId: 'seed_gratitude',
-        title: 'Gratitude Dhikr',
-        arabic: 'أَلْحَمْدُ لِلَّٰهِ عَلَىٰ كُلِّ حَالٍ',
-        count: 50,
-        targetCount: 50,
-        timestamp: DateTime(yesterday.year, yesterday.month, yesterday.day, 21, 45),
-        date: yesterdayStr,
-      ),
-      ZikrHistoryModel(
-        id: 'hist_y3',
-        zikrId: 'seed_protection',
-        title: 'Protection Dhikr',
-        arabic: 'أَعُوذُ بِٱللَّٰهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ',
-        count: 20,
-        targetCount: 20,
-        timestamp: DateTime(yesterday.year, yesterday.month, yesterday.day, 20, 30),
-        date: yesterdayStr,
-      ),
-      ZikrHistoryModel(
-        id: 'hist_o1',
-        zikrId: 'default_subhanallah',
-        title: 'After Salah Dhikr',
-        arabic: 'سُبْحَانَ ٱللَّٰهِ',
-        count: 12,
-        targetCount: 12,
-        timestamp: DateTime(olderDay.year, olderDay.month, olderDay.day, 19, 20),
-        date: olderDayStr,
-      ),
-    ];
-
-    for (final item in seedHistory) {
-      await historyBox.put(item.id, item);
-    }
+    // Start with empty history log
   }
 
   Future<void> _seedInitialReminders() async {
