@@ -7,6 +7,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/zikr_history_entity.dart';
+import '../../../../core/widgets/module_background.dart';
 
 class ZikrHistoryScreen extends ConsumerWidget {
   final bool isTabMode;
@@ -30,20 +31,20 @@ class ZikrHistoryScreen extends ConsumerWidget {
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
                   'Dhikr History',
                   style: TextStyle(
-                    color: AppColors.onSurfaceStrong,
+                    color: isTabMode ? AppColors.onSurfaceStrong : Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Text(
                   'Your recent dhikr activity',
                   style: TextStyle(
-                    color: AppColors.onSurfaceMuted,
+                    color: isTabMode ? AppColors.onSurfaceMuted : const Color(0xFFD1FAE5),
                     fontSize: 12.5,
                   ),
                 ),
@@ -145,8 +146,8 @@ class ZikrHistoryScreen extends ConsumerWidget {
                   // Group Header Date Title
                   Text(
                     groupTitle,
-                    style: const TextStyle(
-                      color: AppColors.emeraldDeep,
+                    style: TextStyle(
+                      color: isTabMode ? AppColors.emeraldDeep : const Color(0xFFD1FAE5),
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -186,25 +187,19 @@ class ZikrHistoryScreen extends ConsumerWidget {
 
     return Scaffold(
       drawer: const Drawer(),
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: HomeBackgroundMode.defaultMode,
-        isScrollable: false,
-        child: SafeArea(
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+          child: const HomeAppBar(isDark: true),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Column(
             children: [
-              const HomeAppBar(isDark: true),
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-                  child: Column(
-                    children: [
-                      content,
-                      const SizedBox(height: 100),
-                    ],
-                  ),
-                ),
-              ),
+              content,
+              const SizedBox(height: 100),
             ],
           ),
         ),

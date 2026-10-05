@@ -6,6 +6,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/zikr_reminder_entity.dart';
 import '../widgets/add_zikr_sheet.dart';
+import '../../../../core/widgets/module_background.dart';
 
 class ZikrRemindersScreen extends ConsumerWidget {
   const ZikrRemindersScreen({super.key});
@@ -67,289 +68,278 @@ class ZikrRemindersScreen extends ConsumerWidget {
     final reminderState = ref.watch(zikrReminderStateNotifierProvider);
 
     return Scaffold(
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: HomeBackgroundMode.defaultMode,
-        isScrollable: false,
-        child: SafeArea(
-          child: Column(
+        headerContent: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // ── Header Bar ──
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _IconCircleButton(
-                      icon: Icons.arrow_back_rounded,
-                      onTap: () => context.pop(),
+              _IconCircleButton(
+                icon: Icons.arrow_back_rounded,
+                onTap: () => context.pop(),
+              ),
+              Column(
+                children: const [
+                  Text(
+                    'Dhikr Reminders',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
                     ),
-                    Column(
-                      children: const [
-                        Text(
-                          'Dhikr Reminders',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'Set reminders to help you remember your daily dhikr. 💚',
+                    style: TextStyle(
+                      color: Color(0xFFD1FAE5),
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  const Icon(Icons.nights_stay_rounded, color: AppColors.accentGold, size: 18),
+                  const SizedBox(width: 8),
+                  _IconCircleButton(
+                    icon: Icons.explore_outlined,
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 12),
+
+              // ── Info Banner ──
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceCream,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.goldBorder, width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.03),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: const BoxDecoration(
+                        color: AppColors.surfaceMuted,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.notifications_none_rounded,
+                        color: AppColors.emeraldDeep,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: const [
+                          Text(
+                            'Stay consistent with dhikr.',
+                            style: TextStyle(
+                              color: AppColors.onSurfaceStrong,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 2),
+                          SizedBox(height: 2),
+                          Text(
+                            'We\'ll remind you at the best times.',
+                            style: TextStyle(
+                              color: AppColors.onSurfaceMuted,
+                              fontSize: 11.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Text('🏮', style: TextStyle(fontSize: 24)),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 22),
+
+              // ── Your Reminders Section Header ──
+              const Text(
+                'Your Reminders',
+                style: TextStyle(
+                  color: AppColors.onSurfaceStrong,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // ── Reminders List Container ──
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.surfaceBorder, width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.03),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: reminderState.reminders.length,
+                  separatorBuilder: (context, index) =>
+                      const Divider(height: 1, color: AppColors.surfaceDivider),
+                  itemBuilder: (context, index) {
+                    final item = reminderState.reminders[index];
+                    return _ReminderTile(
+                      reminder: item,
+                      icon: _getIconForReminder(item.iconName),
+                      onToggle: (val) {
+                        ref
+                            .read(zikrReminderStateNotifierProvider.notifier)
+                            .toggleReminder(item.id, val);
+                      },
+                      onTap: () => _openAddReminderSheet(context, existing: item),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // ── Add New Reminder Button ──
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton.icon(
+                  onPressed: () => _openAddReminderSheet(context),
+                  icon: const Icon(Icons.add_rounded, size: 20),
+                  label: const Text(
+                    'Add New Reminder',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryMedium,
+                    foregroundColor: Colors.white,
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // ── Best times for Dhikr Section ──
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceCream,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: AppColors.goldBorder.withValues(alpha: 0.6),
+                    width: 1,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: const [
+                        Icon(Icons.access_time_rounded,
+                            size: 18, color: AppColors.emeraldDeep),
+                        SizedBox(width: 8),
                         Text(
-                          'Set reminders to help you remember your daily dhikr. 💚',
+                          'Best times for Dhikr',
                           style: TextStyle(
-                            color: AppColors.textMuted,
-                            fontSize: 11,
+                            color: AppColors.onSurfaceStrong,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
                     ),
+                    const SizedBox(height: 16),
+
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        const Icon(Icons.nights_stay_rounded, color: AppColors.accentGold, size: 18),
-                        const SizedBox(width: 8),
-                        _IconCircleButton(
-                          icon: Icons.explore_outlined,
-                          onTap: () {},
+                        _QuickOptionTile(
+                          icon: Icons.wb_twilight_rounded,
+                          title: 'Morning',
+                          subtext: 'After Fajr',
+                          onTap: () => _openQuickOptionSheet(
+                            context,
+                            title: 'Morning Dhikr',
+                            description: 'Start your day with remembrance',
+                            defaultTime: '07:00 AM',
+                          ),
+                        ),
+                        _QuickOptionTile(
+                          icon: Icons.wb_sunny_outlined,
+                          title: 'Evening',
+                          subtext: 'After Asr/Maghrib',
+                          onTap: () => _openQuickOptionSheet(
+                            context,
+                            title: 'Evening Dhikr',
+                            description: 'End your day with gratitude',
+                            defaultTime: '06:30 PM',
+                          ),
+                        ),
+                        _QuickOptionTile(
+                          icon: Icons.nights_stay_rounded,
+                          title: 'Night',
+                          subtext: 'Before Sleep',
+                          onTap: () => _openQuickOptionSheet(
+                            context,
+                            title: 'Before Sleep Dhikr',
+                            description: 'Dhikr before going to sleep',
+                            defaultTime: '10:30 PM',
+                          ),
+                        ),
+                        _QuickOptionTile(
+                          icon: Icons.pan_tool_alt_rounded,
+                          title: 'Throughout\nthe day',
+                          subtext: 'Anytime',
+                          onTap: () => _openQuickOptionSheet(
+                            context,
+                            title: 'Daily Adhkar',
+                            description: 'General daily adhkar reminder',
+                            defaultTime: '08:00 AM',
+                          ),
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 12),
-
-                      // ── Info Banner ──
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceCream,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: AppColors.goldBorder, width: 1),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.03),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: const BoxDecoration(
-                                color: AppColors.surfaceMuted,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.notifications_none_rounded,
-                                color: AppColors.emeraldDeep,
-                                size: 22,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: const [
-                                  Text(
-                                    'Stay consistent with dhikr.',
-                                    style: TextStyle(
-                                      color: AppColors.onSurfaceStrong,
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  SizedBox(height: 2),
-                                  Text(
-                                    'We\'ll remind you at the best times.',
-                                    style: TextStyle(
-                                      color: AppColors.onSurfaceMuted,
-                                      fontSize: 11.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            const Text('🏮', style: TextStyle(fontSize: 24)),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-
-                      // ── Your Reminders Section Header ──
-                      const Text(
-                        'Your Reminders',
-                        style: TextStyle(
-                          color: AppColors.onSurfaceStrong,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-
-                      // ── Reminders List Container ──
-                      Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: AppColors.surfaceBorder, width: 1),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.03),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: reminderState.reminders.length,
-                          separatorBuilder: (context, index) =>
-                              const Divider(height: 1, color: AppColors.surfaceDivider),
-                          itemBuilder: (context, index) {
-                            final item = reminderState.reminders[index];
-                            return _ReminderTile(
-                              reminder: item,
-                              icon: _getIconForReminder(item.iconName),
-                              onToggle: (val) {
-                                ref
-                                    .read(zikrReminderStateNotifierProvider.notifier)
-                                    .toggleReminder(item.id, val);
-                              },
-                              onTap: () => _openAddReminderSheet(context, existing: item),
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      // ── Add New Reminder Button ──
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton.icon(
-                          onPressed: () => _openAddReminderSheet(context),
-                          icon: const Icon(Icons.add_rounded, size: 20),
-                          label: const Text(
-                            'Add New Reminder',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.3,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryMedium,
-                            foregroundColor: Colors.white,
-                            elevation: 2,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-
-                      // ── Best times for Dhikr Section ──
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceCream,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: AppColors.goldBorder.withValues(alpha: 0.6),
-                            width: 1,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: const [
-                                Icon(Icons.access_time_rounded,
-                                    size: 18, color: AppColors.emeraldDeep),
-                                SizedBox(width: 8),
-                                Text(
-                                  'Best times for Dhikr',
-                                  style: TextStyle(
-                                    color: AppColors.onSurfaceStrong,
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                _QuickOptionTile(
-                                  icon: Icons.wb_twilight_rounded,
-                                  title: 'Morning',
-                                  subtext: 'After Fajr',
-                                  onTap: () => _openQuickOptionSheet(
-                                    context,
-                                    title: 'Morning Dhikr',
-                                    description: 'Start your day with remembrance',
-                                    defaultTime: '07:00 AM',
-                                  ),
-                                ),
-                                _QuickOptionTile(
-                                  icon: Icons.wb_sunny_outlined,
-                                  title: 'Evening',
-                                  subtext: 'After Asr/Maghrib',
-                                  onTap: () => _openQuickOptionSheet(
-                                    context,
-                                    title: 'Evening Dhikr',
-                                    description: 'End your day with gratitude',
-                                    defaultTime: '06:30 PM',
-                                  ),
-                                ),
-                                _QuickOptionTile(
-                                  icon: Icons.nights_stay_rounded,
-                                  title: 'Night',
-                                  subtext: 'Before Sleep',
-                                  onTap: () => _openQuickOptionSheet(
-                                    context,
-                                    title: 'Before Sleep Dhikr',
-                                    description: 'Dhikr before going to sleep',
-                                    defaultTime: '10:30 PM',
-                                  ),
-                                ),
-                                _QuickOptionTile(
-                                  icon: Icons.pan_tool_alt_rounded,
-                                  title: 'Throughout\nthe day',
-                                  subtext: 'Anytime',
-                                  onTap: () => _openQuickOptionSheet(
-                                    context,
-                                    title: 'Daily Adhkar',
-                                    description: 'General daily adhkar reminder',
-                                    defaultTime: '08:00 AM',
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 100),
-                    ],
-                  ),
-                ),
-              ),
+              const SizedBox(height: 100),
             ],
           ),
         ),

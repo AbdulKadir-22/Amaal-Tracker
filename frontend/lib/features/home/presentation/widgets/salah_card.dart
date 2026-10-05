@@ -16,6 +16,7 @@ class SalahCard extends StatelessWidget {
   final IconData icon;
   final bool isCompleted;
   final bool isLocked;
+  final VoidCallback? onRadioTap;
 
   const SalahCard({
     super.key,
@@ -25,6 +26,7 @@ class SalahCard extends StatelessWidget {
     required this.icon,
     required this.isCompleted,
     this.isLocked = false,
+    this.onRadioTap,
   });
 
   @override
@@ -143,7 +145,18 @@ class SalahCard extends StatelessWidget {
                     ),
                   )
                 else
-                  _StatusCircle(isCompleted: isCompleted),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      if (onRadioTap != null) {
+                        onRadioTap!();
+                      }
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(2.0),
+                      child: _StatusCircle(isCompleted: isCompleted),
+                    ),
+                  ),
               ],
             ),
           ],

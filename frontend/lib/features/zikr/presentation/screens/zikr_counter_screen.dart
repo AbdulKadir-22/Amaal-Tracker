@@ -8,6 +8,7 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/zikr_entity.dart';
+import '../../../../core/widgets/module_background.dart';
 
 class ZikrCounterScreen extends ConsumerStatefulWidget {
   final String? zikrId;
@@ -221,61 +222,54 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
     final isCompleted = zikr.currentCount >= zikr.targetCount;
 
     return Scaffold(
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: HomeBackgroundMode.defaultMode,
-        isScrollable: false,
-        child: SafeArea(
-          child: Column(
+        headerContent: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // ── Header Row ──
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _IconCircleButton(
-                      icon: Icons.arrow_back_rounded,
-                      onTap: () => context.pop(),
-                    ),
-                    Column(
-                      children: const [
-                        Text(
-                          'Dhikr Counter & Goals',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Count your Dhikr and achieve your goals',
-                          style: TextStyle(
-                            color: AppColors.textMuted,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        _IconCircleButton(
-                          icon: Icons.menu_book_rounded,
-                          onTap: () => context.push(RouteNames.myZikrPath),
-                        ),
-                        const SizedBox(width: 8),
-                        _IconCircleButton(
-                          icon: Icons.more_horiz_rounded,
-                          onTap: () {},
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              _IconCircleButton(
+                icon: Icons.arrow_back_rounded,
+                onTap: () => context.pop(),
               ),
-
-              Expanded(
-                child: SingleChildScrollView(
+              Column(
+                children: const [
+                  Text(
+                    'Dhikr Counter & Goals',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'Count your Dhikr and achieve your goals',
+                    style: TextStyle(
+                      color: Color(0xFFD1FAE5),
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  _IconCircleButton(
+                    icon: Icons.menu_book_rounded,
+                    onTap: () => context.push(RouteNames.myZikrPath),
+                  ),
+                  const SizedBox(width: 8),
+                  _IconCircleButton(
+                    icon: Icons.more_horiz_rounded,
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        bodyContent: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Column(
@@ -979,10 +973,6 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
                       const SizedBox(height: 100),
                     ],
                   ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

@@ -15,12 +15,14 @@ class SalahCardsRow extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final LocalizedStrings strings;
   final bool isLocked;
+  final void Function(PrayerEntry entry)? onRadioTap;
 
   const SalahCardsRow({
     super.key,
     required this.prayers,
     required this.strings,
     this.isLocked = false,
+    this.onRadioTap,
   });
 
   @override
@@ -42,6 +44,7 @@ class SalahCardsRow extends ConsumerWidget {
                   icon: iconForPrayer(prayer.prayerType),
                   isCompleted: prayer.isPerformed,
                   isLocked: isLocked,
+                  onRadioTap: onRadioTap != null ? () => onRadioTap!(prayer) : null,
                 ),
               ),
             ),

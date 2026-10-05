@@ -15,6 +15,7 @@ import '../widgets/dua_category_card.dart';
 import '../widgets/dua_category_grid.dart';
 import '../widgets/dua_header.dart';
 import '../widgets/dua_search_bar.dart';
+import '../../../../core/widgets/module_background.dart';
 
 class DuaCategoriesScreen extends ConsumerWidget {
   const DuaCategoriesScreen({super.key});
@@ -33,26 +34,37 @@ class DuaCategoriesScreen extends ConsumerWidget {
       bgMode = HomeBackgroundMode.menstrual;
     }
 
-    // Content sheet colour matches the current mode overlay
-    final Color sheetColor = switch (bgMode) {
-      HomeBackgroundMode.ramadan => AppColors.homeBackgroundRamadan,
-      HomeBackgroundMode.menstrual => AppColors.homeBackgroundMenstrual,
-      HomeBackgroundMode.defaultMode => RamadanColors.background,
-    };
-
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Column(
-        children: [
-          // ── Mode-aware Header with search bar ──
-          DuaHeader(
-            mode: bgMode,
-            title: 'Dua Categories',
-            subtitle: 'Explore beautiful duas for every moment of your life. 💚',
-            // DuaCategoriesScreen is the root of the Dua shell branch so
-            // maybePop() is a no-op. Use a custom leading that navigates to Home.
-            leading: InkWell(
-              onTap: () => context.goNamed(RouteNames.home),
+      body: ModuleBackground(
+        mode: bgMode,
+        headerContent: DuaHeader(
+          mode: bgMode,
+          title: 'Dua Categories',
+          subtitle: 'Explore beautiful duas for every moment of your life. 💚',
+          // DuaCategoriesScreen is the root of the Dua shell branch so
+          // maybePop() is a no-op. Use a custom leading that navigates to Home.
+          leading: InkWell(
+            onTap: () => context.goNamed(RouteNames.home),
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.15),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+              ),
+              child: const Icon(
+                Icons.arrow_back_rounded,
+                color: Colors.white,
+                size: 20,
+              ),
+            ),
+          ),
+          actions: [
+            // My Duas shortcut
+            InkWell(
+              onTap: () => context.pushNamed(RouteNames.myDuas),
               borderRadius: BorderRadius.circular(20),
               child: Container(
                 padding: const EdgeInsets.all(8),
@@ -62,169 +74,138 @@ class DuaCategoriesScreen extends ConsumerWidget {
                   border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
                 ),
                 child: const Icon(
-                  Icons.arrow_back_rounded,
+                  Icons.menu_book_rounded,
                   color: Colors.white,
                   size: 20,
                 ),
               ),
             ),
-            actions: [
-              // My Duas shortcut
-              InkWell(
-                onTap: () => context.pushNamed(RouteNames.myDuas),
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-                  ),
-                  child: const Icon(
-                    Icons.menu_book_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
+          ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+            child: DuaSearchBar(
+              hintText: 'Search duas by title, keyword or category...',
+              // Live-update the filter state but do NOT navigate on each keystroke
+              onChanged: (query) => notifier.updateSearchQuery(query),
+              // Navigate to list only when user explicitly submits (presses search key)
+              onSubmitted: () {
+                if (state.searchQuery.trim().isNotEmpty) {
+                  context.pushNamed(
+                    RouteNames.duaList,
+                    extra: {'initialQuery': state.searchQuery},
+                  );
+                } else {
+                  context.pushNamed(RouteNames.duaList);
+                }
+              },
+            ),
+          ),
+        ),
+        bodyContent: state.isLoading
+            ? const Center(
+                child: CircularProgressIndicator(color: RamadanColors.primaryDark),
+              )
+            : SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Section 1: All Categories
+                    _buildSectionHeader(
+                      title: 'All Categories',
+                      onViewAll: () => context.pushNamed(RouteNames.duaList),
+                    ),
+                    const SizedBox(height: 12),
+
+                    DuaCategoryGrid(
+                      categories: state.computedCategories,
+                      onCategoryTap: (category) {
+                        notifier.selectCategory(category);
+                        context.pushNamed(
+                          RouteNames.duaList,
+                          extra: {'category': category},
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // Section 2: Popular Categories
+                    if (state.popularCategories.isNotEmpty) ...[
+                      _buildSectionHeader(
+                        title: 'Popular Categories',
+                        onViewAll: () => context.pushNamed(RouteNames.duaList),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 44,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: state.popularCategories.length,
+                          separatorBuilder: (_, i) => const SizedBox(width: 10),
+                          itemBuilder: (context, index) {
+                            final cat = state.popularCategories[index];
+                            return DuaCategoryCard(
+                              category: cat,
+                              compact: true,
+                              onTap: () {
+                                notifier.selectCategory(cat);
+                                context.pushNamed(
+                                  RouteNames.duaList,
+                                  extra: {'category': cat},
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+
+                    // Section 3: Recently Read
+                    if (state.recentlyRead.isNotEmpty) ...[
+                      _buildSectionHeader(
+                        title: 'Recently Read',
+                        onViewAll: () => context.pushNamed(RouteNames.duaList),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 100,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: state.recentlyRead.length,
+                          separatorBuilder: (_, i) => const SizedBox(width: 12),
+                          itemBuilder: (context, index) {
+                            final item = state.recentlyRead[index];
+                            return _RecentlyReadCard(
+                              dua: item,
+                              categories: state.computedCategories,
+                              isBookmarked: state.bookmarkedIds.contains(item.id),
+                              onBookmarkTap: () => notifier.toggleBookmark(item.id),
+                              onTap: () {
+                                context.pushNamed(
+                                  RouteNames.duaDetail,
+                                  extra: {
+                                    'duaId': item.id,
+                                    'siblingList': state.recentlyRead,
+                                  },
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+
+                    // Bottom safe-area padding
+                    const SizedBox(height: 24),
+                  ],
                 ),
               ),
-            ],
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-              child: DuaSearchBar(
-                hintText: 'Search duas by title, keyword or category...',
-                // Live-update the filter state but do NOT navigate on each keystroke
-                onChanged: (query) => notifier.updateSearchQuery(query),
-                // Navigate to list only when user explicitly submits (presses search key)
-                onSubmitted: () {
-                  if (state.searchQuery.trim().isNotEmpty) {
-                    context.pushNamed(
-                      RouteNames.duaList,
-                      extra: {'initialQuery': state.searchQuery},
-                    );
-                  } else {
-                    context.pushNamed(RouteNames.duaList);
-                  }
-                },
-              ),
-            ),
-          ),
-
-          // ── White / mode-tinted Content Sheet ──
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: sheetColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-              ),
-              child: state.isLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(color: RamadanColors.primaryDark),
-                    )
-                  : SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Section 1: All Categories
-                          _buildSectionHeader(
-                            title: 'All Categories',
-                            onViewAll: () => context.pushNamed(RouteNames.duaList),
-                          ),
-                          const SizedBox(height: 12),
-
-                          DuaCategoryGrid(
-                            categories: state.computedCategories,
-                            onCategoryTap: (category) {
-                              notifier.selectCategory(category);
-                              context.pushNamed(
-                                RouteNames.duaList,
-                                extra: {'category': category},
-                              );
-                            },
-                          ),
-
-                          const SizedBox(height: 24),
-
-                          // Section 2: Popular Categories
-                          if (state.popularCategories.isNotEmpty) ...[
-                            _buildSectionHeader(
-                              title: 'Popular Categories',
-                              onViewAll: () => context.pushNamed(RouteNames.duaList),
-                            ),
-                            const SizedBox(height: 12),
-                            SizedBox(
-                              height: 44,
-                              child: ListView.separated(
-                                scrollDirection: Axis.horizontal,
-                                physics: const BouncingScrollPhysics(),
-                                itemCount: state.popularCategories.length,
-                                separatorBuilder: (_, i) => const SizedBox(width: 10),
-                                itemBuilder: (context, index) {
-                                  final cat = state.popularCategories[index];
-                                  return DuaCategoryCard(
-                                    category: cat,
-                                    compact: true,
-                                    onTap: () {
-                                      notifier.selectCategory(cat);
-                                      context.pushNamed(
-                                        RouteNames.duaList,
-                                        extra: {'category': cat},
-                                      );
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-                          ],
-
-                          // Section 3: Recently Read
-                          if (state.recentlyRead.isNotEmpty) ...[
-                            _buildSectionHeader(
-                              title: 'Recently Read',
-                              onViewAll: () => context.pushNamed(RouteNames.duaList),
-                            ),
-                            const SizedBox(height: 12),
-                            SizedBox(
-                              height: 100,
-                              child: ListView.separated(
-                                scrollDirection: Axis.horizontal,
-                                physics: const BouncingScrollPhysics(),
-                                itemCount: state.recentlyRead.length,
-                                separatorBuilder: (_, i) => const SizedBox(width: 12),
-                                itemBuilder: (context, index) {
-                                  final item = state.recentlyRead[index];
-                                  return _RecentlyReadCard(
-                                    dua: item,
-                                    categories: state.computedCategories,
-                                    isBookmarked: state.bookmarkedIds.contains(item.id),
-                                    onBookmarkTap: () => notifier.toggleBookmark(item.id),
-                                    onTap: () {
-                                      context.pushNamed(
-                                        RouteNames.duaDetail,
-                                        extra: {
-                                          'duaId': item.id,
-                                          'siblingList': state.recentlyRead,
-                                        },
-                                      );
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-                          ],
-
-                          // Bottom safe-area padding
-                          const SizedBox(height: 24),
-                        ],
-                      ),
-                    ),
-            ),
-          ),
-        ],
       ),
     );
   }

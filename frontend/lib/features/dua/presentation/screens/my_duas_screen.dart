@@ -14,6 +14,7 @@ import '../widgets/custom_dua_item.dart';
 import '../widgets/dua_header.dart';
 import '../widgets/dua_tab_bar.dart';
 import '../widgets/my_dua_list.dart';
+import '../../../../core/widgets/module_background.dart';
 
 class MyDuasScreen extends ConsumerStatefulWidget {
   const MyDuasScreen({super.key});
@@ -56,12 +57,6 @@ class _MyDuasScreenState extends ConsumerState<MyDuasScreen> {
       bgMode = HomeBackgroundMode.menstrual;
     }
 
-    final Color sheetColor = switch (bgMode) {
-      HomeBackgroundMode.ramadan => AppColors.homeBackgroundRamadan,
-      HomeBackgroundMode.menstrual => AppColors.homeBackgroundMenstrual,
-      HomeBackgroundMode.defaultMode => RamadanColors.background,
-    };
-
     // Map category ID to name
     final categoryNames = <int, String>{
       for (final cat in state.categories) cat.id: cat.name,
@@ -69,150 +64,137 @@ class _MyDuasScreenState extends ConsumerState<MyDuasScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Column(
-        children: [
-          // ── Mode-aware Header ──
-          DuaHeader(
-            mode: bgMode,
-            title: 'My Duas',
-            subtitle: 'Your saved, favourite and custom duas.',
-            leading: InkWell(
-              onTap: () {
-                if (Navigator.of(context).canPop()) {
-                  Navigator.of(context).pop();
-                }
-              },
+      body: ModuleBackground(
+        mode: bgMode,
+        headerContent: DuaHeader(
+          mode: bgMode,
+          title: 'My Duas',
+          subtitle: 'Your saved, favourite and custom duas.',
+          leading: InkWell(
+            onTap: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              }
+            },
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.15),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+              ),
+              child: const Icon(Icons.menu_rounded, color: Colors.white, size: 20),
+            ),
+          ),
+          actions: [
+            // Qibla shortcut
+            InkWell(
+              onTap: () => context.pushNamed(RouteNames.qibla),
               borderRadius: BorderRadius.circular(20),
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-                ),
-                child: const Icon(Icons.menu_rounded, color: Colors.white, size: 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                    ),
+                    child: const Icon(Icons.explore_outlined, color: Colors.white, size: 18),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Qibla',
+                    style: GoogleFonts.inter(
+                      fontSize: 9.5,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
             ),
-            actions: [
-              // Qibla shortcut
-              InkWell(
-                onTap: () => context.pushNamed(RouteNames.qibla),
-                borderRadius: BorderRadius.circular(20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(7),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-                      ),
-                      child: const Icon(Icons.explore_outlined, color: Colors.white, size: 18),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Qibla',
-                      style: GoogleFonts.inter(
-                        fontSize: 9.5,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
+            const SizedBox(width: 8),
 
-              // Notifications
-              InkWell(
-                onTap: () => context.pushNamed(RouteNames.notifications),
-                borderRadius: BorderRadius.circular(20),
-                child: Stack(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.15),
+            // Notifications
+            InkWell(
+              onTap: () => context.pushNamed(RouteNames.notifications),
+              borderRadius: BorderRadius.circular(20),
+              child: Stack(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                    ),
+                    child: const Icon(
+                      Icons.notifications_none_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                  Positioned(
+                    top: 2,
+                    right: 2,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: AppColors.accentGold,
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-                      ),
-                      child: const Icon(
-                        Icons.notifications_none_rounded,
-                        color: Colors.white,
-                        size: 20,
                       ),
                     ),
-                    Positioned(
-                      top: 2,
-                      right: 2,
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: const BoxDecoration(
-                          color: AppColors.accentGold,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
+            ),
+          ],
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Tab Bar
+              DuaTabBar(
+                activeTab: state.activeTab,
+                onTabChanged: (tab) => notifier.setActiveTab(tab),
+              ),
+
+              const SizedBox(height: 18),
+
+              // Section header
+              _buildSectionHeader(context, state.activeTab),
+
+              const SizedBox(height: 12),
+
+              // Active Tab Content
+              if (state.activeTab == MyDuaTab.bookmarks)
+                MyDuaList(
+                  duas: state.bookmarkedDuas,
+                  categoryNames: categoryNames,
+                  onDuaTap: (dua) => _navigateToDetail(dua, state.bookmarkedDuas),
+                  emptyMessage: 'No bookmarked duas yet. Save duas from list or detail screen.',
+                  headerActionCard: _buildCreateCustomDuaCard(),
+                )
+              else if (state.activeTab == MyDuaTab.favorites)
+                MyDuaList(
+                  duas: state.favoriteDuas,
+                  categoryNames: categoryNames,
+                  onDuaTap: (dua) => _navigateToDetail(dua, state.favoriteDuas),
+                  emptyMessage: 'No favourite duas yet. Heart duas to add them here.',
+                  headerActionCard: _buildCreateCustomDuaCard(),
+                )
+              else
+                _buildCustomDuasTabContent(context, state, notifier),
             ],
           ),
-
-          // ── Content Sheet ──
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: sheetColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-              ),
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Tab Bar
-                    DuaTabBar(
-                      activeTab: state.activeTab,
-                      onTabChanged: (tab) => notifier.setActiveTab(tab),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    // Section header
-                    _buildSectionHeader(context, state.activeTab),
-
-                    const SizedBox(height: 12),
-
-                    // Active Tab Content
-                    if (state.activeTab == MyDuaTab.bookmarks)
-                      MyDuaList(
-                        duas: state.bookmarkedDuas,
-                        categoryNames: categoryNames,
-                        onDuaTap: (dua) => _navigateToDetail(dua, state.bookmarkedDuas),
-                        emptyMessage: 'No bookmarked duas yet. Save duas from list or detail screen.',
-                        headerActionCard: _buildCreateCustomDuaCard(),
-                      )
-                    else if (state.activeTab == MyDuaTab.favorites)
-                      MyDuaList(
-                        duas: state.favoriteDuas,
-                        categoryNames: categoryNames,
-                        onDuaTap: (dua) => _navigateToDetail(dua, state.favoriteDuas),
-                        emptyMessage: 'No favourite duas yet. Heart duas to add them here.',
-                        headerActionCard: _buildCreateCustomDuaCard(),
-                      )
-                    else
-                      _buildCustomDuasTabContent(context, state, notifier),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
 
       // ── Sticky Create Dua FAB (outside scroll, above nav bar) ──

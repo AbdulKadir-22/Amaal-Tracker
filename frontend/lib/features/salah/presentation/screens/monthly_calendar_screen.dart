@@ -17,6 +17,7 @@ import '../widgets/calendar_legend_row.dart';
 import '../widgets/monthly_summary_card.dart';
 import '../widgets/period_mode_banner.dart';
 import '../widgets/selected_day_detail_card.dart';
+import '../../../../core/widgets/module_background.dart';
 
 /// Monthly Calendar Screen (Phase 5)
 /// Visual overview of daily prayer performance across the month.
@@ -74,82 +75,74 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: bgMode,
-        isScrollable: false,
-        child: SafeArea(
-            child: Column(
-              children: [
-                // Top App Bar
-                _buildTopAppBar(context),
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+          child: _buildTopAppBar(context),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Filter & Legend Row
+              _buildFilterAndLegendRow(calendarState, calendarNotifier, hasPeriodDays),
 
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Filter & Legend Row
-                        _buildFilterAndLegendRow(calendarState, calendarNotifier, hasPeriodDays),
+              const SizedBox(height: 12),
 
-                        const SizedBox(height: 12),
-
-                        // Period Mode Banner (Conditional)
-                        if (hasPeriodDays && !calendarState.isPeriodBannerDismissed)
-                          PeriodModeBanner(
-                            onDismiss: calendarNotifier.dismissPeriodBanner,
-                          ),
-
-                        // Calendar Grid
-                        CalendarGrid(
-                          selectedMonth: calendarState.selectedMonth,
-                          selectedDate: calendarState.selectedDate,
-                          selectedPrayerType: calendarState.selectedPrayerType,
-                          logs: calendarState.logs,
-                          entriesMap: calendarState.entriesMap,
-                          onDaySelected: calendarNotifier.setSelectedDate,
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Selected Day Detail Card
-                        SelectedDayDetailCard(
-                          date: calendarState.selectedDate,
-                          log: selectedDayLog,
-                          entriesMap: calendarState.entriesMap,
-                          onPrayerTap: (entry) async {
-                            await context.pushNamed(
-                              RouteNames.salahDetail,
-                              pathParameters: {'salahName': entry.prayerType.name},
-                            );
-                            calendarNotifier.refresh();
-                          },
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Monthly Summary Card
-                        MonthlySummaryCard(
-                          selectedMonth: calendarState.selectedMonth,
-                          daysCompleted: calendarState.daysCompleted,
-                          daysPartial: calendarState.daysPartial,
-                          daysMissed: calendarState.daysMissed,
-                          periodModeDays: calendarState.periodModeDays,
-                          noDataDays: calendarState.noDataDays,
-                          totalDaysInMonth: daysInMonth,
-                          currentStreak: salahState.streakResult.currentStreak,
-                          longestStreak: salahState.streakResult.longestStreak,
-                        ),
-
-                        const SizedBox(height: 24),
-                      ],
-                    ),
-                  ),
+              // Period Mode Banner (Conditional)
+              if (hasPeriodDays && !calendarState.isPeriodBannerDismissed)
+                PeriodModeBanner(
+                  onDismiss: calendarNotifier.dismissPeriodBanner,
                 ),
-              ],
-            ),
+
+              // Calendar Grid
+              CalendarGrid(
+                selectedMonth: calendarState.selectedMonth,
+                selectedDate: calendarState.selectedDate,
+                selectedPrayerType: calendarState.selectedPrayerType,
+                logs: calendarState.logs,
+                entriesMap: calendarState.entriesMap,
+                onDaySelected: calendarNotifier.setSelectedDate,
+              ),
+
+              const SizedBox(height: 16),
+
+              // Selected Day Detail Card
+              SelectedDayDetailCard(
+                date: calendarState.selectedDate,
+                log: selectedDayLog,
+                entriesMap: calendarState.entriesMap,
+                onPrayerTap: (entry) async {
+                  await context.pushNamed(
+                    RouteNames.salahDetail,
+                    pathParameters: {'salahName': entry.prayerType.name},
+                  );
+                  calendarNotifier.refresh();
+                },
+              ),
+
+              const SizedBox(height: 16),
+
+              // Monthly Summary Card
+              MonthlySummaryCard(
+                selectedMonth: calendarState.selectedMonth,
+                daysCompleted: calendarState.daysCompleted,
+                daysPartial: calendarState.daysPartial,
+                daysMissed: calendarState.daysMissed,
+                periodModeDays: calendarState.periodModeDays,
+                noDataDays: calendarState.noDataDays,
+                totalDaysInMonth: daysInMonth,
+                currentStreak: salahState.streakResult.currentStreak,
+                longestStreak: salahState.streakResult.longestStreak,
+              ),
+
+              const SizedBox(height: 24),
+            ],
           ),
+        ),
       ),
     );
   }

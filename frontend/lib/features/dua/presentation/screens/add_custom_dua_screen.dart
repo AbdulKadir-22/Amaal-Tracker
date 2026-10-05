@@ -12,6 +12,7 @@ import '../providers/custom_dua_form_provider.dart';
 import '../providers/dua_provider.dart';
 import '../widgets/dua_form_section.dart';
 import '../widgets/dua_header.dart';
+import '../../../../core/widgets/module_background.dart';
 
 class AddCustomDuaScreen extends ConsumerStatefulWidget {
   final CustomDuaEntity? existingDua;
@@ -139,350 +140,337 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
         ),
       ),
 
-      body: Column(
-        children: [
-          // ── Mode-aware Header ──
-          DuaHeader(
-            mode: bgMode,
-            title: isEditMode ? 'Edit Dua' : 'Create Your Own Dua',
-            subtitle: 'Write your dua in any language and keep it with you always.',
-            showBackButton: true,
-          ),
-
-          // ── Scrollable Form Sheet ──
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: sheetColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-              ),
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+      body: ModuleBackground(
+        mode: bgMode,
+        headerContent: DuaHeader(
+          mode: bgMode,
+          title: isEditMode ? 'Edit Dua' : 'Create Your Own Dua',
+          subtitle: 'Write your dua in any language and keep it with you always.',
+          showBackButton: true,
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ─── Section 1: Title (Required) ───
+              DuaFormSection(
+                icon: Icons.bookmark_border_rounded,
+                label: 'Dua Title',
+                isOptional: false,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    // ─── Section 1: Title (Required) ───
-                    DuaFormSection(
-                      icon: Icons.bookmark_border_rounded,
-                      label: 'Dua Title',
-                      isOptional: false,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: RamadanColors.border),
-                            ),
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                            child: TextField(
-                              controller: _titleController,
-                              maxLength: 60,
-                              onChanged: (val) => formNotifier.updateTitle(val),
-                              style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
-                              decoration: InputDecoration(
-                                hintText: 'E.g. Dua for Strength',
-                                hintStyle: GoogleFonts.inter(
-                                  fontSize: 13.5,
-                                  color: AppColors.textMuted,
-                                ),
-                                border: InputBorder.none,
-                                counterText: '',
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${formState.title.length}/60',
-                            style: GoogleFonts.inter(fontSize: 11, color: AppColors.textMuted),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    // ─── Section 2: Write Your Dua in Arabic (Optional) ───
-                    DuaFormSection(
-                      icon: Icons.edit_outlined,
-                      label: 'Dua in Arabic',
-                      isOptional: true,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: formState.validationError != null
-                                    ? RamadanColors.error
-                                    : RamadanColors.border,
-                                width: formState.validationError != null ? 1.5 : 1.0,
-                              ),
-                            ),
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                            child: TextField(
-                              controller: _duaTextController,
-                              maxLines: 6,
-                              minLines: 4,
-                              maxLength: 500,
-                              // LTR direction — user can write in any language
-                              textDirection: TextDirection.ltr,
-                              onChanged: (val) => formNotifier.updateArabicText(val),
-                              style: GoogleFonts.inter(
-                                fontSize: 15,
-                                height: 1.6,
-                                color: AppColors.onSurface,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: 'Write your dua in any language...',
-                                hintStyle: GoogleFonts.inter(
-                                  fontSize: 13.5,
-                                  color: AppColors.textMuted,
-                                ),
-                                border: InputBorder.none,
-                                counterText: '',
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Row(
-                            children: [
-                              if (formState.validationError != null)
-                                Expanded(
-                                  child: Text(
-                                    formState.validationError!,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 12,
-                                      color: RamadanColors.error,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                )
-                              else
-                                const Spacer(),
-                              Text(
-                                '${formState.arabicText.length}/500',
-                                style: GoogleFonts.inter(fontSize: 11, color: AppColors.textMuted),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    // ─── Section: Transliteration (Optional) ───
-                    DuaFormSection(
-                      icon: Icons.sort_by_alpha_rounded,
-                      label: 'Transliteration',
-                      isOptional: true,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: RamadanColors.border),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        child: TextField(
-                          controller: _transliterationController,
-                          maxLines: 4,
-                          minLines: 2,
-                          onChanged: (val) => formNotifier.updateTransliteration(val),
-                          style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
-                          decoration: InputDecoration(
-                            hintText: 'Enter transliteration...',
-                            hintStyle: GoogleFonts.inter(fontSize: 13.5, color: AppColors.textMuted),
-                            border: InputBorder.none,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    // ─── Section 3: Translation (Optional, collapsible) ───
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: RamadanColors.border),
                       ),
-                      child: Theme(
-                        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                        child: ExpansionTile(
-                          initiallyExpanded: _isTranslationExpanded,
-                          onExpansionChanged: (expanded) {
-                            setState(() => _isTranslationExpanded = expanded);
-                          },
-                          leading: Container(
-                            width: 28,
-                            height: 28,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFFEFF7F1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.translate_rounded,
-                              color: AppColors.primaryLight,
-                              size: 15,
-                            ),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                      child: TextField(
+                        controller: _titleController,
+                        maxLength: 60,
+                        onChanged: (val) => formNotifier.updateTitle(val),
+                        style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
+                        decoration: InputDecoration(
+                          hintText: 'E.g. Dua for Strength',
+                          hintStyle: GoogleFonts.inter(
+                            fontSize: 13.5,
+                            color: AppColors.textMuted,
                           ),
-                          title: Row(
-                            children: [
-                              Text(
-                                'Add Translation / Meaning',
-                                style: GoogleFonts.inter(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.onSurface,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '(Optional)',
-                                style: GoogleFonts.inter(
-                                  fontSize: 12.5,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: TextField(
-                                controller: _translationController,
-                                maxLines: 3,
-                                minLines: 2,
-                                onChanged: (val) => formNotifier.updateTranslation(val),
-                                style: GoogleFonts.inter(
-                                  fontSize: 13.5,
-                                  color: AppColors.onSurface,
-                                ),
-                                decoration: InputDecoration(
-                                  hintText: 'Enter translation or meaning in any language...',
-                                  hintStyle: GoogleFonts.inter(
-                                    fontSize: 13,
-                                    color: AppColors.textMuted,
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: BorderSide(color: RamadanColors.border),
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(color: AppColors.primaryLight),
-                                  ),
-                                  contentPadding: const EdgeInsets.all(12),
-                                ),
-                              ),
-                            ),
-                          ],
+                          border: InputBorder.none,
+                          counterText: '',
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 18),
-
-                    // ─── Section: Reference (Optional) ───
-                    DuaFormSection(
-                      icon: Icons.menu_book_rounded,
-                      label: 'Reference',
-                      isOptional: true,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: RamadanColors.border),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                        child: TextField(
-                          controller: _referenceController,
-                          onChanged: (val) => formNotifier.updateReference(val),
-                          style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
-                          decoration: InputDecoration(
-                            hintText: 'E.g. Quran 2:201 or Hisnul Muslim',
-                            hintStyle: GoogleFonts.inter(fontSize: 13.5, color: AppColors.textMuted),
-                            border: InputBorder.none,
-                          ),
-                        ),
-                      ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${formState.title.length}/60',
+                      style: GoogleFonts.inter(fontSize: 11, color: AppColors.textMuted),
                     ),
-
-                    const SizedBox(height: 18),
-
-                    // ─── Section 4: Category (Required) ───
-                    DuaFormSection(
-                      icon: Icons.grid_view_rounded,
-                      label: 'Category',
-                      isOptional: false,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: RamadanColors.border),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<int?>(
-                            value: formState.categoryId,
-                            hint: Text(
-                              'Select a category',
-                              style: GoogleFonts.inter(
-                                fontSize: 13.5,
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                            isExpanded: true,
-                            dropdownColor: Colors.white,
-                            icon: const Icon(
-                              Icons.keyboard_arrow_down_rounded,
-                              color: AppColors.textMuted,
-                            ),
-                            items: [
-                              DropdownMenuItem<int?>(
-                                value: null,
-                                child: Text(
-                                  'None (Uncategorized)',
-                                  style: GoogleFonts.inter(
-                                    fontSize: 13.5,
-                                    color: AppColors.onSurfaceMuted,
-                                  ),
-                                ),
-                              ),
-                              ...duaState.categories.map((CategoryEntity category) {
-                                return DropdownMenuItem<int?>(
-                                  value: category.id,
-                                  child: Text(
-                                    category.name,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 13.5,
-                                      color: AppColors.onSurface,
-                                    ),
-                                  ),
-                                );
-                              }),
-                            ],
-                            onChanged: (val) => formNotifier.updateCategory(val),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    // Extra bottom padding so content doesn't hide behind the sticky save button
-                    const SizedBox(height: 16),
                   ],
                 ),
               ),
-            ),
+
+              const SizedBox(height: 18),
+
+              // ─── Section 2: Write Your Dua in Arabic (Optional) ───
+              DuaFormSection(
+                icon: Icons.edit_outlined,
+                label: 'Dua in Arabic',
+                isOptional: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: formState.validationError != null
+                              ? RamadanColors.error
+                              : RamadanColors.border,
+                          width: formState.validationError != null ? 1.5 : 1.0,
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      child: TextField(
+                        controller: _duaTextController,
+                        maxLines: 6,
+                        minLines: 4,
+                        maxLength: 500,
+                        // LTR direction — user can write in any language
+                        textDirection: TextDirection.ltr,
+                        onChanged: (val) => formNotifier.updateArabicText(val),
+                        style: GoogleFonts.inter(
+                          fontSize: 15,
+                          height: 1.6,
+                          color: AppColors.onSurface,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'Write your dua in any language...',
+                          hintStyle: GoogleFonts.inter(
+                            fontSize: 13.5,
+                            color: AppColors.textMuted,
+                          ),
+                          border: InputBorder.none,
+                          counterText: '',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        if (formState.validationError != null)
+                          Expanded(
+                            child: Text(
+                              formState.validationError!,
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                color: RamadanColors.error,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          )
+                        else
+                          const Spacer(),
+                        Text(
+                          '${formState.arabicText.length}/500',
+                          style: GoogleFonts.inter(fontSize: 11, color: AppColors.textMuted),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              // ─── Section: Transliteration (Optional) ───
+              DuaFormSection(
+                icon: Icons.sort_by_alpha_rounded,
+                label: 'Transliteration',
+                isOptional: true,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: RamadanColors.border),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  child: TextField(
+                    controller: _transliterationController,
+                    maxLines: 4,
+                    minLines: 2,
+                    onChanged: (val) => formNotifier.updateTransliteration(val),
+                    style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
+                    decoration: InputDecoration(
+                      hintText: 'Enter transliteration...',
+                      hintStyle: GoogleFonts.inter(fontSize: 13.5, color: AppColors.textMuted),
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              // ─── Section 3: Translation (Optional, collapsible) ───
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: RamadanColors.border),
+                ),
+                child: Theme(
+                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    initiallyExpanded: _isTranslationExpanded,
+                    onExpansionChanged: (expanded) {
+                      setState(() => _isTranslationExpanded = expanded);
+                    },
+                    leading: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFEFF7F1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.translate_rounded,
+                        color: AppColors.primaryLight,
+                        size: 15,
+                      ),
+                    ),
+                    title: Row(
+                      children: [
+                        Text(
+                          'Add Translation / Meaning',
+                          style: GoogleFonts.inter(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '(Optional)',
+                          style: GoogleFonts.inter(
+                            fontSize: 12.5,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: TextField(
+                          controller: _translationController,
+                          maxLines: 3,
+                          minLines: 2,
+                          onChanged: (val) => formNotifier.updateTranslation(val),
+                          style: GoogleFonts.inter(
+                            fontSize: 13.5,
+                            color: AppColors.onSurface,
+                          ),
+                          decoration: InputDecoration(
+                            hintText: 'Enter translation or meaning in any language...',
+                            hintStyle: GoogleFonts.inter(
+                              fontSize: 13,
+                              color: AppColors.textMuted,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide(color: RamadanColors.border),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(color: AppColors.primaryLight),
+                            ),
+                            contentPadding: const EdgeInsets.all(12),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              // ─── Section: Reference (Optional) ───
+              DuaFormSection(
+                icon: Icons.menu_book_rounded,
+                label: 'Reference',
+                isOptional: true,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: RamadanColors.border),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  child: TextField(
+                    controller: _referenceController,
+                    onChanged: (val) => formNotifier.updateReference(val),
+                    style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
+                    decoration: InputDecoration(
+                      hintText: 'E.g. Quran 2:201 or Hisnul Muslim',
+                      hintStyle: GoogleFonts.inter(fontSize: 13.5, color: AppColors.textMuted),
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              // ─── Section 4: Category (Required) ───
+              DuaFormSection(
+                icon: Icons.grid_view_rounded,
+                label: 'Category',
+                isOptional: false,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: RamadanColors.border),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<int?>(
+                      value: formState.categoryId,
+                      hint: Text(
+                        'Select a category',
+                        style: GoogleFonts.inter(
+                          fontSize: 13.5,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                      isExpanded: true,
+                      dropdownColor: Colors.white,
+                      icon: const Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        color: AppColors.textMuted,
+                      ),
+                      items: [
+                        DropdownMenuItem<int?>(
+                          value: null,
+                          child: Text(
+                            'None (Uncategorized)',
+                            style: GoogleFonts.inter(
+                              fontSize: 13.5,
+                              color: AppColors.onSurfaceMuted,
+                            ),
+                          ),
+                        ),
+                        ...duaState.categories.map((CategoryEntity category) {
+                          return DropdownMenuItem<int?>(
+                            value: category.id,
+                            child: Text(
+                              category.name,
+                              style: GoogleFonts.inter(
+                                fontSize: 13.5,
+                                color: AppColors.onSurface,
+                              ),
+                            ),
+                          );
+                        }),
+                      ],
+                      onChanged: (val) => formNotifier.updateCategory(val),
+                    ),
+                  ),
+                ),
+              ),
+
+              // Extra bottom padding so content doesn't hide behind the sticky save button
+              const SizedBox(height: 16),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

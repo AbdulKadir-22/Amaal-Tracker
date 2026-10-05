@@ -22,6 +22,8 @@ import '../widgets/salah_cards_row.dart';
 import '../widgets/salah_completion_banner.dart';
 import '../widgets/salah_row_widget.dart';
 import '../widgets/section_header_widget.dart';
+import '../../../../core/widgets/module_background.dart';
+import '../../../salah/presentation/salah_labels.dart';
 
 /// Main Home Screen.
 /// Assembles all home widgets over a mode-aware background with overlay.
@@ -60,30 +62,29 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       drawer: const HomeSidebar(),
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: bgMode,
-        child: Directionality(
-          textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 8.0,
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ── App Bar ──
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                child: HomeAppBar(
+                  // Always dark on the Dua background
+                  isDark: true,
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // ── App Bar ──
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4.0),
-                    child: HomeAppBar(
-                      isDark: bgMode != HomeBackgroundMode.defaultMode,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
+              const SizedBox(height: 8),
 
-                  // ── Greeting + Date ──
-                  GreetingDateCard(
+              // ── Greeting + Date ──
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Directionality(
+                  textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+                  child: GreetingDateCard(
                     greetingSmall: s.homeGreetingSmall,
                     greetingLarge: state.isRamadanMode
                         ? s.homeRamadanGreetingLarge
@@ -96,8 +97,21 @@ class HomeScreen extends ConsumerWidget {
                     isRamadanMode: state.isRamadanMode,
                     isMenstrualMode: isMenstrualActive,
                   ),
-                  const SizedBox(height: 16),
-
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Directionality(
+            textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   // ── Daily Progress Card ──
                   DailyProgressCard(
                     completedTasks: completedCount,
@@ -244,7 +258,7 @@ class _LocationNotice extends ConsumerWidget {
 // Default Mode Content
 // ─────────────────────────────────────────────────────────────
 
-class _DefaultModeContent extends StatelessWidget {
+class _DefaultModeContent extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final bool isAllSalahPerformed;
   final LocalizedStrings s;
@@ -256,7 +270,7 @@ class _DefaultModeContent extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -266,6 +280,7 @@ class _DefaultModeContent extends StatelessWidget {
           strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
+          onRadioTap: (entry) => showFardQuickMarkBottomSheet(context, ref, entry, s),
         ),
 
         if (isAllSalahPerformed) ...[
@@ -291,7 +306,7 @@ class _DefaultModeContent extends StatelessWidget {
 // Ramadan Mode Content
 // ─────────────────────────────────────────────────────────────
 
-class _RamadanModeContent extends StatelessWidget {
+class _RamadanModeContent extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final bool isAllSalahPerformed;
   final LocalizedStrings s;
@@ -303,7 +318,7 @@ class _RamadanModeContent extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -313,6 +328,7 @@ class _RamadanModeContent extends StatelessWidget {
           strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
+          onRadioTap: (entry) => showFardQuickMarkBottomSheet(context, ref, entry, s),
         ),
 
         if (isAllSalahPerformed) ...[
@@ -956,4 +972,190 @@ class _EndDayBanner extends StatelessWidget {
       ),
     );
   }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Quick-Mark Fard Bottom Sheet Confirmation Dialog
+// ─────────────────────────────────────────────────────────────
+
+void showFardQuickMarkBottomSheet(
+  BuildContext context,
+  WidgetRef ref,
+  PrayerEntry entry,
+  LocalizedStrings s,
+) {
+  final homeState = ref.read(homeStateProvider);
+  final displayName = prayerDisplayName(entry.prayerType, s, entry.date, homeState.gender);
+
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (modalContext) {
+      return Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Title Row
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Quick Mark - $displayName',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.onSurface,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close_rounded, size: 20, color: AppColors.onSurfaceMuted),
+                    onPressed: () => Navigator.of(modalContext).pop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+
+              // Warning Box
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12.0),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFBEB),
+                  borderRadius: BorderRadius.circular(12.0),
+                  border: Border.all(color: const Color(0xFFFDE68A), width: 1.0),
+                ),
+                child: Row(
+                  children: const [
+                    Icon(Icons.info_outline_rounded, size: 20, color: Color(0xFFD97706)),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'This will only mark the Fard prayer. To mark Sunnah, Witr, or other components in detail, open the namaz and mark it there.',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF92400E),
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Option 1: Mark as Completed
+              ElevatedButton(
+                onPressed: () {
+                  ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
+                        entry.id,
+                        PrayerStatus.completed,
+                      );
+                  Navigator.of(modalContext).pop();
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF16A34A),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(double.infinity, 48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.0),
+                  ),
+                  elevation: 0,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.check_circle_rounded, size: 18),
+                    const SizedBox(width: 8),
+                    Text(
+                      entry.status == PrayerStatus.completed
+                          ? 'Keep as Completed (Fard Only)'
+                          : 'Mark as Completed',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              // Option 2: Mark as Qadha
+              OutlinedButton(
+                onPressed: () {
+                  ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
+                        entry.id,
+                        PrayerStatus.qadha,
+                      );
+                  Navigator.of(modalContext).pop();
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF2563EB),
+                  side: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                  minimumSize: const Size(double.infinity, 48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.0),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.history_rounded, size: 18),
+                    const SizedBox(width: 8),
+                    Text(
+                      entry.status == PrayerStatus.qadha
+                          ? 'Keep as Qadha (Fard Only)'
+                          : 'Mark as Qadha',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Option 3: Reset / Unmark if already marked
+              if (entry.isPerformed) ...[
+                const SizedBox(height: 10),
+                TextButton(
+                  onPressed: () {
+                    ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
+                          entry.id,
+                          PrayerStatus.notStarted,
+                        );
+                    Navigator.of(modalContext).pop();
+                  },
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFDC2626),
+                    minimumSize: const Size(double.infinity, 44),
+                  ),
+                  child: const Text(
+                    'Reset / Unmark Fard',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: 6),
+
+              // Cancel button
+              Center(
+                child: TextButton(
+                  onPressed: () => Navigator.of(modalContext).pop(),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.onSurfaceMuted,
+                  ),
+                  child: const Text('Cancel', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }

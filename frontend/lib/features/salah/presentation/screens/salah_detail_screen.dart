@@ -17,6 +17,7 @@ import '../../data/models/prayer_type.dart';
 import '../widgets/prayer_component_card.dart';
 import '../widgets/prayer_stat_tile.dart';
 import '../widgets/prayer_status_pill.dart';
+import '../../../../core/widgets/module_background.dart';
 
 /// Prayer Detail Screen (Phase 3)
 /// Allows user to mark prayer as Completed or Qadha, toggle sub-components (Sunnah/Fard rakats & Jamaah),
@@ -107,108 +108,105 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: bgMode,
-        isScrollable: false,
-        child: SafeArea(
-          child: Column(
-            children: [
-              // Top App Bar
-              _buildTopAppBar(context, entry, homeState.gender, bgMode, headerTextColor, headerSubtextColor),
-
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Sub-header Card with Scheduled Time & Quranic Ayah
-                      _buildSubHeaderCard(entry, effectiveStatus, homeState.gender),
-
-                      const SizedBox(height: 16),
-
-                      // Salah Components Section
-                      Text(
-                        'Salah Components',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: headerTextColor,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-
-                        ..._localComponents!.asMap().entries.map((item) {
-                          final idx = item.key + 1;
-                          final comp = item.value;
-                          String? customLabel;
-
-                          if (entry!.prayerType == PrayerType.dhuhr) {
-                            if (idx == 1) customLabel = '1. Sunnah (4 Rakats - Before Fard)';
-                            if (idx == 2) customLabel = '2. Fard (4 Rakats - Obligatory)';
-                            if (idx == 3) customLabel = '3. Sunnah (2 Rakats - After Fard)';
-                            if (idx == 4) customLabel = '4. Nafl (2 Rakats)';
-                          } else if (entry.prayerType == PrayerType.maghrib) {
-                            if (idx == 1) customLabel = '1. Fard (3 Rakats - Obligatory)';
-                            if (idx == 2) customLabel = '2. Sunnah (2 Rakats - After Fard)';
-                            if (idx == 3) customLabel = '3. Nafl (2 Rakats)';
-                          } else if (entry.prayerType == PrayerType.isha) {
-                            if (idx == 1) customLabel = '1. Sunnah Ghair Muakkadah (4 Rakats)';
-                            if (idx == 2) customLabel = '2. Fard (4 Rakats - Obligatory)';
-                            if (idx == 3) customLabel = '3. Sunnah (2 Rakats - After Fard)';
-                            if (idx == 4) customLabel = '4. Nafl (2 Rakats)';
-                            if (idx == 5) customLabel = '5. Witr Wajib (3 Rakats)';
-                            if (idx == 6) customLabel = '6. Nafl (2 Rakats)';
-                          }
-
-                          return PrayerComponentCard(
-                            index: idx,
-                            component: comp,
-                            labelOverride: customLabel,
-                            onCompletedChanged: (completed) {
-                              setState(() {
-                                _localComponents![item.key] = comp.copyWith(
-                                  completedRakats: completed ? comp.totalRakats : 0,
-                                );
-                              });
-                            },
-                            onPerformedAloneChanged: (performedAlone) {
-                              setState(() {
-                                _localComponents![item.key] = comp.copyWith(
-                                  performedAlone: performedAlone,
-                                );
-                              });
-                            },
-                          );
-                        }),
-
-                        const SizedBox(height: 12),
-
-                        // Stats Row
-                        PrayerStatsRow(
-                          completedRakats: completedRakats,
-                          totalRakats: totalRakats,
-                          streakDays: salahState.streakResult.currentStreak,
-                        ),
-
-                        const SizedBox(height: 14),
-
-                        // Prayer Reminder Row
-                        _buildReminderCard(entry, homeState.gender),
-
-                        const SizedBox(height: 24),
-                      ],
-                    ),
-                  ),
-                ),
-
-                // Bottom Action Buttons
-                _buildBottomActionBar(entry, isCompleteButtonDisabled, isQadhaButtonDisabled, homeState.gender),
-              ],
-            ),
-          ),
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+          child: _buildTopAppBar(context, entry, homeState.gender, bgMode, headerTextColor, headerSubtextColor),
         ),
+        bodyContent: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Sub-header Card with Scheduled Time & Quranic Ayah
+                    _buildSubHeaderCard(entry, effectiveStatus, homeState.gender),
+
+                    const SizedBox(height: 16),
+
+                    // Salah Components Section
+                    Text(
+                      'Salah Components',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: headerTextColor,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+
+                    ..._localComponents!.asMap().entries.map((item) {
+                      final idx = item.key + 1;
+                      final comp = item.value;
+                      String? customLabel;
+
+                      if (entry!.prayerType == PrayerType.dhuhr) {
+                        if (idx == 1) customLabel = '1. Sunnah (4 Rakats - Before Fard)';
+                        if (idx == 2) customLabel = '2. Fard (4 Rakats - Obligatory)';
+                        if (idx == 3) customLabel = '3. Sunnah (2 Rakats - After Fard)';
+                        if (idx == 4) customLabel = '4. Nafl (2 Rakats)';
+                      } else if (entry.prayerType == PrayerType.maghrib) {
+                        if (idx == 1) customLabel = '1. Fard (3 Rakats - Obligatory)';
+                        if (idx == 2) customLabel = '2. Sunnah (2 Rakats - After Fard)';
+                        if (idx == 3) customLabel = '3. Nafl (2 Rakats)';
+                      } else if (entry.prayerType == PrayerType.isha) {
+                        if (idx == 1) customLabel = '1. Sunnah Ghair Muakkadah (4 Rakats)';
+                        if (idx == 2) customLabel = '2. Fard (4 Rakats - Obligatory)';
+                        if (idx == 3) customLabel = '3. Sunnah (2 Rakats - After Fard)';
+                        if (idx == 4) customLabel = '4. Nafl (2 Rakats)';
+                        if (idx == 5) customLabel = '5. Witr Wajib (3 Rakats)';
+                        if (idx == 6) customLabel = '6. Nafl (2 Rakats)';
+                      }
+
+                      return PrayerComponentCard(
+                        index: idx,
+                        component: comp,
+                        labelOverride: customLabel,
+                        onCompletedChanged: (completed) {
+                          setState(() {
+                            _localComponents![item.key] = comp.copyWith(
+                              completedRakats: completed ? comp.totalRakats : 0,
+                            );
+                          });
+                        },
+                        onPerformedAloneChanged: (performedAlone) {
+                          setState(() {
+                            _localComponents![item.key] = comp.copyWith(
+                              performedAlone: performedAlone,
+                            );
+                          });
+                        },
+                      );
+                    }),
+
+                    const SizedBox(height: 12),
+
+                    // Stats Row
+                    PrayerStatsRow(
+                      completedRakats: completedRakats,
+                      totalRakats: totalRakats,
+                      streakDays: salahState.streakResult.currentStreak,
+                    ),
+
+                    const SizedBox(height: 14),
+
+                    // Prayer Reminder Row
+                    _buildReminderCard(entry, homeState.gender),
+
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
+            ),
+            // Bottom Action Buttons
+            _buildBottomActionBar(entry, isCompleteButtonDisabled, isQadhaButtonDisabled, homeState.gender),
+          ],
+        ),
+      ),
     );
   }
 

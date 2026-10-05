@@ -10,6 +10,7 @@ import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../../home/presentation/widgets/home_sidebar.dart';
+import '../../../../core/widgets/module_background.dart';
 import '../../data/models/prayer_status.dart';
 import '../widgets/prayer_row_tile.dart';
 import '../widgets/salah_quick_actions_row.dart';
@@ -64,145 +65,142 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       drawer: const HomeSidebar(),
-      body: HomeBackground(
+      body: ModuleBackground(
         mode: bgMode,
-        isScrollable: false,
-        child: SafeArea(
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
           child: Column(
             children: [
               // Top App Bar
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
                 child: HomeAppBar(
-                  isDark: bgMode != HomeBackgroundMode.defaultMode,
+                  isDark: true, // Always dark on the Dua background
                 ),
               ),
+              const SizedBox(height: 8),
 
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Title, Subtitle & Date Pill Row
-                      _buildHeaderRow(homeState, bgMode),
+              // Title, Subtitle & Date Pill Row
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: _buildHeaderRow(homeState, bgMode),
+              ),
+            ],
+          ),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Tab Row (Overview, History, Calendar)
+              _buildTabRow(),
 
-                        const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-                        // Tab Row (Overview, History, Calendar)
-                        _buildTabRow(),
+              // Today's Summary Card
+              SalahSummaryCard(
+                completedCount: completedCount,
+                inProgressCount: inProgressCount,
+                missedCount: missedCount,
+                totalCount: 5,
+                isPeriodMode: isPeriodMode,
+              ),
 
-                        const SizedBox(height: 16),
+              const SizedBox(height: 20),
 
-                        // Today's Summary Card
-                        SalahSummaryCard(
-                          completedCount: completedCount,
-                          inProgressCount: inProgressCount,
-                          missedCount: missedCount,
-                          totalCount: 5,
-                          isPeriodMode: isPeriodMode,
-                        ),
-
-                        const SizedBox(height: 20),
-
-                        // Today's Prayers Section Header
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "Today's Prayers",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: bgMode != HomeBackgroundMode.defaultMode
-                                    ? Colors.white
-                                    : AppColors.onSurface,
-                              ),
-                            ),
-
-                            // Reminders pill button
-                            InkWell(
-                              onTap: () => context.push(RouteNames.notificationsPath),
-                              borderRadius: BorderRadius.circular(20),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 5),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.25),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: const [
-                                    Icon(
-                                      Icons.notifications_active_outlined,
-                                      color: Colors.white,
-                                      size: 13,
-                                    ),
-                                    SizedBox(width: 4),
-                                    Text(
-                                      'Salah Reminders',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    SizedBox(width: 2),
-                                    Icon(
-                                      Icons.chevron_right_rounded,
-                                      color: Colors.white,
-                                      size: 14,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(height: 12),
-
-                        // Today's Prayers List
-                        if (salahState.isLoading)
-                          const Center(
-                            child: Padding(
-                              padding: EdgeInsets.all(24.0),
-                              child: CircularProgressIndicator(color: AppColors.accentGold),
-                            ),
-                          )
-                        else
-                          ...salahState.todayPrayers.map(
-                            (entry) => PrayerRowTile(
-                              entry: entry,
-                              isPeriodModeOverride: isPeriodMode,
-                              onTap: () => _navigateToDetail(entry.prayerType.name),
-                              onActionTap: () => _navigateToDetail(entry.prayerType.name),
-                            ),
-                          ),
-
-                        const SizedBox(height: 16),
-
-                        // Quick Actions Row
-                        SalahQuickActionsRow(
-                          onQadhaTap: () => _navigateToDetail('Qadha'),
-                          onDuaTap: () => context.push(RouteNames.duaPath),
-                          onQuranTap: () => context.push(RouteNames.quranPath),
-                          onNoteTap: () => context.push(RouteNames.selfReflectionPath),
-                        ),
-
-                        const SizedBox(height: 24),
-                      ],
+              // Today's Prayers Section Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Today's Prayers",
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.onSurface,
                     ),
                   ),
+
+                  // Reminders pill button
+                  InkWell(
+                    onTap: () => context.push(RouteNames.notificationsPath),
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryMedium.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: AppColors.primaryLight.withValues(alpha: 0.25),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: const [
+                          Icon(
+                            Icons.notifications_active_outlined,
+                            color: AppColors.primaryDark,
+                            size: 13,
+                          ),
+                          SizedBox(width: 4),
+                          Text(
+                            'Salah Reminders',
+                            style: TextStyle(
+                              color: AppColors.primaryDark,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(width: 2),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: AppColors.primaryDark,
+                            size: 14,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              // Today's Prayers List
+              if (salahState.isLoading)
+                const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24.0),
+                    child: CircularProgressIndicator(color: AppColors.accentGold),
+                  ),
+                )
+              else
+                ...salahState.todayPrayers.map(
+                  (entry) => PrayerRowTile(
+                    entry: entry,
+                    isPeriodModeOverride: isPeriodMode,
+                    onTap: () => _navigateToDetail(entry.prayerType.name),
+                    onActionTap: () => _navigateToDetail(entry.prayerType.name),
+                  ),
                 ),
-              ],
-            ),
+
+              const SizedBox(height: 16),
+
+              // Quick Actions Row
+              SalahQuickActionsRow(
+                onQadhaTap: () => _navigateToDetail('Qadha'),
+                onDuaTap: () => context.push(RouteNames.duaPath),
+                onQuranTap: () => context.push(RouteNames.quranPath),
+                onNoteTap: () => context.push(RouteNames.selfReflectionPath),
+              ),
+
+              const SizedBox(height: 24),
+            ],
           ),
+        ),
       ),
     );
   }

@@ -256,12 +256,31 @@ class SalahRepositoryImpl implements SalahRepository {
     final existing = _entriesBox.get(id);
     if (existing == null) return;
 
+    List<PrayerComponentEntry> finalComponents = components ?? existing.components;
+    if (components == null && finalComponents.isNotEmpty) {
+      final updatedList = <PrayerComponentEntry>[];
+      for (final comp in finalComponents) {
+        if (!comp.isSunnah) {
+          if (status == PrayerStatus.completed || status == PrayerStatus.qadha) {
+            updatedList.add(comp.copyWith(completedRakats: comp.totalRakats));
+          } else if (status == PrayerStatus.notStarted) {
+            updatedList.add(comp.copyWith(completedRakats: 0));
+          } else {
+            updatedList.add(comp);
+          }
+        } else {
+          updatedList.add(comp);
+        }
+      }
+      finalComponents = updatedList;
+    }
+
     final updated = existing.copyWith(
       status: status,
       completedAt: (status == PrayerStatus.completed || status == PrayerStatus.qadha)
           ? (existing.completedAt ?? DateTime.now())
           : null,
-      components: components ?? existing.components,
+      components: finalComponents,
       isReminderEnabled: isReminderEnabled ?? existing.isReminderEnabled,
       isDirty: true,
       updatedAt: DateTime.now(),
