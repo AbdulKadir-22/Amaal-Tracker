@@ -26,9 +26,12 @@ class GreetingDateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color smallColor = AppColors.textSecondary;
-    Color largeColor = AppColors.textPrimary;
-    Color subtextColor = AppColors.textPrimary.withValues(alpha: 0.85);
+    // Default mode sits on the light background behind a light scrim, so the
+    // text is dark emerald — the light-theme counterpart of the gold-on-dark
+    // Ramadan and menstrual palettes.
+    Color smallColor = const Color(0xFFD1FAE5); // Light green
+    Color largeColor = Colors.white;
+    Color subtextColor = const Color(0xFFD1FAE5);
 
     if (isMenstrualMode) {
       smallColor = MenstrualColors.menstrualTextSecondary;
@@ -165,11 +168,12 @@ class _DatePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color bg = AppColors.accentGold.withValues(alpha: 0.15);
-    Color border = AppColors.accentGold.withValues(alpha: 0.3);
-    Color hijriColor = AppColors.accentGold;
-    Color gregColor = AppColors.textPrimary.withValues(alpha: 0.7);
-    Color iconColor = AppColors.accentGold.withValues(alpha: 0.8);
+    // Solid cream card with a gold border and dark text when no mode is active.
+    Color bg = AppColors.surfaceCream;
+    Color border = AppColors.goldBorder;
+    Color hijriColor = AppColors.goldDark;
+    Color gregColor = AppColors.onSurfaceMuted;
+    Color iconColor = AppColors.goldDark;
 
     if (isMenstrualMode) {
       bg = MenstrualColors.menstrualCard;
@@ -194,6 +198,13 @@ class _DatePill extends StatelessWidget {
           color: border,
           width: 1,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/utils/date_time_formatter.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
 import '../../data/models/prayer_type.dart';
+import '../salah_labels.dart';
 
 /// Compact prayer row used inside [HistoryDayGroup].
 class HistoryPrayerRow extends StatelessWidget {
@@ -35,7 +37,7 @@ class HistoryPrayerRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _getPrayerDisplayName(entry.prayerType),
+                    prayerDisplayName(entry.prayerType),
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -44,7 +46,7 @@ class HistoryPrayerRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    _formatTime(entry.scheduledTime),
+                    DateTimeFormatter.time(entry.scheduledTime),
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
@@ -128,7 +130,7 @@ class HistoryPrayerRow extends StatelessWidget {
         color = const Color(0xFF16A34A);
         statusStr = 'Completed';
         if (entry.completedAt != null) {
-          timeStr = _formatTime(entry.completedAt!);
+          timeStr = DateTimeFormatter.time(entry.completedAt!);
         }
         break;
       case PrayerStatus.qadha:
@@ -136,7 +138,7 @@ class HistoryPrayerRow extends StatelessWidget {
         color = const Color(0xFFEA580C);
         statusStr = 'Qadha';
         if (entry.completedAt != null) {
-          timeStr = _formatTime(entry.completedAt!);
+          timeStr = DateTimeFormatter.time(entry.completedAt!);
         }
         break;
       case PrayerStatus.missed:
@@ -151,10 +153,7 @@ class HistoryPrayerRow extends StatelessWidget {
         statusStr = 'In Progress';
         break;
       case PrayerStatus.notStarted:
-        icon = Icons.radio_button_unchecked_rounded;
-        color = const Color(0xFF9CA3AF);
-        statusStr = 'Not Started';
-        break;
+        return const SizedBox.shrink();
       case PrayerStatus.exempted:
         icon = Icons.favorite_rounded;
         color = const Color(0xFFEC4899);
@@ -196,26 +195,4 @@ class HistoryPrayerRow extends StatelessWidget {
     );
   }
 
-  String _getPrayerDisplayName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
-
-  String _formatTime(DateTime dt) {
-    final hour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
-    final minute = dt.minute.toString().padLeft(2, '0');
-    final period = dt.hour >= 12 ? 'PM' : 'AM';
-    final formattedHour = hour.toString().padLeft(2, '0');
-    return '$formattedHour:$minute $period';
-  }
 }

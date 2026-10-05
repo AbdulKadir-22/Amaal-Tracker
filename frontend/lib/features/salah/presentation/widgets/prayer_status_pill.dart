@@ -18,10 +18,7 @@ class PrayerStatusPill extends StatelessWidget {
 
     switch (status) {
       case PrayerStatus.notStarted:
-        label = '◯ Not Started';
-        bg = const Color(0xFFF3F4F6);
-        textColor = const Color(0xFF6B7280);
-        break;
+        return const SizedBox.shrink();
       case PrayerStatus.inProgress:
         label = '⏰ In Progress';
         bg = const Color(0xFFFEF3C7);

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/di/providers.dart';
@@ -10,6 +9,7 @@ import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../constants/assets/image_assets.dart';
+import '../../../../core/location/location_service.dart';
 import '../../utils/qibla_calculator.dart';
 import '../widgets/qibla_compass.dart';
 import '../widgets/qibla_info_card.dart';
@@ -46,46 +46,6 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
   }
 
   Future<void> _initLocationAndCompass() async {
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      if (mounted) {
-        setState(() {
-          _locationText = 'Location services disabled';
-          _isLoadingLocation = false;
-        });
-      }
-      _initCompassStream();
-      return;
-    }
-
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        if (mounted) {
-          setState(() {
-            _hasLocationPermission = false;
-            _locationText = 'Location permission denied';
-            _isLoadingLocation = false;
-          });
-        }
-        _initCompassStream();
-        return;
-      }
-    }
-
-    if (permission == LocationPermission.deniedForever) {
-      if (mounted) {
-        setState(() {
-          _hasLocationPermission = false;
-          _locationText = 'Location permission permanently denied';
-          _isLoadingLocation = false;
-        });
-      }
-      _initCompassStream();
-      return;
-    }
-
     await _fetchCurrentLocation();
     _initCompassStream();
   }
@@ -96,55 +56,36 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
       _isLoadingLocation = true;
     });
 
-    try {
-      // Try last known location first for instantaneous fix
-      final lastPosition = await Geolocator.getLastKnownPosition();
-      if (lastPosition != null && mounted) {
-        final bearing = QiblaCalculator.calculateQiblaBearing(
-          lastPosition.latitude,
-          lastPosition.longitude,
-        );
-        setState(() {
-          _qiblaBearing = bearing;
-          _locationText =
-              '${lastPosition.latitude.toStringAsFixed(2)}° N, ${lastPosition.longitude.toStringAsFixed(2)}° E';
-          _hasLocationPermission = true;
-          _isLoadingLocation = false;
-        });
-      }
+    final result =
+        await ref.read(locationServiceProvider).resolve(requestPermission: true);
+    if (!mounted) return;
 
-      // Fetch current position
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 10),
-        ),
-      );
-
+    if (result.hasFix) {
       final bearing = QiblaCalculator.calculateQiblaBearing(
-        position.latitude,
-        position.longitude,
+        result.latitude!,
+        result.longitude!,
       );
-
-      if (mounted) {
-        setState(() {
-          _qiblaBearing = bearing;
-          _locationText =
-              '${position.latitude.toStringAsFixed(2)}° N, ${position.longitude.toStringAsFixed(2)}° E';
-          _hasLocationPermission = true;
-          _isLoadingLocation = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          if (_locationText.startsWith('Fetching')) {
-            _locationText = 'Current Location';
-          }
-          _isLoadingLocation = false;
-        });
-      }
+      setState(() {
+        _qiblaBearing = bearing;
+        _locationText =
+            '${result.latitude!.toStringAsFixed(2)}° N, ${result.longitude!.toStringAsFixed(2)}° E';
+        _hasLocationPermission = true;
+        _isLoadingLocation = false;
+      });
+      return;
     }
+
+    setState(() {
+      _hasLocationPermission = !result.needsUserAction;
+      _locationText = switch (result.availability) {
+        LocationAvailability.serviceDisabled => 'Location services disabled',
+        LocationAvailability.permissionDenied => 'Location permission denied',
+        LocationAvailability.permissionDeniedForever =>
+          'Location permission permanently denied',
+        _ => 'Current Location',
+      };
+      _isLoadingLocation = false;
+    });
   }
 
   void _initCompassStream() {

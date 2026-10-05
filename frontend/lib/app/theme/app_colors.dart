@@ -31,6 +31,33 @@ abstract class AppColors {
   static const Color navBarActiveIcon = Color(0xFF4ADE80);
   static const Color navBarInactiveIcon = Color(0xFFA0B2A6);
   static const Color navBarIndicatorDot = Color(0xFFFFFFFF);
+
+  // Light Surface Palette — Home's default-mode cards, which sit on the light
+  // background rather than on the dark header image.
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceCream = Color(0xFFFFFBEB);
+  static const Color surfaceMuted = Color(0xFFE8F5E9);
+  static const Color surfaceBorder = Color(0xFFE0EAE4);
+  static const Color surfaceBorderAccent = Color(0xFFA5D6A7);
+  static const Color surfaceDivider = Color(0xFFE2E8F0);
+  static const Color goldBorder = Color(0xFFEAD9A8);
+  static const Color onSurface = Color(0xFF17352B);
+  static const Color onSurfaceStrong = Color(0xFF112016);
+  static const Color onSurfaceMuted = Color(0xFF53665D);
+  static const Color onSurfaceSubtle = Color(0xFF475569);
+  static const Color onSurfaceSecondary = Color(0xFF334155);
+  static const Color emerald = Color(0xFF297933);
+  static const Color emeraldDeep = Color(0xFF2E7D32);
+
+  // Home background overlays, one per HomeBackgroundMode.
+  static const Color homeBackgroundDefault = Color(0xFFF2F6F4);
+  static const Color homeBackgroundRamadan = Color(0xFFFAF3E6);
+  static const Color homeBackgroundMenstrual = Color(0xFFF6F0FA);
+  static const Color homeBackgroundFallback = Color(0xFFF7F7F5);
+
+  // Veil drawn over the dark header image in default mode so the dark greeting
+  // text stays legible; it fades into homeBackgroundDefault.
+  static const Color homeHeaderScrim = Color(0xA6F2F6F4);
 }
 
 /// Dedicated Color Palette for Ramadan Mode
@@ -65,7 +92,7 @@ abstract class RamadanColors {
   // Borders & Dividers
   static const Color divider = Color(0xFFDDE8DF);
   static const Color border = Color(0xFFD5E3D8);
-  static const Color goldBorder = Color(0xFFEAD9A8);
+  static const Color goldBorder = AppColors.goldBorder;
 }
 
 /// Dedicated Color Palette for Menstrual Mode

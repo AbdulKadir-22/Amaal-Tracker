@@ -40,7 +40,7 @@ class PeriodModeBanner extends StatelessWidget {
           const SizedBox(width: 10),
           const Expanded(
             child: Text(
-              'Days marked in purple were missed due to Menstrual Period Mode. Salah is disabled during this time.',
+              'Days marked in purple are exempted due to Menstrual Period Mode. Salah is disabled during this time.',
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,

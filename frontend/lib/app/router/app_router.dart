@@ -24,9 +24,22 @@ import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
 import '../../features/salah/presentation/screens/salah_detail_screen.dart';
 import '../../features/salah/presentation/screens/salah_overview_screen.dart';
+import '../../features/dua/domain/entities/category_entity.dart';
+import '../../features/dua/domain/entities/custom_dua_entity.dart';
+import '../../features/dua/domain/entities/dua_entity.dart';
+import '../../features/dua/presentation/screens/add_custom_dua_screen.dart';
+import '../../features/dua/presentation/screens/dua_categories_screen.dart';
+import '../../features/dua/presentation/screens/dua_detail_screen.dart';
+import '../../features/dua/presentation/screens/dua_list_screen.dart';
+import '../../features/dua/presentation/screens/my_duas_screen.dart';
 import '../../features/self_reflection/presentation/screens/self_reflection_placeholder_screen.dart';
-import '../../features/zikr/presentation/screens/zikr_placeholder_screen.dart';
+import '../../features/zikr/presentation/screens/my_zikr_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_counter_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_history_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_overview_screen.dart';
+import '../../features/zikr/presentation/screens/zikr_reminders_screen.dart';
 import 'route_names.dart';
+
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
@@ -178,13 +191,101 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.dua,
                 path: RouteNames.duaPath,
-                builder: (context, state) => const ZikrPlaceholderScreen(),
+                builder: (context, state) => const DuaCategoriesScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.duaList,
+                path: RouteNames.duaListPath,
+                builder: (context, state) {
+                  CategoryEntity? category;
+                  String? initialQuery;
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    category = map['category'] as CategoryEntity?;
+                    initialQuery = map['initialQuery'] as String?;
+                  }
+                  return DuaListScreen(category: category, initialQuery: initialQuery);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.duaDetail,
+                path: RouteNames.duaDetailPath,
+                builder: (context, state) {
+                  int duaId = 0;
+                  List<DuaEntity> siblingList = const [];
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    duaId = map['duaId'] as int? ?? 0;
+                    siblingList = map['siblingList'] as List<DuaEntity>? ?? const [];
+                  }
+                  return DuaDetailScreen(duaId: duaId, siblingList: siblingList);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.myDuas,
+                path: RouteNames.myDuasPath,
+                builder: (context, state) => const MyDuasScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.addCustomDua,
+                path: RouteNames.addCustomDuaPath,
+                builder: (context, state) {
+                  final existingDua = state.extra as CustomDuaEntity?;
+                  return AddCustomDuaScreen(existingDua: existingDua);
+                },
               ),
               GoRoute(
                 name: RouteNames.zikr,
                 path: RouteNames.zikrPath,
-                builder: (context, state) => const ZikrPlaceholderScreen(),
+                builder: (context, state) => const ZikrOverviewScreen(),
               ),
+              GoRoute(
+                name: RouteNames.myZikr,
+                path: RouteNames.myZikrPath,
+                builder: (context, state) {
+                  int tabIndex = 0;
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    tabIndex = map['tabIndex'] as int? ?? 0;
+                  } else if (state.extra is int) {
+                    tabIndex = state.extra as int;
+                  }
+                  return MyZikrScreen(initialTabIndex: tabIndex);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.zikrCounter,
+                path: RouteNames.zikrCounterPath,
+                builder: (context, state) {
+                  String? zikrId;
+                  String? title;
+                  String? arabic;
+                  if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    zikrId = map['zikrId'] as String?;
+                    title = map['title'] as String?;
+                    arabic = map['arabic'] as String?;
+                  } else if (state.extra is String) {
+                    zikrId = state.extra as String;
+                  }
+                  return ZikrCounterScreen(
+                    zikrId: zikrId,
+                    zikrTitle: title,
+                    zikrArabic: arabic,
+                  );
+                },
+              ),
+              GoRoute(
+                name: RouteNames.zikrHistory,
+                path: RouteNames.zikrHistoryPath,
+                builder: (context, state) => const ZikrHistoryScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.zikrReminders,
+                path: RouteNames.zikrRemindersPath,
+                builder: (context, state) => const ZikrRemindersScreen(),
+              ),
+
               GoRoute(
                 name: RouteNames.quran,
                 path: RouteNames.quranPath,

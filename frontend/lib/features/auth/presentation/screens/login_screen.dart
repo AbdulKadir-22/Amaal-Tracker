@@ -37,6 +37,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
+  void _handleSuccessNavigation() {
+    final authState = ref.read(authStateNotifierProvider);
+    if (authState is AuthAuthenticated) {
+      final gender = authState.user.gender;
+      if (gender == null) {
+        context.go(RouteNames.chooseGenderPath);
+        return;
+      }
+    }
+    context.go(RouteNames.homePath);
+  }
+
   void _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -49,7 +61,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     if (mounted) {
       if (success) {
-        context.go(RouteNames.homePath);
+        _handleSuccessNavigation();
       } else {
         final authState = ref.read(authStateNotifierProvider);
         if (authState is AuthError &&
@@ -69,7 +81,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         .loginWithGoogle();
 
     if (mounted && success) {
-      context.go(RouteNames.homePath);
+      _handleSuccessNavigation();
     }
   }
 

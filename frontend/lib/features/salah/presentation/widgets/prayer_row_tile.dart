@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/utils/date_time_formatter.dart';
+import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
 import '../../data/models/prayer_type.dart';
+import '../salah_labels.dart';
 import 'prayer_status_pill.dart';
 
 /// Single prayer card displaying prayer icon, name, scheduled time,
 /// status pill, and interactive action button.
-class PrayerRowTile extends StatelessWidget {
+class PrayerRowTile extends ConsumerWidget {
   final PrayerEntry entry;
   final bool isPeriodModeOverride;
   final VoidCallback onTap;
@@ -22,7 +26,9 @@ class PrayerRowTile extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final homeState = ref.watch(homeStateProvider);
+    final userGender = homeState.gender;
     final effectiveStatus =
         isPeriodModeOverride ? PrayerStatus.exempted : entry.status;
     final isExempted = effectiveStatus == PrayerStatus.exempted;
@@ -62,7 +68,7 @@ class PrayerRowTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _getPrayerDisplayName(entry.prayerType),
+                      prayerDisplayName(entry.prayerType, null, entry.date, userGender),
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -73,7 +79,7 @@ class PrayerRowTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      _formatTime(entry.scheduledTime),
+                      DateTimeFormatter.time(entry.scheduledTime),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -211,26 +217,4 @@ class PrayerRowTile extends StatelessWidget {
     );
   }
 
-  String _getPrayerDisplayName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
-
-  String _formatTime(DateTime dt) {
-    final hour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
-    final minute = dt.minute.toString().padLeft(2, '0');
-    final period = dt.hour >= 12 ? 'PM' : 'AM';
-    final formattedHour = hour.toString().padLeft(2, '0');
-    return '$formattedHour:$minute $period';
-  }
 }

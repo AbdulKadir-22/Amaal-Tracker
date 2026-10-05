@@ -36,6 +36,21 @@ abstract class RouteNames {
   static const String dua = 'dua';
   static const String duaPath = '/dua';
 
+  static const String duaCategories = 'duaCategories';
+  static const String duaCategoriesPath = '/dua';
+
+  static const String duaList = 'duaList';
+  static const String duaListPath = '/dua/list';
+
+  static const String duaDetail = 'duaDetail';
+  static const String duaDetailPath = '/dua/detail';
+
+  static const String myDuas = 'myDuas';
+  static const String myDuasPath = '/dua/my-duas';
+
+  static const String addCustomDua = 'addCustomDua';
+  static const String addCustomDuaPath = '/dua/my-duas/add';
+
   static const String progress = 'progress';
   static const String progressPath = '/progress';
 
@@ -76,6 +91,19 @@ abstract class RouteNames {
 
   static const String zikr = 'zikr';
   static const String zikrPath = '/zikr';
+
+  static const String myZikr = 'myZikr';
+  static const String myZikrPath = '/zikr/my-zikr';
+
+  static const String zikrCounter = 'zikrCounter';
+  static const String zikrCounterPath = '/zikr/counter';
+
+  static const String zikrHistory = 'zikrHistory';
+  static const String zikrHistoryPath = '/zikr/history';
+
+  static const String zikrReminders = 'zikrReminders';
+  static const String zikrRemindersPath = '/zikr/reminders';
+
 
   static const String nawafil = 'nawafil';
   static const String nawafilPath = '/nawafil';

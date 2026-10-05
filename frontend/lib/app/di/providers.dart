@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../constants/enums/app_language.dart';
+import '../../core/location/location_service.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/connectivity_service.dart';
 import '../../features/auth/data/datasources/auth_local_datasource.dart';
@@ -8,6 +9,7 @@ import '../../core/storage/hive_storage_service.dart';
 import '../../core/storage/preference_service.dart';
 import '../../core/storage/token_storage.dart';
 import '../../core/sync/sync_service.dart';
+import '../../core/time/day_rollover.dart';
 import '../../features/auth/data/datasources/api_auth_remote_datasource.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
@@ -29,6 +31,18 @@ import '../../features/salah/domain/usecases/calculate_streak_usecase.dart';
 import '../../features/salah/presentation/providers/salah_calendar_provider.dart';
 import '../../features/salah/presentation/providers/salah_history_provider.dart';
 import '../../features/salah/presentation/providers/salah_state_provider.dart';
+import '../../features/home/presentation/providers/home_state_provider.dart';
+import '../../features/dua/data/datasources/dua_database.dart';
+import '../../features/dua/data/datasources/dua_local_datasource.dart';
+import '../../features/dua/data/repositories/dua_repository_impl.dart';
+import '../../features/dua/domain/repositories/dua_repository.dart';
+import '../../features/zikr/data/datasources/zikr_local_datasource.dart';
+import '../../features/zikr/data/repositories/zikr_repository_impl.dart';
+import '../../features/zikr/domain/repositories/zikr_repository.dart';
+import '../../features/zikr/presentation/providers/zikr_history_provider.dart';
+import '../../features/zikr/presentation/providers/zikr_provider.dart';
+import '../../features/zikr/presentation/providers/zikr_reminder_provider.dart';
+
 
 /// SharedPreferences instance provider (overridden in main.dart)
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -87,6 +101,19 @@ final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
   final service = ConnectivityService();
   ref.onDispose(() => service.dispose());
   return service;
+});
+
+/// Device location — shared by the Qibla compass and the prayer-time
+/// calculation so neither feature duplicates the permission flow.
+final locationServiceProvider = Provider<LocationService>((ref) {
+  return const LocationService();
+});
+
+/// The current local day. Every day-scoped provider watches this so the whole
+/// app rolls over at 12 AM without a restart.
+final dayRolloverProvider =
+    StateNotifierProvider<DayRolloverNotifier, DateTime>((ref) {
+  return DayRolloverNotifier();
 });
 
 final syncServiceProvider = Provider<SyncService>((ref) {
@@ -209,8 +236,22 @@ final salahRepositoryProvider = Provider<SalahRepository>((ref) {
 
 final salahStateNotifierProvider =
     StateNotifierProvider<SalahNotifier, SalahState>((ref) {
+  // Rebuilt when the local day changes, so today's prayers, times and streak
+  // roll over at 12 AM.
+  ref.watch(dayRolloverProvider);
+  
   final repo = ref.watch(salahRepositoryProvider);
-  return SalahNotifier(repo);
+  final locationService = ref.watch(locationServiceProvider);
+  final notifier = SalahNotifier(repo, locationService);
+
+  // Listen to homeStateProvider to immediately react to menstrual mode changes
+  ref.listen(homeStateProvider, (previous, current) {
+    if (previous?.isMenstrualModeActive != current.isMenstrualModeActive) {
+      notifier.loadTodayData();
+    }
+  });
+
+  return notifier;
 });
 
 final salahTodayPrayersProvider = Provider<List<PrayerEntry>>((ref) {
@@ -232,3 +273,50 @@ final salahHistoryNotifierProvider =
   final repo = ref.watch(salahRepositoryProvider);
   return SalahHistoryNotifier(repo);
 });
+
+/// ── Dua Providers ──
+final duaDatabaseProvider = Provider<DuaDatabase>((ref) {
+  return DuaDatabase.instance;
+});
+
+final duaLocalDatasourceProvider = Provider<DuaLocalDatasource>((ref) {
+  final db = ref.watch(duaDatabaseProvider);
+  return DuaLocalDatasourceImpl(db);
+});
+
+final duaRepositoryProvider = Provider<DuaRepository>((ref) {
+  final localDatasource = ref.watch(duaLocalDatasourceProvider);
+  return DuaRepositoryImpl(localDatasource: localDatasource);
+});
+
+/// ── Zikr Providers ──
+final zikrLocalDatasourceProvider = Provider<ZikrLocalDatasource>((ref) {
+  return ZikrLocalDatasourceImpl();
+});
+
+final zikrRepositoryProvider = Provider<ZikrRepository>((ref) {
+  final localDatasource = ref.watch(zikrLocalDatasourceProvider);
+  return ZikrRepositoryImpl(localDatasource: localDatasource);
+});
+
+final zikrStateNotifierProvider =
+    StateNotifierProvider<ZikrNotifier, ZikrState>((ref) {
+  final repo = ref.watch(zikrRepositoryProvider);
+  return ZikrNotifier(repo);
+});
+
+final zikrHistoryStateNotifierProvider =
+    StateNotifierProvider<ZikrHistoryNotifier, ZikrHistoryState>((ref) {
+  final repo = ref.watch(zikrRepositoryProvider);
+  final notifier = ZikrHistoryNotifier(repo);
+  ref.listen(zikrStateNotifierProvider, (previous, next) => notifier.loadHistory());
+  return notifier;
+});
+
+final zikrReminderStateNotifierProvider =
+    StateNotifierProvider<ZikrReminderNotifier, ZikrReminderState>((ref) {
+  final repo = ref.watch(zikrRepositoryProvider);
+  return ZikrReminderNotifier(repo);
+});
+
+

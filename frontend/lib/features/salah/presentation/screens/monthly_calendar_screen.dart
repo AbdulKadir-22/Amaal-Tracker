@@ -5,15 +5,19 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
+import '../../../../constants/enums/gender.dart';
+import '../../../home/presentation/providers/home_state_provider.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_type.dart';
 import '../providers/salah_calendar_provider.dart';
+import '../salah_labels.dart';
 import '../widgets/calendar_grid.dart';
 import '../widgets/calendar_legend_row.dart';
 import '../widgets/monthly_summary_card.dart';
 import '../widgets/period_mode_banner.dart';
 import '../widgets/selected_day_detail_card.dart';
+import '../../../../core/widgets/module_background.dart';
 
 /// Monthly Calendar Screen (Phase 5)
 /// Visual overview of daily prayer performance across the month.
@@ -40,6 +44,18 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
     final calendarNotifier = ref.read(salahCalendarNotifierProvider.notifier);
     final salahState = ref.watch(salahStateNotifierProvider);
 
+    final homeState = ref.watch(homeStateProvider);
+
+    final bool isPeriodMode = (homeState.gender == Gender.female &&
+            homeState.isMenstrualModeActive);
+
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (isPeriodMode) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
+
     final bool hasPeriodDays = calendarState.periodModeDays > 0;
     final int daysInMonth = DateTime(
       calendarState.selectedMonth.year,
@@ -59,96 +75,74 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Background Image ──
-          Positioned.fill(
-            child: Image.asset(
-              ImageAssets.mainBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.primaryDark,
-              ),
-            ),
-          ),
+      body: ModuleBackground(
+        mode: bgMode,
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+          child: _buildTopAppBar(context),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Filter & Legend Row
+              _buildFilterAndLegendRow(calendarState, calendarNotifier, hasPeriodDays),
 
-          // ── 2. Content ──
-          SafeArea(
-            child: Column(
-              children: [
-                // Top App Bar
-                _buildTopAppBar(context),
+              const SizedBox(height: 12),
 
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Filter & Legend Row
-                        _buildFilterAndLegendRow(calendarState, calendarNotifier, hasPeriodDays),
-
-                        const SizedBox(height: 12),
-
-                        // Period Mode Banner (Conditional)
-                        if (hasPeriodDays && !calendarState.isPeriodBannerDismissed)
-                          PeriodModeBanner(
-                            onDismiss: calendarNotifier.dismissPeriodBanner,
-                          ),
-
-                        // Calendar Grid
-                        CalendarGrid(
-                          selectedMonth: calendarState.selectedMonth,
-                          selectedDate: calendarState.selectedDate,
-                          selectedPrayerType: calendarState.selectedPrayerType,
-                          logs: calendarState.logs,
-                          entriesMap: calendarState.entriesMap,
-                          onDaySelected: calendarNotifier.setSelectedDate,
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Selected Day Detail Card
-                        SelectedDayDetailCard(
-                          date: calendarState.selectedDate,
-                          log: selectedDayLog,
-                          entriesMap: calendarState.entriesMap,
-                          onPrayerTap: (entry) async {
-                            await context.pushNamed(
-                              RouteNames.salahDetail,
-                              pathParameters: {'salahName': entry.prayerType.name},
-                            );
-                            calendarNotifier.refresh();
-                          },
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Monthly Summary Card
-                        MonthlySummaryCard(
-                          selectedMonth: calendarState.selectedMonth,
-                          daysCompleted: calendarState.daysCompleted,
-                          daysPartial: calendarState.daysPartial,
-                          daysMissed: calendarState.daysMissed,
-                          periodModeDays: calendarState.periodModeDays,
-                          noDataDays: calendarState.noDataDays,
-                          totalDaysInMonth: daysInMonth,
-                          currentStreak: salahState.streakResult.currentStreak,
-                          longestStreak: salahState.streakResult.longestStreak,
-                        ),
-
-                        const SizedBox(height: 24),
-                      ],
-                    ),
-                  ),
+              // Period Mode Banner (Conditional)
+              if (hasPeriodDays && !calendarState.isPeriodBannerDismissed)
+                PeriodModeBanner(
+                  onDismiss: calendarNotifier.dismissPeriodBanner,
                 ),
-              ],
-            ),
+
+              // Calendar Grid
+              CalendarGrid(
+                selectedMonth: calendarState.selectedMonth,
+                selectedDate: calendarState.selectedDate,
+                selectedPrayerType: calendarState.selectedPrayerType,
+                logs: calendarState.logs,
+                entriesMap: calendarState.entriesMap,
+                onDaySelected: calendarNotifier.setSelectedDate,
+              ),
+
+              const SizedBox(height: 16),
+
+              // Selected Day Detail Card
+              SelectedDayDetailCard(
+                date: calendarState.selectedDate,
+                log: selectedDayLog,
+                entriesMap: calendarState.entriesMap,
+                onPrayerTap: (entry) async {
+                  await context.pushNamed(
+                    RouteNames.salahDetail,
+                    pathParameters: {'salahName': entry.prayerType.name},
+                  );
+                  calendarNotifier.refresh();
+                },
+              ),
+
+              const SizedBox(height: 16),
+
+              // Monthly Summary Card
+              MonthlySummaryCard(
+                selectedMonth: calendarState.selectedMonth,
+                daysCompleted: calendarState.daysCompleted,
+                daysPartial: calendarState.daysPartial,
+                daysMissed: calendarState.daysMissed,
+                periodModeDays: calendarState.periodModeDays,
+                noDataDays: calendarState.noDataDays,
+                totalDaysInMonth: daysInMonth,
+                currentStreak: salahState.streakResult.currentStreak,
+                longestStreak: salahState.streakResult.longestStreak,
+              ),
+
+              const SizedBox(height: 24),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -197,41 +191,6 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
                   ),
                 ),
               ],
-            ),
-          ),
-
-          // Insights Button Top Right
-          GestureDetector(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Salah Insights feature coming soon!'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: Colors.white.withValues(alpha: 0.15),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Icon(Icons.analytics_outlined, color: Colors.white, size: 14),
-                  SizedBox(width: 5),
-                  Text(
-                    'Insights',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
             ),
           ),
         ],
@@ -299,7 +258,7 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
   ) {
     final label = state.selectedPrayerType == null
         ? 'All Prayers'
-        : _getPrayerTypeName(state.selectedPrayerType!);
+        : prayerDisplayName(state.selectedPrayerType!);
 
     return PopupMenuButton<PrayerType?>(
       initialValue: state.selectedPrayerType,
@@ -313,7 +272,7 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
         ...PrayerType.values.map(
           (t) => PopupMenuItem<PrayerType?>(
             value: t,
-            child: Text(_getPrayerTypeName(t)),
+            child: Text(prayerDisplayName(t)),
           ),
         ),
       ],
@@ -379,18 +338,4 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
     return '${monthNames[dt.month - 1]} ${dt.year}';
   }
 
-  String _getPrayerTypeName(PrayerType type) {
-    switch (type) {
-      case PrayerType.fajr:
-        return 'Fajr';
-      case PrayerType.dhuhr:
-        return 'Dhuhr';
-      case PrayerType.asr:
-        return 'Asr';
-      case PrayerType.maghrib:
-        return 'Maghrib';
-      case PrayerType.isha:
-        return 'Isha';
-    }
-  }
 }

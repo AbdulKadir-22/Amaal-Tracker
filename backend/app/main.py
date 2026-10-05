@@ -23,15 +23,16 @@ async def lifespan(app: FastAPI):
     Automatically checks and creates missing database tables on startup
     so the app is ready for immediate execution out-of-the-box.
     """
-    try:
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-        logger.info("Database tables initialized successfully.")
-    except Exception as e:
-        logger.warning(
-            f"Could not connect to database on startup ({e}). "
-            "Please ensure PostgreSQL/Supabase is running and DATABASE_URL in .env is correct."
-        )
+    if engine is not None:
+        try:
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
+            logger.info("Database tables initialized successfully.")
+        except Exception as e:
+            logger.warning(
+                f"Could not connect to database on startup ({e}). "
+                "Please ensure PostgreSQL/Supabase is running and DATABASE_URL in .env is correct."
+            )
     yield
 
 

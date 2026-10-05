@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
+import '../../../../constants/enums/gender.dart';
+import '../../../home/presentation/providers/home_state_provider.dart';
+import '../../../home/presentation/widgets/home_background.dart';
 import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
@@ -13,6 +15,7 @@ import '../providers/salah_history_provider.dart';
 import '../widgets/history_day_group.dart';
 import '../widgets/history_filter_bar.dart';
 import '../widgets/history_summary_stats_row.dart';
+import '../../../../core/widgets/module_background.dart';
 
 /// Prayer History Screen (Phase 4)
 /// Displays filtered monthly prayer activities, summary metrics, and grouped day logs.
@@ -37,101 +40,90 @@ class _PrayerHistoryScreenState extends ConsumerState<PrayerHistoryScreen> {
   Widget build(BuildContext context) {
     final historyState = ref.watch(salahHistoryNotifierProvider);
     final historyNotifier = ref.read(salahHistoryNotifierProvider.notifier);
+    final homeState = ref.watch(homeStateProvider);
+
+    final bool isPeriodMode = (homeState.gender == Gender.female &&
+            homeState.isMenstrualModeActive);
+
+    HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
+    if (homeState.isRamadanMode) {
+      bgMode = HomeBackgroundMode.ramadan;
+    } else if (isPeriodMode) {
+      bgMode = HomeBackgroundMode.menstrual;
+    }
 
     final filteredLogs = _filterLogsAndEntries(historyState);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Background Image ──
-          Positioned.fill(
-            child: Image.asset(
-              ImageAssets.mainBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.primaryDark,
+      body: ModuleBackground(
+        mode: bgMode,
+        headerContent: Padding(
+          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+          child: _buildTopAppBar(context),
+        ),
+        bodyContent: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Filter Bar (3 Dropdowns)
+              HistoryFilterBar(
+                selectedMonth: historyState.selectedMonth,
+                selectedPrayerType: historyState.selectedPrayerType,
+                sortOrder: historyState.sortOrder,
+                onMonthChanged: historyNotifier.setSelectedMonth,
+                onPrayerTypeChanged: historyNotifier.setPrayerTypeFilter,
+                onSortOrderChanged: historyNotifier.setSortOrder,
               ),
-            ),
-          ),
 
-          // ── 2. Content ──
-          SafeArea(
-            child: Column(
-              children: [
-                // Top App Bar
-                _buildTopAppBar(context),
+              const SizedBox(height: 14),
 
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Filter Bar (3 Dropdowns)
-                        HistoryFilterBar(
-                          selectedMonth: historyState.selectedMonth,
-                          selectedPrayerType: historyState.selectedPrayerType,
-                          sortOrder: historyState.sortOrder,
-                          onMonthChanged: historyNotifier.setSelectedMonth,
-                          onPrayerTypeChanged: historyNotifier.setPrayerTypeFilter,
-                          onSortOrderChanged: historyNotifier.setSortOrder,
-                        ),
+              // Segmented Tabs (All / Completed / Qadha)
+              _buildSegmentedTabs(historyState, historyNotifier),
 
-                        const SizedBox(height: 14),
+              const SizedBox(height: 14),
 
-                        // Segmented Tabs (All / Completed / Qadha)
-                        _buildSegmentedTabs(historyState, historyNotifier),
+              // Summary Stats Row
+              HistorySummaryStatsRow(
+                daysTracked: historyState.daysTracked,
+                prayersCompleted: historyState.prayersCompleted,
+                qadhaCount: historyState.qadhaCount,
+                bestStreakDays: historyState.bestStreakDays,
+              ),
 
-                        const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
-                        // Summary Stats Row
-                        HistorySummaryStatsRow(
-                          daysTracked: historyState.daysTracked,
-                          prayersCompleted: historyState.prayersCompleted,
-                          qadhaCount: historyState.qadhaCount,
-                          bestStreakDays: historyState.bestStreakDays,
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Grouped Days Accordion List
-                        if (historyState.isLoading)
-                          const Center(
-                            child: Padding(
-                              padding: EdgeInsets.all(32.0),
-                              child: CircularProgressIndicator(color: AppColors.accentGold),
-                            ),
-                          )
-                        else if (filteredLogs.isEmpty)
-                          _buildEmptyState()
-                        else
-                          ...filteredLogs.map(
-                            (group) => HistoryDayGroup(
-                              log: group.log,
-                              entries: group.entries,
-                              onEntryTap: (entry) async {
-                                await context.pushNamed(
-                                  RouteNames.salahDetail,
-                                  pathParameters: {'salahName': entry.prayerType.name},
-                                );
-                                historyNotifier.refresh();
-                              },
-                            ),
-                          ),
-
-                        const SizedBox(height: 24),
-                      ],
-                    ),
+              // Grouped Days Accordion List
+              if (historyState.isLoading)
+                const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(32.0),
+                    child: CircularProgressIndicator(color: AppColors.accentGold),
+                  ),
+                )
+              else if (filteredLogs.isEmpty)
+                _buildEmptyState()
+              else
+                ...filteredLogs.map(
+                  (group) => HistoryDayGroup(
+                    log: group.log,
+                    entries: group.entries,
+                    onEntryTap: (entry) async {
+                      await context.pushNamed(
+                        RouteNames.salahDetail,
+                        pathParameters: {'salahName': entry.prayerType.name},
+                      );
+                      historyNotifier.refresh();
+                    },
                   ),
                 ),
-              ],
-            ),
+
+              const SizedBox(height: 24),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

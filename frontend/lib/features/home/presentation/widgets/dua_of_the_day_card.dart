@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../domain/entities/dua_entity.dart';
+import '../../../dua/domain/entities/dua_entity.dart';
 
 /// Card displaying the Dua of the Day with Arabic text,
 /// English translation, decorative lantern icon, and share button.
@@ -103,7 +103,7 @@ class DuaOfTheDayCard extends StatelessWidget {
                 ),
 
                 // Reference
-                if (dua!.reference.isNotEmpty) ...[
+                if (dua!.reference != null && dua!.reference!.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(
                     '— ${dua!.reference}',
