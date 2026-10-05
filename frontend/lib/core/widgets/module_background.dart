@@ -29,54 +29,48 @@ class ModuleBackground extends StatelessWidget {
       HomeBackgroundMode.defaultMode => RamadanColors.background,
     };
 
-    return Column(
-      children: [
-        // ── Header Section with Background Image ──
-        Container(
-          color: AppColors.primaryDark,
-          child: Stack(
-            children: [
-              // Background image
-              Positioned.fill(
-                child: Image.asset(
-                  bgAsset,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.darkBackground,
-                          AppColors.primaryMedium,
-                          AppColors.primaryLight,
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
+    return NestedScrollView(
+      headerSliverBuilder: (context, innerBoxIsScrolled) {
+        return [
+          SliverToBoxAdapter(
+            child: Container(
+              color: AppColors.primaryDark,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      bgAsset,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              AppColors.darkBackground,
+                              AppColors.primaryMedium,
+                              AppColors.primaryLight,
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
+                  SafeArea(
+                    bottom: false,
+                    child: headerContent,
+                  ),
+                ],
               ),
-              // Header content
-              SafeArea(
-                bottom: false,
-                child: headerContent,
-              ),
-            ],
-          ),
-        ),
-
-        // ── Scrollable Body Section ──
-        Expanded(
-          child: Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: sheetColor,
             ),
-            child: bodyContent,
           ),
-        ),
-      ],
+        ];
+      },
+      body: Container(
+        color: sheetColor,
+        child: bodyContent,
+      ),
     );
   }
 }

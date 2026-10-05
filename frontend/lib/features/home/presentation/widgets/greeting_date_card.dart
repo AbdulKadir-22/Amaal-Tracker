@@ -29,9 +29,9 @@ class GreetingDateCard extends StatelessWidget {
     // Default mode sits on the light background behind a light scrim, so the
     // text is dark emerald — the light-theme counterpart of the gold-on-dark
     // Ramadan and menstrual palettes.
-    Color smallColor = AppColors.onSurfaceMuted;
-    Color largeColor = AppColors.onSurface;
-    Color subtextColor = AppColors.onSurfaceMuted;
+    Color smallColor = const Color(0xFFD1FAE5); // Light green
+    Color largeColor = Colors.white;
+    Color subtextColor = const Color(0xFFD1FAE5);
 
     if (isMenstrualMode) {
       smallColor = MenstrualColors.menstrualTextSecondary;

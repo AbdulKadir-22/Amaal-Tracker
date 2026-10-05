@@ -206,12 +206,12 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
   }
 
   Widget _buildHeaderRow(HomeState homeState, HomeBackgroundMode bgMode) {
-    final Color titleColor = bgMode != HomeBackgroundMode.defaultMode ? AppColors.textPrimary : AppColors.onSurface;
+    final Color titleColor = bgMode != HomeBackgroundMode.defaultMode ? AppColors.textPrimary : Colors.white;
     final Color subtitleColor = bgMode == HomeBackgroundMode.menstrual
         ? MenstrualColors.menstrualTextPrimary
         : bgMode == HomeBackgroundMode.ramadan
             ? RamadanColors.textPrimary
-            : AppColors.onSurfaceMuted;
+            : const Color(0xFFD1FAE5);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

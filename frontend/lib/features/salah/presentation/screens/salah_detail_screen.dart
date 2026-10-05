@@ -99,12 +99,12 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
 
     final Color headerTextColor = bgMode != HomeBackgroundMode.defaultMode
         ? Colors.white
-        : AppColors.onSurface;
+        : Colors.white;
     final Color headerSubtextColor = bgMode == HomeBackgroundMode.menstrual
         ? MenstrualColors.menstrualTextPrimary
         : bgMode == HomeBackgroundMode.ramadan
             ? RamadanColors.textPrimary
-            : AppColors.onSurfaceMuted;
+            : const Color(0xFFD1FAE5);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
