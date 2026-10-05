@@ -44,6 +44,12 @@ class DuaDatabase {
       },
       onOpen: (db) async {
         await _createTables(db);
+        try {
+          await db.execute('ALTER TABLE custom_duas ADD COLUMN transliteration TEXT;');
+          await db.execute('ALTER TABLE custom_duas ADD COLUMN reference TEXT;');
+        } catch (_) {
+          // Columns might already exist
+        }
       },
     );
 
@@ -54,10 +60,12 @@ class DuaDatabase {
     await db.execute('''
       CREATE TABLE IF NOT EXISTS custom_duas (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT,
-        arabic_text TEXT NOT NULL,
+        title TEXT NOT NULL,
+        arabic_text TEXT,
+        transliteration TEXT,
         translation TEXT,
-        category_id INTEGER REFERENCES categories(id),
+        reference TEXT,
+        category_id INTEGER NOT NULL REFERENCES categories(id),
         tags TEXT,
         reminder_time TEXT,
         save_target TEXT NOT NULL,

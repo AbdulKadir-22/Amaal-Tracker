@@ -9,7 +9,9 @@ class CustomDuaFormState {
   final int? id;
   final String title;
   final String arabicText;
+  final String transliteration;
   final String translation;
+  final String reference;
   final int? categoryId;
   final List<String> tags;
   final String? reminderTime;
@@ -21,7 +23,9 @@ class CustomDuaFormState {
     this.id,
     this.title = '',
     this.arabicText = '',
+    this.transliteration = '',
     this.translation = '',
+    this.reference = '',
     this.categoryId,
     this.tags = const [],
     this.reminderTime,
@@ -34,7 +38,9 @@ class CustomDuaFormState {
     int? id,
     String? title,
     String? arabicText,
+    String? transliteration,
     String? translation,
+    String? reference,
     int? categoryId,
     bool clearCategory = false,
     List<String>? tags,
@@ -49,7 +55,9 @@ class CustomDuaFormState {
       id: id ?? this.id,
       title: title ?? this.title,
       arabicText: arabicText ?? this.arabicText,
+      transliteration: transliteration ?? this.transliteration,
       translation: translation ?? this.translation,
+      reference: reference ?? this.reference,
       categoryId: clearCategory ? null : (categoryId ?? this.categoryId),
       tags: tags ?? this.tags,
       reminderTime: clearReminder ? null : (reminderTime ?? this.reminderTime),
@@ -69,9 +77,11 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
   void initForEdit(CustomDuaEntity dua) {
     state = CustomDuaFormState(
       id: dua.id,
-      title: dua.title ?? '',
-      arabicText: dua.arabicText,
+      title: dua.title,
+      arabicText: dua.arabicText ?? '',
+      transliteration: dua.transliteration ?? '',
       translation: dua.translation ?? '',
+      reference: dua.reference ?? '',
       categoryId: dua.categoryId,
       tags: List.from(dua.tags),
       reminderTime: dua.reminderTime,
@@ -80,7 +90,7 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
   }
 
   void updateTitle(String title) {
-    state = state.copyWith(title: title);
+    state = state.copyWith(title: title, clearValidationError: true);
   }
 
   void updateArabicText(String arabicText) {
@@ -91,14 +101,22 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
   }
 
   void updateTranslation(String translation) {
-    state = state.copyWith(translation: translation);
+    state = state.copyWith(translation: translation, clearValidationError: true);
+  }
+
+  void updateTransliteration(String transliteration) {
+    state = state.copyWith(transliteration: transliteration, clearValidationError: true);
+  }
+
+  void updateReference(String reference) {
+    state = state.copyWith(reference: reference);
   }
 
   void updateCategory(int? categoryId) {
     if (categoryId == null) {
-      state = state.copyWith(clearCategory: true);
+      state = state.copyWith(clearCategory: true, clearValidationError: true);
     } else {
-      state = state.copyWith(categoryId: categoryId);
+      state = state.copyWith(categoryId: categoryId, clearValidationError: true);
     }
   }
 
@@ -130,12 +148,26 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
   }
 
   bool validate() {
-    if (state.arabicText.trim().isEmpty) {
+    if (state.title.trim().isEmpty) {
+      state = state.copyWith(validationError: 'Name / Title is required.');
+      return false;
+    }
+    if (state.categoryId == null) {
+      state = state.copyWith(validationError: 'Category is required.');
+      return false;
+    }
+    
+    final hasArabic = state.arabicText.trim().isNotEmpty;
+    final hasTransliteration = state.transliteration.trim().isNotEmpty;
+    final hasTranslation = state.translation.trim().isNotEmpty;
+    
+    if (!hasArabic && !hasTransliteration && !hasTranslation) {
       state = state.copyWith(
-        validationError: 'Please enter your Dua in Arabic or text format.',
+        validationError: 'Please provide at least one: Arabic, Transliteration, or Translation.',
       );
       return false;
     }
+    
     state = state.copyWith(clearValidationError: true);
     return true;
   }
@@ -148,10 +180,12 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
     try {
       final entity = CustomDuaEntity(
         id: state.id ?? 0,
-        title: state.title.trim().isEmpty ? null : state.title.trim(),
-        arabicText: state.arabicText.trim(),
+        title: state.title.trim(),
+        arabicText: state.arabicText.trim().isEmpty ? null : state.arabicText.trim(),
+        transliteration: state.transliteration.trim().isEmpty ? null : state.transliteration.trim(),
         translation: state.translation.trim().isEmpty ? null : state.translation.trim(),
-        categoryId: state.categoryId,
+        reference: state.reference.trim().isEmpty ? null : state.reference.trim(),
+        categoryId: state.categoryId!,
         tags: state.tags,
         reminderTime: state.reminderTime,
         saveTarget: state.saveTarget,

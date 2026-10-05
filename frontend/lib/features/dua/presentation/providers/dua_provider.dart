@@ -101,14 +101,33 @@ class DuaState {
     );
   }
 
+  /// Categories with dynamically computed duaCount including custom duas
+  List<CategoryEntity> get computedCategories {
+    return categories.map((cat) {
+      final int count = duas.where((d) => d.categoryId == cat.id).length +
+          customDuas.where((c) => c.categoryId == cat.id).length;
+      return CategoryEntity(
+        id: cat.id,
+        name: cat.name,
+        iconKey: cat.iconKey,
+        isPopular: cat.isPopular,
+        duaCount: count,
+      );
+    }).toList();
+  }
+
   /// Popular Categories flagged with `isPopular == true`
   List<CategoryEntity> get popularCategories {
-    return categories.where((c) => c.isPopular).toList();
+    return computedCategories.where((c) => c.isPopular).toList();
   }
 
   /// In-memory filtered & sorted duas
   List<DuaEntity> get filteredDuas {
-    List<DuaEntity> result = List.from(duas);
+    final allDuas = [
+      ...duas,
+      ...customDuas.map((c) => c.toDuaEntity()),
+    ];
+    List<DuaEntity> result = List.from(allDuas);
 
     // Filter by selected category
     if (selectedCategory != null) {

@@ -179,6 +179,7 @@ class CalendarGrid extends StatelessWidget {
     int completedCount = 0;
     int qadhaCount = 0;
     int missedCount = 0;
+    int exemptedCount = 0;
 
     for (final e in dayEntries) {
       if (e.status == PrayerStatus.completed) {
@@ -187,11 +188,17 @@ class CalendarGrid extends StatelessWidget {
         qadhaCount++;
       } else if (e.status == PrayerStatus.missed) {
         missedCount++;
+      } else if (e.status == PrayerStatus.exempted) {
+        exemptedCount++;
       }
     }
 
     final total = dayEntries.length;
     final doneTotal = completedCount + qadhaCount;
+
+    if (exemptedCount == total || (exemptedCount > 0 && doneTotal + exemptedCount == total)) {
+      return _DayStatusData(CalendarDayStatus.periodMode, 'Exempt');
+    }
 
     if (doneTotal == total && total > 0) {
       return _DayStatusData(CalendarDayStatus.completed, '$doneTotal/$total');

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/category_entity.dart';
+import '../../domain/entities/custom_dua_entity.dart';
 import '../../domain/entities/dua_entity.dart';
 import '../providers/dua_detail_provider.dart';
 import '../providers/dua_provider.dart';
@@ -103,6 +106,36 @@ class DuaDetailScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+
+              if (detailState.dua.isCustom) ...[
+                const SizedBox(width: 8),
+                InkWell(
+                  onTap: () {
+                    // Find the custom dua from global state to pass to edit screen
+                    final customDua = globalState.customDuas.cast<CustomDuaEntity?>().firstWhere(
+                          (c) => c?.id == detailState.dua.id,
+                          orElse: () => null,
+                        );
+                    if (customDua != null) {
+                      context.pushNamed(RouteNames.addCustomDua, extra: customDua);
+                    }
+                  },
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                    ),
+                    child: const Icon(
+                      Icons.edit_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
 

@@ -4,10 +4,12 @@ import '../../domain/entities/custom_dua_entity.dart';
 class CustomDuaModel extends CustomDuaEntity {
   const CustomDuaModel({
     super.id,
-    super.title,
-    required super.arabicText,
+    required super.title,
+    super.arabicText,
+    super.transliteration,
     super.translation,
-    super.categoryId,
+    super.reference,
+    required super.categoryId,
     super.tags,
     super.reminderTime,
     super.saveTarget,
@@ -40,10 +42,12 @@ class CustomDuaModel extends CustomDuaEntity {
 
     return CustomDuaModel(
       id: map['id'] as int? ?? 0,
-      title: map['title'] as String?,
-      arabicText: map['arabic_text'] as String,
+      title: map['title'] as String? ?? 'Custom Dua',
+      arabicText: map['arabic_text'] as String?,
+      transliteration: map['transliteration'] as String?,
       translation: map['translation'] as String?,
-      categoryId: map['category_id'] as int?,
+      reference: map['reference'] as String?,
+      categoryId: map['category_id'] as int? ?? 1,
       tags: parsedTags,
       reminderTime: map['reminder_time'] as String?,
       saveTarget: saveTarget,
@@ -56,7 +60,9 @@ class CustomDuaModel extends CustomDuaEntity {
     final map = <String, dynamic>{
       'title': title,
       'arabic_text': arabicText,
+      'transliteration': transliteration,
       'translation': translation,
+      'reference': reference,
       'category_id': categoryId,
       'tags': tags.join(','),
       'reminder_time': reminderTime,

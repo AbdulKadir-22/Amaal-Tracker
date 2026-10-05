@@ -28,7 +28,9 @@ class AddCustomDuaScreen extends ConsumerStatefulWidget {
 class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _duaTextController = TextEditingController();
+  final TextEditingController _transliterationController = TextEditingController();
   final TextEditingController _translationController = TextEditingController();
+  final TextEditingController _referenceController = TextEditingController();
 
   bool _isTranslationExpanded = false;
 
@@ -39,9 +41,11 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
       if (widget.existingDua != null) {
         final notifier = ref.read(customDuaFormProvider.notifier);
         notifier.initForEdit(widget.existingDua!);
-        _titleController.text = widget.existingDua!.title ?? '';
-        _duaTextController.text = widget.existingDua!.arabicText;
+        _titleController.text = widget.existingDua!.title;
+        _duaTextController.text = widget.existingDua!.arabicText ?? '';
+        _transliterationController.text = widget.existingDua!.transliteration ?? '';
         _translationController.text = widget.existingDua!.translation ?? '';
+        _referenceController.text = widget.existingDua!.reference ?? '';
         if ((widget.existingDua!.translation ?? '').isNotEmpty) {
           setState(() => _isTranslationExpanded = true);
         }
@@ -53,7 +57,9 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
   void dispose() {
     _titleController.dispose();
     _duaTextController.dispose();
+    _transliterationController.dispose();
     _translationController.dispose();
+    _referenceController.dispose();
     super.dispose();
   }
 
@@ -157,11 +163,11 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ─── Section 1: Title (Optional) ───
+                    // ─── Section 1: Title (Required) ───
                     DuaFormSection(
                       icon: Icons.bookmark_border_rounded,
                       label: 'Dua Title',
-                      isOptional: true,
+                      isOptional: false,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -199,11 +205,11 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
 
                     const SizedBox(height: 18),
 
-                    // ─── Section 2: Write Your Dua (Required) ───
+                    // ─── Section 2: Write Your Dua in Arabic (Optional) ───
                     DuaFormSection(
                       icon: Icons.edit_outlined,
-                      label: 'Write Your Dua',
-                      isOptional: false,
+                      label: 'Dua in Arabic',
+                      isOptional: true,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -266,6 +272,35 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
                             ],
                           ),
                         ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 18),
+
+                    // ─── Section: Transliteration (Optional) ───
+                    DuaFormSection(
+                      icon: Icons.sort_by_alpha_rounded,
+                      label: 'Transliteration',
+                      isOptional: true,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: RamadanColors.border),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                        child: TextField(
+                          controller: _transliterationController,
+                          maxLines: 4,
+                          minLines: 2,
+                          onChanged: (val) => formNotifier.updateTransliteration(val),
+                          style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
+                          decoration: InputDecoration(
+                            hintText: 'Enter transliteration...',
+                            hintStyle: GoogleFonts.inter(fontSize: 13.5, color: AppColors.textMuted),
+                            border: InputBorder.none,
+                          ),
+                        ),
                       ),
                     ),
 
@@ -355,11 +390,38 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
 
                     const SizedBox(height: 18),
 
-                    // ─── Section 4: Category (Optional) ───
+                    // ─── Section: Reference (Optional) ───
+                    DuaFormSection(
+                      icon: Icons.menu_book_rounded,
+                      label: 'Reference',
+                      isOptional: true,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: RamadanColors.border),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        child: TextField(
+                          controller: _referenceController,
+                          onChanged: (val) => formNotifier.updateReference(val),
+                          style: GoogleFonts.inter(fontSize: 14, color: AppColors.onSurface),
+                          decoration: InputDecoration(
+                            hintText: 'E.g. Quran 2:201 or Hisnul Muslim',
+                            hintStyle: GoogleFonts.inter(fontSize: 13.5, color: AppColors.textMuted),
+                            border: InputBorder.none,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 18),
+
+                    // ─── Section 4: Category (Required) ───
                     DuaFormSection(
                       icon: Icons.grid_view_rounded,
                       label: 'Category',
-                      isOptional: true,
+                      isOptional: false,
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.white,

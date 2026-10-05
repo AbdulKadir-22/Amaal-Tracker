@@ -135,7 +135,7 @@ class DuaCategoriesScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
 
                           DuaCategoryGrid(
-                            categories: state.categories,
+                            categories: state.computedCategories,
                             onCategoryTap: (category) {
                               notifier.selectCategory(category);
                               context.pushNamed(
@@ -198,7 +198,7 @@ class DuaCategoriesScreen extends ConsumerWidget {
                                   final item = state.recentlyRead[index];
                                   return _RecentlyReadCard(
                                     dua: item,
-                                    categories: state.categories,
+                                    categories: state.computedCategories,
                                     isBookmarked: state.bookmarkedIds.contains(item.id),
                                     onBookmarkTap: () => notifier.toggleBookmark(item.id),
                                     onTap: () {

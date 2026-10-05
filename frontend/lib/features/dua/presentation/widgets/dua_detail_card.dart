@@ -76,25 +76,26 @@ class DuaDetailCard extends StatelessWidget {
           const SizedBox(height: 20),
 
           // Arabic Text Block
-          Container(
-            width: double.infinity,
-            alignment: Alignment.centerRight,
-            child: Text(
-              dua.arabicText,
-              textDirection: TextDirection.rtl,
-              textAlign: TextAlign.right,
-              style: GoogleFonts.amiri(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF17352B),
-                height: 1.8,
+          if (dua.arabicText.isNotEmpty) ...[
+            Container(
+              width: double.infinity,
+              alignment: Alignment.centerRight,
+              child: Text(
+                dua.arabicText,
+                textDirection: TextDirection.rtl,
+                textAlign: TextAlign.right,
+                style: GoogleFonts.amiri(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF17352B),
+                  height: 1.8,
+                ),
               ),
             ),
-          ),
-
-          const SizedBox(height: 16),
-          const Divider(color: Color(0xFFEAF0EB), thickness: 1),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+            const Divider(color: Color(0xFFEAF0EB), thickness: 1),
+            const SizedBox(height: 16),
+          ],
 
           // Transliteration
           if (dua.transliteration != null && dua.transliteration!.isNotEmpty) ...[
@@ -112,15 +113,16 @@ class DuaDetailCard extends StatelessWidget {
           ],
 
           // Translation
-          Text(
-            dua.translation,
-            style: GoogleFonts.inter(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w400,
-              color: const Color(0xFF42564C),
-              height: 1.5,
+          if (dua.translation.isNotEmpty)
+            Text(
+              dua.translation,
+              style: GoogleFonts.inter(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w400,
+                color: const Color(0xFF42564C),
+                height: 1.5,
+              ),
             ),
-          ),
 
           // Reference if present
           if (dua.reference != null && dua.reference!.isNotEmpty) ...[

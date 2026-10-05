@@ -205,6 +205,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
         menstrualStartDate: now,
         menstrualExpectedEndDate: expectedEnd,
       );
+      _salahRepository.getTodayPrayers();
     } else {
       final history = List<MenstrualCycleEntry>.from(currentCycle?.history ?? []);
       if (currentCycle?.startDate != null) {
@@ -227,6 +228,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
         isMenstrualModeActive: false,
         clearMenstrualDates: true,
       );
+      _salahRepository.getTodayPrayers();
     }
   }
 

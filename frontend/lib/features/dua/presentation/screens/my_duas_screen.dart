@@ -363,7 +363,11 @@ class _MyDuasScreenState extends ConsumerState<MyDuasScreen> {
             final customDua = state.customDuas[index];
             return CustomDuaItem(
               dua: customDua,
-              onTap: () => context.pushNamed(RouteNames.addCustomDua, extra: customDua),
+              onTap: () {
+                final asDua = customDua.toDuaEntity();
+                final siblings = state.customDuas.map((c) => c.toDuaEntity()).toList();
+                _navigateToDetail(asDua, siblings);
+              },
               onEdit: () => context.pushNamed(RouteNames.addCustomDua, extra: customDua),
               onDelete: () async {
                 await notifier.deleteCustomDua(customDua.id);

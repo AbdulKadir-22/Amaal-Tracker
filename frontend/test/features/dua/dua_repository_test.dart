@@ -196,6 +196,7 @@ void main() {
       final now = DateTime.now();
       final entity = CustomDuaEntity(
         title: 'Personal Gratitude',
+        categoryId: 1,
         arabicText: 'الْحَمْدُ لِلَّهِ',
         translation: 'Praise be to Allah',
         tags: const ['gratitude', 'daily'],
@@ -216,6 +217,7 @@ void main() {
       final updatedEntity = CustomDuaEntity(
         id: id,
         title: 'Updated Personal Gratitude',
+        categoryId: 1,
         arabicText: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
         translation: 'Praise be to Allah, Lord of the worlds',
         tags: const ['gratitude', 'updated'],

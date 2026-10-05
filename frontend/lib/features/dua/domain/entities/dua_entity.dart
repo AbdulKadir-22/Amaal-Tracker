@@ -8,6 +8,7 @@ class DuaEntity {
   final String? reference;
   final String? arabicAudioUrl;
   final String? translationAudioUrl;
+  final bool isCustom;
 
   const DuaEntity({
     required this.id,
@@ -19,6 +20,7 @@ class DuaEntity {
     this.reference,
     this.arabicAudioUrl,
     this.translationAudioUrl,
+    this.isCustom = false,
   });
 
   /// Compatibility getter for legacy callers.

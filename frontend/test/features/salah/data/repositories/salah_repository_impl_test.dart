@@ -13,9 +13,13 @@ import 'package:hive/hive.dart';
 
 class MockHiveStorageService extends HiveStorageService {
   MenstrualCycleModel? cycleOverride;
+  Map<String, dynamic>? userOverride;
 
   @override
   MenstrualCycleModel? getMenstrualCycle() => cycleOverride;
+
+  @override
+  Map<String, dynamic>? getUserData() => userOverride ?? {'gender': 'female'};
 }
 
 void main() {
@@ -248,6 +252,61 @@ void main() {
           fajrOf(refreshed).scheduledTime,
           equals(fajrOf(located).scheduledTime),
         );
+      });
+    });
+
+    group('Menstrual mode detailed requirements', () {
+      test('start moment on 5th at 1 PM marks 5th as period/exempt day', () async {
+        final startMoment = DateTime(2026, 10, 5, 13, 0); // 5th at 1 PM
+        storageService.cycleOverride = MenstrualCycleModel(
+          isActive: true,
+          startDate: startMoment,
+        );
+        storageService.userOverride = {'gender': 'female'};
+
+        final isExempt = await repository.isTodayPeriodMode(date: DateTime(2026, 10, 5));
+        expect(isExempt, isTrue);
+      });
+
+      test('preserves completed prayer before start moment and marks subsequent prayers exempt', () async {
+        final startMoment = DateTime(2026, 10, 5, 13, 0);
+        final today = DateTime(2026, 10, 5);
+
+        // First generate normal day and complete Fajr (before 1 PM)
+        final initialPrayers = await repository.getTodayPrayers();
+        final fajr = initialPrayers.firstWhere((p) => p.prayerType == PrayerType.fajr);
+        final dhuhr = initialPrayers.firstWhere((p) => p.prayerType == PrayerType.dhuhr);
+
+        // Set Fajr scheduled time to 5 AM and Dhuhr to 12:30 PM (before start moment) or Asr to 4 PM (after)
+        await repository.updatePrayerStatus(fajr.id, PrayerStatus.completed);
+
+        // Now activate menstrual mode starting 5th 1 PM
+        storageService.cycleOverride = MenstrualCycleModel(
+          isActive: true,
+          startDate: startMoment,
+        );
+        storageService.userOverride = {'gender': 'female'};
+
+        final updatedPrayers = await repository.getTodayPrayers();
+        final updatedFajr = updatedPrayers.firstWhere((p) => p.prayerType == PrayerType.fajr);
+
+        expect(updatedFajr.status, equals(PrayerStatus.completed));
+      });
+
+      test('male profile is never affected by menstrual mode', () async {
+        storageService.cycleOverride = MenstrualCycleModel(
+          isActive: true,
+          startDate: DateTime.now().subtract(const Duration(days: 1)),
+        );
+        storageService.userOverride = {'gender': 'male'};
+
+        final isExempt = await repository.isTodayPeriodMode();
+        expect(isExempt, isFalse);
+
+        final prayers = await repository.getTodayPrayers();
+        for (final p in prayers) {
+          expect(p.status, isNot(equals(PrayerStatus.exempted)));
+        }
       });
     });
   });

@@ -31,7 +31,7 @@ class CustomDuaItem extends StatelessWidget {
             ),
           ),
           content: Text(
-            'Are you sure you want to delete "${dua.title ?? "this custom dua"}"? This action cannot be undone.',
+            'Are you sure you want to delete "${dua.title}"? This action cannot be undone.',
             style: GoogleFonts.inter(
               fontSize: 13.5,
               color: const Color(0xFF6B7C73),
@@ -114,7 +114,7 @@ class CustomDuaItem extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      dua.title ?? 'Custom Dua',
+                      dua.title,
                       style: GoogleFonts.inter(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
@@ -124,9 +124,9 @@ class CustomDuaItem extends StatelessWidget {
 
                     const SizedBox(height: 3),
 
-                    if (dua.arabicText.isNotEmpty)
+                    if (dua.arabicText != null && dua.arabicText!.isNotEmpty)
                       Text(
-                        dua.arabicText,
+                        dua.arabicText!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textDirection: TextDirection.rtl,

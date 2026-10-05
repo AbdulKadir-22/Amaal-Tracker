@@ -153,10 +153,7 @@ class HistoryPrayerRow extends StatelessWidget {
         statusStr = 'In Progress';
         break;
       case PrayerStatus.notStarted:
-        icon = Icons.radio_button_unchecked_rounded;
-        color = const Color(0xFF9CA3AF);
-        statusStr = 'Not Started';
-        break;
+        return const SizedBox.shrink();
       case PrayerStatus.exempted:
         icon = Icons.favorite_rounded;
         color = const Color(0xFFEC4899);

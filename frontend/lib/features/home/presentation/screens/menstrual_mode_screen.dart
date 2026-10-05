@@ -285,39 +285,43 @@ class MenstrualModeScreen extends ConsumerWidget {
                         MenstrualColors.menstrualLight.withValues(alpha: 0.8),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Started on',
-                    style: TextStyle(
-                      color: MenstrualColors.menstrualDisabledText,
-                      fontSize: 10,
+                  if (state.menstrualStartDate != null) ...[
+                    const Text(
+                      'Started on',
+                      style: TextStyle(
+                        color: MenstrualColors.menstrualDisabledText,
+                        fontSize: 10,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    '2 May 2025',
-                    style: TextStyle(
-                      color: MenstrualColors.menstrualDark,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
+                    const SizedBox(height: 2),
+                    Text(
+                      _formatDate(state.menstrualStartDate!),
+                      style: const TextStyle(
+                        color: MenstrualColors.menstrualDark,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'Expected to end on',
-                    style: TextStyle(
-                      color: MenstrualColors.menstrualDisabledText,
-                      fontSize: 10,
+                  ],
+                  if (state.menstrualExpectedEndDate != null) ...[
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Expected to end on',
+                      style: TextStyle(
+                        color: MenstrualColors.menstrualDisabledText,
+                        fontSize: 10,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    '8 May 2025',
-                    style: TextStyle(
-                      color: MenstrualColors.menstrualDark,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
+                    const SizedBox(height: 2),
+                    Text(
+                      _formatDate(state.menstrualExpectedEndDate!),
+                      style: const TextStyle(
+                        color: MenstrualColors.menstrualDark,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -328,9 +332,9 @@ class MenstrualModeScreen extends ConsumerWidget {
                       color: MenstrualColors.menstrualIconBg,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Text(
-                      '7 Days Total',
-                      style: TextStyle(
+                    child: Text(
+                      '${state.menstrualStartDate != null && state.menstrualExpectedEndDate != null ? state.menstrualExpectedEndDate!.difference(state.menstrualStartDate!).inDays : 7} Days Total',
+                      style: const TextStyle(
                         color: MenstrualColors.menstrualDark,
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -683,5 +687,13 @@ class MenstrualModeScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  String _formatDate(DateTime dt) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
   }
 }

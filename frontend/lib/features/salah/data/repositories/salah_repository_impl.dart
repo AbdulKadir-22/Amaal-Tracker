@@ -40,17 +40,26 @@ class SalahRepositoryImpl implements SalahRepository {
       _logsBoxOverride ?? Hive.box<DailyPrayerLog>(StorageKeys.salahDailyLogsBox);
 
   @override
-  Future<bool> isTodayPeriodMode() async {
+  Future<bool> isTodayPeriodMode({DateTime? date}) async {
+    try {
+      final userData = _storageService.getUserData();
+      if (userData == null || userData['gender'] != 'female') {
+        return false;
+      }
+    } catch (_) {
+      return false;
+    }
+
     final cycle = _storageService.getMenstrualCycle();
     if (cycle == null || !cycle.isActive) return false;
 
-    final today = _normalizeDate(DateTime.now());
+    final targetDate = _normalizeDate(date ?? DateTime.now());
     if (cycle.startDate != null) {
       final start = _normalizeDate(cycle.startDate!);
-      if (today.isBefore(start)) return false;
+      if (targetDate.isBefore(start)) return false;
       if (cycle.expectedEndDate != null) {
         final end = _normalizeDate(cycle.expectedEndDate!);
-        if (today.isAfter(end)) return false;
+        if (targetDate.isAfter(end)) return false;
       }
     }
     return cycle.isActive;
@@ -64,11 +73,9 @@ class SalahRepositoryImpl implements SalahRepository {
     final today = _normalizeDate(DateTime.now());
     final dateStr = _dateKey(today);
 
+    final isPeriod = await isTodayPeriodMode();
     final log = _logsBox.get(dateStr);
 
-    // Coordinates already stored for today win over a null argument, so
-    // callers that only want a refresh (e.g. after marking a prayer) never
-    // yank a located user back to the Kaaba fallback.
     final lat = latitude ?? log?.latitude ?? defaultLat;
     final lng = longitude ?? log?.longitude ?? defaultLng;
 
@@ -81,17 +88,57 @@ class SalahRepositoryImpl implements SalahRepository {
         }
       }
       if (entries.length == 5) {
-        if (_sameLocation(log.latitude, log.longitude, lat, lng)) {
-          return entries;
+        // If period mode status of the log has changed, sync entries without overwriting completed/qadha prayers
+        final cycle = _storageService.getMenstrualCycle();
+        final startMoment = cycle?.startDate;
+        
+        List<PrayerEntry> currentEntries = entries;
+        bool logUpdated = false;
+        
+        if (log.isPeriodMode != isPeriod || (isPeriod && startMoment != null)) {
+          final updatedEntries = <PrayerEntry>[];
+          for (final entry in entries) {
+            PrayerEntry updated = entry;
+            if (isPeriod) {
+              final isBeforeStart = startMoment != null && entry.scheduledTime.isBefore(startMoment);
+              final isCompletedBefore = isBeforeStart && entry.isPerformed;
+              
+              if (!isCompletedBefore && entry.status != PrayerStatus.exempted) {
+                updated = entry.copyWith(
+                  status: PrayerStatus.exempted,
+                  isDirty: true,
+                  updatedAt: DateTime.now(),
+                );
+                await _entriesBox.put(updated.id, updated);
+              }
+            } else {
+              if (entry.status == PrayerStatus.exempted) {
+                updated = entry.copyWith(
+                  status: PrayerStatus.notStarted,
+                  isDirty: true,
+                  updatedAt: DateTime.now(),
+                );
+                await _entriesBox.put(updated.id, updated);
+              }
+            }
+            updatedEntries.add(updated);
+          }
+          currentEntries = updatedEntries;
+          if (log.isPeriodMode != isPeriod) {
+            logUpdated = true;
+          }
         }
-        // The day was generated for a different place (or before location was
-        // known) — re-time it. Status, components and completedAt are kept.
-        return _retimeEntries(entries, log, dateStr, today, lat, lng);
+
+        if (_sameLocation(log.latitude, log.longitude, lat, lng) && !logUpdated) {
+          return currentEntries;
+        }
+        
+        final finalLog = log.copyWith(isPeriodMode: isPeriod, latitude: lat, longitude: lng);
+        return _retimeEntries(currentEntries, finalLog, dateStr, today, lat, lng);
       }
     }
 
     // Generate today's 5 prayer entries
-    final isPeriod = await isTodayPeriodMode();
     final isFriday = today.weekday == DateTime.friday;
     Gender userGender = Gender.male;
     try {
@@ -102,6 +149,8 @@ class SalahRepositoryImpl implements SalahRepository {
     } catch (_) {}
 
     final prayerTimes = _calculatePrayerTimes(today, lat, lng);
+    final cycle = _storageService.getMenstrualCycle();
+    final startMoment = cycle?.startDate;
 
     final generatedEntries = <PrayerEntry>[];
     final entryIds = <String>[];
@@ -109,7 +158,9 @@ class SalahRepositoryImpl implements SalahRepository {
     for (final type in PrayerType.values) {
       final id = '${dateStr}_${type.name}';
       final scheduledTime = prayerTimes[type] ?? today;
-      final initialStatus = isPeriod ? PrayerStatus.exempted : PrayerStatus.notStarted;
+      
+      final isBeforeStart = isPeriod && startMoment != null && scheduledTime.isBefore(startMoment);
+      final initialStatus = (isPeriod && !isBeforeStart) ? PrayerStatus.exempted : PrayerStatus.notStarted;
 
       final entry = PrayerEntry(
         id: id,
