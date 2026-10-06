@@ -95,13 +95,13 @@ class SalahRepositoryImpl implements SalahRepository {
         List<PrayerEntry> currentEntries = entries;
         bool logUpdated = false;
         
-        if (log.isPeriodMode != isPeriod || (isPeriod && startMoment != null)) {
+        if (log.isPeriodMode != isPeriod || isPeriod) {
           final updatedEntries = <PrayerEntry>[];
           for (final entry in entries) {
             PrayerEntry updated = entry;
             if (isPeriod) {
               final isBeforeStart = startMoment != null && entry.scheduledTime.isBefore(startMoment);
-              final isCompletedBefore = isBeforeStart && entry.isPerformed;
+              final isCompletedBefore = isBeforeStart || entry.isPerformed;
               
               if (!isCompletedBefore && entry.status != PrayerStatus.exempted) {
                 updated = entry.copyWith(

@@ -88,13 +88,14 @@ class ZikrRepositoryImpl implements ZikrRepository {
 
   @override
   Future<int> getDailyGoal() async {
-    return 1000;
+    return 0; // 0 represents no goal set
   }
 
   @override
   Future<double> getDailyGoalPercentage() async {
     final todayTotal = await getTodayTotalDhikr();
     final dailyGoal = await getDailyGoal();
+    if (dailyGoal <= 0) return 0.0;
     final pct = (todayTotal / dailyGoal) * 100;
     return pct.clamp(0.0, 100.0);
   }

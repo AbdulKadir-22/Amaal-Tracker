@@ -10,6 +10,7 @@ import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../../home/presentation/widgets/home_sidebar.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/module_background.dart';
 import '../../data/models/prayer_status.dart';
 import '../widgets/prayer_row_tile.dart';
@@ -90,7 +91,12 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            20.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

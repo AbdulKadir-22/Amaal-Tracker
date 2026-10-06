@@ -30,7 +30,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _arabicController = TextEditingController();
-  final _targetCountController = TextEditingController(text: '100');
+  final _targetCountController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _reminderLabelController = TextEditingController();
 
@@ -170,7 +170,7 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
         }
       } else {
         final arabic = _arabicController.text.trim();
-        final targetCount = int.tryParse(_targetCountController.text.trim()) ?? 100;
+        final targetCount = int.tryParse(_targetCountController.text.trim()) ?? 0;
 
         final newZikr = ZikrEntity(
           id: DateTime.now().millisecondsSinceEpoch.toString(),
@@ -388,14 +388,14 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
                   validator: (val) {
                     if (val != null && val.isNotEmpty) {
                       final num = int.tryParse(val);
-                      if (num == null || num <= 0) {
+                      if (num == null || num < 0) {
                         return 'Please enter a valid count';
                       }
                     }
                     return null;
                   },
                   decoration: _inputDecoration(
-                    hintText: 'e.g. 100, 500, 1000',
+                    hintText: 'e.g. 100, 500 (Leave empty for no goal)',
                     suffixIcon: const Icon(
                       Icons.track_changes_rounded,
                       color: AppColors.primaryMedium,

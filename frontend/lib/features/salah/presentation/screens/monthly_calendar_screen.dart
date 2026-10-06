@@ -17,6 +17,7 @@ import '../widgets/calendar_legend_row.dart';
 import '../widgets/monthly_summary_card.dart';
 import '../widgets/period_mode_banner.dart';
 import '../widgets/selected_day_detail_card.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/module_background.dart';
 
 /// Monthly Calendar Screen (Phase 5)
@@ -83,7 +84,12 @@ class _MonthlyCalendarScreenState extends ConsumerState<MonthlyCalendarScreen> {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            8.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

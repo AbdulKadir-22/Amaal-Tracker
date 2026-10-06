@@ -8,6 +8,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/dua_entity.dart';
 import '../providers/dua_provider.dart';
 import '../widgets/custom_dua_item.dart';
@@ -156,7 +157,12 @@ class _MyDuasScreenState extends ConsumerState<MyDuasScreen> {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            16.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -199,7 +205,7 @@ class _MyDuasScreenState extends ConsumerState<MyDuasScreen> {
 
       // ── Sticky Create Dua FAB (outside scroll, above nav bar) ──
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.only(bottom: AppSpacing.floatingNavBarContentPadding - 30),
         child: FloatingActionButton(
           onPressed: _navigateToAddCustomDua,
           backgroundColor: AppColors.primaryLight,

@@ -17,6 +17,7 @@ import '../../data/models/prayer_type.dart';
 import '../widgets/prayer_component_card.dart';
 import '../widgets/prayer_stat_tile.dart';
 import '../widgets/prayer_status_pill.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/module_background.dart';
 
 /// Prayer Detail Screen (Phase 3)
@@ -119,7 +120,12 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
             Expanded(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                padding: const EdgeInsets.fromLTRB(
+                  16.0,
+                  8.0,
+                  16.0,
+                  AppSpacing.floatingNavBarContentPadding,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -549,20 +555,22 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
   ) {
     final displayName = prayerDisplayName(entry.prayerType, null, entry.date, gender);
 
-    return Container(
-      padding: const EdgeInsets.all(14.0),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x1A000000),
-            blurRadius: 12,
-            offset: Offset(0, -4),
-          ),
-        ],
-      ),
-      child: Row(
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: const EdgeInsets.all(14.0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x1A000000),
+              blurRadius: 12,
+              offset: Offset(0, -4),
+            ),
+          ],
+        ),
+        child: Row(
         children: [
           // 1. Primary Complete Button
           Expanded(
@@ -641,7 +649,8 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 
   Future<void> _handleStatusUpdate(PrayerEntry entry, PrayerStatus newStatus, Gender gender) async {

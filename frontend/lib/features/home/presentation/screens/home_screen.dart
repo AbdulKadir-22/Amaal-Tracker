@@ -4,6 +4,7 @@ import '../../../../app/di/providers.dart';
 import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../salah/data/models/prayer_entry.dart';
 import '../../../salah/data/models/prayer_status.dart';
@@ -108,7 +109,12 @@ class HomeScreen extends ConsumerWidget {
           child: Directionality(
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+              padding: const EdgeInsets.fromLTRB(
+                16.0,
+                20.0,
+                16.0,
+                AppSpacing.floatingNavBarContentPadding,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -175,8 +181,6 @@ class HomeScreen extends ConsumerWidget {
                   // ── End Day Banner ──
                   const SizedBox(height: 20),
                   _EndDayBanner(s: s),
-
-                  const SizedBox(height: 80),
                 ],
               ),
             ),

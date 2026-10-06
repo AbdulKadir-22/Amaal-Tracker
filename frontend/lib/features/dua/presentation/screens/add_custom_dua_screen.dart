@@ -6,6 +6,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/custom_dua_entity.dart';
 import '../providers/custom_dua_form_provider.dart';
@@ -93,7 +94,7 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
       bottomNavigationBar: SafeArea(
         child: Container(
           color: sheetColor,
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, AppSpacing.floatingNavBarContentPadding - 30),
           child: SizedBox(
             width: double.infinity,
             height: 52,
@@ -150,7 +151,12 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            20.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

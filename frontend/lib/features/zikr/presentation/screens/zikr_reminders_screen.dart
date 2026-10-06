@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/zikr_reminder_entity.dart';
 import '../widgets/add_zikr_sheet.dart';
 import '../../../../core/widgets/module_background.dart';
@@ -114,7 +115,12 @@ class ZikrRemindersScreen extends ConsumerWidget {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            0.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -339,7 +345,6 @@ class ZikrRemindersScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 100),
             ],
           ),
         ),
