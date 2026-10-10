@@ -26,7 +26,7 @@ class ModuleBackground extends StatelessWidget {
     final Color sheetColor = switch (mode) {
       HomeBackgroundMode.ramadan => AppColors.homeBackgroundRamadan,
       HomeBackgroundMode.menstrual => AppColors.homeBackgroundMenstrual,
-      HomeBackgroundMode.defaultMode => RamadanColors.background,
+      HomeBackgroundMode.defaultMode => AppColors.journalSheetDefault,
     };
 
     return NestedScrollView(

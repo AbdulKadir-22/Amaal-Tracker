@@ -38,6 +38,10 @@ import '../../features/zikr/presentation/screens/zikr_counter_screen.dart';
 import '../../features/zikr/presentation/screens/zikr_history_screen.dart';
 import '../../features/zikr/presentation/screens/zikr_overview_screen.dart';
 import '../../features/zikr/presentation/screens/zikr_reminders_screen.dart';
+import '../../features/journal/presentation/screens/journal_list_screen.dart';
+import '../../features/journal/presentation/screens/new_journal_screen.dart';
+import '../../features/journal/presentation/screens/view_journal_screen.dart';
+import '../../features/journal/presentation/screens/edit_journal_screen.dart';
 import 'route_names.dart';
 
 
@@ -314,6 +318,32 @@ abstract class AppRouter {
                 path: RouteNames.selfReflectionPath,
                 builder: (context, state) =>
                     const SelfReflectionPlaceholderScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.journalList,
+                path: RouteNames.journalListPath,
+                builder: (context, state) => const JournalListScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.journalNew,
+                path: RouteNames.journalNewPath,
+                builder: (context, state) => const NewJournalScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.journalView,
+                path: RouteNames.journalViewPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id']!;
+                  return ViewJournalScreen(journalId: id);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.journalEdit,
+                path: RouteNames.journalEditPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id']!;
+                  return EditJournalScreen(journalId: id);
+                },
               ),
               GoRoute(
                 name: RouteNames.nawafil,
