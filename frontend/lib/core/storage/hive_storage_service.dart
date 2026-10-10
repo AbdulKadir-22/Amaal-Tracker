@@ -7,6 +7,7 @@ import '../sync/pending_sync_item.dart';
 
 import '../../features/salah/data/salah_hive_registrar.dart';
 import '../../features/zikr/data/zikr_hive_registrar.dart';
+import '../../features/journal/data/journal_hive_registrar.dart';
 
 class HiveStorageService {
   static const String userBoxName = 'user_box';
@@ -30,6 +31,7 @@ class HiveStorageService {
 
     await SalahHiveRegistrar.registerAdaptersAndOpenBoxes();
     await ZikrHiveRegistrar.registerAdaptersAndOpenBoxes();
+    await JournalHiveRegistrar.registerAndOpenBox();
   }
 
 

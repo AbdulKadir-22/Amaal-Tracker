@@ -873,9 +873,10 @@ class _IbadahQuickGrid extends StatelessWidget {
         style: style,
       ),
       IbadahSmallTile(
-        icon: Icons.assignment_rounded,
-        title: s.homeIbadahLog,
-        subtitle: s.homeIbadahLogSubtitle,
+        icon: Icons.book_rounded,
+        title: 'Journal',
+        subtitle: 'My Reflections',
+        route: RouteNames.journalListPath,
         style: style,
       ),
       IbadahSmallTile(

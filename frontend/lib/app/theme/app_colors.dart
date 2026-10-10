@@ -58,6 +58,27 @@ abstract class AppColors {
   // Veil drawn over the dark header image in default mode so the dark greeting
   // text stays legible; it fades into homeBackgroundDefault.
   static const Color homeHeaderScrim = Color(0xA6F2F6F4);
+
+  // ── Journal Module ──
+  // Sheet (body) background per app mode
+  static const Color journalSheetDefault    = Color(0xFFF2F6F4); // soft sage
+  static const Color journalSheetRamadan    = Color(0xFFFFF8EC); // warm cream
+  static const Color journalSheetMenstrual  = Color(0xFFF7F2FC); // soft lavender
+
+  // Journal card surface per app mode
+  static const Color journalCardDefault     = Color(0xFFFFFFFF);
+  static const Color journalCardRamadan     = Color(0xFFFFFDF7);
+  static const Color journalCardMenstrual   = Color(0xFFFAF7FF);
+
+  // Accent used for date badge & icons in journal
+  static const Color journalAccentDefault   = Color(0xFF0E6343); // primaryLight
+  static const Color journalAccentRamadan   = Color(0xFF0A7D45); // ramadan primary
+  static const Color journalAccentMenstrual = Color(0xFF7C3FB5); // menstrual dark
+
+  // Journal subtle text (second-line on card)
+  static const Color journalSubtextDefault   = Color(0xFF53665D);
+  static const Color journalSubtextRamadan   = Color(0xFF53665D);
+  static const Color journalSubtextMenstrual = Color(0xFF6B5A78);
 }
 
 /// Dedicated Color Palette for Ramadan Mode

@@ -42,6 +42,16 @@ import '../../features/zikr/domain/repositories/zikr_repository.dart';
 import '../../features/zikr/presentation/providers/zikr_history_provider.dart';
 import '../../features/zikr/presentation/providers/zikr_provider.dart';
 import '../../features/zikr/presentation/providers/zikr_reminder_provider.dart';
+import '../../features/journal/data/datasources/journal_local_datasource.dart';
+import '../../features/journal/data/repositories/journal_repository_impl.dart';
+import '../../features/journal/domain/repositories/journal_repository.dart';
+import '../../features/journal/domain/usecases/create_journal_usecase.dart';
+import '../../features/journal/domain/usecases/delete_journal_usecase.dart';
+import '../../features/journal/domain/usecases/get_journals_usecase.dart';
+import '../../features/journal/domain/usecases/search_journals_usecase.dart';
+import '../../features/journal/domain/usecases/update_journal_usecase.dart';
+import '../../features/journal/presentation/providers/journal_list_provider.dart';
+import '../../features/journal/presentation/providers/journal_form_provider.dart';
 
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -319,4 +329,50 @@ final zikrReminderStateNotifierProvider =
   return ZikrReminderNotifier(repo);
 });
 
+/// ── Journal Providers ──
+final journalLocalDataSourceProvider = Provider<JournalLocalDataSource>((ref) {
+  return JournalLocalDataSourceImpl();
+});
+
+final journalRepositoryProvider = Provider<JournalRepository>((ref) {
+  final localDataSource = ref.watch(journalLocalDataSourceProvider);
+  return JournalRepositoryImpl(localDataSource);
+});
+
+final getJournalsUseCaseProvider = Provider<GetJournalsUseCase>((ref) {
+  return GetJournalsUseCase(ref.watch(journalRepositoryProvider));
+});
+
+final searchJournalsUseCaseProvider = Provider<SearchJournalsUseCase>((ref) {
+  return SearchJournalsUseCase(ref.watch(journalRepositoryProvider));
+});
+
+final deleteJournalUseCaseProvider = Provider<DeleteJournalUseCase>((ref) {
+  return DeleteJournalUseCase(ref.watch(journalRepositoryProvider));
+});
+
+final createJournalUseCaseProvider = Provider<CreateJournalUseCase>((ref) {
+  return CreateJournalUseCase(ref.watch(journalRepositoryProvider));
+});
+
+final updateJournalUseCaseProvider = Provider<UpdateJournalUseCase>((ref) {
+  return UpdateJournalUseCase(ref.watch(journalRepositoryProvider));
+});
+
+final journalListNotifierProvider =
+    StateNotifierProvider<JournalListNotifier, JournalListState>((ref) {
+  return JournalListNotifier(
+    ref.watch(getJournalsUseCaseProvider),
+    ref.watch(searchJournalsUseCaseProvider),
+    ref.watch(deleteJournalUseCaseProvider),
+  );
+});
+
+final journalFormNotifierProvider =
+    StateNotifierProvider<JournalFormNotifier, JournalFormState>((ref) {
+  return JournalFormNotifier(
+    ref.watch(createJournalUseCaseProvider),
+    ref.watch(updateJournalUseCaseProvider),
+  );
+});
 

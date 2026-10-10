@@ -117,6 +117,18 @@ abstract class RouteNames {
   static const String fasting = 'fasting';
   static const String fastingPath = '/fasting';
 
+  static const String journalList = 'journalList';
+  static const String journalListPath = '/journal';
+
+  static const String journalNew = 'journalNew';
+  static const String journalNewPath = '/journal/new';
+
+  static const String journalView = 'journalView';
+  static const String journalViewPath = '/journal/view/:id';
+
+  static const String journalEdit = 'journalEdit';
+  static const String journalEditPath = '/journal/edit/:id';
+
   static const String menstrualMode = 'menstrualMode';
   static const String menstrualModePath = '/menstrual-mode';
 }
