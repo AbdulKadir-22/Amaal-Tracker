@@ -60,6 +60,18 @@ class JournalFormNotifier extends StateNotifier<JournalFormState> {
           keyReflections: initialJournal?.keyReflections ?? [],
         ));
 
+  void reset({DateTime? date}) {
+    state = JournalFormState(
+      title: '',
+      content: '',
+      date: date ?? DateTime.now(),
+      keyReflections: [],
+      isLoading: false,
+      error: null,
+      isSaved: false,
+    );
+  }
+
   void setTitle(String title) {
     state = state.copyWith(title: title);
   }

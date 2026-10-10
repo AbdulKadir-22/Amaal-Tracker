@@ -41,6 +41,14 @@ class _NewJournalScreenState extends ConsumerState<NewJournalScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(journalFormNotifierProvider.notifier).reset();
+    });
+  }
+
+  @override
   void dispose() {
     _titleController.dispose();
     _contentController.dispose();

@@ -58,9 +58,12 @@ class _EditJournalScreenState extends ConsumerState<EditJournalScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final notifier = ref.read(journalFormNotifierProvider.notifier);
+      notifier.reset(date: journal.date);
       notifier.setTitle(journal.title);
       notifier.setContent(journal.content);
-      notifier.setDate(journal.date);
+      for (final refText in journal.keyReflections) {
+        notifier.addReflection(refText);
+      }
     });
   }
 
@@ -227,6 +230,7 @@ class _EditJournalScreenState extends ConsumerState<EditJournalScreen> {
             // Existing reflections
             ...formState.keyReflections.asMap().entries.map((entry) => ReflectionChip(
                   text: entry.value,
+                  theme: theme,
                   onDelete: () => notifier.removeReflection(entry.key),
                 )),
 
