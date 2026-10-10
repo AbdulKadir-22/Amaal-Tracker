@@ -286,32 +286,34 @@ class _CustomZikrTile extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        TextSpan(
-                          text: '/ ${zikr.targetCount}',
-                          style: const TextStyle(
-                            color: AppColors.onSurfaceMuted,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w500,
+                        if (zikr.targetCount > 0)
+                          TextSpan(
+                            text: '/ ${zikr.targetCount}',
+                            style: const TextStyle(
+                              color: AppColors.onSurfaceMuted,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 6),
-                  SizedBox(
-                    width: 76,
-                    height: 5,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: LinearProgressIndicator(
-                        value: zikr.progressRatio,
-                        backgroundColor: AppColors.surfaceBorder,
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.emeraldDeep,
+                  if (zikr.targetCount > 0)
+                    SizedBox(
+                      width: 76,
+                      height: 5,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: LinearProgressIndicator(
+                          value: zikr.progressRatio,
+                          backgroundColor: AppColors.surfaceBorder,
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                            AppColors.emeraldDeep,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
               const SizedBox(width: 6),

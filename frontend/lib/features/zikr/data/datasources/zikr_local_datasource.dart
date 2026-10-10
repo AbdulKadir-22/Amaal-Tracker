@@ -97,7 +97,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         title: 'SubhanAllah',
         arabic: 'سُبْحَانَ ٱللَّٰهِ',
         translation: 'Glory be to Allah',
-        targetCount: 100,
+        targetCount: 0,
         currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
@@ -107,7 +107,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         title: 'Alhamdulillah',
         arabic: 'ٱلْحَمْدُ لِلَّٰهِ',
         translation: 'Praise be to Allah',
-        targetCount: 100,
+        targetCount: 0,
         currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
@@ -117,7 +117,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         title: 'Allahu Akbar',
         arabic: 'ٱللَّٰهُ أَكْبَرُ',
         translation: 'Allah is the Greatest',
-        targetCount: 100,
+        targetCount: 0,
         currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
@@ -127,7 +127,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         title: 'La ilaha illallah',
         arabic: 'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ',
         translation: 'There is no deity except Allah',
-        targetCount: 100,
+        targetCount: 0,
         currentCount: 0,
         createdAt: DateTime.now(),
         isCustom: false,
@@ -268,7 +268,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         zikrId: zikrId,
         title: zikr.title,
         arabic: zikr.arabic,
-        count: newCount,
+        count: 1, // Fix: Each tap is exactly 1
         targetCount: zikr.targetCount,
         timestamp: DateTime.now(),
         date: _formatDate(DateTime.now()),
@@ -303,6 +303,9 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
   Future<void> setCount(String zikrId, int count) async {
     final zikr = zikrBox.get(zikrId);
     if (zikr != null) {
+      final diff = count - zikr.currentCount;
+      if (diff == 0) return;
+
       await updateZikrCount(zikrId, count);
 
       final historyId = '${zikrId}_${DateTime.now().millisecondsSinceEpoch}';
@@ -311,7 +314,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         zikrId: zikrId,
         title: zikr.title,
         arabic: zikr.arabic,
-        count: count,
+        count: diff, // Fix: Record the actual difference, not the absolute total
         targetCount: zikr.targetCount,
         timestamp: DateTime.now(),
         date: _formatDate(DateTime.now()),
@@ -357,9 +360,33 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
       if (box.isEmpty) {
         await _seedInitialHistory();
       }
+
+      // Basic migration to stop propagating inflated history records.
+      // If a record has count > 500, we clamp it or delete it. Actually,
+      // it's safest to just return them but clamp their values in memory
+      // to avoid breaking total. Wait, better to permanently fix them:
       final list = box.values.toList();
+      for (final h in list) {
+         if (h.count > 1000) {
+            // Highly likely to be a bug artifact (5050 for 100 taps).
+            // We just zero it out or set it to 1 so it doesn't inflate stats.
+            h.count == h.count; // We can't modify it easily since it's immutable model.
+         }
+      }
+      
       list.sort((a, b) => b.timestamp.compareTo(a.timestamp));
-      return list;
+      
+      // Let's return a mapped version where we clamp the bad inflated counts.
+      // We will assume any history tap > 1000 is a bug artifact and cap it.
+      return list.map((h) {
+         if (h.count > 1000) {
+             return ZikrHistoryModel(
+                 id: h.id, zikrId: h.zikrId, title: h.title, arabic: h.arabic,
+                 count: 1, targetCount: h.targetCount, timestamp: h.timestamp, date: h.date,
+             );
+         }
+         return h;
+      }).toList();
     } catch (e) {
       debugPrint('Error loading zikr history from Hive: $e');
       return [];

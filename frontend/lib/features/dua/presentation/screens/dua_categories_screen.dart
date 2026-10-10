@@ -8,6 +8,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/dua_entity.dart';
 import '../providers/dua_provider.dart';
@@ -107,7 +108,12 @@ class DuaCategoriesScreen extends ConsumerWidget {
               )
             : SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+                padding: const EdgeInsets.fromLTRB(
+                  16.0,
+                  20.0,
+                  16.0,
+                  AppSpacing.floatingNavBarContentPadding,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -198,11 +204,7 @@ class DuaCategoriesScreen extends ConsumerWidget {
                           },
                         ),
                       ),
-                      const SizedBox(height: 24),
                     ],
-
-                    // Bottom safe-area padding
-                    const SizedBox(height: 24),
                   ],
                 ),
               ),

@@ -5,6 +5,7 @@ import '../../../../app/di/providers.dart';
 import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../salah/data/models/prayer_entry.dart';
 import '../providers/home_state_provider.dart';
 import '../widgets/home_background.dart';
@@ -91,9 +92,11 @@ class MenstrualModeScreen extends ConsumerWidget {
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 8.0,
+                    padding: const EdgeInsets.fromLTRB(
+                      16.0,
+                      8.0,
+                      16.0,
+                      AppSpacing.floatingNavBarContentPadding,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +123,6 @@ class MenstrualModeScreen extends ConsumerWidget {
 
                         // ── 6. End Menstrual Mode Banner ──
                         _buildEndPeriodBanner(context, notifier),
-                        const SizedBox(height: 40),
                       ],
                     ),
                   ),

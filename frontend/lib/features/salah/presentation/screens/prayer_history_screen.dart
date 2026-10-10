@@ -15,6 +15,7 @@ import '../providers/salah_history_provider.dart';
 import '../widgets/history_day_group.dart';
 import '../widgets/history_filter_bar.dart';
 import '../widgets/history_summary_stats_row.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/module_background.dart';
 
 /// Prayer History Screen (Phase 4)
@@ -64,7 +65,12 @@ class _PrayerHistoryScreenState extends ConsumerState<PrayerHistoryScreen> {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            8.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

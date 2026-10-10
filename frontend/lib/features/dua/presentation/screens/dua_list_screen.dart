@@ -10,6 +10,7 @@ import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/category_entity.dart';
 import '../providers/dua_provider.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../widgets/dua_filter_bar.dart';
 import '../widgets/dua_header.dart';
 import '../widgets/dua_list_item.dart';
@@ -111,7 +112,12 @@ class _DuaListScreenState extends ConsumerState<DuaListScreen> {
           ),
         ),
         bodyContent: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            16.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             children: [
               // Count & Sort Row

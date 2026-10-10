@@ -5,6 +5,8 @@ import '../../domain/entities/dua_entity.dart';
 import '../../domain/repositories/dua_repository.dart';
 import 'dua_provider.dart';
 
+import 'package:flutter/foundation.dart';
+
 class DuaDetailArg {
   final int duaId;
   final List<DuaEntity> siblingList;
@@ -20,10 +22,10 @@ class DuaDetailArg {
       other is DuaDetailArg &&
           runtimeType == other.runtimeType &&
           duaId == other.duaId &&
-          siblingList == other.siblingList;
+          listEquals(siblingList, other.siblingList);
 
   @override
-  int get hashCode => duaId.hashCode ^ siblingList.hashCode;
+  int get hashCode => Object.hash(duaId, Object.hashAll(siblingList));
 }
 
 class DuaDetailState {
@@ -194,7 +196,7 @@ final duaDetailNotifierProvider = StateNotifierProvider.family<
   final repository = ref.watch(duaRepositoryProvider);
   final globalState = ref.watch(duaNotifierProvider);
 
-  // Find initial dua either in global duas list or sibling list
+  // Find initial dua either in sibling list or in globalState lists (duas + customDuas)
   DuaEntity dua;
   int initialIndex = -1;
 
@@ -205,26 +207,35 @@ final duaDetailNotifierProvider = StateNotifierProvider.family<
   if (initialIndex != -1) {
     dua = arg.siblingList[initialIndex];
   } else {
-    dua = globalState.duas.firstWhere(
-      (d) => d.id == arg.duaId,
-      orElse: () => arg.siblingList.isNotEmpty
-          ? arg.siblingList.first
-          : const DuaEntity(
-              id: 0,
-              categoryId: 1,
-              title: 'Dua',
-              arabicText: '',
-              translation: '',
-            ),
-    );
+    final allGlobalDuas = [
+      ...globalState.duas,
+      ...globalState.customDuas.map((c) => c.toDuaEntity()),
+    ];
+    final foundIndex = allGlobalDuas.indexWhere((d) => d.id == arg.duaId);
+    if (foundIndex != -1) {
+      dua = allGlobalDuas[foundIndex];
+    } else if (arg.siblingList.isNotEmpty) {
+      dua = arg.siblingList.first;
+    } else {
+      dua = const DuaEntity(
+        id: 0,
+        categoryId: 1,
+        title: 'Dua',
+        arabicText: '',
+        translation: '',
+      );
+    }
     initialIndex = 0;
   }
+
+  final effectiveList = arg.siblingList.isNotEmpty ? arg.siblingList : [dua];
+  final finalIndex = effectiveList.indexWhere((d) => d.id == dua.id);
 
   return DuaDetailNotifier(
     repository: repository,
     ref: ref,
     initialDua: dua,
-    initialIndex: initialIndex < 0 ? 0 : initialIndex,
-    siblingList: arg.siblingList.isNotEmpty ? arg.siblingList : [dua],
+    initialIndex: finalIndex >= 0 ? finalIndex : 0,
+    siblingList: effectiveList,
   );
 });

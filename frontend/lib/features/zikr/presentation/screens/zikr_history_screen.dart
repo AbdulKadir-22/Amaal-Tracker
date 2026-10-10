@@ -6,6 +6,7 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/zikr_history_entity.dart';
 import '../../../../core/widgets/module_background.dart';
 
@@ -195,11 +196,15 @@ class ZikrHistoryScreen extends ConsumerWidget {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            12.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             children: [
               content,
-              const SizedBox(height: 100),
             ],
           ),
         ),

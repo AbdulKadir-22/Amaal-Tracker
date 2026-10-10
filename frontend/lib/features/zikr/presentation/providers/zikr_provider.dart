@@ -21,7 +21,7 @@ class ZikrState {
     this.dailyGoalPercentage = 0.0,
     this.streakDays = 0,
     this.allTimeTotal = 0,
-    this.dailyGoal = 1000,
+    this.dailyGoal = 0,
     this.isLoading = false,
   });
 

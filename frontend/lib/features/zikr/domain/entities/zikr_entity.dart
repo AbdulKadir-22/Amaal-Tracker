@@ -30,8 +30,8 @@ class ZikrEntity {
     return (currentCount / targetCount).clamp(0.0, 1.0);
   }
 
-  String get progressText => '$currentCount / $targetCount';
-  int get remaining => (targetCount - currentCount).clamp(0, targetCount);
+  String get progressText => targetCount > 0 ? '$currentCount / $targetCount' : '$currentCount';
+  int get remaining => targetCount > 0 ? (targetCount - currentCount).clamp(0, targetCount) : 0;
 
   ZikrEntity copyWith({
     String? id,

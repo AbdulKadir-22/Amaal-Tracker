@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../domain/entities/zikr_entity.dart';
@@ -68,7 +69,12 @@ class _MyZikrScreenState extends ConsumerState<MyZikrScreen> {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            0.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -368,8 +374,6 @@ class _MyZikrScreenState extends ConsumerState<MyZikrScreen> {
                 // ── Tab 1: History Content ──
                 const ZikrHistoryScreen(isTabMode: true),
               ],
-
-              const SizedBox(height: 100),
             ],
           ),
         ),
@@ -462,14 +466,15 @@ class _MyZikrTile extends StatelessWidget {
                           ),
                         ],
                         const SizedBox(height: 2),
-                        Text(
-                          'Target: ${zikr.targetCount} times',
-                          style: const TextStyle(
-                            color: AppColors.emeraldDeep,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
+                        if (zikr.targetCount > 0)
+                          Text(
+                            'Target: ${zikr.targetCount} times',
+                            style: const TextStyle(
+                              color: AppColors.emeraldDeep,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -490,32 +495,35 @@ class _MyZikrTile extends StatelessWidget {
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            TextSpan(
-                              text: '/ ${zikr.targetCount}',
-                              style: const TextStyle(
-                                color: AppColors.onSurfaceMuted,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
+                            if (zikr.targetCount > 0)
+                              TextSpan(
+                                text: '/ ${zikr.targetCount}',
+                                style: const TextStyle(
+                                  color: AppColors.onSurfaceMuted,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        width: 80,
-                        height: 5,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(3),
-                          child: LinearProgressIndicator(
-                            value: zikr.progressRatio,
-                            backgroundColor: AppColors.surfaceBorder,
-                            valueColor: const AlwaysStoppedAnimation<Color>(
-                              AppColors.emeraldDeep,
+                      if (zikr.targetCount > 0) ...[
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: 80,
+                          height: 5,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(3),
+                            child: LinearProgressIndicator(
+                              value: zikr.progressRatio,
+                              backgroundColor: AppColors.surfaceBorder,
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                AppColors.emeraldDeep,
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                   const SizedBox(width: 6),

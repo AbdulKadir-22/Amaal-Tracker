@@ -6,6 +6,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../../../../core/widgets/module_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../widgets/custom_zikr_list.dart';
 import '../widgets/quick_zikr_grid.dart';
 import '../widgets/zikr_overview_card.dart';
@@ -164,7 +165,12 @@ class ZikrOverviewScreen extends ConsumerWidget {
         ),
         bodyContent: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+          padding: const EdgeInsets.fromLTRB(
+            16.0,
+            20.0,
+            16.0,
+            AppSpacing.floatingNavBarContentPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -185,7 +191,6 @@ class ZikrOverviewScreen extends ConsumerWidget {
               CustomZikrList(
                 zikrs: zikrState.customZikrs,
               ),
-              const SizedBox(height: 100), // Extra space for bottom nav bar
             ],
           ),
         ),

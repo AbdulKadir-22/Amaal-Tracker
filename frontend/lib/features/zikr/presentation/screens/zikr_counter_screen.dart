@@ -7,6 +7,7 @@ import '../../../../app/di/providers.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_background.dart';
+import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/zikr_entity.dart';
 import '../../../../core/widgets/module_background.dart';
 
@@ -212,14 +213,14 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
               title: widget.zikrTitle ?? 'SubhanAllah',
               arabic: widget.zikrArabic ?? 'سُبْحَانَ ٱللَّٰهِ',
               translation: 'Glory be to Allah',
-              targetCount: 100,
-              currentCount: 45,
+              targetCount: 0,
+              currentCount: 0,
               createdAt: DateTime.now(),
               isCustom: false,
             ),
     );
 
-    final isCompleted = zikr.currentCount >= zikr.targetCount;
+    final isCompleted = zikr.targetCount > 0 && zikr.currentCount >= zikr.targetCount;
 
     return Scaffold(
       body: ModuleBackground(
@@ -271,7 +272,12 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
         ),
         bodyContent: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  padding: const EdgeInsets.fromLTRB(
+                    16.0,
+                    0.0,
+                    16.0,
+                    AppSpacing.floatingNavBarContentPadding,
+                  ),
                   child: Column(
                     children: [
                       const SizedBox(height: 12),
@@ -359,7 +365,7 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
                                             ),
                                           ),
                                           Text(
-                                            '${zikr.currentCount}',
+                                            zikr.targetCount > 0 ? '${zikr.currentCount}' : '-',
                                             style: const TextStyle(
                                               color: AppColors.emeraldDeep,
                                               fontSize: 18,
@@ -380,7 +386,7 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
                                             ),
                                           ),
                                           Text(
-                                            '${zikr.remaining}',
+                                            zikr.targetCount > 0 ? '${zikr.remaining}' : '-',
                                             style: const TextStyle(
                                               color: Color(0xFFD97706),
                                               fontSize: 18,
@@ -407,14 +413,15 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
                               ),
                             ),
                             const SizedBox(height: 6),
-                            Text(
-                              '${(zikr.progressRatio * 100).toInt()}% completed',
-                              style: const TextStyle(
-                                color: AppColors.primaryMedium,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
+                            if (zikr.targetCount > 0)
+                              Text(
+                                '${(zikr.progressRatio * 100).toInt()}% completed',
+                                style: const TextStyle(
+                                  color: AppColors.primaryMedium,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ),
@@ -548,14 +555,15 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
                                   ),
                                 ),
                                 const SizedBox(height: 2),
-                                Text(
-                                  '/ ${zikr.targetCount}',
-                                  style: const TextStyle(
-                                    color: AppColors.onSurfaceMuted,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
+                                if (zikr.targetCount > 0)
+                                  Text(
+                                    '/ ${zikr.targetCount}',
+                                    style: const TextStyle(
+                                      color: AppColors.onSurfaceMuted,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
-                                ),
                                 const SizedBox(height: 8),
                                 InkWell(
                                   onTap: () => _onReset(zikr!),
