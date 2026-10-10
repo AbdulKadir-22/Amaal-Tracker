@@ -270,12 +270,10 @@ void main() {
 
       test('preserves completed prayer before start moment and marks subsequent prayers exempt', () async {
         final startMoment = DateTime(2026, 10, 5, 13, 0);
-        final today = DateTime(2026, 10, 5);
 
         // First generate normal day and complete Fajr (before 1 PM)
         final initialPrayers = await repository.getTodayPrayers();
         final fajr = initialPrayers.firstWhere((p) => p.prayerType == PrayerType.fajr);
-        final dhuhr = initialPrayers.firstWhere((p) => p.prayerType == PrayerType.dhuhr);
 
         // Set Fajr scheduled time to 5 AM and Dhuhr to 12:30 PM (before start moment) or Asr to 4 PM (after)
         await repository.updatePrayerStatus(fajr.id, PrayerStatus.completed);

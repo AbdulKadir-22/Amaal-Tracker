@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/image_assets.dart';
+// import '../../../../app/theme/app_colors.dart';
+// import '../../../../constants/assets/image_assets.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 
 class DuaHeader extends StatelessWidget {

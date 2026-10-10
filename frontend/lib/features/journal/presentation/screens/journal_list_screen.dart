@@ -200,7 +200,7 @@ class _JournalListScreenState extends ConsumerState<JournalListScreen> {
                         bottom: AppSpacing.floatingNavBarContentPadding,
                       ),
                       itemCount: displayList.length,
-                      separatorBuilder: (_, _i) => const SizedBox(height: 10),
+                      separatorBuilder: (context, index) => const SizedBox(height: 10),
                       itemBuilder: (context, index) {
                         final journal = displayList[index];
                         return JournalCard(
