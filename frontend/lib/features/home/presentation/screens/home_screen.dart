@@ -869,7 +869,7 @@ class _IbadahQuickGrid extends StatelessWidget {
         icon: Icons.checklist_rounded,
         title: s.homeDailyHabits,
         subtitle: s.homeDailyHabitsSubtitle,
-        route: RouteNames.dailyHabitsPath,
+        route: RouteNames.addHabitPath,
         style: style,
       ),
       IbadahSmallTile(

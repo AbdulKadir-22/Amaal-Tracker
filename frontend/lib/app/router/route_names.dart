@@ -111,6 +111,12 @@ abstract class RouteNames {
   static const String dailyHabits = 'dailyHabits';
   static const String dailyHabitsPath = '/daily-habits';
 
+  static const String addHabit = 'addHabit';
+  static const String addHabitPath = '/habits/add';
+
+  static const String editHabit = 'editHabit';
+  static const String editHabitPath = '/habits/edit/:id';
+
   static const String selfReflection = 'selfReflection';
   static const String selfReflectionPath = '/self-reflection';
 

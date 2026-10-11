@@ -42,6 +42,7 @@ import '../../features/journal/presentation/screens/journal_list_screen.dart';
 import '../../features/journal/presentation/screens/new_journal_screen.dart';
 import '../../features/journal/presentation/screens/view_journal_screen.dart';
 import '../../features/journal/presentation/screens/edit_journal_screen.dart';
+import '../../features/habits/presentation/screens/add_edit_habit_screen.dart';
 import 'route_names.dart';
 
 
@@ -312,6 +313,19 @@ abstract class AppRouter {
                 path: RouteNames.dailyHabitsPath,
                 builder: (context, state) =>
                     const DailyHabitsPlaceholderScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.addHabit,
+                path: RouteNames.addHabitPath,
+                builder: (context, state) => const AddEditHabitScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.editHabit,
+                path: RouteNames.editHabitPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'];
+                  return AddEditHabitScreen(habitId: id);
+                },
               ),
               GoRoute(
                 name: RouteNames.selfReflection,
