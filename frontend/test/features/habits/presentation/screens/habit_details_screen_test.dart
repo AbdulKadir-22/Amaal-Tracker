@@ -182,24 +182,5 @@ void main() {
     expect(find.text('Streak'), findsOneWidget);
     // Verify Schedule card title
     expect(find.text('Schedule'), findsOneWidget);
-    // Verify Reminder card title
-    expect(find.text('Daily Reminder'), findsOneWidget);
-  });
-
-  testWidgets('toggling reminder switch calls provider', (tester) async {
-    tester.view.physicalSize = const Size(800, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() => tester.view.resetPhysicalSize());
-
-    await tester.pumpWidget(createWidgetUnderTest());
-    await tester.pumpAndSettle();
-
-    final switchFinder = find.byType(Switch);
-    expect(switchFinder, findsOneWidget);
-
-    await tester.tap(switchFinder);
-    await tester.pumpAndSettle();
-
-    expect(mockRepo.habits[habit.id]?.reminderEnabled, false);
   });
 }

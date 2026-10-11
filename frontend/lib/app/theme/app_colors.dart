@@ -79,6 +79,12 @@ abstract class AppColors {
   static const Color habitSegmentBg = Color(0xFFEAF1EC);
   static const Color habitSegmentInactiveText = Color(0xFF4E6B5D);
 
+  // Heatmap palette
+  static const Color habitHeatmapCompleted = Color(0xFF185538);
+  static const Color habitHeatmapPartial = Color(0xFF86EFAC);
+  static const Color habitHeatmapMissed = Color(0xFFE2E8F0);
+  static const Color habitHeatmapNone = Color(0xFFF1F5F9);
+
   // ── Journal Module ──
   // Sheet (body) background per app mode
   static const Color journalSheetDefault = Color(0xFFF2F6F4); // soft sage

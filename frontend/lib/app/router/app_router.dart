@@ -46,6 +46,7 @@ import '../../features/habits/presentation/screens/add_edit_habit_screen.dart';
 import '../../features/habits/presentation/screens/habit_dashboard_screen.dart';
 import '../../features/habits/presentation/screens/habit_details_screen.dart';
 import '../../features/habits/presentation/screens/habit_history_screen.dart';
+import '../../features/habits/presentation/screens/habit_streak_insights_screen.dart';
 import 'route_names.dart';
 
 abstract class AppRouter {
@@ -342,6 +343,18 @@ abstract class AppRouter {
                 builder: (context, state) {
                   final id = state.pathParameters['id'] ?? '';
                   return HabitHistoryScreen(habitId: id);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.habitStreakInsights,
+                path: RouteNames.habitStreakInsightsPath,
+                builder: (context, state) => const HabitStreakInsightsScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.habitStreakInsightsDetailPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'];
+                  return HabitStreakInsightsScreen(habitId: id);
                 },
               ),
               GoRoute(

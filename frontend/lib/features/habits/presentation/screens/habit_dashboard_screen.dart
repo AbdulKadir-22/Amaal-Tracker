@@ -85,6 +85,9 @@ class HabitDashboardScreen extends ConsumerWidget {
                   completedCount: dashboardState.completedToday,
                   totalCount: dashboardState.totalToday,
                   streakDays: dashboardState.currentStreak,
+                  onStreakTap: () {
+                    context.push(RouteNames.habitStreakInsightsPath);
+                  },
                 ),
 
                 const SizedBox(height: AppSpacing.md),

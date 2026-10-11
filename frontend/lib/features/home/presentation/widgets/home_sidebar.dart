@@ -109,6 +109,33 @@ class HomeSidebar extends ConsumerWidget {
                       ),
                     ),
 
+                    // ── Habit Streak & Insights ──
+                    ListTile(
+                      leading: const Icon(
+                        Icons.local_fire_department_rounded,
+                        color: AppColors.textSecondary,
+                        size: 22,
+                      ),
+                      title: const Text(
+                        'Streak & Insights',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(context).pop(); // close drawer
+                        context.push(RouteNames.habitStreakInsightsPath);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                    ),
+
                     // ── Settings ──
                     ListTile(
                       leading: const Icon(

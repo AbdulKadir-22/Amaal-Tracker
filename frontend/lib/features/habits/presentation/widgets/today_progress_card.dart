@@ -7,6 +7,7 @@ class TodayProgressCard extends StatelessWidget {
   final int completedCount;
   final int totalCount;
   final int streakDays;
+  final VoidCallback? onStreakTap;
 
   const TodayProgressCard({
     super.key,
@@ -14,6 +15,7 @@ class TodayProgressCard extends StatelessWidget {
     required this.completedCount,
     required this.totalCount,
     required this.streakDays,
+    this.onStreakTap,
   });
 
   @override
@@ -123,39 +125,49 @@ class TodayProgressCard extends StatelessWidget {
                       color: AppColors.surfaceBorder,
                     ),
 
-                    // Column 2: Streak
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Streak',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.onSurfaceMuted,
-                          ),
+                    // Column 2: Streak (Tappable -> navigates to Streak & Insights)
+                    InkWell(
+                      onTap: onStreakTap,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 2,
                         ),
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
-                              Icons.local_fire_department_rounded,
-                              size: 18,
-                              color: Color(0xFFF97316), // Warm flame orange
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              '$streakDays Days',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.onSurface,
+                            const Text(
+                              'Streak',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.onSurfaceMuted,
                               ),
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.local_fire_department_rounded,
+                                  size: 18,
+                                  color: Color(0xFFF97316), // Warm flame orange
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '$streakDays Days',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.onSurface,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),

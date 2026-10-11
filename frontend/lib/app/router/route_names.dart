@@ -119,6 +119,11 @@ abstract class RouteNames {
   static const String habitHistory = 'habitHistory';
   static const String habitHistoryPath = '/habits/history/:id';
 
+  static const String habitStreakInsights = 'habitStreakInsights';
+  static const String habitStreakInsightsPath = '/habits/streak-insights';
+  static const String habitStreakInsightsDetailPath =
+      '/habits/streak-insights/:id';
+
   static const String addHabit = 'addHabit';
   static const String addHabitPath = '/habits/add';
 

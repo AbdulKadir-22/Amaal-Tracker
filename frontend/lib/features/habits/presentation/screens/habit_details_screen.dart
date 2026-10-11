@@ -15,7 +15,6 @@ import '../widgets/habit_confirmation_dialog.dart';
 import '../widgets/habit_details_header.dart';
 import '../widgets/habit_linked_goal_card.dart';
 import '../widgets/habit_quick_actions_row.dart';
-import '../widgets/habit_reminder_tile.dart';
 import '../widgets/habit_schedule_card.dart';
 import '../widgets/habit_streak_card.dart';
 import '../widgets/habit_weekly_progress_card.dart';
@@ -267,6 +266,12 @@ class HabitDetailsScreen extends ConsumerWidget {
                       HabitStreakCard(
                         currentStreak: detailState.currentStreak,
                         longestStreak: detailState.longestStreak,
+                        onTap: () {
+                          context.push(
+                            RouteNames.habitStreakInsightsDetailPath
+                                .replaceFirst(':id', habitId),
+                          );
+                        },
                       ),
 
                       const SizedBox(height: AppSpacing.md),
@@ -274,37 +279,7 @@ class HabitDetailsScreen extends ConsumerWidget {
                       // ── 5. Schedule Card (Frequency + Preferred Time) ──
                       HabitScheduleCard(habit: habit),
 
-                      const SizedBox(height: AppSpacing.md),
-
-                      // ── 6. Reminder Tile (Switch + Formatted Time) ──
-                      HabitReminderTile(
-                        habit: habit,
-                        onToggle: notifier.setReminderEnabled,
-                        onPickTime: () async {
-                          final current = habit.reminderTime ?? DateTime.now();
-                          final picked = await showTimePicker(
-                            context: context,
-                            initialTime: TimeOfDay(
-                              hour: current.hour,
-                              minute: current.minute,
-                            ),
-                          );
-                          if (picked != null) {
-                            final now = DateTime.now();
-                            notifier.setReminderTime(
-                              DateTime(
-                                now.year,
-                                now.month,
-                                now.day,
-                                picked.hour,
-                                picked.minute,
-                              ),
-                            );
-                          }
-                        },
-                      ),
-
-                      // ── 7. Optional Linked Goal Card ──
+                      // ── 6. Optional Linked Goal Card ──
                       if (habit.linkedGoalId != null &&
                           habit.linkedGoalId!.isNotEmpty) ...[
                         const SizedBox(height: AppSpacing.md),

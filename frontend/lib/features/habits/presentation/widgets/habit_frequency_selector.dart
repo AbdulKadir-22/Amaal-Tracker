@@ -23,7 +23,9 @@ class HabitFrequencySelector extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
-        children: HabitFrequency.values.map((frequency) {
+        children: [HabitFrequency.daily, HabitFrequency.weekly].map((
+          frequency,
+        ) {
           final isSelected = frequency == selectedFrequency;
           final title = switch (frequency) {
             HabitFrequency.daily => 'Daily',
