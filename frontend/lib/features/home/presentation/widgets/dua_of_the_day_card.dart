@@ -8,11 +8,7 @@ class DuaOfTheDayCard extends StatelessWidget {
   final DuaEntity? dua;
   final bool isLoading;
 
-  const DuaOfTheDayCard({
-    super.key,
-    required this.dua,
-    this.isLoading = false,
-  });
+  const DuaOfTheDayCard({super.key, required this.dua, this.isLoading = false});
 
   @override
   Widget build(BuildContext context) {
@@ -125,10 +121,7 @@ class DuaOfTheDayCard extends StatelessWidget {
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
       gradient: const LinearGradient(
-        colors: [
-          Color(0xFF0A3D2A),
-          Color(0xFF0B4A33),
-        ],
+        colors: [Color(0xFF0A3D2A), Color(0xFF0B4A33)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),
@@ -148,9 +141,7 @@ class _LanternDecoration extends StatelessWidget {
     return SizedBox(
       width: 40,
       height: 60,
-      child: CustomPaint(
-        painter: _LanternPainter(),
-      ),
+      child: CustomPaint(painter: _LanternPainter()),
     );
   }
 }
@@ -173,11 +164,7 @@ class _LanternPainter extends CustomPainter {
       ..strokeWidth = 1.5;
 
     // Top hook
-    canvas.drawLine(
-      Offset(centerX, 4),
-      Offset(centerX, 12),
-      bodyPaint,
-    );
+    canvas.drawLine(Offset(centerX, 4), Offset(centerX, 12), bodyPaint);
 
     // Lantern dome
     final domeRect = RRect.fromRectAndRadius(

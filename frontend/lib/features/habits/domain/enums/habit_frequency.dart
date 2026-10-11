@@ -1,5 +1,1 @@
-enum HabitFrequency {
-  daily,
-  weekly,
-  custom,
-}
+enum HabitFrequency { daily, weekly, custom }

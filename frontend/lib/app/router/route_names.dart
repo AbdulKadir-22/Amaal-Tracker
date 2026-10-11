@@ -104,12 +104,20 @@ abstract class RouteNames {
   static const String zikrReminders = 'zikrReminders';
   static const String zikrRemindersPath = '/zikr/reminders';
 
-
   static const String nawafil = 'nawafil';
   static const String nawafilPath = '/nawafil';
 
   static const String dailyHabits = 'dailyHabits';
   static const String dailyHabitsPath = '/daily-habits';
+
+  static const String habitDashboard = 'habitDashboard';
+  static const String habitDashboardPath = '/habits';
+
+  static const String habitDetails = 'habitDetails';
+  static const String habitDetailsPath = '/habits/detail/:id';
+
+  static const String habitHistory = 'habitHistory';
+  static const String habitHistoryPath = '/habits/history/:id';
 
   static const String addHabit = 'addHabit';
   static const String addHabitPath = '/habits/add';

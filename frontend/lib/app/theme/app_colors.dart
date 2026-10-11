@@ -59,25 +59,49 @@ abstract class AppColors {
   // text stays legible; it fades into homeBackgroundDefault.
   static const Color homeHeaderScrim = Color(0xA6F2F6F4);
 
+  // ── Semantic Colors ──
+  static const Color error = Color(0xFFD9534F);
+  static const Color success = Color(0xFF185538);
+  static const Color successLight = Color(0xFF2E9B45);
+  static const Color warning = Color(0xFFF0A329);
+  static const Color warningBg = Color(0xFFFFF3CD);
+  static const Color warningBorder = Color(0xFFFFEEBA);
+  static const Color warningText = Color(0xFF856404);
+
+  // ── Habits Module ──
+  static const Color habitPrimary = Color(0xFF185538);
+  static const Color habitPrimaryDark = Color(0xFF112E21);
+  static const Color habitBannerBg = Color(0xFFF1F8F4);
+  static const Color habitBannerBorder = Color(0xFFD4E8DC);
+  static const Color habitBannerIconBg = Color(0xFFE0F0E6);
+  static const Color habitBannerIcon = Color(0xFF1E7E48);
+  static const Color habitBannerSubtitle = Color(0xFF4A685B);
+  static const Color habitSegmentBg = Color(0xFFEAF1EC);
+  static const Color habitSegmentInactiveText = Color(0xFF4E6B5D);
+
   // ── Journal Module ──
   // Sheet (body) background per app mode
-  static const Color journalSheetDefault    = Color(0xFFF2F6F4); // soft sage
-  static const Color journalSheetRamadan    = Color(0xFFFFF8EC); // warm cream
-  static const Color journalSheetMenstrual  = Color(0xFFF7F2FC); // soft lavender
+  static const Color journalSheetDefault = Color(0xFFF2F6F4); // soft sage
+  static const Color journalSheetRamadan = Color(0xFFFFF8EC); // warm cream
+  static const Color journalSheetMenstrual = Color(0xFFF7F2FC); // soft lavender
 
   // Journal card surface per app mode
-  static const Color journalCardDefault     = Color(0xFFFFFFFF);
-  static const Color journalCardRamadan     = Color(0xFFFFFDF7);
-  static const Color journalCardMenstrual   = Color(0xFFFAF7FF);
+  static const Color journalCardDefault = Color(0xFFFFFFFF);
+  static const Color journalCardRamadan = Color(0xFFFFFDF7);
+  static const Color journalCardMenstrual = Color(0xFFFAF7FF);
 
   // Accent used for date badge & icons in journal
-  static const Color journalAccentDefault   = Color(0xFF0E6343); // primaryLight
-  static const Color journalAccentRamadan   = Color(0xFF0A7D45); // ramadan primary
-  static const Color journalAccentMenstrual = Color(0xFF7C3FB5); // menstrual dark
+  static const Color journalAccentDefault = Color(0xFF0E6343); // primaryLight
+  static const Color journalAccentRamadan = Color(
+    0xFF0A7D45,
+  ); // ramadan primary
+  static const Color journalAccentMenstrual = Color(
+    0xFF7C3FB5,
+  ); // menstrual dark
 
   // Journal subtle text (second-line on card)
-  static const Color journalSubtextDefault   = Color(0xFF53665D);
-  static const Color journalSubtextRamadan   = Color(0xFF53665D);
+  static const Color journalSubtextDefault = Color(0xFF53665D);
+  static const Color journalSubtextRamadan = Color(0xFF53665D);
   static const Color journalSubtextMenstrual = Color(0xFF6B5A78);
 }
 

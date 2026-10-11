@@ -53,9 +53,7 @@ class DailyProgressCard extends StatelessWidget {
         color: isRamadanMode ? RamadanColors.cardBackground : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isRamadanMode
-              ? RamadanColors.border
-              : Colors.transparent,
+          color: isRamadanMode ? RamadanColors.border : Colors.transparent,
           width: isRamadanMode ? 1 : 0,
         ),
         boxShadow: [
@@ -113,8 +111,8 @@ class DailyProgressCard extends StatelessWidget {
                 progressColor: isPeriodMode
                     ? MenstrualColors.menstrual
                     : isRamadanMode
-                        ? RamadanColors.primary
-                        : AppColors.emerald,
+                    ? RamadanColors.primary
+                    : AppColors.emerald,
                 qadhaColor: const Color(0xFF2563EB),
                 backgroundColor: isRamadanMode
                     ? RamadanColors.cream
@@ -123,9 +121,7 @@ class DailyProgressCard extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  isPeriodMode
-                      ? '🌸'
-                      : '${(_completedPercent * 100).round()}%',
+                  isPeriodMode ? '🌸' : '${(_completedPercent * 100).round()}%',
                   style: TextStyle(
                     color: isRamadanMode
                         ? RamadanColors.textPrimary
@@ -244,10 +240,7 @@ class DailyProgressCard extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        '🔥',
-                        style: TextStyle(fontSize: 13),
-                      ),
+                      const Text('🔥', style: TextStyle(fontSize: 13)),
                       const SizedBox(width: 3),
                       Text(
                         '$streakDays $daysLabel',

@@ -36,99 +36,101 @@ class MenstrualModeScreen extends ConsumerWidget {
         isScrollable: false,
         child: Stack(
           children: [
-            SafeArea(child: Column(
-              children: [
-                // ── App bar header ──
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0,
-                    vertical: 12.0,
-                  ),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => context.pop(),
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.8),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.arrow_back_rounded,
-                            color: MenstrualColors.menstrualTextPrimary,
-                            size: 20,
+            SafeArea(
+              child: Column(
+                children: [
+                  // ── App bar header ──
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 12.0,
+                    ),
+                    child: Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () => context.pop(),
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.8),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.arrow_back_rounded,
+                              color: MenstrualColors.menstrualTextPrimary,
+                              size: 20,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 14),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            'Menstrual Mode',
-                            style: TextStyle(
-                              color: MenstrualColors.menstrualTextPrimary,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
+                        const SizedBox(width: 14),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            Text(
+                              'Menstrual Mode',
+                              style: TextStyle(
+                                color: MenstrualColors.menstrualTextPrimary,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 2),
-                          Text(
-                            'Manage your Menstrual Period Mode',
-                            style: TextStyle(
-                              color: MenstrualColors.menstrualTextSecondary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
+                            SizedBox(height: 2),
+                            Text(
+                              'Manage your Menstrual Period Mode',
+                              style: TextStyle(
+                                color: MenstrualColors.menstrualTextSecondary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // ── Main Scrollable Body ──
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(
-                      16.0,
-                      8.0,
-                      16.0,
-                      AppSpacing.floatingNavBarContentPadding,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // ── 1. Status Card ──
-                        _buildStatusCard(context, state, notifier, isActive),
-                        const SizedBox(height: 16),
-
-                        // ── 2. Salah is paused Info Banner ──
-                        _buildInfoBanner(),
-                        const SizedBox(height: 20),
-
-                        // ── 3. Salah Prayers (Paused) Section ──
-                        _buildSalahPausedSection(prayers, s),
-                        const SizedBox(height: 20),
-
-                        // ── 4. Other Ibadah (Active) Section ──
-                        _buildOtherIbadahSection(context),
-                        const SizedBox(height: 20),
-
-                        // ── 5. Reassurance Card ──
-                        _buildReassuranceCard(),
-                        const SizedBox(height: 20),
-
-                        // ── 6. End Menstrual Mode Banner ──
-                        _buildEndPeriodBanner(context, notifier),
+                          ],
+                        ),
                       ],
                     ),
                   ),
-                ),
-              ],
-            )),
+
+                  // ── Main Scrollable Body ──
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(
+                        16.0,
+                        8.0,
+                        16.0,
+                        AppSpacing.floatingNavBarContentPadding,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // ── 1. Status Card ──
+                          _buildStatusCard(context, state, notifier, isActive),
+                          const SizedBox(height: 16),
+
+                          // ── 2. Salah is paused Info Banner ──
+                          _buildInfoBanner(),
+                          const SizedBox(height: 20),
+
+                          // ── 3. Salah Prayers (Paused) Section ──
+                          _buildSalahPausedSection(prayers, s),
+                          const SizedBox(height: 20),
+
+                          // ── 4. Other Ibadah (Active) Section ──
+                          _buildOtherIbadahSection(context),
+                          const SizedBox(height: 20),
+
+                          // ── 5. Reassurance Card ──
+                          _buildReassuranceCard(),
+                          const SizedBox(height: 20),
+
+                          // ── 6. End Menstrual Mode Banner ──
+                          _buildEndPeriodBanner(context, notifier),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -148,10 +150,7 @@ class MenstrualModeScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: MenstrualColors.menstrualCard,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: MenstrualColors.menstrualBorder,
-          width: 1,
-        ),
+        border: Border.all(color: MenstrualColors.menstrualBorder, width: 1),
         boxShadow: [
           BoxShadow(
             color: MenstrualColors.menstrual.withValues(alpha: 0.06),
@@ -283,8 +282,9 @@ class MenstrualModeScreen extends ConsumerWidget {
                     value: isActive,
                     onChanged: (val) => notifier.toggleMenstrualMode(val),
                     activeThumbColor: MenstrualColors.menstrual,
-                    activeTrackColor:
-                        MenstrualColors.menstrualLight.withValues(alpha: 0.8),
+                    activeTrackColor: MenstrualColors.menstrualLight.withValues(
+                      alpha: 0.8,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   if (state.menstrualStartDate != null) ...[
@@ -560,8 +560,6 @@ class MenstrualModeScreen extends ConsumerWidget {
     );
   }
 
-
-
   /// 5. Reassurance Card
   Widget _buildReassuranceCard() {
     return Container(
@@ -627,10 +625,7 @@ class MenstrualModeScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFFFBEB),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: RamadanColors.goldBorder,
-          width: 1,
-        ),
+        border: Border.all(color: RamadanColors.goldBorder, width: 1),
       ),
       child: Row(
         children: [
@@ -649,10 +644,7 @@ class MenstrualModeScreen extends ConsumerWidget {
                 SizedBox(height: 2),
                 Text(
                   'Enable Salah tracking and resume your streak.',
-                  style: TextStyle(
-                    color: Color(0xFF53665D),
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: Color(0xFF53665D), fontSize: 11),
                 ),
               ],
             ),
@@ -693,8 +685,18 @@ class MenstrualModeScreen extends ConsumerWidget {
 
   String _formatDate(DateTime dt) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
   }

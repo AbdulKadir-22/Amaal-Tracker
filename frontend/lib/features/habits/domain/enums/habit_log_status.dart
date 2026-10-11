@@ -1,5 +1,1 @@
-enum HabitLogStatus {
-  completed,
-  missed,
-  skipped,
-}
+enum HabitLogStatus { completed, missed, skipped }

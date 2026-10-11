@@ -44,8 +44,8 @@ class HomeBackground extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
     // final topBgHeight = screenHeight * 0.28;
 
-    final double topBgHeight = screenHeight *
-        (mode == HomeBackgroundMode.defaultMode ? 0.26 : 0.28);
+    final double topBgHeight =
+        screenHeight * (mode == HomeBackgroundMode.defaultMode ? 0.26 : 0.28);
 
     final backgroundStack = Stack(
       children: [
@@ -142,8 +142,4 @@ class HomeBackground extends StatelessWidget {
   }
 }
 
-enum HomeBackgroundMode {
-  defaultMode,
-  ramadan,
-  menstrual,
-}
+enum HomeBackgroundMode { defaultMode, ramadan, menstrual }

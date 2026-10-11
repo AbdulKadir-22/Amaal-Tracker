@@ -59,16 +59,26 @@ class MockHabitRepository implements HabitRepository {
   Future<void> logHabit(HabitLogEntity log) async {}
 
   @override
-  Future<HabitLogEntity?> getLogForHabitAndDate(String habitId, DateTime date) async => null;
+  Future<void> unlogHabit(String habitId, DateTime date) async {}
 
   @override
-  Future<List<HabitLogEntity>> getLogsForDateRange(DateTime start, DateTime end) async => [];
+  Future<HabitLogEntity?> getLogForHabitAndDate(
+    String habitId,
+    DateTime date,
+  ) async => null;
+
+  @override
+  Future<List<HabitLogEntity>> getLogsForDateRange(
+    DateTime start,
+    DateTime end,
+  ) async => [];
 
   @override
   Future<List<HabitLogEntity>> getLogsForHabit(String habitId) async => [];
 }
 
-class FakeHomeNotifier extends StateNotifier<HomeState> implements HomeNotifier {
+class FakeHomeNotifier extends StateNotifier<HomeState>
+    implements HomeNotifier {
   FakeHomeNotifier() : super(const HomeState(hijriDate: '', gregorianDate: ''));
 
   @override
@@ -92,14 +102,14 @@ void main() {
         habitRepositoryProvider.overrideWithValue(mockRepo),
         homeStateProvider.overrideWith((ref) => FakeHomeNotifier()),
       ],
-      child: MaterialApp(
-        home: AddEditHabitScreen(habitId: habitId),
-      ),
+      child: MaterialApp(home: AddEditHabitScreen(habitId: habitId)),
     );
   }
 
   group('AddEditHabitScreen Widget Tests', () {
-    testWidgets('renders create mode with all key form components', (tester) async {
+    testWidgets('renders create mode with all key form components', (
+      tester,
+    ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
@@ -117,7 +127,9 @@ void main() {
       expect(find.text('Link to Goal (Optional)'), findsNothing);
     });
 
-    testWidgets('shows validation error when saving with empty name', (tester) async {
+    testWidgets('shows validation error when saving with empty name', (
+      tester,
+    ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
@@ -130,7 +142,9 @@ void main() {
       expect(find.text('Habit name is required'), findsOneWidget);
     });
 
-    testWidgets('saves new habit and creates record in repository', (tester) async {
+    testWidgets('saves new habit and creates record in repository', (
+      tester,
+    ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
@@ -144,7 +158,10 @@ void main() {
       await tester.tap(saveButton);
       await tester.pumpAndSettle();
 
-      expect(mockRepo.habits.values.any((h) => h.name == 'Night Dhikr'), isTrue);
+      expect(
+        mockRepo.habits.values.any((h) => h.name == 'Night Dhikr'),
+        isTrue,
+      );
     });
 
     testWidgets('renders edit mode with prefilled habit data', (tester) async {

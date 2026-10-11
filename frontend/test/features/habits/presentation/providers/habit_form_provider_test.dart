@@ -56,10 +56,19 @@ class FakeHabitRepository implements HabitRepository {
   Future<void> logHabit(HabitLogEntity log) async {}
 
   @override
-  Future<HabitLogEntity?> getLogForHabitAndDate(String habitId, DateTime date) async => null;
+  Future<void> unlogHabit(String habitId, DateTime date) async {}
 
   @override
-  Future<List<HabitLogEntity>> getLogsForDateRange(DateTime start, DateTime end) async => [];
+  Future<HabitLogEntity?> getLogForHabitAndDate(
+    String habitId,
+    DateTime date,
+  ) async => null;
+
+  @override
+  Future<List<HabitLogEntity>> getLogsForDateRange(
+    DateTime start,
+    DateTime end,
+  ) async => [];
 
   @override
   Future<List<HabitLogEntity>> getLogsForHabit(String habitId) async => [];
@@ -72,9 +81,7 @@ void main() {
   setUp(() {
     fakeRepo = FakeHabitRepository();
     container = ProviderContainer(
-      overrides: [
-        habitRepositoryProvider.overrideWithValue(fakeRepo),
-      ],
+      overrides: [habitRepositoryProvider.overrideWithValue(fakeRepo)],
     );
   });
 
@@ -166,39 +173,42 @@ void main() {
       expect(fakeRepo.habits[id]!.target, 1);
     });
 
-    test('loadHabit loads existing habit into edit mode and saves updates', () async {
-      final existing = HabitEntity(
-        id: 'h-100',
-        name: 'Original Habit',
-        iconCodePoint: 123,
-        colorValue: 0xFF111111,
-        category: 'Health',
-        frequency: HabitFrequency.daily,
-        target: 2,
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      );
-      await fakeRepo.createHabit(existing);
+    test(
+      'loadHabit loads existing habit into edit mode and saves updates',
+      () async {
+        final existing = HabitEntity(
+          id: 'h-100',
+          name: 'Original Habit',
+          iconCodePoint: 123,
+          colorValue: 0xFF111111,
+          category: 'Health',
+          frequency: HabitFrequency.daily,
+          target: 2,
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+        );
+        await fakeRepo.createHabit(existing);
 
-      final notifier = container.read(habitFormProvider.notifier);
-      await notifier.loadHabit('h-100');
+        final notifier = container.read(habitFormProvider.notifier);
+        await notifier.loadHabit('h-100');
 
-      var state = container.read(habitFormProvider);
-      expect(state.isEditing, isTrue);
-      expect(state.id, 'h-100');
-      expect(state.name, 'Original Habit');
-      expect(state.target, 2);
+        var state = container.read(habitFormProvider);
+        expect(state.isEditing, isTrue);
+        expect(state.id, 'h-100');
+        expect(state.name, 'Original Habit');
+        expect(state.target, 2);
 
-      notifier.setName('Edited Habit');
-      notifier.setTarget(5);
+        notifier.setName('Edited Habit');
+        notifier.setTarget(5);
 
-      final savedId = await notifier.save();
-      expect(savedId, 'h-100');
+        final savedId = await notifier.save();
+        expect(savedId, 'h-100');
 
-      final updated = fakeRepo.habits['h-100'];
-      expect(updated!.name, 'Edited Habit');
-      expect(updated.target, 5);
-    });
+        final updated = fakeRepo.habits['h-100'];
+        expect(updated!.name, 'Edited Habit');
+        expect(updated.target, 5);
+      },
+    );
 
     test('reset clears form state', () {
       final notifier = container.read(habitFormProvider.notifier);

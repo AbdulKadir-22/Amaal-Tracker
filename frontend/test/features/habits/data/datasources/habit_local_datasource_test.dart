@@ -30,7 +30,9 @@ void main() {
   setUp(() async {
     final timestamp = DateTime.now().microsecondsSinceEpoch;
     habitsBox = await Hive.openBox<HabitModel>('habits_test_$timestamp');
-    habitLogsBox = await Hive.openBox<HabitLogModel>('habit_logs_test_$timestamp');
+    habitLogsBox = await Hive.openBox<HabitLogModel>(
+      'habit_logs_test_$timestamp',
+    );
     datasource = HabitLocalDatasourceImpl(
       habitsBox: habitsBox,
       habitLogsBox: habitLogsBox,

@@ -84,11 +84,13 @@ class HabitModel {
       category: category,
       frequency: frequency,
       target: target,
-      preferredTime:
-          preferredTimeIso != null ? DateTime.tryParse(preferredTimeIso!) : null,
+      preferredTime: preferredTimeIso != null
+          ? DateTime.tryParse(preferredTimeIso!)
+          : null,
       reminderEnabled: reminderEnabled,
-      reminderTime:
-          reminderTimeIso != null ? DateTime.tryParse(reminderTimeIso!) : null,
+      reminderTime: reminderTimeIso != null
+          ? DateTime.tryParse(reminderTimeIso!)
+          : null,
       linkedGoalId: linkedGoalId,
       isArchived: isArchived,
       createdAt: DateTime.tryParse(createdAtIso) ?? DateTime.now(),

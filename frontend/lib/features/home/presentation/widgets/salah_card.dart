@@ -46,15 +46,15 @@ class SalahCard extends StatelessWidget {
           color: isLocked
               ? MenstrualColors.menstrualCard
               : isCompleted
-                  ? const Color(0xFFE8F5E9)
-                  : Colors.white,
+              ? const Color(0xFFE8F5E9)
+              : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isLocked
                 ? MenstrualColors.menstrualBorder
                 : isCompleted
-                    ? const Color(0xFFA5D6A7)
-                    : const Color(0xFFE0EAE4),
+                ? const Color(0xFFA5D6A7)
+                : const Color(0xFFE0EAE4),
             width: 1,
           ),
           boxShadow: [
@@ -86,8 +86,8 @@ class SalahCard extends StatelessWidget {
                   color: isLocked
                       ? MenstrualColors.menstrualDisabled
                       : isCompleted
-                          ? AppColors.accentGold
-                          : AppColors.textMuted,
+                      ? AppColors.accentGold
+                      : AppColors.textMuted,
                   size: 22,
                 ),
                 const SizedBox(height: 6),
@@ -99,8 +99,8 @@ class SalahCard extends StatelessWidget {
                     color: isLocked
                         ? MenstrualColors.menstrualDisabledText
                         : isCompleted
-                            ? const Color(0xFF1B5E20)
-                            : const Color(0xFF17352B),
+                        ? const Color(0xFF1B5E20)
+                        : const Color(0xFF17352B),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -114,8 +114,8 @@ class SalahCard extends StatelessWidget {
                     color: isLocked
                         ? MenstrualColors.menstrualDisabledText
                         : isCompleted
-                            ? const Color(0xFF2E7D32)
-                            : const Color(0xFF53665D),
+                        ? const Color(0xFF2E7D32)
+                        : const Color(0xFF53665D),
                     fontSize: 9.5,
                     fontWeight: FontWeight.w400,
                   ),
@@ -125,8 +125,10 @@ class SalahCard extends StatelessWidget {
                 // Status indicator
                 if (isLocked)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: MenstrualColors.menstrualIconBg,
                       borderRadius: BorderRadius.circular(8),
@@ -181,11 +183,7 @@ class _StatusCircle extends StatelessWidget {
           shape: BoxShape.circle,
           color: Color(0xFF2E7D32),
         ),
-        child: const Icon(
-          Icons.check_rounded,
-          color: Colors.white,
-          size: 14,
-        ),
+        child: const Icon(Icons.check_rounded, color: Colors.white, size: 14),
       );
     }
 

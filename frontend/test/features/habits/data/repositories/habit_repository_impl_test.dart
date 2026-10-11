@@ -34,7 +34,9 @@ void main() {
   setUp(() async {
     final timestamp = DateTime.now().microsecondsSinceEpoch;
     habitsBox = await Hive.openBox<HabitModel>('habits_repo_box_$timestamp');
-    habitLogsBox = await Hive.openBox<HabitLogModel>('habit_logs_repo_box_$timestamp');
+    habitLogsBox = await Hive.openBox<HabitLogModel>(
+      'habit_logs_repo_box_$timestamp',
+    );
     datasource = HabitLocalDatasourceImpl(
       habitsBox: habitsBox,
       habitLogsBox: habitLogsBox,
@@ -70,7 +72,11 @@ void main() {
   group('HabitRepositoryImpl - Habit operations', () {
     test('createHabit, getAllHabits, and getActiveHabits', () async {
       final habit1 = createTestEntity(id: 'h-1', name: 'Habit 1');
-      final habit2 = createTestEntity(id: 'h-2', name: 'Habit 2', isArchived: true);
+      final habit2 = createTestEntity(
+        id: 'h-2',
+        name: 'Habit 2',
+        isArchived: true,
+      );
 
       await repository.createHabit(habit1);
       await repository.createHabit(habit2);

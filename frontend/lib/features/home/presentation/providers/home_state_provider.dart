@@ -18,9 +18,18 @@ String _computeHijriDate() {
   try {
     final hijri = HijriCalendar.now();
     final monthNames = [
-      'Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani",
-      'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', "Sha'ban",
-      'Ramadan', 'Shawwal', "Dhu al-Qi'dah", 'Dhu al-Hijjah',
+      'Muharram',
+      'Safar',
+      "Rabi' al-Awwal",
+      "Rabi' al-Thani",
+      'Jumada al-Awwal',
+      'Jumada al-Thani',
+      'Rajab',
+      "Sha'ban",
+      'Ramadan',
+      'Shawwal',
+      "Dhu al-Qi'dah",
+      'Dhu al-Hijjah',
     ];
     final month = hijri.hMonth >= 1 && hijri.hMonth <= 12
         ? monthNames[hijri.hMonth - 1]
@@ -34,11 +43,27 @@ String _computeHijriDate() {
 String _computeGregorianDate() {
   final now = DateTime.now();
   const days = [
-    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
   ];
   const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
   final dayName = days[(now.weekday - 1) % 7];
   final monthName = months[now.month - 1];
@@ -143,7 +168,9 @@ class HomeNotifier extends StateNotifier<HomeState> {
       gender: state.gender,
       isMenstrualModeActive: isMenstrualActive,
       menstrualStartDate: isMenstrualActive ? cycle?.startDate : null,
-      menstrualExpectedEndDate: isMenstrualActive ? cycle?.expectedEndDate : null,
+      menstrualExpectedEndDate: isMenstrualActive
+          ? cycle?.expectedEndDate
+          : null,
     );
 
     await _loadDuaOfTheDay();
@@ -184,7 +211,8 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
   /// Toggle Menstrual Mode
   void toggleMenstrualMode(bool isActive) {
-    if (state.gender != Gender.female) return; // Only female users can access menstrual mode
+    if (state.gender != Gender.female)
+      return; // Only female users can access menstrual mode
 
     final currentCycle = _hiveStorageService.getMenstrualCycle();
 
@@ -207,12 +235,16 @@ class HomeNotifier extends StateNotifier<HomeState> {
       );
       _salahRepository.getTodayPrayers();
     } else {
-      final history = List<MenstrualCycleEntry>.from(currentCycle?.history ?? []);
+      final history = List<MenstrualCycleEntry>.from(
+        currentCycle?.history ?? [],
+      );
       if (currentCycle?.startDate != null) {
-        history.add(MenstrualCycleEntry(
-          startDate: currentCycle!.startDate!,
-          endDate: DateTime.now(),
-        ));
+        history.add(
+          MenstrualCycleEntry(
+            startDate: currentCycle!.startDate!,
+            endDate: DateTime.now(),
+          ),
+        );
       }
 
       final updatedCycle = MenstrualCycleModel(
@@ -240,20 +272,19 @@ class HomeNotifier extends StateNotifier<HomeState> {
 // Riverpod providers
 // ---------------------------------------------------------------------------
 
-final homeStateProvider =
-    StateNotifierProvider<HomeNotifier, HomeState>((ref) {
+final homeStateProvider = StateNotifierProvider<HomeNotifier, HomeState>((ref) {
   final notifier = HomeNotifier(
     ref.watch(duaRepositoryProvider),
     ref.watch(hiveStorageServiceProvider),
     ref.watch(salahRepositoryProvider),
   );
-  
+
   // Synchronously set initial gender from current auth state
   final currentAuth = ref.read(authStateNotifierProvider);
   if (currentAuth is AuthAuthenticated) {
     notifier.syncGender(currentAuth.user.gender);
   }
-  
+
   // Listen to Auth state to automatically sync Gender on subsequent changes
   ref.listen(authStateNotifierProvider, (previous, current) {
     if (current is AuthAuthenticated) {

@@ -9,7 +9,7 @@ class HabitRepositoryImpl implements HabitRepository {
   final HabitLocalDatasource _datasource;
 
   HabitRepositoryImpl({required HabitLocalDatasource datasource})
-      : _datasource = datasource;
+    : _datasource = datasource;
 
   @override
   Future<List<HabitEntity>> getAllHabits() async {
@@ -45,9 +45,9 @@ class HabitRepositoryImpl implements HabitRepository {
     final model = await _datasource.getHabitById(id);
     if (model != null) {
       final updated = model.toEntity().copyWith(
-            isArchived: true,
-            updatedAt: DateTime.now(),
-          );
+        isArchived: true,
+        updatedAt: DateTime.now(),
+      );
       await _datasource.saveHabit(HabitModel.fromEntity(updated));
     }
   }
@@ -57,9 +57,9 @@ class HabitRepositoryImpl implements HabitRepository {
     final model = await _datasource.getHabitById(id);
     if (model != null) {
       final updated = model.toEntity().copyWith(
-            isArchived: false,
-            updatedAt: DateTime.now(),
-          );
+        isArchived: false,
+        updatedAt: DateTime.now(),
+      );
       await _datasource.saveHabit(HabitModel.fromEntity(updated));
     }
   }
@@ -72,6 +72,14 @@ class HabitRepositoryImpl implements HabitRepository {
   @override
   Future<void> logHabit(HabitLogEntity log) async {
     await _datasource.saveLog(HabitLogModel.fromEntity(log));
+  }
+
+  @override
+  Future<void> unlogHabit(String habitId, DateTime date) async {
+    final existing = await _datasource.getLogForHabitAndDate(habitId, date);
+    if (existing != null) {
+      await _datasource.deleteLog(existing.id);
+    }
   }
 
   @override

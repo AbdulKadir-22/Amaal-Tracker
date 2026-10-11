@@ -6,8 +6,10 @@ import '../../domain/enums/habit_log_status.dart';
 import '../../domain/repositories/habit_repository.dart';
 import 'habit_provider.dart';
 
-final habitLogsProvider =
-    FutureProvider.family<List<HabitLogEntity>, String>((ref, habitId) async {
+final habitLogsProvider = FutureProvider.family<List<HabitLogEntity>, String>((
+  ref,
+  habitId,
+) async {
   final repo = ref.watch(habitRepositoryProvider);
   return repo.getLogsForHabit(habitId);
 });
@@ -47,7 +49,8 @@ class TodayHabitLogsState {
 class TodayHabitLogsNotifier extends StateNotifier<TodayHabitLogsState> {
   final HabitRepository _repository;
 
-  TodayHabitLogsNotifier(this._repository) : super(const TodayHabitLogsState()) {
+  TodayHabitLogsNotifier(this._repository)
+    : super(const TodayHabitLogsState()) {
     loadTodayLogs();
   }
 
@@ -70,10 +73,15 @@ class TodayHabitLogsNotifier extends StateNotifier<TodayHabitLogsState> {
   }) async {
     try {
       final targetDate = date ?? DateTime.now();
-      final normalisedDate =
-          DateTime(targetDate.year, targetDate.month, targetDate.day);
-      final existing =
-          await _repository.getLogForHabitAndDate(habitId, normalisedDate);
+      final normalisedDate = DateTime(
+        targetDate.year,
+        targetDate.month,
+        targetDate.day,
+      );
+      final existing = await _repository.getLogForHabitAndDate(
+        habitId,
+        normalisedDate,
+      );
       final log = HabitLogEntity(
         id: existing?.id ?? const Uuid().v4(),
         habitId: habitId,
@@ -91,38 +99,45 @@ class TodayHabitLogsNotifier extends StateNotifier<TodayHabitLogsState> {
 
 final todayHabitLogsProvider =
     StateNotifierProvider<TodayHabitLogsNotifier, TodayHabitLogsState>((ref) {
-  // Re-evaluate when day changes
-  ref.watch(dayRolloverProvider);
-  final repo = ref.watch(habitRepositoryProvider);
-  return TodayHabitLogsNotifier(repo);
-});
+      // Re-evaluate when day changes
+      ref.watch(dayRolloverProvider);
+      final repo = ref.watch(habitRepositoryProvider);
+      return TodayHabitLogsNotifier(repo);
+    });
 
-final logHabitProvider = Provider<
-    Future<void> Function({
-      required String habitId,
-      required HabitLogStatus status,
-      DateTime? date,
-    })>((ref) {
-  final repo = ref.watch(habitRepositoryProvider);
-  return ({
-    required String habitId,
-    required HabitLogStatus status,
-    DateTime? date,
-  }) async {
-    final targetDate = date ?? DateTime.now();
-    final normalisedDate =
-        DateTime(targetDate.year, targetDate.month, targetDate.day);
-    final existing =
-        await repo.getLogForHabitAndDate(habitId, normalisedDate);
-    final log = HabitLogEntity(
-      id: existing?.id ?? const Uuid().v4(),
-      habitId: habitId,
-      date: normalisedDate,
-      status: status,
-      timestamp: DateTime.now(),
-    );
-    await repo.logHabit(log);
-    ref.read(todayHabitLogsProvider.notifier).loadTodayLogs();
-    ref.invalidate(habitLogsProvider(habitId));
-  };
-});
+final logHabitProvider =
+    Provider<
+      Future<void> Function({
+        required String habitId,
+        required HabitLogStatus status,
+        DateTime? date,
+      })
+    >((ref) {
+      final repo = ref.watch(habitRepositoryProvider);
+      return ({
+        required String habitId,
+        required HabitLogStatus status,
+        DateTime? date,
+      }) async {
+        final targetDate = date ?? DateTime.now();
+        final normalisedDate = DateTime(
+          targetDate.year,
+          targetDate.month,
+          targetDate.day,
+        );
+        final existing = await repo.getLogForHabitAndDate(
+          habitId,
+          normalisedDate,
+        );
+        final log = HabitLogEntity(
+          id: existing?.id ?? const Uuid().v4(),
+          habitId: habitId,
+          date: normalisedDate,
+          status: status,
+          timestamp: DateTime.now(),
+        );
+        await repo.logHabit(log);
+        ref.read(todayHabitLogsProvider.notifier).loadTodayLogs();
+        ref.invalidate(habitLogsProvider(habitId));
+      };
+    });

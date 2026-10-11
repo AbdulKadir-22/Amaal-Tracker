@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
@@ -10,18 +9,22 @@ import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../providers/habit_form_provider.dart';
 import '../providers/habit_provider.dart';
+import '../utils/habit_theme.dart';
+import '../widgets/habit_archived_notice.dart';
+import '../widgets/habit_category_selector.dart';
+import '../widgets/habit_confirmation_dialog.dart';
 import '../widgets/habit_form_section.dart';
 import '../widgets/habit_frequency_selector.dart';
+import '../widgets/habit_header.dart';
 import '../widgets/habit_icon_color_picker.dart';
 import '../widgets/habit_motivational_banner.dart';
+import '../widgets/habit_save_button.dart';
+import '../widgets/habit_text_input_field.dart';
 
 class AddEditHabitScreen extends ConsumerStatefulWidget {
   final String? habitId;
 
-  const AddEditHabitScreen({
-    super.key,
-    this.habitId,
-  });
+  const AddEditHabitScreen({super.key, this.habitId});
 
   @override
   ConsumerState<AddEditHabitScreen> createState() => _AddEditHabitScreenState();
@@ -30,14 +33,6 @@ class AddEditHabitScreen extends ConsumerStatefulWidget {
 class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
   late final TextEditingController _nameController;
   late final TextEditingController _descController;
-
-  static const List<String> _categories = [
-    'Personal',
-    'Spiritual',
-    'Health',
-    'Learning',
-    'Other',
-  ];
 
   @override
   void initState() {
@@ -68,34 +63,7 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
   Future<bool> _onWillPop() async {
     final formState = ref.read(habitFormProvider);
     if (!formState.isDirty) return true;
-
-    final shouldDiscard = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          'Discard changes?',
-          style: GoogleFonts.inter(fontWeight: FontWeight.w700),
-        ),
-        content: Text(
-          'You have unsaved changes. Are you sure you want to discard them?',
-          style: GoogleFonts.inter(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Keep Editing'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFFD9534F),
-            ),
-            child: const Text('Discard'),
-          ),
-        ],
-      ),
-    );
-    return shouldDiscard ?? false;
+    return HabitConfirmationDialog.showDiscardDialog(context);
   }
 
   Future<void> _handleSave() async {
@@ -107,9 +75,11 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            isEdit ? 'Habit updated successfully!' : 'Habit created successfully!',
+            isEdit
+                ? 'Habit updated successfully!'
+                : 'Habit created successfully!',
           ),
-          backgroundColor: const Color(0xFF185538),
+          backgroundColor: AppColors.habitPrimary,
         ),
       );
       Navigator.of(context).pop(savedId);
@@ -131,10 +101,8 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            shouldArchive ? 'Habit archived' : 'Habit unarchived',
-          ),
-          backgroundColor: const Color(0xFF185538),
+          content: Text(shouldArchive ? 'Habit archived' : 'Habit unarchived'),
+          backgroundColor: AppColors.habitPrimary,
         ),
       );
       Navigator.of(context).pop();
@@ -145,34 +113,8 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
     final habitId = widget.habitId;
     if (habitId == null) return;
 
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          'Delete Habit',
-          style: GoogleFonts.inter(fontWeight: FontWeight.w700),
-        ),
-        content: Text(
-          'Are you sure you want to delete this habit and all its logged history? This cannot be undone.',
-          style: GoogleFonts.inter(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFFD9534F),
-            ),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true) {
+    final confirm = await HabitConfirmationDialog.showDeleteDialog(context);
+    if (confirm && mounted) {
       final repo = ref.read(habitRepositoryProvider);
       await repo.deleteHabit(habitId);
       await ref.read(habitsListProvider.notifier).loadHabits();
@@ -181,7 +123,7 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Habit deleted'),
-            backgroundColor: Color(0xFFD9534F),
+            backgroundColor: AppColors.error,
           ),
         );
         Navigator.of(context).pop();
@@ -198,7 +140,7 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
     final isEditMode = widget.habitId != null;
     final title = isEditMode ? 'Edit Habit' : 'Add New Habit';
 
-    // Mode-aware background matching Dua module
+    // Mode-aware background matching App design system
     HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
     if (homeState.isRamadanMode) {
       bgMode = HomeBackgroundMode.ramadan;
@@ -207,11 +149,7 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
       bgMode = HomeBackgroundMode.menstrual;
     }
 
-    final Color sheetColor = switch (bgMode) {
-      HomeBackgroundMode.ramadan => AppColors.homeBackgroundRamadan,
-      HomeBackgroundMode.menstrual => AppColors.homeBackgroundMenstrual,
-      HomeBackgroundMode.defaultMode => const Color(0xFFFBFBF6),
-    };
+    final habitTheme = HabitTheme(bgMode);
 
     return PopScope(
       canPop: !formState.isDirty,
@@ -226,151 +164,41 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
         backgroundColor: Colors.transparent,
         bottomNavigationBar: SafeArea(
           child: Container(
-            color: sheetColor,
+            color: habitTheme.sheetBackground,
             padding: const EdgeInsets.fromLTRB(
-              16,
-              8,
-              16,
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.md,
               AppSpacing.floatingNavBarContentPadding - 30,
             ),
-            child: SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton(
-                key: const Key('save_habit_button'),
-                onPressed: formState.isSaving ? null : _handleSave,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF185538),
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor:
-                      const Color(0xFF185538).withValues(alpha: 0.5),
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: formState.isSaving
-                    ? const SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.2,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(Colors.white),
-                        ),
-                      )
-                    : Text(
-                        'Save Habit',
-                        style: GoogleFonts.inter(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-              ),
+            child: HabitSaveButton(
+              isSaving: formState.isSaving,
+              onSave: _handleSave,
+              backgroundColor: habitTheme.primaryAccent,
             ),
           ),
         ),
         body: ModuleBackground(
           mode: bgMode,
-          headerContent: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-            child: Row(
-              children: [
-                IconButton(
-                  onPressed: () async {
-                    final shouldPop = await _onWillPop();
-                    if (shouldPop && context.mounted) {
-                      Navigator.of(context).pop();
-                    }
-                  },
-                  icon: const Icon(
-                    Icons.arrow_back_ios_new_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                if (isEditMode)
-                  PopupMenuButton<String>(
-                    icon: const Icon(
-                      Icons.more_horiz_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    onSelected: (value) {
-                      if (value == 'archive') {
-                        _handleArchive(!formState.isArchived);
-                      } else if (value == 'delete') {
-                        _handleDelete();
-                      }
-                    },
-                    itemBuilder: (context) => [
-                      PopupMenuItem(
-                        value: 'archive',
-                        child: Row(
-                          children: [
-                            Icon(
-                              formState.isArchived
-                                  ? Icons.unarchive_outlined
-                                  : Icons.archive_outlined,
-                              size: 18,
-                              color: const Color(0xFF185538),
-                            ),
-                            const SizedBox(width: 10),
-                            Text(
-                              formState.isArchived ? 'Unarchive' : 'Archive',
-                              style: GoogleFonts.inter(fontSize: 13.5),
-                            ),
-                          ],
-                        ),
-                      ),
-                      PopupMenuItem(
-                        value: 'delete',
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.delete_outline_rounded,
-                              size: 18,
-                              color: Color(0xFFD9534F),
-                            ),
-                            const SizedBox(width: 10),
-                            Text(
-                              'Delete',
-                              style: GoogleFonts.inter(
-                                fontSize: 13.5,
-                                color: const Color(0xFFD9534F),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  )
-                else
-                  const SizedBox(width: 48), // Balance back button spacing
-              ],
-            ),
+          headerContent: HabitHeader(
+            title: title,
+            isEditMode: isEditMode,
+            isArchived: formState.isArchived,
+            onBack: () async {
+              final shouldPop = await _onWillPop();
+              if (shouldPop && context.mounted) {
+                Navigator.of(context).pop();
+              }
+            },
+            onToggleArchive: () => _handleArchive(!formState.isArchived),
+            onDelete: _handleDelete,
           ),
           bodyContent: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(
-              16.0,
-              16.0,
-              16.0,
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.md,
               AppSpacing.floatingNavBarContentPadding,
             ),
             child: Column(
@@ -379,131 +207,49 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
                 // ── Motivational Banner ──
                 const HabitMotivationalBanner(),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSpacing.lg - 4),
 
                 // ── Archived Badge (If viewing archived habit) ──
-                if (formState.isArchived) ...[
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 16),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF3CD),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFFFEEBA)),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.inventory_2_outlined,
-                          size: 16,
-                          color: Color(0xFF856404),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'This habit is currently archived',
-                          style: GoogleFonts.inter(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFF856404),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                if (formState.isArchived) const HabitArchivedNotice(),
 
                 // ── 1. Habit Name (Required) ──
                 HabitFormSection(
                   label: 'Habit Name',
                   counterText: '${_nameController.text.length}/50',
                   errorText: formState.errors['name'],
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: formState.errors['name'] != null
-                            ? const Color(0xFFD9534F)
-                            : const Color(0xFFD5E3D8),
-                        width: 1,
-                      ),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 4,
-                    ),
-                    child: TextField(
-                      key: const Key('habit_name_field'),
-                      controller: _nameController,
-                      maxLength: 50,
-                      onChanged: (val) {
-                        setState(() {});
-                        notifier.setName(val);
-                      },
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        color: const Color(0xFF17352B),
-                      ),
-                      decoration: const InputDecoration(
-                        hintText: 'e.g. Read Quran',
-                        hintStyle: TextStyle(
-                          color: Color(0xFF8FA399),
-                          fontSize: 13.5,
-                        ),
-                        border: InputBorder.none,
-                        counterText: '',
-                      ),
-                    ),
+                  child: HabitTextInputField(
+                    fieldKey: const Key('habit_name_field'),
+                    controller: _nameController,
+                    hintText: 'e.g. Read Quran',
+                    maxLength: 50,
+                    hasError: formState.errors['name'] != null,
+                    onChanged: (val) {
+                      setState(() {});
+                      notifier.setName(val);
+                    },
                   ),
                 ),
 
-                const SizedBox(height: 18),
+                const SizedBox(height: AppSpacing.md + 2),
 
                 // ── 2. Description (Optional) ──
                 HabitFormSection(
                   label: 'Description (Optional)',
                   counterText: '${_descController.text.length}/200',
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: const Color(0xFFD5E3D8),
-                        width: 1,
-                      ),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 6,
-                    ),
-                    child: TextField(
-                      key: const Key('habit_description_field'),
-                      controller: _descController,
-                      maxLines: 3,
-                      maxLength: 200,
-                      onChanged: (val) {
-                        setState(() {});
-                        notifier.setDescription(val);
-                      },
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        color: const Color(0xFF17352B),
-                      ),
-                      decoration: const InputDecoration(
-                        hintText: 'Why are you creating this habit?',
-                        hintStyle: TextStyle(
-                          color: Color(0xFF8FA399),
-                          fontSize: 13.5,
-                        ),
-                        border: InputBorder.none,
-                        counterText: '',
-                      ),
-                    ),
+                  child: HabitTextInputField(
+                    fieldKey: const Key('habit_description_field'),
+                    controller: _descController,
+                    hintText: 'Why are you creating this habit?',
+                    maxLength: 200,
+                    maxLines: 3,
+                    onChanged: (val) {
+                      setState(() {});
+                      notifier.setDescription(val);
+                    },
                   ),
                 ),
 
-                const SizedBox(height: 18),
+                const SizedBox(height: AppSpacing.md + 2),
 
                 // ── 3. Icon & Color ──
                 HabitFormSection(
@@ -516,61 +262,18 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 18),
+                const SizedBox(height: AppSpacing.md + 2),
 
                 // ── 4. Category ──
                 HabitFormSection(
                   label: 'Category',
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: const Color(0xFFD5E3D8),
-                        width: 1,
-                      ),
-                    ),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: formState.category,
-                        isExpanded: true,
-                        icon: const Icon(
-                          Icons.keyboard_arrow_down_rounded,
-                          color: Color(0xFF53665D),
-                        ),
-                        onChanged: (val) {
-                          if (val != null) notifier.setCategory(val);
-                        },
-                        items: _categories.map((cat) {
-                          return DropdownMenuItem<String>(
-                            value: cat,
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  Icons.person_outline_rounded,
-                                  size: 18,
-                                  color: Color(0xFF1E5B3A),
-                                ),
-                                const SizedBox(width: 10),
-                                Text(
-                                  cat,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: const Color(0xFF17352B),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ),
+                  child: HabitCategorySelector(
+                    selectedCategory: formState.category,
+                    onCategoryChanged: notifier.setCategory,
                   ),
                 ),
 
-                const SizedBox(height: 18),
+                const SizedBox(height: AppSpacing.md + 2),
 
                 // ── 5. Frequency ──
                 HabitFormSection(
@@ -581,7 +284,7 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
               ],
             ),
           ),

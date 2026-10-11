@@ -36,7 +36,11 @@ class HabitLogModel {
     }
 
     final parsedDate = DateTime.tryParse(dateIso) ?? DateTime.now();
-    final normalisedDate = DateTime(parsedDate.year, parsedDate.month, parsedDate.day);
+    final normalisedDate = DateTime(
+      parsedDate.year,
+      parsedDate.month,
+      parsedDate.day,
+    );
 
     return HabitLogEntity(
       id: id,
@@ -48,7 +52,11 @@ class HabitLogModel {
   }
 
   factory HabitLogModel.fromEntity(HabitLogEntity entity) {
-    final normalisedDate = DateTime(entity.date.year, entity.date.month, entity.date.day);
+    final normalisedDate = DateTime(
+      entity.date.year,
+      entity.date.month,
+      entity.date.day,
+    );
     return HabitLogModel(
       id: entity.id,
       habitId: entity.habitId,

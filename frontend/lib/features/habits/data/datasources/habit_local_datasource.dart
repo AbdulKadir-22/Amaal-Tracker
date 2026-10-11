@@ -24,8 +24,8 @@ class HabitLocalDatasourceImpl implements HabitLocalDatasource {
   HabitLocalDatasourceImpl({
     Box<HabitModel>? habitsBox,
     Box<HabitLogModel>? habitLogsBox,
-  })  : _habitsBox = habitsBox,
-        _habitLogsBox = habitLogsBox;
+  }) : _habitsBox = habitsBox,
+       _habitLogsBox = habitLogsBox;
 
   Box<HabitModel> get habitsBox {
     _habitsBox ??= Hive.box<HabitModel>(StorageKeys.habitsBox);
@@ -92,7 +92,9 @@ class HabitLocalDatasourceImpl implements HabitLocalDatasource {
   @override
   Future<void> saveLog(HabitLogModel log) async {
     final box = habitLogsBox;
-    final normDate = _normaliseDate(DateTime.tryParse(log.dateIso) ?? DateTime.now());
+    final normDate = _normaliseDate(
+      DateTime.tryParse(log.dateIso) ?? DateTime.now(),
+    );
     final normalisedLog = HabitLogModel(
       id: log.id,
       habitId: log.habitId,
@@ -106,7 +108,10 @@ class HabitLocalDatasourceImpl implements HabitLocalDatasource {
       final existing = box.get(key);
       if (existing != null &&
           existing.habitId == normalisedLog.habitId &&
-          _isSameDay(DateTime.tryParse(existing.dateIso) ?? DateTime(1970), normDate)) {
+          _isSameDay(
+            DateTime.tryParse(existing.dateIso) ?? DateTime(1970),
+            normDate,
+          )) {
         if (existing.id != normalisedLog.id) {
           await box.delete(key);
         }
@@ -137,7 +142,8 @@ class HabitLocalDatasourceImpl implements HabitLocalDatasource {
       final parsed = DateTime.tryParse(l.dateIso);
       if (parsed == null) return false;
       final logDate = _normaliseDate(parsed);
-      return (logDate.isAfter(startDate) || logDate.isAtSameMomentAs(startDate)) &&
+      return (logDate.isAfter(startDate) ||
+              logDate.isAtSameMomentAs(startDate)) &&
           (logDate.isBefore(endDate) || logDate.isAtSameMomentAs(endDate));
     }).toList();
 

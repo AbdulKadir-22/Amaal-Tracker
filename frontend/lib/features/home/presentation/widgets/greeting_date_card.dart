@@ -108,10 +108,7 @@ class GreetingDateCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: RamadanColors.cream,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: RamadanColors.goldBorder,
-                    width: 1,
-                  ),
+                  border: Border.all(color: RamadanColors.goldBorder, width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.05),
@@ -123,10 +120,7 @@ class GreetingDateCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: const [
-                    Text(
-                      '🏮',
-                      style: TextStyle(fontSize: 12),
-                    ),
+                    Text('🏮', style: TextStyle(fontSize: 12)),
                     SizedBox(width: 4),
                     Text(
                       'Ramadan Mode',
@@ -194,10 +188,7 @@ class _DatePill extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: border,
-          width: 1,
-        ),
+        border: Border.all(color: border, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -233,11 +224,7 @@ class _DatePill extends StatelessWidget {
             ],
           ),
           const SizedBox(width: 8),
-          Icon(
-            Icons.calendar_today_rounded,
-            color: iconColor,
-            size: 16,
-          ),
+          Icon(Icons.calendar_today_rounded, color: iconColor, size: 16),
         ],
       ),
     );

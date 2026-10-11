@@ -11,4 +11,3 @@ abstract class AppSpacing {
   /// and comfortable content spacing so the last scrollable item clears the nav bar completely.
   static const double floatingNavBarContentPadding = 110.0;
 }
-

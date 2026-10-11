@@ -11,7 +11,11 @@ abstract class HabitRepository {
   Future<void> unarchiveHabit(String id);
   Future<void> deleteHabit(String id);
   Future<void> logHabit(HabitLogEntity log);
+  Future<void> unlogHabit(String habitId, DateTime date);
   Future<List<HabitLogEntity>> getLogsForHabit(String habitId);
-  Future<List<HabitLogEntity>> getLogsForDateRange(DateTime start, DateTime end);
+  Future<List<HabitLogEntity>> getLogsForDateRange(
+    DateTime start,
+    DateTime end,
+  );
   Future<HabitLogEntity?> getLogForHabitAndDate(String habitId, DateTime date);
 }

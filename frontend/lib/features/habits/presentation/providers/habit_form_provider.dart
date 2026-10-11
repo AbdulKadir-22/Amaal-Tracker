@@ -79,13 +79,16 @@ class HabitFormState {
       category: category ?? this.category,
       frequency: frequency ?? this.frequency,
       target: target ?? this.target,
-      preferredTime:
-          clearPreferredTime ? null : (preferredTime ?? this.preferredTime),
+      preferredTime: clearPreferredTime
+          ? null
+          : (preferredTime ?? this.preferredTime),
       reminderEnabled: reminderEnabled ?? this.reminderEnabled,
-      reminderTime:
-          clearReminderTime ? null : (reminderTime ?? this.reminderTime),
-      linkedGoalId:
-          clearLinkedGoal ? null : (linkedGoalId ?? this.linkedGoalId),
+      reminderTime: clearReminderTime
+          ? null
+          : (reminderTime ?? this.reminderTime),
+      linkedGoalId: clearLinkedGoal
+          ? null
+          : (linkedGoalId ?? this.linkedGoalId),
       isArchived: isArchived ?? this.isArchived,
       createdAt: createdAt ?? this.createdAt,
       errors: errors ?? this.errors,
@@ -100,7 +103,8 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
   final HabitRepository _repository;
   final Ref _ref;
 
-  HabitFormNotifier(this._repository, this._ref) : super(const HabitFormState());
+  HabitFormNotifier(this._repository, this._ref)
+    : super(const HabitFormState());
 
   void setName(String name) {
     final newErrors = Map<String, String?>.from(state.errors)..remove('name');
@@ -130,7 +134,11 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
   void setTarget(int target) {
     final validTarget = target < 1 ? 1 : target;
     final newErrors = Map<String, String?>.from(state.errors)..remove('target');
-    state = state.copyWith(target: validTarget, errors: newErrors, isDirty: true);
+    state = state.copyWith(
+      target: validTarget,
+      errors: newErrors,
+      isDirty: true,
+    );
   }
 
   void setPreferredTime(DateTime? time) {
@@ -150,7 +158,8 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
     DateTime? reminder = state.reminderTime;
     if (enabled && reminder == null) {
       final now = DateTime.now();
-      reminder = state.preferredTime ?? DateTime(now.year, now.month, now.day, 5, 0);
+      reminder =
+          state.preferredTime ?? DateTime(now.year, now.month, now.day, 5, 0);
     }
     state = state.copyWith(
       reminderEnabled: enabled,
@@ -161,7 +170,8 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
   }
 
   void setReminderTime(DateTime? time) {
-    final newErrors = Map<String, String?>.from(state.errors)..remove('reminderTime');
+    final newErrors = Map<String, String?>.from(state.errors)
+      ..remove('reminderTime');
     state = state.copyWith(
       reminderTime: time,
       clearReminderTime: time == null,
@@ -214,7 +224,8 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
     }
 
     if (state.reminderEnabled && state.reminderTime == null) {
-      errors['reminderTime'] = 'Reminder time is required when reminders are enabled';
+      errors['reminderTime'] =
+          'Reminder time is required when reminders are enabled';
     }
 
     state = state.copyWith(errors: errors);
@@ -233,7 +244,9 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
       final habit = HabitEntity(
         id: id,
         name: state.name.trim(),
-        description: state.description?.trim().isEmpty == true ? null : state.description?.trim(),
+        description: state.description?.trim().isEmpty == true
+            ? null
+            : state.description?.trim(),
         iconCodePoint: state.iconCodePoint,
         colorValue: state.colorValue,
         category: state.category,
@@ -262,7 +275,8 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
       state = state.copyWith(isSaving: false, isDirty: false);
       return id;
     } catch (e) {
-      final newErrors = Map<String, String?>.from(state.errors)..['save'] = e.toString();
+      final newErrors = Map<String, String?>.from(state.errors)
+        ..['save'] = e.toString();
       state = state.copyWith(isSaving: false, errors: newErrors);
       return null;
     }
@@ -275,15 +289,17 @@ class HabitFormNotifier extends StateNotifier<HabitFormState> {
 
 final habitFormProvider =
     StateNotifierProvider<HabitFormNotifier, HabitFormState>((ref) {
-  final repo = ref.watch(habitRepositoryProvider);
-  return HabitFormNotifier(repo, ref);
-});
+      final repo = ref.watch(habitRepositoryProvider);
+      return HabitFormNotifier(repo, ref);
+    });
 
 final habitFormByIdProvider =
-    StateNotifierProvider.family<HabitFormNotifier, HabitFormState, String>(
-        (ref, id) {
-  final repo = ref.watch(habitRepositoryProvider);
-  final notifier = HabitFormNotifier(repo, ref);
-  notifier.loadHabit(id);
-  return notifier;
-});
+    StateNotifierProvider.family<HabitFormNotifier, HabitFormState, String>((
+      ref,
+      id,
+    ) {
+      final repo = ref.watch(habitRepositoryProvider);
+      final notifier = HabitFormNotifier(repo, ref);
+      notifier.loadHabit(id);
+      return notifier;
+    });

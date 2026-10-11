@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 class HabitFormSection extends StatelessWidget {
   final String label;
@@ -29,7 +31,7 @@ class HabitFormSection extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF1B382B),
+                color: AppColors.onSurface,
               ),
             ),
             if (counterText != null)
@@ -38,21 +40,21 @@ class HabitFormSection extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
-                  color: const Color(0xFF8FA399),
+                  color: RamadanColors.textMuted,
                 ),
               ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.sm),
         child,
         if (errorText != null) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.xs + 2),
           Text(
             errorText!,
             style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: const Color(0xFFD9534F),
+              color: AppColors.error,
             ),
           ),
         ],

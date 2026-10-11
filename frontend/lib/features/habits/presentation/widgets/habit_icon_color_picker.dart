@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 class HabitIconColorPicker extends StatelessWidget {
   final int selectedIconCodePoint;
@@ -51,7 +53,8 @@ class HabitIconColorPicker extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             itemCount: presetIcons.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 10),
+            separatorBuilder: (context, index) =>
+                const SizedBox(width: AppSpacing.sm + 2),
             itemBuilder: (context, index) {
               final icon = presetIcons[index];
               final isSelected = icon.codePoint == selectedIconCodePoint;
@@ -65,12 +68,10 @@ class HabitIconColorPicker extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? currentColor.withValues(alpha: 0.14)
-                        : Colors.white,
+                        : AppColors.surface,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isSelected
-                          ? currentColor
-                          : const Color(0xFFD5E3D8),
+                      color: isSelected ? currentColor : RamadanColors.border,
                       width: isSelected ? 2 : 1,
                     ),
                   ),
@@ -78,7 +79,9 @@ class HabitIconColorPicker extends StatelessWidget {
                     child: Icon(
                       icon,
                       size: 22,
-                      color: isSelected ? currentColor : const Color(0xFF53665D),
+                      color: isSelected
+                          ? currentColor
+                          : AppColors.onSurfaceMuted,
                     ),
                   ),
                 ),
@@ -87,7 +90,7 @@ class HabitIconColorPicker extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.md - 2),
 
         // ── Preset Colors Row ──
         SizedBox(
@@ -96,7 +99,8 @@ class HabitIconColorPicker extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             itemCount: presetColors.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 12),
+            separatorBuilder: (context, index) =>
+                const SizedBox(width: AppSpacing.sm + 4),
             itemBuilder: (context, index) {
               final colorVal = presetColors[index];
               final isSelected = colorVal == selectedColorValue;

@@ -27,10 +27,7 @@ class RamadanProgressCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: RamadanColors.cardBackground,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: RamadanColors.goldBorder,
-          width: 1,
-        ),
+        border: Border.all(color: RamadanColors.goldBorder, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -229,10 +226,7 @@ class RamadanProgressCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: RamadanColors.cream,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: RamadanColors.goldBorder,
-                width: 1,
-              ),
+              border: Border.all(color: RamadanColors.goldBorder, width: 1),
             ),
             child: Row(
               children: [

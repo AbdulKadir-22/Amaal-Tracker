@@ -107,12 +107,6 @@ class HabitsListNotifier extends StateNotifier<HabitsListState> {
 
 final habitsListProvider =
     StateNotifierProvider<HabitsListNotifier, HabitsListState>((ref) {
-  final repo = ref.watch(habitRepositoryProvider);
-  return HabitsListNotifier(repo);
-});
-
-final habitDetailProvider =
-    FutureProvider.family<HabitEntity?, String>((ref, id) async {
-  final repo = ref.watch(habitRepositoryProvider);
-  return repo.getHabitById(id);
-});
+      final repo = ref.watch(habitRepositoryProvider);
+      return HabitsListNotifier(repo);
+    });

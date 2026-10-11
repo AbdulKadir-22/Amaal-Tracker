@@ -4,15 +4,12 @@ class MenstrualCycleEntry {
   final DateTime startDate;
   final DateTime? endDate;
 
-  const MenstrualCycleEntry({
-    required this.startDate,
-    this.endDate,
-  });
+  const MenstrualCycleEntry({required this.startDate, this.endDate});
 
   Map<String, dynamic> toJson() => {
-        'startDate': startDate.toIso8601String(),
-        'endDate': endDate?.toIso8601String(),
-      };
+    'startDate': startDate.toIso8601String(),
+    'endDate': endDate?.toIso8601String(),
+  };
 
   factory MenstrualCycleEntry.fromJson(Map<String, dynamic> json) =>
       MenstrualCycleEntry(
@@ -90,8 +87,9 @@ class MenstrualCycleModelAdapter extends TypeAdapter<MenstrualCycleModel> {
     };
     return MenstrualCycleModel(
       startDate: fields[0] != null ? DateTime.parse(fields[0] as String) : null,
-      expectedEndDate:
-          fields[1] != null ? DateTime.parse(fields[1] as String) : null,
+      expectedEndDate: fields[1] != null
+          ? DateTime.parse(fields[1] as String)
+          : null,
       isActive: fields[2] as bool? ?? false,
       history: (fields[3] as List?)?.cast<MenstrualCycleEntry>() ?? [],
     );

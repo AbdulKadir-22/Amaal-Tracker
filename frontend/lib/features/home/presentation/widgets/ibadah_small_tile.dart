@@ -84,7 +84,11 @@ class IbadahSmallTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Icon(icon, color: iconColor, size: 20),
-                Icon(Icons.chevron_right_rounded, color: chevronColor, size: 14),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: chevronColor,
+                  size: 14,
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -103,10 +107,7 @@ class IbadahSmallTile extends StatelessWidget {
               subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: subtitleColor,
-                fontSize: 9.5,
-              ),
+              style: TextStyle(color: subtitleColor, fontSize: 9.5),
             ),
           ],
         ),
