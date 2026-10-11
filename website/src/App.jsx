@@ -1,13 +1,9 @@
+import React from 'react';
+import { RouterProvider } from 'react-router-dom';
+import { router } from './router';
 
-function App(){
-
-  return (
-    <>
-      <h1 className="underline">
-        Hello, World
-      </h1>
-    </>
-  )
+export function App() {
+  return <RouterProvider router={router} />;
 }
 
 export default App;
