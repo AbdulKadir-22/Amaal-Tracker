@@ -21,7 +21,10 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
             children: [
               // ── Header Bar ──
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 12.0,
+                ),
                 child: Row(
                   children: [
                     GestureDetector(
@@ -60,7 +63,10 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 8.0,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -78,16 +84,24 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
 
                       Consumer(
                         builder: (context, ref, child) {
-                          final authState = ref.watch(authStateNotifierProvider);
+                          final authState = ref.watch(
+                            authStateNotifierProvider,
+                          );
                           String name = 'User';
                           String email = 'Not logged in';
                           String gender = 'Not set';
 
                           if (authState is AuthAuthenticated) {
-                            name = authState.user.name.isNotEmpty ? authState.user.name : 'User';
-                            email = authState.user.email.isNotEmpty ? authState.user.email : 'No email';
+                            name = authState.user.name.isNotEmpty
+                                ? authState.user.name
+                                : 'User';
+                            email = authState.user.email.isNotEmpty
+                                ? authState.user.email
+                                : 'No email';
                             if (authState.user.gender != null) {
-                              gender = authState.user.gender!.value == 'female' ? 'Female' : 'Male';
+                              gender = authState.user.gender!.value == 'female'
+                                  ? 'Female'
+                                  : 'Male';
                             }
                           }
 
@@ -95,7 +109,9 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                             decoration: BoxDecoration(
                               color: AppColors.surface,
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: AppColors.surfaceBorder),
+                              border: Border.all(
+                                color: AppColors.surfaceBorder,
+                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withValues(alpha: 0.03),
@@ -108,8 +124,13 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                               children: [
                                 ListTile(
                                   leading: CircleAvatar(
-                                    backgroundColor: AppColors.emeraldDeep.withValues(alpha: 0.15),
-                                    child: const Icon(Icons.person_rounded, color: AppColors.emeraldDeep, size: 20),
+                                    backgroundColor: AppColors.emeraldDeep
+                                        .withValues(alpha: 0.15),
+                                    child: const Icon(
+                                      Icons.person_rounded,
+                                      color: AppColors.emeraldDeep,
+                                      size: 20,
+                                    ),
                                   ),
                                   title: const Text(
                                     'Full Name',
@@ -127,11 +148,19 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                                     ),
                                   ),
                                 ),
-                                const Divider(height: 1, color: AppColors.surfaceDivider),
+                                const Divider(
+                                  height: 1,
+                                  color: AppColors.surfaceDivider,
+                                ),
                                 ListTile(
                                   leading: CircleAvatar(
-                                    backgroundColor: AppColors.emeraldDeep.withValues(alpha: 0.15),
-                                    child: const Icon(Icons.email_rounded, color: AppColors.emeraldDeep, size: 20),
+                                    backgroundColor: AppColors.emeraldDeep
+                                        .withValues(alpha: 0.15),
+                                    child: const Icon(
+                                      Icons.email_rounded,
+                                      color: AppColors.emeraldDeep,
+                                      size: 20,
+                                    ),
                                   ),
                                   title: const Text(
                                     'Logged-in Email',
@@ -149,14 +178,20 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                                     ),
                                   ),
                                 ),
-                                const Divider(height: 1, color: AppColors.surfaceDivider),
+                                const Divider(
+                                  height: 1,
+                                  color: AppColors.surfaceDivider,
+                                ),
                                 ListTile(
                                   leading: CircleAvatar(
-                                    backgroundColor: AppColors.emeraldDeep.withValues(alpha: 0.15),
+                                    backgroundColor: AppColors.emeraldDeep
+                                        .withValues(alpha: 0.15),
                                     child: Icon(
                                       gender == 'Male'
                                           ? Icons.male_rounded
-                                          : (gender == 'Female' ? Icons.female_rounded : Icons.transgender_rounded),
+                                          : (gender == 'Female'
+                                                ? Icons.female_rounded
+                                                : Icons.transgender_rounded),
                                       color: AppColors.emeraldDeep,
                                       size: 20,
                                     ),
@@ -245,7 +280,8 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                                 Icons.chevron_right_rounded,
                                 color: AppColors.onSurfaceMuted,
                               ),
-                              onTap: () => context.push(RouteNames.zikrRemindersPath),
+                              onTap: () =>
+                                  context.push(RouteNames.zikrRemindersPath),
                             ),
                           ],
                         ),
@@ -282,7 +318,11 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                             const ListTile(
                               leading: CircleAvatar(
                                 backgroundColor: AppColors.surfaceMuted,
-                                child: Icon(Icons.language_rounded, color: AppColors.emeraldDeep, size: 20),
+                                child: Icon(
+                                  Icons.language_rounded,
+                                  color: AppColors.emeraldDeep,
+                                  size: 20,
+                                ),
                               ),
                               title: Text(
                                 'App Language',
@@ -292,14 +332,30 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              subtitle: Text('English', style: TextStyle(color: AppColors.onSurfaceMuted, fontSize: 12)),
-                              trailing: Icon(Icons.chevron_right_rounded, color: AppColors.onSurfaceMuted),
+                              subtitle: Text(
+                                'English',
+                                style: TextStyle(
+                                  color: AppColors.onSurfaceMuted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              trailing: Icon(
+                                Icons.chevron_right_rounded,
+                                color: AppColors.onSurfaceMuted,
+                              ),
                             ),
-                            const Divider(height: 1, color: AppColors.surfaceDivider),
+                            const Divider(
+                              height: 1,
+                              color: AppColors.surfaceDivider,
+                            ),
                             const ListTile(
                               leading: CircleAvatar(
                                 backgroundColor: AppColors.surfaceMuted,
-                                child: Icon(Icons.person_outline_rounded, color: AppColors.emeraldDeep, size: 20),
+                                child: Icon(
+                                  Icons.person_outline_rounded,
+                                  color: AppColors.emeraldDeep,
+                                  size: 20,
+                                ),
                               ),
                               title: Text(
                                 'Account & Profile',
@@ -309,14 +365,30 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              subtitle: Text('Profile details & settings', style: TextStyle(color: AppColors.onSurfaceMuted, fontSize: 12)),
-                              trailing: Icon(Icons.chevron_right_rounded, color: AppColors.onSurfaceMuted),
+                              subtitle: Text(
+                                'Profile details & settings',
+                                style: TextStyle(
+                                  color: AppColors.onSurfaceMuted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              trailing: Icon(
+                                Icons.chevron_right_rounded,
+                                color: AppColors.onSurfaceMuted,
+                              ),
                             ),
-                            const Divider(height: 1, color: AppColors.surfaceDivider),
+                            const Divider(
+                              height: 1,
+                              color: AppColors.surfaceDivider,
+                            ),
                             ListTile(
                               leading: const CircleAvatar(
                                 backgroundColor: Color(0x33FF6B6B),
-                                child: Icon(Icons.logout_rounded, color: Color(0xFFFF6B6B), size: 20),
+                                child: Icon(
+                                  Icons.logout_rounded,
+                                  color: Color(0xFFFF6B6B),
+                                  size: 20,
+                                ),
                               ),
                               title: const Text(
                                 'Log Out',
@@ -326,9 +398,17 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              subtitle: const Text('Clear session and return to welcome screen', style: TextStyle(color: AppColors.onSurfaceMuted, fontSize: 12)),
+                              subtitle: const Text(
+                                'Clear session and return to welcome screen',
+                                style: TextStyle(
+                                  color: AppColors.onSurfaceMuted,
+                                  fontSize: 12,
+                                ),
+                              ),
                               onTap: () async {
-                                await ref.read(authStateNotifierProvider.notifier).logout();
+                                await ref
+                                    .read(authStateNotifierProvider.notifier)
+                                    .logout();
                                 if (context.mounted) {
                                   context.go(RouteNames.welcomePath);
                                 }

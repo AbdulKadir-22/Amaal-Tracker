@@ -8,6 +8,8 @@ abstract class StorageKeys {
   static const String zikrBox = 'zikr_box';
   static const String zikrHistoryBox = 'zikr_history_box';
   static const String zikrReminderBox = 'zikr_reminder_box';
+  static const String habitsBox = 'habits';
+  static const String habitLogsBox = 'habit_logs';
 }
 
 

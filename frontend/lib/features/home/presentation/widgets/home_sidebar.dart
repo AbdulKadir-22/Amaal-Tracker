@@ -74,16 +74,67 @@ class HomeSidebar extends ConsumerWidget {
               ),
             ),
 
-            Divider(
-              color: Colors.white.withValues(alpha: 0.08),
-              height: 1,
-            ),
+            Divider(color: Colors.white.withValues(alpha: 0.08), height: 1),
 
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   children: [
                     const SizedBox(height: 8),
+
+                    // ── Habits ──
+                    ListTile(
+                      leading: const Icon(
+                        Icons.checklist_rounded,
+                        color: AppColors.textSecondary,
+                        size: 22,
+                      ),
+                      title: const Text(
+                        'Habits',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(context).pop(); // close drawer
+                        context.push(RouteNames.habitDashboardPath);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                    ),
+
+                    // ── Habit Streak & Insights ──
+                    ListTile(
+                      leading: const Icon(
+                        Icons.local_fire_department_rounded,
+                        color: AppColors.textSecondary,
+                        size: 22,
+                      ),
+                      title: const Text(
+                        'Streak & Insights',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(context).pop(); // close drawer
+                        context.push(RouteNames.habitStreakInsightsPath);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                    ),
 
                     // ── Settings ──
                     ListTile(
@@ -107,8 +158,9 @@ class HomeSidebar extends ConsumerWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 20),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
                     ),
 
                     const SizedBox(height: 12),
@@ -163,8 +215,9 @@ class HomeSidebar extends ConsumerWidget {
                                 ),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? AppColors.primaryLight
-                                          .withValues(alpha: 0.25)
+                                      ? AppColors.primaryLight.withValues(
+                                          alpha: 0.25,
+                                        )
                                       : Colors.white.withValues(alpha: 0.04),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
@@ -254,8 +307,9 @@ class HomeSidebar extends ConsumerWidget {
                         ),
                       ),
                       activeThumbColor: AppColors.accentGold,
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 20.0),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20.0,
+                      ),
                     ),
                     const SizedBox(height: 16),
 
@@ -282,7 +336,9 @@ class HomeSidebar extends ConsumerWidget {
                       ),
                       onTap: () async {
                         Navigator.of(context).pop(); // close drawer
-                        await ref.read(authStateNotifierProvider.notifier).logout();
+                        await ref
+                            .read(authStateNotifierProvider.notifier)
+                            .logout();
                         if (context.mounted) {
                           context.go(RouteNames.welcomePath);
                         }
@@ -290,8 +346,9 @@ class HomeSidebar extends ConsumerWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 20),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
                     ),
                     const SizedBox(height: 12),
                   ],

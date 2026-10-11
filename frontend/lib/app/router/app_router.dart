@@ -42,8 +42,12 @@ import '../../features/journal/presentation/screens/journal_list_screen.dart';
 import '../../features/journal/presentation/screens/new_journal_screen.dart';
 import '../../features/journal/presentation/screens/view_journal_screen.dart';
 import '../../features/journal/presentation/screens/edit_journal_screen.dart';
+import '../../features/habits/presentation/screens/add_edit_habit_screen.dart';
+import '../../features/habits/presentation/screens/habit_dashboard_screen.dart';
+import '../../features/habits/presentation/screens/habit_details_screen.dart';
+import '../../features/habits/presentation/screens/habit_history_screen.dart';
+import '../../features/habits/presentation/screens/habit_streak_insights_screen.dart';
 import 'route_names.dart';
-
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
@@ -122,13 +126,17 @@ abstract class AppRouter {
 
       // ── Main Shell Route with Stateful Tab Branches ──
       StatefulShellRoute.indexedStack(
-        builder: (BuildContext context, GoRouterState state,
-            StatefulNavigationShell navigationShell) {
-          return MainShellScaffold(
-            navigationShell: navigationShell,
-            showBottomNav: _shouldShowBottomNav(state),
-          );
-        },
+        builder:
+            (
+              BuildContext context,
+              GoRouterState state,
+              StatefulNavigationShell navigationShell,
+            ) {
+              return MainShellScaffold(
+                navigationShell: navigationShell,
+                showBottomNav: _shouldShowBottomNav(state),
+              );
+            },
         branches: [
           // ── Branch 0: Home ──
           StatefulShellBranch(
@@ -158,21 +166,18 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.namaz,
                 path: RouteNames.namazPath,
-                builder: (context, state) =>
-                    const SalahOverviewScreen(),
+                builder: (context, state) => const SalahOverviewScreen(),
               ),
               GoRoute(
                 name: RouteNames.salah,
                 path: RouteNames.salahPath,
-                builder: (context, state) =>
-                    const SalahOverviewScreen(),
+                builder: (context, state) => const SalahOverviewScreen(),
               ),
               GoRoute(
                 name: RouteNames.salahDetail,
                 path: RouteNames.salahDetailPath,
                 builder: (context, state) {
-                  final salahName =
-                      state.pathParameters['salahName'] ?? 'Fajr';
+                  final salahName = state.pathParameters['salahName'] ?? 'Fajr';
                   return SalahDetailScreen(salahName: salahName);
                 },
               ),
@@ -208,7 +213,10 @@ abstract class AppRouter {
                     category = map['category'] as CategoryEntity?;
                     initialQuery = map['initialQuery'] as String?;
                   }
-                  return DuaListScreen(category: category, initialQuery: initialQuery);
+                  return DuaListScreen(
+                    category: category,
+                    initialQuery: initialQuery,
+                  );
                 },
               ),
               GoRoute(
@@ -220,9 +228,13 @@ abstract class AppRouter {
                   if (state.extra is Map<String, dynamic>) {
                     final map = state.extra as Map<String, dynamic>;
                     duaId = map['duaId'] as int? ?? 0;
-                    siblingList = map['siblingList'] as List<DuaEntity>? ?? const [];
+                    siblingList =
+                        map['siblingList'] as List<DuaEntity>? ?? const [];
                   }
-                  return DuaDetailScreen(duaId: duaId, siblingList: siblingList);
+                  return DuaDetailScreen(
+                    duaId: duaId,
+                    siblingList: siblingList,
+                  );
                 },
               ),
               GoRoute(
@@ -310,8 +322,53 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.dailyHabits,
                 path: RouteNames.dailyHabitsPath,
-                builder: (context, state) =>
-                    const DailyHabitsPlaceholderScreen(),
+                builder: (context, state) => const HabitDashboardScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.habitDashboard,
+                path: RouteNames.habitDashboardPath,
+                builder: (context, state) => const HabitDashboardScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.habitDetails,
+                path: RouteNames.habitDetailsPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'] ?? '';
+                  return HabitDetailsScreen(habitId: id);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.habitHistory,
+                path: RouteNames.habitHistoryPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'] ?? '';
+                  return HabitHistoryScreen(habitId: id);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.habitStreakInsights,
+                path: RouteNames.habitStreakInsightsPath,
+                builder: (context, state) => const HabitStreakInsightsScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.habitStreakInsightsDetailPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'];
+                  return HabitStreakInsightsScreen(habitId: id);
+                },
+              ),
+              GoRoute(
+                name: RouteNames.addHabit,
+                path: RouteNames.addHabitPath,
+                builder: (context, state) => const AddEditHabitScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.editHabit,
+                path: RouteNames.editHabitPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'];
+                  return AddEditHabitScreen(habitId: id);
+                },
               ),
               GoRoute(
                 name: RouteNames.selfReflection,

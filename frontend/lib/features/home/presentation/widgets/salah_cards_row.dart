@@ -39,12 +39,19 @@ class SalahCardsRow extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 3.0),
                 child: SalahCard(
                   prayerType: prayer.prayerType,
-                  name: prayerDisplayName(prayer.prayerType, strings, prayer.date, userGender),
+                  name: prayerDisplayName(
+                    prayer.prayerType,
+                    strings,
+                    prayer.date,
+                    userGender,
+                  ),
                   time: DateTimeFormatter.time(prayer.scheduledTime),
                   icon: iconForPrayer(prayer.prayerType),
                   isCompleted: prayer.isPerformed,
                   isLocked: isLocked,
-                  onRadioTap: onRadioTap != null ? () => onRadioTap!(prayer) : null,
+                  onRadioTap: onRadioTap != null
+                      ? () => onRadioTap!(prayer)
+                      : null,
                 ),
               ),
             ),

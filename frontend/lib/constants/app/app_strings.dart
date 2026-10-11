@@ -34,4 +34,20 @@ abstract class AppStrings {
   static const String accuracyLow = 'Low';
   static const String locationPermissionDenied = 'Location permission is required to calculate Qibla direction.';
   static const String sensorUnavailable = 'Compass sensor is not available on this device.';
+
+  // Habit Streak & Insights Strings
+  static const String habitStreakTitle = 'Streak & Insights';
+  static const String habitStreakSubtitle = 'Motivation and long-term progress';
+  static const String habitCurrentStreak = 'Current Streak';
+  static const String habitLongestStreak = 'Longest Streak';
+  static const String habitTotalDays = 'Total Days';
+  static const String habitCompletionRate = 'Completion Rate';
+  static const String habitStreakCalendar = 'Streak Calendar';
+  static const String habitInsights = 'Insights';
+  static const String habitLegendCompleted = 'Completed';
+  static const String habitLegendPartial = 'Partial';
+  static const String habitLegendMissed = 'Missed';
+  static const String habitHadithConsistency =
+      '"The most beloved deeds to Allah are those that are consistent, even if they are small."\n— Sahih al-Bukhari';
+  static const String habitNoInsights = 'Keep tracking to unlock insights.';
 }

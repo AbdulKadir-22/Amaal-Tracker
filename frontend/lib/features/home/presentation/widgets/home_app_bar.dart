@@ -33,7 +33,9 @@ class HomeAppBar extends StatelessWidget {
                 height: 34,
                 errorBuilder: (context, error, stackTrace) => Icon(
                   Icons.mosque_rounded,
-                  color: isDark ? AppColors.accentGold : AppColors.primaryMedium,
+                  color: isDark
+                      ? AppColors.accentGold
+                      : AppColors.primaryMedium,
                   size: 34,
                 ),
               ),
@@ -48,7 +50,9 @@ class HomeAppBar extends StatelessWidget {
                       fontFamily: 'PlayfairDisplay',
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.textPrimary : AppColors.onSurface,
+                      color: isDark
+                          ? AppColors.textPrimary
+                          : AppColors.onSurface,
                       height: 1.0,
                       letterSpacing: 0.5,
                     ),
@@ -85,7 +89,9 @@ class HomeAppBar extends StatelessWidget {
                   Text(
                     'Qibla',
                     style: TextStyle(
-                      color: isDark ? AppColors.textSecondary : AppColors.onSurfaceMuted,
+                      color: isDark
+                          ? AppColors.textSecondary
+                          : AppColors.onSurfaceMuted,
                       fontSize: 9,
                       fontWeight: FontWeight.w500,
                     ),

@@ -14,10 +14,7 @@ class SalahCompletionBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: RamadanColors.cream,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: RamadanColors.goldBorder,
-          width: 1,
-        ),
+        border: Border.all(color: RamadanColors.goldBorder, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -94,10 +91,7 @@ class SalahCompletionBanner extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 3),
-                Text(
-                  '💚',
-                  style: TextStyle(fontSize: 10),
-                ),
+                Text('💚', style: TextStyle(fontSize: 10)),
               ],
             ),
           ),

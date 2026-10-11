@@ -48,8 +48,12 @@ class HomeScreen extends ConsumerWidget {
     // Salah detail screen also writes to.
     final salahState = ref.watch(salahStateNotifierProvider);
     final prayers = salahState.todayPrayers;
-    final completedCount = prayers.where((p) => p.status == PrayerStatus.completed).length;
-    final qadhaCount = prayers.where((p) => p.status == PrayerStatus.qadha).length;
+    final completedCount = prayers
+        .where((p) => p.status == PrayerStatus.completed)
+        .length;
+    final qadhaCount = prayers
+        .where((p) => p.status == PrayerStatus.qadha)
+        .length;
     final isAllSalahPerformed =
         prayers.isNotEmpty && (completedCount + qadhaCount) == prayers.length;
 
@@ -72,7 +76,10 @@ class HomeScreen extends ConsumerWidget {
             children: [
               // ── App Bar ──
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 4.0,
+                ),
                 child: HomeAppBar(
                   // Always dark on the Dua background
                   isDark: true,
@@ -232,12 +239,10 @@ class _LocationNotice extends ConsumerWidget {
           ),
           const SizedBox(width: 8),
           GestureDetector(
-            onTap: () => ref
-                .read(salahStateNotifierProvider.notifier)
-                .retryLocation(),
+            onTap: () =>
+                ref.read(salahStateNotifierProvider.notifier).retryLocation(),
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               decoration: BoxDecoration(
                 color: AppColors.primaryMedium,
                 borderRadius: BorderRadius.circular(12),
@@ -284,7 +289,8 @@ class _DefaultModeContent extends ConsumerWidget {
           strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
-          onRadioTap: (entry) => showFardQuickMarkBottomSheet(context, ref, entry, s),
+          onRadioTap: (entry) =>
+              showFardQuickMarkBottomSheet(context, ref, entry, s),
         ),
 
         if (isAllSalahPerformed) ...[
@@ -332,7 +338,8 @@ class _RamadanModeContent extends ConsumerWidget {
           strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
-          onRadioTap: (entry) => showFardQuickMarkBottomSheet(context, ref, entry, s),
+          onRadioTap: (entry) =>
+              showFardQuickMarkBottomSheet(context, ref, entry, s),
         ),
 
         if (isAllSalahPerformed) ...[
@@ -454,8 +461,18 @@ class _MenstrualModeContent extends StatelessWidget {
 
   String _monthName(int month) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return months[(month - 1).clamp(0, 11)];
   }
@@ -506,8 +523,11 @@ class _MenstrualStatusCard extends StatelessWidget {
               color: MenstrualColors.menstrualIconBg,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.favorite_rounded,
-                color: MenstrualColors.menstrual, size: 26),
+            child: const Icon(
+              Icons.favorite_rounded,
+              color: MenstrualColors.menstrual,
+              size: 26,
+            ),
           ),
           const SizedBox(width: 12),
 
@@ -532,7 +552,9 @@ class _MenstrualStatusCard extends StatelessWidget {
                     if (isActive)
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: MenstrualColors.menstrualIconBg,
                           borderRadius: BorderRadius.circular(12),
@@ -563,18 +585,25 @@ class _MenstrualStatusCard extends StatelessWidget {
                   onTap: () {},
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 8),
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: MenstrualColors.menstrualCard,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                          color: MenstrualColors.menstrualBorder, width: 1),
+                        color: MenstrualColors.menstrualBorder,
+                        width: 1,
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.calendar_month_rounded,
-                            color: MenstrualColors.menstrualDark, size: 16),
+                        const Icon(
+                          Icons.calendar_month_rounded,
+                          color: MenstrualColors.menstrualDark,
+                          size: 16,
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           s.homeMenstrualViewCalendar,
@@ -601,35 +630,47 @@ class _MenstrualStatusCard extends StatelessWidget {
                 value: isActive,
                 onChanged: (val) => notifier.toggleMenstrualMode(val),
                 activeThumbColor: MenstrualColors.menstrual,
-                activeTrackColor:
-                    MenstrualColors.menstrualLight.withValues(alpha: 0.8),
+                activeTrackColor: MenstrualColors.menstrualLight.withValues(
+                  alpha: 0.8,
+                ),
               ),
               const SizedBox(height: 8),
-              Text(s.homeMenstrualStarted,
-                  style: const TextStyle(
-                      color: MenstrualColors.menstrualDisabledText,
-                      fontSize: 10)),
+              Text(
+                s.homeMenstrualStarted,
+                style: const TextStyle(
+                  color: MenstrualColors.menstrualDisabledText,
+                  fontSize: 10,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(startedOn,
-                  style: const TextStyle(
-                      color: MenstrualColors.menstrualDark,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700)),
+              Text(
+                startedOn,
+                style: const TextStyle(
+                  color: MenstrualColors.menstrualDark,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 6),
-              Text(s.homeMenstrualExpectedEnd,
-                  style: const TextStyle(
-                      color: MenstrualColors.menstrualDisabledText,
-                      fontSize: 10)),
+              Text(
+                s.homeMenstrualExpectedEnd,
+                style: const TextStyle(
+                  color: MenstrualColors.menstrualDisabledText,
+                  fontSize: 10,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(expectedEnd,
-                  style: const TextStyle(
-                      color: MenstrualColors.menstrualDark,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700)),
+              Text(
+                expectedEnd,
+                style: const TextStyle(
+                  color: MenstrualColors.menstrualDark,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 8),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: MenstrualColors.menstrualIconBg,
                   borderRadius: BorderRadius.circular(10),
@@ -665,8 +706,9 @@ class _MenstrualInfoBanner extends StatelessWidget {
         color: MenstrualColors.menstrualCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-            color: MenstrualColors.menstrualBorder.withValues(alpha: 0.6),
-            width: 1),
+          color: MenstrualColors.menstrualBorder.withValues(alpha: 0.6),
+          width: 1,
+        ),
       ),
       child: Row(
         children: [
@@ -676,33 +718,43 @@ class _MenstrualInfoBanner extends StatelessWidget {
               color: MenstrualColors.menstrualIconBg,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.info_outline_rounded,
-                color: MenstrualColors.menstrualTextPrimary, size: 20),
+            child: const Icon(
+              Icons.info_outline_rounded,
+              color: MenstrualColors.menstrualTextPrimary,
+              size: 20,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.homeMenstrualSalahPaused,
-                    style: const TextStyle(
-                      color: MenstrualColors.menstrualTextPrimary,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                    )),
+                Text(
+                  s.homeMenstrualSalahPaused,
+                  style: const TextStyle(
+                    color: MenstrualColors.menstrualTextPrimary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(s.homeMenstrualSalahPausedDetail,
-                    style: const TextStyle(
-                      color: MenstrualColors.menstrualTextSecondary,
-                      fontSize: 11,
-                      height: 1.3,
-                    )),
+                Text(
+                  s.homeMenstrualSalahPausedDetail,
+                  style: const TextStyle(
+                    color: MenstrualColors.menstrualTextSecondary,
+                    fontSize: 11,
+                    height: 1.3,
+                  ),
+                ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          const Icon(Icons.person_pin_rounded,
-              color: MenstrualColors.menstrualDisabledText, size: 32),
+          const Icon(
+            Icons.person_pin_rounded,
+            color: MenstrualColors.menstrualDisabledText,
+            size: 32,
+          ),
         ],
       ),
     );
@@ -723,8 +775,9 @@ class _MenstrualReassuranceCard extends StatelessWidget {
         color: MenstrualColors.menstrualCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-            color: MenstrualColors.menstrualBorder.withValues(alpha: 0.6),
-            width: 1),
+          color: MenstrualColors.menstrualBorder.withValues(alpha: 0.6),
+          width: 1,
+        ),
       ),
       child: Row(
         children: [
@@ -734,27 +787,34 @@ class _MenstrualReassuranceCard extends StatelessWidget {
               color: MenstrualColors.menstrualIconBg,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.favorite_border_rounded,
-                color: MenstrualColors.menstrual, size: 20),
+            child: const Icon(
+              Icons.favorite_border_rounded,
+              color: MenstrualColors.menstrual,
+              size: 20,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.homeMenstrualRemember,
-                    style: const TextStyle(
-                      color: MenstrualColors.menstrualTextPrimary,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                    )),
+                Text(
+                  s.homeMenstrualRemember,
+                  style: const TextStyle(
+                    color: MenstrualColors.menstrualTextPrimary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(s.homeMenstrualRememberText,
-                    style: const TextStyle(
-                      color: MenstrualColors.menstrualTextSecondary,
-                      fontSize: 11,
-                      height: 1.35,
-                    )),
+                Text(
+                  s.homeMenstrualRememberText,
+                  style: const TextStyle(
+                    color: MenstrualColors.menstrualTextSecondary,
+                    fontSize: 11,
+                    height: 1.35,
+                  ),
+                ),
               ],
             ),
           ),
@@ -787,15 +847,22 @@ class _EndMenstrualBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.homeMenstrualPeriodEnded,
-                    style: const TextStyle(
-                        color: AppColors.onSurface,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700)),
+                Text(
+                  s.homeMenstrualPeriodEnded,
+                  style: const TextStyle(
+                    color: AppColors.onSurface,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(s.homeMenstrualPeriodEndedSubtitle,
-                    style: const TextStyle(
-                        color: Color(0xFF53665D), fontSize: 11)),
+                Text(
+                  s.homeMenstrualPeriodEndedSubtitle,
+                  style: const TextStyle(
+                    color: Color(0xFF53665D),
+                    fontSize: 11,
+                  ),
+                ),
               ],
             ),
           ),
@@ -803,15 +870,13 @@ class _EndMenstrualBanner extends StatelessWidget {
           GestureDetector(
             onTap: () => notifier.endMenstrualMode(),
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: MenstrualColors.menstrualDark,
                 borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color:
-                        MenstrualColors.menstrualDark.withValues(alpha: 0.3),
+                    color: MenstrualColors.menstrualDark.withValues(alpha: 0.3),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -820,9 +885,10 @@ class _EndMenstrualBanner extends StatelessWidget {
               child: Text(
                 s.homeMenstrualEndMode,
                 style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700),
+                  color: Colors.white,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ),
@@ -869,7 +935,7 @@ class _IbadahQuickGrid extends StatelessWidget {
         icon: Icons.checklist_rounded,
         title: s.homeDailyHabits,
         subtitle: s.homeDailyHabitsSubtitle,
-        route: RouteNames.dailyHabitsPath,
+        route: RouteNames.habitDashboardPath,
         style: style,
       ),
       IbadahSmallTile(
@@ -889,21 +955,25 @@ class _IbadahQuickGrid extends StatelessWidget {
 
     return Column(
       children: [
-        Row(children: [
-          Expanded(child: tiles[0]),
-          const SizedBox(width: 8),
-          Expanded(child: tiles[1]),
-          const SizedBox(width: 8),
-          Expanded(child: tiles[2]),
-        ]),
+        Row(
+          children: [
+            Expanded(child: tiles[0]),
+            const SizedBox(width: 8),
+            Expanded(child: tiles[1]),
+            const SizedBox(width: 8),
+            Expanded(child: tiles[2]),
+          ],
+        ),
         const SizedBox(height: 8),
-        Row(children: [
-          Expanded(child: tiles[3]),
-          const SizedBox(width: 8),
-          Expanded(child: tiles[4]),
-          const SizedBox(width: 8),
-          Expanded(child: tiles[5]),
-        ]),
+        Row(
+          children: [
+            Expanded(child: tiles[3]),
+            const SizedBox(width: 8),
+            Expanded(child: tiles[4]),
+            const SizedBox(width: 8),
+            Expanded(child: tiles[5]),
+          ],
+        ),
       ],
     );
   }
@@ -949,8 +1019,7 @@ class _EndDayBanner extends StatelessWidget {
           GestureDetector(
             onTap: () {},
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: AppColors.primaryMedium,
                 borderRadius: BorderRadius.circular(14),
@@ -967,8 +1036,11 @@ class _EndDayBanner extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  const Icon(Icons.chevron_right_rounded,
-                      color: Colors.white, size: 16),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: Colors.white,
+                    size: 16,
+                  ),
                 ],
               ),
             ),
@@ -990,7 +1062,12 @@ void showFardQuickMarkBottomSheet(
   LocalizedStrings s,
 ) {
   final homeState = ref.read(homeStateProvider);
-  final displayName = prayerDisplayName(entry.prayerType, s, entry.date, homeState.gender);
+  final displayName = prayerDisplayName(
+    entry.prayerType,
+    s,
+    entry.date,
+    homeState.gender,
+  );
 
   showModalBottomSheet<void>(
     context: context,
@@ -1021,7 +1098,11 @@ void showFardQuickMarkBottomSheet(
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, size: 20, color: AppColors.onSurfaceMuted),
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      size: 20,
+                      color: AppColors.onSurfaceMuted,
+                    ),
                     onPressed: () => Navigator.of(modalContext).pop(),
                   ),
                 ],
@@ -1035,11 +1116,18 @@ void showFardQuickMarkBottomSheet(
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFFBEB),
                   borderRadius: BorderRadius.circular(12.0),
-                  border: Border.all(color: const Color(0xFFFDE68A), width: 1.0),
+                  border: Border.all(
+                    color: const Color(0xFFFDE68A),
+                    width: 1.0,
+                  ),
                 ),
                 child: Row(
                   children: const [
-                    Icon(Icons.info_outline_rounded, size: 20, color: Color(0xFFD97706)),
+                    Icon(
+                      Icons.info_outline_rounded,
+                      size: 20,
+                      color: Color(0xFFD97706),
+                    ),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -1060,10 +1148,9 @@ void showFardQuickMarkBottomSheet(
               // Option 1: Mark as Completed
               ElevatedButton(
                 onPressed: () {
-                  ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
-                        entry.id,
-                        PrayerStatus.completed,
-                      );
+                  ref
+                      .read(salahStateNotifierProvider.notifier)
+                      .updatePrayerStatus(entry.id, PrayerStatus.completed);
                   Navigator.of(modalContext).pop();
                 },
                 style: ElevatedButton.styleFrom(
@@ -1084,7 +1171,10 @@ void showFardQuickMarkBottomSheet(
                       entry.status == PrayerStatus.completed
                           ? 'Keep as Completed (Fard Only)'
                           : 'Mark as Completed',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -1094,10 +1184,9 @@ void showFardQuickMarkBottomSheet(
               // Option 2: Mark as Qadha
               OutlinedButton(
                 onPressed: () {
-                  ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
-                        entry.id,
-                        PrayerStatus.qadha,
-                      );
+                  ref
+                      .read(salahStateNotifierProvider.notifier)
+                      .updatePrayerStatus(entry.id, PrayerStatus.qadha);
                   Navigator.of(modalContext).pop();
                 },
                 style: OutlinedButton.styleFrom(
@@ -1117,7 +1206,10 @@ void showFardQuickMarkBottomSheet(
                       entry.status == PrayerStatus.qadha
                           ? 'Keep as Qadha (Fard Only)'
                           : 'Mark as Qadha',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -1128,10 +1220,9 @@ void showFardQuickMarkBottomSheet(
                 const SizedBox(height: 10),
                 TextButton(
                   onPressed: () {
-                    ref.read(salahStateNotifierProvider.notifier).updatePrayerStatus(
-                          entry.id,
-                          PrayerStatus.notStarted,
-                        );
+                    ref
+                        .read(salahStateNotifierProvider.notifier)
+                        .updatePrayerStatus(entry.id, PrayerStatus.notStarted);
                     Navigator.of(modalContext).pop();
                   },
                   style: TextButton.styleFrom(
@@ -1154,7 +1245,10 @@ void showFardQuickMarkBottomSheet(
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.onSurfaceMuted,
                   ),
-                  child: const Text('Cancel', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                  child: const Text(
+                    'Cancel',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
                 ),
               ),
             ],
