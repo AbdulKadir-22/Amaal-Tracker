@@ -1,30 +1,15 @@
-import React from 'react';
 import { Target, Eye, Users } from 'lucide-react';
 import quranIllustration from '../../../assets/background/quran-mosque-illustration.webp';
-import { VALUE_PROPOSITIONS } from '../data/landingData';
 
 export function AboutSection() {
-  const getIcon = (name) => {
-    switch (name) {
-      case 'Target':
-        return <Target className="w-5 h-5 text-[#106A46]" />;
-      case 'Eye':
-        return <Eye className="w-5 h-5 text-[#106A46]" />;
-      case 'Users':
-        return <Users className="w-5 h-5 text-[#106A46]" />;
-      default:
-        return <Target className="w-5 h-5 text-[#106A46]" />;
-    }
-  };
-
   return (
     <section id="project" className="relative py-20 sm:py-24 bg-[#FAF9F5] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Quran Mosque Illustration */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-none">
-              <div className="relative rounded-3xl overflow-hidden drop-shadow-[0_15px_35px_rgba(16,106,70,0.12)] transition-transform duration-300 hover:scale-[1.01]">
+              <div className="relative overflow-hidden transition-transform duration-300 hover:scale-[1.01]">
                 <img
                   src={quranIllustration}
                   alt="Holy Quran on wooden rehal with mosque illustration"
@@ -36,37 +21,62 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right Column: Title, Copy & Value Proposition Cards */}
+          {/* Right Column: Title, Copy & Original Horizontal Mission Blocks */}
           <div className="lg:col-span-7 text-left">
             <h2 className="font-serif-title text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#103020] tracking-tight leading-tight">
               What is Amaal Tracker?
             </h2>
 
-            <p className="mt-5 text-base sm:text-lg text-[#354F3F] leading-relaxed font-normal">
+            <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#354F3F] leading-relaxed font-normal max-w-2xl">
               Amaal Tracker helps Muslims organize their spiritual life in a simple, beautiful, and motivating way. It brings together daily worship tracking, Qur'an, duas, dhikr, habits, and personal reflection — all in one place.
             </p>
 
-            {/* 3 Value Cards */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {VALUE_PROPOSITIONS.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-2xl p-5 border border-[#E4ECE7] shadow-[0_4px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(16,106,70,0.08)] hover:border-[#106A46]/30 transition-all duration-200 group"
-                >
-                  {/* Icon circle */}
-                  <div className="w-10 h-10 rounded-xl bg-[#EBF5EF] group-hover:bg-[#DFF0E5] flex items-center justify-center mb-3.5 transition-colors">
-                    {getIcon(item.iconName)}
-                  </div>
-
-                  <h3 className="font-serif-title text-base font-bold text-[#123522] tracking-tight mb-1.5">
-                    {item.title}
+            {/* Authoritative Horizontal Mission, Vision, and For Everyone Row with Vertical Dividers */}
+            <div className="mt-8 sm:mt-10 pt-6 border-t border-[#E5EDE8] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2EBE5]">
+              {/* 1. Our Mission */}
+              <div className="flex items-start gap-3 sm:pr-4">
+                <div className="w-10 h-10 rounded-full bg-[#E5F2EB] flex items-center justify-center flex-shrink-0 text-[#106A46]">
+                  <Target className="w-5 h-5 text-[#106A46]" />
+                </div>
+                <div>
+                  <h3 className="font-serif-title text-[15px] sm:text-base font-bold text-[#113322]">
+                    Our Mission
                   </h3>
-
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-[#556E5F]">
-                    {item.description}
+                  <p className="text-xs text-[#556E5F] leading-snug mt-1">
+                    To make it easier for Muslims to build consistent habits of worship and get closer to Allah.
                   </p>
                 </div>
-              ))}
+              </div>
+
+              {/* 2. Our Vision */}
+              <div className="flex items-start gap-3 pt-5 sm:pt-0 sm:px-4">
+                <div className="w-10 h-10 rounded-full bg-[#E5F2EB] flex items-center justify-center flex-shrink-0 text-[#106A46]">
+                  <Eye className="w-5 h-5 text-[#106A46]" />
+                </div>
+                <div>
+                  <h3 className="font-serif-title text-[15px] sm:text-base font-bold text-[#113322]">
+                    Our Vision
+                  </h3>
+                  <p className="text-xs text-[#556E5F] leading-snug mt-1">
+                    A globally accessible app that supports a stronger, more mindful Muslim Ummah.
+                  </p>
+                </div>
+              </div>
+
+              {/* 3. For Everyone */}
+              <div className="flex items-start gap-3 pt-5 sm:pt-0 sm:pl-4">
+                <div className="w-10 h-10 rounded-full bg-[#E5F2EB] flex items-center justify-center flex-shrink-0 text-[#106A46]">
+                  <Users className="w-5 h-5 text-[#106A46]" />
+                </div>
+                <div>
+                  <h3 className="font-serif-title text-[15px] sm:text-base font-bold text-[#113322]">
+                    For Everyone
+                  </h3>
+                  <p className="text-xs text-[#556E5F] leading-snug mt-1">
+                    Designed for Muslims of all ages who want to organize their Islamic life.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

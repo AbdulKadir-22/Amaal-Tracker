@@ -1,5 +1,4 @@
-import React from 'react';
-import Navbar from '../components/Navbar';
+import { useNavigate } from 'react-router-dom';
 import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
 import FeaturesGrid from '../components/FeaturesGrid';
@@ -8,26 +7,24 @@ import SupportBanner from '../components/SupportBanner';
 import Footer from '../components/Footer';
 
 export function LandingPage() {
-  const scrollToSection = (id) => {
-    const elem = document.getElementById(id);
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
-    }
+  const navigate = useNavigate();
+
+  const goToSponsorForm = () => {
+    navigate('/contributors#sponsor-form');
+  };
+
+  const goToProject = () => {
+    navigate('/project');
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#1E2923]">
-      {/* Top Navigation */}
-      <Navbar
-        onSponsorClick={() => scrollToSection('sponsorship')}
-      />
-
+    <div className="flex-1 flex flex-col">
       {/* Main Page Flow */}
       <main className="flex-1">
         {/* 1. Hero Section */}
         <HeroSection
-          onExploreClick={() => scrollToSection('project')}
-          onSponsorClick={() => scrollToSection('sponsorship')}
+          onExploreClick={goToProject}
+          onSponsorClick={goToSponsorForm}
         />
 
         {/* 2. What is Amaal Tracker? */}
@@ -41,12 +38,12 @@ export function LandingPage() {
 
         {/* 5. Support & Partnership Banner */}
         <SupportBanner
-          onPartnerClick={() => scrollToSection('sponsorship')}
-          onExploreClick={() => scrollToSection('project')}
+          onPartnerClick={goToSponsorForm}
+          onExploreClick={goToProject}
         />
       </main>
 
-      {/* Footer */}
+      {/* Authoritative Single-Row Home Footer */}
       <Footer />
     </div>
   );
