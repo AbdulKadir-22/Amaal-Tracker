@@ -1,13 +1,8 @@
-import splashImg from '../../../assets/screenshot/01 Splash.webp';
-import duaListImg from '../../../assets/screenshot/02 Dua List & Search.webp';
-import welcomeImg from '../../../assets/screenshot/02 Welcome.webp';
-import duaDetailsImg from '../../../assets/screenshot/03 Dua Details.webp';
-import loginImg from '../../../assets/screenshot/03 Login.webp';
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Project', href: '#project' },
-  { label: 'Contributors & Sponsorship', href: '#sponsorship' },
+  { label: 'Home', href: '/' },
+  { label: 'Project', href: '/project' },
+  { label: 'Contributors', href: '/contributors' },
 ];
 
 export const VALUE_PROPOSITIONS = [
@@ -88,7 +83,7 @@ export const APP_PREVIEW_SCREENS = [
     title: 'Assalamu Alaikum',
     subtitle: 'Daily Dashboard & Prayer Times',
     category: 'Home',
-    image: welcomeImg,
+    image: null,
     mockType: 'home',
   },
   {
@@ -96,7 +91,7 @@ export const APP_PREVIEW_SCREENS = [
     title: 'Read Quran',
     subtitle: 'Juz & Surah Reader Tracker',
     category: "Qur'an",
-    image: splashImg,
+    image: null,
     mockType: 'quran',
   },
   {
@@ -104,7 +99,7 @@ export const APP_PREVIEW_SCREENS = [
     title: 'My Habits',
     subtitle: 'Daily Progress & Consistency',
     category: 'Habits',
-    image: null, // Renders the exact high-fidelity My Habits UI
+    image: null,
     mockType: 'habits',
   },
   {
@@ -112,23 +107,15 @@ export const APP_PREVIEW_SCREENS = [
     title: 'My Duas',
     subtitle: 'Authentic Adhkar & Supplications',
     category: 'Duas',
-    image: duaListImg,
+    image: null,
     mockType: 'duas',
   },
   {
-    id: 'dua-details',
-    title: 'Dua Details',
-    subtitle: 'Arabic, Audio & Translations',
-    category: 'Recitation',
-    image: duaDetailsImg,
-    mockType: 'dua-details',
-  },
-  {
-    id: 'journal-auth',
-    title: 'Journal & Account',
-    subtitle: 'Spiritual Reflections & Secure Sync',
+    id: 'my-journal',
+    title: 'My Journal',
+    subtitle: 'Spiritual Reflections & Gratitude',
     category: 'Journal',
-    image: loginImg,
+    image: null,
     mockType: 'journal',
   },
 ];

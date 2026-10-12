@@ -1,0 +1,136 @@
+export const CONTRIBUTOR_FILTERS = [
+  'All',
+  'Design & UI/UX',
+  'Development',
+  'Content & Research',
+  'Testing & Community',
+  'Advisors',
+];
+
+export const contributors = [
+  {
+    id: 'abdulkadir-shaikh',
+    name: 'Abdulkadir Shaikh',
+    role: 'App Developer',
+    description: 'Developing and maintaining the mobile application, backend and core features.',
+    category: 'Development',
+    avatar: '/avatars/abdulkadir-avatar.svg',
+    socials: [
+      { type: 'github', href: 'https://github.com/AbdulKadir-22' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/abdulkadir-shaikh/' },
+    ],
+  },
+  {
+    id: 'alfisha-ansari',
+    name: 'Alfisha Ansari',
+    role: 'UI/UX Designer',
+    description: 'Designed the complete UI/UX, user flows and design system for Amaal Tracker.',
+    category: 'Design & UI/UX',
+    avatar: '/avatars/alfisha-avatar.svg',
+    socials: [
+      { type: 'github', href: 'https://github.com/alfisha-28' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/alfisha-ansari-5a4608358/' },
+    ],
+  },
+  {
+    id: 'rukshana-bhamji',
+    name: 'Rukshana Bhamji',
+    role: 'Content Researcher',
+    description: 'Researching authentic duas, Islamic references and content for the app.',
+    category: 'Content & Research',
+    avatar: '/avatars/rukshana-avatar.svg',
+    socials: [
+      { type: 'github', href: 'https://github.com/RukshanaBhamji' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/alfisha-ansari-5a4608358/' },
+    ],
+  },
+  {
+    id: 'rehan-multani',
+    name: 'Rehan Multani',
+    role: 'Website Developer',
+    description: 'Contributed in developing the website',
+    category: 'Development',
+    avatar: '/avatars/rehan-avatar.svg',
+    socials: [
+      { type: 'github', href: 'https://github.com/rehan1141' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/rehanmultani/' },
+    ],
+  },
+];
+
+// Alias for compatibility
+export const CONTRIBUTORS_LIST = contributors;
+
+export const SPONSORSHIP_OPPORTUNITIES = [
+  {
+    id: 'financial',
+    title: 'Financial Support',
+    description: 'Help fund development, infrastructure, content and maintenance.',
+    icon: 'coins',
+  },
+  {
+    id: 'technical',
+    title: 'Technical Support',
+    description: 'Cloud services, tools, infrastructure or technical expertise.',
+    icon: 'settings',
+  },
+  {
+    id: 'partnerships',
+    title: 'Strategic Partnerships',
+    description: 'Collaborate with organizations, Islamic centers and communities.',
+    icon: 'handshake',
+  },
+  {
+    id: 'outreach',
+    title: 'Outreach & Awareness',
+    description: 'Help us reach more users through your network and platform.',
+    icon: 'megaphone',
+  },
+];
+
+export const WHY_SPONSOR_REASONS = [
+  {
+    id: 'impact',
+    title: 'Positive Impact',
+    description: 'Help Muslims build consistent habits and strengthen their connection with Allah.',
+    icon: 'users',
+  },
+  {
+    id: 'community',
+    title: 'Growing Community',
+    description: 'Join a project with real potential and a growing user base.',
+    icon: 'chart',
+  },
+  {
+    id: 'authentic',
+    title: 'Authentic & Purpose-Driven',
+    description: 'Support a project built with sincerity for the Ummah.',
+    icon: 'heart',
+  },
+  {
+    id: 'vision',
+    title: 'Long-Term Vision',
+    description: 'Contribute to a sustainable platform that can benefit millions in the future.',
+    icon: 'sprout',
+  },
+  {
+    id: 'visibility',
+    title: 'Brand Visibility',
+    description: 'Your organization will be featured as a valued supporter.',
+    icon: 'star',
+  },
+  {
+    id: 'flexible',
+    title: 'Flexible Support',
+    description: 'Explore different ways to contribute based on your goals and resources.',
+    icon: 'arrows',
+  },
+];
+
+export const SPONSORSHIP_TYPES = [
+  'Financial Support',
+  'Technical Support',
+  'Strategic Partnership',
+  'Outreach & Community',
+  'Other Inquiries',
+];

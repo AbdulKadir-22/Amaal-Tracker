@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <circle cx="50" cy="50" r="50" fill="#F9EFE7" />
+  <!-- Hijab base wrap -->
+  <path d="M22 45 C22 20, 78 20, 78 45 C78 72, 72 88, 50 96 C28 88, 22 72, 22 45 Z" fill="#C27A52" />
+  <!-- Face -->
+  <ellipse cx="50" cy="52" rx="16" ry="18" fill="#FBD8C3" />
+  <!-- Eyes -->
+  <circle cx="44" cy="49" r="2" fill="#2E1C14" />
+  <circle cx="56" cy="49" r="2" fill="#2E1C14" />
+  <!-- Eyebrows -->
+  <path d="M41 45 Q44 43 47 45" stroke="#2E1C14" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <path d="M53 45 Q56 43 59 45" stroke="#2E1C14" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <!-- Smile -->
+  <path d="M46 58 Q50 60 54 58" stroke="#A8613A" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <!-- Inner Hijab folds -->
+  <path d="M32 66 C32 66, 50 72, 68 66 C68 90, 50 95, 32 90 Z" fill="#A8613A" />
+  <!-- Shoulders -->
+  <path d="M15 100 C15 80, 85 80, 85 100 Z" fill="#A8613A" />
+</svg>

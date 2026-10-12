@@ -1,28 +1,84 @@
-import React, { useState, useId } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { APP_PREVIEW_SCREENS } from '../data/landingData';
 import PhoneMockup from './PhoneMockup';
 
+const CLONED_SCREENS = [
+  ...APP_PREVIEW_SCREENS.map((s) => ({ ...s, cloneKey: 's0' })),
+  ...APP_PREVIEW_SCREENS.map((s) => ({ ...s, cloneKey: 's1' })),
+  ...APP_PREVIEW_SCREENS.map((s) => ({ ...s, cloneKey: 's2' })),
+];
+
 export function AppPreviewCarousel() {
-  const [activeIndex, setActiveIndex] = useState(2); // Center on "My Habits" by default
+  // Center initially on "My Habits" (Set 1, index 2 -> 5 + 2 = 7)
+  const [displayIndex, setDisplayIndex] = useState(7);
+  const [isTransitioning, setIsTransitioning] = useState(true);
   const [lightboxScreen, setLightboxScreen] = useState(null);
-  const carouselId = useId();
+
+  const trackRef = useRef(null);
+  const cardRef = useRef(null);
+  const [stride, setStride] = useState(228);
 
   const total = APP_PREVIEW_SCREENS.length;
+  const activeDotIndex = ((displayIndex % total) + total) % total;
+
+  // Dynamically compute exact stride between phone cards based on card width + gap
+  const updateStride = useCallback(() => {
+    if (cardRef.current && trackRef.current) {
+      const cardWidth = cardRef.current.getBoundingClientRect().width;
+      const gap = parseFloat(window.getComputedStyle(trackRef.current).gap) || 18;
+      if (cardWidth > 0) {
+        setStride(cardWidth + gap);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    updateStride();
+    window.addEventListener('resize', updateStride);
+    return () => window.removeEventListener('resize', updateStride);
+  }, [updateStride]);
+
+  // Seamless boundary wrap when scrolling past set 0 or set 2
+  useEffect(() => {
+    if (displayIndex >= 10 || displayIndex < 5) {
+      const timer = setTimeout(() => {
+        setIsTransitioning(false);
+        setDisplayIndex((prev) => {
+          if (prev >= 10) return prev - 5;
+          if (prev < 5) return prev + 5;
+          return prev;
+        });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setIsTransitioning(true);
+          });
+        });
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [displayIndex]);
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+    setDisplayIndex((prev) => prev - 1);
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
+    setDisplayIndex((prev) => prev + 1);
+  };
+
+  const handleDotClick = (targetIdx) => {
+    let diff = targetIdx - activeDotIndex;
+    if (diff > 2) diff -= 5;
+    if (diff < -2) diff += 5;
+    setDisplayIndex((prev) => prev + diff);
   };
 
   return (
-    <section className="py-20 sm:py-24 bg-[#FAF9F5] overflow-hidden select-none">
+    <section className="py-16 sm:py-20 bg-[#FAF9F5] overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        {/* Section Heading with Islamic Star Ornaments */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-3 mb-2">
             <span className="w-8 h-[1px] bg-gradient-to-r from-transparent to-[#E5A93C]" />
             <span className="text-[#E5A93C] text-sm">✦</span>
@@ -38,73 +94,72 @@ export function AppPreviewCarousel() {
           </p>
         </div>
 
-        {/* Carousel Container with Side Controls */}
-        <div className="relative flex items-center justify-center">
+        {/* Compact 5-Phone Panorama Container */}
+        <div className="relative flex items-center justify-center max-w-5xl mx-auto">
           {/* Left Arrow Button */}
           <button
             onClick={handlePrev}
             aria-label="Previous app screen"
-            className="absolute left-0 sm:left-4 lg:left-8 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#113B28] hover:bg-[#185238] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-90 cursor-pointer"
+            className="absolute -left-2 sm:left-0 md:left-2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#113B28] hover:bg-[#185238] text-white flex items-center justify-center shadow-lg transition-all duration-200 active:scale-90 cursor-pointer border border-emerald-700/40"
           >
-            <ChevronLeft className="w-6 h-6 text-emerald-200" />
+            <ChevronLeft className="w-5 h-5 text-emerald-200" />
           </button>
 
           {/* Right Arrow Button */}
           <button
             onClick={handleNext}
             aria-label="Next app screen"
-            className="absolute right-0 sm:right-2 lg:right-6 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#113B28] hover:bg-[#185238] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-90 cursor-pointer"
+            className="absolute -right-2 sm:right-0 md:right-2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#113B28] hover:bg-[#185238] text-white flex items-center justify-center shadow-lg transition-all duration-200 active:scale-90 cursor-pointer border border-emerald-700/40"
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-200" />
+            <ChevronRight className="w-5 h-5 text-emerald-200" />
           </button>
 
-          {/* Panoramic Screen Cards View */}
-          <div className="relative w-full max-w-5xl py-6 flex items-center justify-center overflow-hidden min-h-[480px] sm:min-h-[530px] md:min-h-[570px]">
-            <div className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4.5 px-2">
-              {APP_PREVIEW_SCREENS.map((screen, idx) => {
-                // Calculate circular relative distance from active index
-                let offset = idx - activeIndex;
-                if (offset < -Math.floor(total / 2)) offset += total;
-                if (offset > Math.floor(total / 2)) offset -= total;
+          {/* 5 Visible Phone Mockups Panorama */}
+          <div className="relative w-full py-4 flex items-center justify-center overflow-hidden min-h-[460px] sm:min-h-[500px]">
+            <div
+              ref={trackRef}
+              className={`flex items-center justify-center gap-2.5 sm:gap-3.5 md:gap-4.5 px-2 ${
+                isTransitioning ? 'transition-transform duration-500 ease-out' : ''
+              }`}
+              style={{
+                transform: `translateX(${-(displayIndex - 7) * stride}px)`,
+              }}
+            >
+              {CLONED_SCREENS.map((screen, idx) => {
+                const distance = Math.abs(idx - displayIndex);
+                const isCenter = distance === 0;
+                const isAdjacent = distance === 1;
+                const isEdge = distance === 2;
 
-                const isCenter = offset === 0;
-                const isAdjacent = Math.abs(offset) === 1;
-                const isEdge = Math.abs(offset) === 2;
-                const isHidden = Math.abs(offset) > 2;
-
-                if (isHidden) return null;
-
-                let scaleClass = 'scale-100 z-30 drop-shadow-2xl';
-                let opacityClass = 'opacity-100';
-                let sizeClass = 'w-[195px] sm:w-[215px] md:w-[230px]';
-
-                if (isAdjacent) {
-                  scaleClass = 'scale-[0.88] z-20';
-                  opacityClass = 'opacity-85 hover:opacity-100';
-                  sizeClass = 'w-[170px] sm:w-[185px] md:w-[200px] hidden sm:block';
+                let scaleClass;
+                if (isCenter) {
+                  scaleClass = 'scale-100 z-30 drop-shadow-xl opacity-100';
+                } else if (isAdjacent) {
+                  scaleClass = 'scale-[0.92] z-20 opacity-90 hover:opacity-100';
                 } else if (isEdge) {
-                  scaleClass = 'scale-[0.76] z-10';
-                  opacityClass = 'opacity-65 hover:opacity-90';
-                  sizeClass = 'w-[150px] sm:w-[160px] md:w-[175px] hidden lg:block';
+                  scaleClass = 'scale-[0.84] z-10 opacity-70 hover:opacity-90';
+                } else {
+                  scaleClass = 'scale-[0.76] z-0 opacity-0 pointer-events-none';
                 }
 
                 return (
                   <div
-                    key={`${carouselId}-${screen.id}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`relative transition-all duration-500 ease-out cursor-pointer transform ${scaleClass} ${opacityClass}`}
+                    key={`${screen.cloneKey}-${screen.id}`}
+                    ref={idx === 7 ? cardRef : null}
+                    onClick={() => setDisplayIndex(idx)}
+                    className={`relative transition-all duration-500 ease-out cursor-pointer transform flex-shrink-0 w-[180px] sm:w-[195px] md:w-[210px] ${scaleClass}`}
                   >
                     <PhoneMockup
-                      screenType={screen.image ? 'image' : 'custom'}
+                      screenType={screen.image ? 'image' : (screen.mockType || 'habits')}
                       imageSrc={screen.image}
                       alt={`${screen.title} Preview`}
-                      className={sizeClass}
+                      className="w-full"
                     />
 
-                    {/* Active Screen Badge / Quick Zoom Button */}
+                    {/* Active Center Badge */}
                     {isCenter && (
-                      <div className="mt-3.5 text-center">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#113B28] text-emerald-100 shadow-sm">
+                      <div className="mt-3 text-center">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#113B28] text-emerald-100 shadow-sm border border-emerald-700/40">
                           {screen.category}
                         </span>
                         {screen.image && (
@@ -113,7 +168,7 @@ export function AppPreviewCarousel() {
                               e.stopPropagation();
                               setLightboxScreen(screen);
                             }}
-                            className="ml-2 inline-flex items-center p-1 rounded-full text-emerald-800 hover:text-emerald-950 transition-colors"
+                            className="ml-1.5 inline-flex items-center p-1 rounded-full text-emerald-800 hover:text-emerald-950 transition-colors"
                             title="Expand preview"
                           >
                             <Maximize2 className="w-3.5 h-3.5" />
@@ -128,17 +183,16 @@ export function AppPreviewCarousel() {
           </div>
         </div>
 
-
-        {/* Carousel Pagination Dots */}
-        <div className="mt-6 flex items-center justify-center gap-2">
+        {/* 5 Carousel Pagination Dots */}
+        <div className="mt-5 flex items-center justify-center gap-2">
           {APP_PREVIEW_SCREENS.map((screen, idx) => (
             <button
               key={`dot-${screen.id}`}
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => handleDotClick(idx)}
               aria-label={`Go to slide ${idx + 1}: ${screen.title}`}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                activeIndex === idx
-                  ? 'w-7 bg-[#113B28]'
+                activeDotIndex === idx
+                  ? 'w-6 bg-[#113B28]'
                   : 'w-2 bg-[#D3E0D8] hover:bg-[#A8C2B3]'
               }`}
             />
@@ -146,7 +200,7 @@ export function AppPreviewCarousel() {
         </div>
       </div>
 
-      {/* Lightbox Modal for high-res zoom */}
+      {/* Lightbox Modal */}
       {lightboxScreen && (
         <div
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
@@ -158,7 +212,7 @@ export function AppPreviewCarousel() {
           >
             <button
               onClick={() => setLightboxScreen(null)}
-              className="absolute top-3 right-3 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors"
+              className="absolute top-3 right-3 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

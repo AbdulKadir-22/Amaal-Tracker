@@ -1,11 +1,9 @@
-import React from 'react';
-
 export function Logo({ variant = 'light', className = '' }) {
   const isDark = variant === 'dark';
 
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
-      {/* Golden Emblem Icon */}
+    <div className={`flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
+      {/* Authentic Circular Gold Crescent-and-Star Medallion */}
       <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0">
         <svg
           viewBox="0 0 100 100"
@@ -14,55 +12,85 @@ export function Logo({ variant = 'light', className = '' }) {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F9D783" />
-              <stop offset="50%" stopColor="#E5A93C" />
-              <stop offset="100%" stopColor="#C4841D" />
+            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFF0B3" />
+              <stop offset="45%" stopColor="#E5A93C" />
+              <stop offset="100%" stopColor="#AD7115" />
             </linearGradient>
-            <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#E5A93C" stopOpacity="0.2" />
-            </linearGradient>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFF9E0" />
+              <stop offset="70%" stopColor="#E5A93C" />
+              <stop offset="100%" stopColor="#B8771A" />
+            </radialGradient>
           </defs>
 
-          {/* Mihrab / Arch Outer Border */}
-          <path
-            d="M50 8 C62 18, 86 28, 86 52 L86 82 C86 87, 82 91, 77 91 L23 91 C18 91, 14 87, 14 82 L14 52 C14 28, 38 18, 50 8 Z"
-            stroke="url(#goldGrad)"
-            strokeWidth="5"
-            strokeLinejoin="round"
+          {/* 4 Outer Compass Points (North, South, East, West) */}
+          <polygon points="50,2 52.5,8 47.5,8" fill="url(#goldGradient)" />
+          <polygon points="50,98 52.5,92 47.5,92" fill="url(#goldGradient)" />
+          <polygon points="2,50 8,47.5 8,52.5" fill="url(#goldGradient)" />
+          <polygon points="98,50 92,47.5 92,52.5" fill="url(#goldGradient)" />
+
+          {/* 4 Diagonal Accent Dots on Rim */}
+          <circle cx="18" cy="18" r="1.3" fill="url(#goldGradient)" />
+          <circle cx="82" cy="18" r="1.3" fill="url(#goldGradient)" />
+          <circle cx="18" cy="82" r="1.3" fill="url(#goldGradient)" />
+          <circle cx="82" cy="82" r="1.3" fill="url(#goldGradient)" />
+
+          {/* Outer Gold Ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            stroke="url(#goldGradient)"
+            strokeWidth="3.2"
             fill="none"
           />
 
-          {/* Crescent Moon */}
-          <path
-            d="M45 32 C56 32, 64 40, 64 51 C64 63, 53 72, 40 72 C35 72, 30 70, 26 66 C32 68, 41 65, 45 58 C49 51, 46 41, 40 37 C41.6 33.7, 43.2 32, 45 32 Z"
-            fill="url(#goldGrad)"
+          {/* Fine Concentric Inner Ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r="38"
+            stroke="url(#goldGradient)"
+            strokeWidth="0.8"
+            strokeOpacity="0.5"
+            fill="none"
           />
 
-          {/* Verification checkmark inside the crescent */}
+          {/* Crescent Moon (Left curving right) */}
           <path
-            d="M41 53 L49 61 L70 37"
-            stroke="url(#goldGrad)"
-            strokeWidth="5.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M51 22 C33 22, 21 35, 21 50 C21 65, 33 78, 51 78 C41 72, 35 62, 35 50 C35 38, 41 28, 51 22 Z"
+            fill="url(#goldGradient)"
           />
+
+          {/* Radiant 8-Pointed Star nestled inside the Crescent */}
+          {/* Main 4 points */}
+          <polygon
+            points="60,35 63,47 75,50 63,53 60,65 57,53 45,50 57,47"
+            fill="url(#starGlow)"
+          />
+          {/* 4 diagonal secondary points */}
+          <polygon
+            points="54,44 60,48 66,44 62,50 66,56 60,52 54,56 58,50"
+            fill="url(#starGlow)"
+          />
+
+          {/* Sparkle Dots */}
+          <circle cx="68" cy="38" r="1" fill="#FFEAA8" />
+          <circle cx="66" cy="62" r="0.9" fill="#FFEAA8" />
         </svg>
       </div>
 
-      {/* Brand Name Typography */}
-      <div className="flex flex-col leading-none">
+      {/* Wordmark: amaal TRACKER */}
+      <div className="flex flex-col justify-center leading-none">
         <span
-          className={`font-serif-title text-xl sm:text-2xl font-bold tracking-tight ${
+          className={`font-serif-title text-[22px] sm:text-[24px] font-bold tracking-tight leading-none ${
             isDark ? 'text-[#062D1D]' : 'text-white'
           }`}
         >
           amaal
         </span>
-        <span
-          className="text-[9px] sm:text-[10px] font-bold tracking-[0.28em] text-[#E5A93C] uppercase mt-0.5"
-        >
+        <span className="text-[9px] sm:text-[9.5px] font-bold tracking-[0.38em] text-[#E5A93C] uppercase mt-1 pl-0.5">
           TRACKER
         </span>
       </div>
