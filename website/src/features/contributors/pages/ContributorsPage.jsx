@@ -343,15 +343,21 @@ export function ContributorsPage() {
         </section>
 
         {/* 3. Sponsorship Opportunities */}
-        <section
-          className="relative py-20 bg-[#FAF9F5] border-t border-[#E8EFEA]/80 overflow-hidden"
-          style={{
-            backgroundImage: `url(${sponsorshipBg})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'right 0 top 0',
-            backgroundSize: 'contain',
-          }}
-        >
+        <section className="relative py-20 bg-[#FAF9F5] border-t border-[#E8EFEA]/80 overflow-hidden">
+          {/* Full-width panoramic background image container */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: `url(${sponsorshipBg})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center right',
+              backgroundSize: 'cover',
+            }}
+          />
+
+          {/* Gentle gradient wash so text & cards have crisp readability and left background blends cleanly */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF9F5]/95 via-[#FAF9F5]/85 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F5] via-transparent to-[#FAF9F5] pointer-events-none" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
             <div className="max-w-2xl mb-12 text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-600/30 bg-[#EBF5EF] text-[#106A46] text-xs font-semibold mb-3">
