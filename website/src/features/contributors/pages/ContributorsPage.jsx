@@ -14,10 +14,12 @@ import {
   Download,
   CheckCircle2,
   AlertCircle,
+  Loader2,
   BookOpen,
   Globe,
   Users,
 } from 'lucide-react';
+import { sendSponsorshipInquiry } from '../services/sponsorshipService';
 import {
   FaGithub,
   FaLinkedinIn,
@@ -51,6 +53,8 @@ export function ContributorsPage() {
     message: '',
   });
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const filteredContributors =
@@ -86,6 +90,9 @@ export function ContributorsPage() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
   const validateForm = () => {
@@ -106,10 +113,23 @@ export function ContributorsPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await sendSponsorshipInquiry(formData);
+      setIsSubmitted(true);
+    } catch (err) {
+      console.error('Failed to submit sponsorship inquiry:', err);
+      setSubmitError(
+        err.message || 'Something went wrong while sending your inquiry. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const renderSocialIcon = (type) => {
@@ -528,6 +548,7 @@ export function ContributorsPage() {
                     <button
                       onClick={() => {
                         setIsSubmitted(false);
+                        setSubmitError(null);
                         setFormData({
                           name: '',
                           organization: '',
@@ -662,14 +683,37 @@ export function ContributorsPage() {
                       )}
                     </div>
 
+                    {/* Submission Error Banner */}
+                    {submitError && (
+                      <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-in fade-in">
+                        <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold">Unable to submit inquiry</p>
+                          <p className="text-[11px] mt-0.5 text-red-600 leading-relaxed">
+                            {submitError}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Submit Button */}
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#0F5A3B] hover:bg-[#146E49] shadow-md transition-all active:scale-95 cursor-pointer"
+                        disabled={isSubmitting}
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#0F5A3B] hover:bg-[#146E49] disabled:opacity-70 disabled:cursor-not-allowed shadow-md transition-all active:scale-95 cursor-pointer"
                       >
-                        <Send className="w-4 h-4" />
-                        <span>Send Inquiry</span>
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Sending Inquiry...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4" />
+                            <span>Send Inquiry</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </form>

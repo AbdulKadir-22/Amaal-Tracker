@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom'; // <-- Added
 import { useNavigate, Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -36,12 +37,27 @@ export function ProjectPage() {
   // Prevent background scroll when lightbox modal is open
   useEffect(() => {
     if (lightboxScreen) {
-      const original = document.body.style.overflow;
+      const originalBodyOverflow = document.body.style.overflow;
+      const originalHtmlOverflow = document.documentElement.style.overflow;
+
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+
       return () => {
-        document.body.style.overflow = original;
+        document.body.style.overflow = originalBodyOverflow;
+        document.documentElement.style.overflow = originalHtmlOverflow;
       };
     }
+  }, [lightboxScreen]);
+
+  // Keyboard escape to close lightbox
+  useEffect(() => {
+    if (!lightboxScreen) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setLightboxScreen(null);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
   }, [lightboxScreen]);
 
   const scrollTo = (id) => {
@@ -179,12 +195,10 @@ export function ProjectPage() {
             backgroundRepeat: 'no-repeat',
           }}
         >
-          {/* Horizontal dark overlay for pristine text contrast on left, keeping mosque artwork bright on right */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#021F14]/95 via-[#021F14]/70 to-transparent pointer-events-none" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 text-left">
             <div className="max-w-2xl">
-              {/* Badge Tag */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-emerald-500/30 bg-[#063321]/80 text-[#85E3B3] text-xs font-semibold mb-6 shadow-sm backdrop-blur-sm">
                 <span>The Project</span>
               </div>
@@ -197,7 +211,6 @@ export function ProjectPage() {
                 Amaal Tracker is a comprehensive Islamic productivity app designed to help Muslims build consistent habits of worship, remembrance, learning, and reflection — all in one place.
               </p>
 
-              {/* CTAs */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/screens"
@@ -218,7 +231,6 @@ export function ProjectPage() {
             </div>
           </div>
 
-          {/* Organic Curved Wave Transition to cream background */}
           <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
             <svg
               viewBox="0 0 1440 60"
@@ -239,7 +251,6 @@ export function ProjectPage() {
         <section id="overview" className="py-16 sm:py-20 bg-[#FAF9F5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left Column: Heading & Narrative */}
               <div className="lg:col-span-5">
                 <h2 className="font-serif-title text-3xl sm:text-4xl font-bold text-[#103020] tracking-tight">
                   Project Overview
@@ -249,7 +260,6 @@ export function ProjectPage() {
                 </p>
               </div>
 
-              {/* Right Column: 3 Side-by-Side Vertical Cards */}
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 {PROJECT_OVERVIEW_CARDS.map((card) => (
                   <div
@@ -301,7 +311,6 @@ export function ProjectPage() {
               </a>
             </div>
 
-            {/* 8 Feature Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {CORE_FEATURES.map((feat) => (
                 <div
@@ -328,7 +337,6 @@ export function ProjectPage() {
         {/* 4. App UI Showcase */}
         <section id="screens" className="py-20 bg-[#FAF9F5] border-t border-[#E8EFEA]/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Top row with heading and 'Check All UI Screens' button */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/70 text-[#106A46] text-xs font-semibold mb-2">
@@ -343,7 +351,6 @@ export function ProjectPage() {
                 </p>
               </div>
 
-              {/* 'Check All UI Screens' Button */}
               <Link
                 to="/screens"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#106A46] hover:bg-[#0C5437] shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer self-start sm:self-auto flex-shrink-0"
@@ -353,7 +360,6 @@ export function ProjectPage() {
               </Link>
             </div>
 
-            {/* Showcase Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7 justify-center">
               {APP_SHOWCASE_SCREENS.map((screen) => (
                 <div
@@ -391,7 +397,6 @@ export function ProjectPage() {
               ))}
             </div>
 
-            {/* Bottom Callout Button */}
             <div className="mt-12 text-center">
               <Link
                 to="/screens"
@@ -404,39 +409,48 @@ export function ProjectPage() {
           </div>
         </section>
 
-        {/* Magnify Lightbox Modal for Project Page */}
-        {lightboxScreen && (
-          <div
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 select-none"
-            onClick={() => setLightboxScreen(null)}
-          >
+        {/* Magnify Lightbox Modal for Project Page - Rendered via Portal */}
+        {lightboxScreen &&
+          createPortal(
             <div
-              className="relative max-w-sm w-full bg-[#032317] rounded-3xl p-5 shadow-2xl border border-emerald-800"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 select-none overscroll-contain"
+              onClick={() => setLightboxScreen(null)}
             >
-              <button
-                onClick={() => setLightboxScreen(null)}
-                className="absolute top-3.5 right-3.5 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors cursor-pointer"
+              <div
+                className="relative max-w-sm w-full bg-[#032317] rounded-3xl p-4 sm:p-5 shadow-2xl border border-emerald-800 max-h-[90vh] overflow-y-auto"
+                onClick={(e) => e.stopPropagation()}
               >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="mt-2 text-center text-white mb-3">
-                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-900 text-[#85E3B3] mb-1">
-                  {lightboxScreen.category}
-                </span>
-                <h4 className="font-serif-title text-lg font-bold">{lightboxScreen.title}</h4>
-                <p className="text-xs text-emerald-200/80 mt-0.5">{lightboxScreen.subtitle}</p>
+                <button
+                  onClick={() => setLightboxScreen(null)}
+                  aria-label="Close lightbox"
+                  className="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors cursor-pointer border border-white/10"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+
+                <div className="mt-2 text-center text-white mb-3 px-8">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-900 text-[#85E3B3] mb-1">
+                    {lightboxScreen.category}
+                  </span>
+                  <h4 className="font-serif-title text-lg font-bold">{lightboxScreen.title}</h4>
+                  <p className="text-xs text-emerald-200/80 mt-0.5">{lightboxScreen.subtitle}</p>
+                </div>
+
+                <div className="rounded-2xl overflow-hidden bg-[#021A12] p-1 border border-emerald-950">
+                  <img
+                    src={lightboxScreen.image}
+                    alt={lightboxScreen.title}
+                    className="w-full rounded-xl max-h-[55vh] sm:max-h-[60vh] object-contain mx-auto select-none"
+                  />
+                </div>
+
+                <div className="mt-2.5 text-center text-[11px] text-emerald-300/60 hidden sm:block">
+                  Press Esc to close
+                </div>
               </div>
-              <div className="rounded-2xl overflow-hidden bg-[#021A12] p-1 border border-emerald-950">
-                <img
-                  src={lightboxScreen.image}
-                  alt={lightboxScreen.title}
-                  className="w-full rounded-xl max-h-[72vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body // <-- Rendered directly into body
+          )}
 
         {/* 9. Bottom CTA Banner */}
         <section className="py-16 bg-[#FAF9F5]">
