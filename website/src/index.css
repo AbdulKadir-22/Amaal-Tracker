@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
+/* Ampersand Typography Fix:
+   Ensures ampersands ('&') in serif headings render naturally and cleanly
+   without Playfair Display's exaggerated ligature glyph. */
+@font-face {
+  font-family: 'CleanAmpersand';
+  src: local('Plus Jakarta Sans'), local('Inter'), local('Arial'), local('sans-serif');
+  unicode-range: U+0026;
+}
+
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: CleanAmpersand, "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   
   --color-brand-dark: #022316;
@@ -16,15 +25,41 @@
   --color-cream-card: #FFFFFF;
 }
 
+html,
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-cream-bg);
+  background-color: var(--color-brand-dark);
   color: #1A3125;
   overflow-x: hidden;
 }
 
 .font-serif-title {
   font-family: var(--font-serif);
+}
+
+/* Production-Quality Page Transitions (No White Flash) */
+@keyframes pageFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition-enter {
+  animation: pageFadeSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Custom scrollbar for modern sleek look */
