@@ -44,7 +44,7 @@ export function Navbar({ onSponsorClick }) {
     { label: 'Project', path: '/project' },
     { label: 'UI Screens', path: '/screens' },
     {
-      label: location.pathname === '/' ? 'Contributors & Sponsorship' : 'Contributors',
+      label: 'Contributors',
       path: '/contributors',
     },
   ];

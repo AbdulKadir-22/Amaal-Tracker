@@ -44,6 +44,17 @@ export function ScreensGalleryPage() {
           (s) => s.category.toLowerCase() === activeCategory.toLowerCase()
         );
 
+  // Lock body scrolling when magnified modal is open to keep background fixed
+  useEffect(() => {
+    if (magnifiedIndex !== null) {
+      const original = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = original;
+      };
+    }
+  }, [magnifiedIndex]);
+
   // Keyboard navigation for magnified screen modal
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -253,39 +264,39 @@ export function ScreensGalleryPage() {
             <ChevronRight className="w-6 h-6 text-emerald-200" />
           </button>
 
-          {/* Centered Modal Content Card */}
+          {/* Centered Modal Content Card - fixed and fitted to viewport without scrolling */}
           <div
-            className="relative max-w-md w-full bg-[#032014] rounded-3xl p-4 sm:p-6 shadow-2xl border border-emerald-800/80 flex flex-col items-center max-h-[92vh] overflow-y-auto"
+            className="relative max-w-sm sm:max-w-md w-full bg-[#032014] rounded-3xl p-4 sm:p-5 shadow-2xl border border-emerald-800/80 flex flex-col items-center overflow-hidden select-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header info */}
-            <div className="w-full text-center text-white mb-3 sm:mb-4 px-4">
-              <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-900/80 text-[#85E3B3] border border-emerald-700/50 mb-1.5">
+            <div className="w-full text-center text-white mb-2 sm:mb-3 px-3 flex-shrink-0">
+              <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-900/80 text-[#85E3B3] border border-emerald-700/50 mb-1">
                 {activeMagnifiedScreen.category} • {magnifiedIndex + 1} of {filteredScreens.length}
               </span>
-              <h2 className="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="font-serif-title text-lg sm:text-xl font-bold tracking-tight text-white">
                 {activeMagnifiedScreen.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-emerald-200/80 leading-snug">
+              <p className="mt-0.5 text-xs text-emerald-200/80 leading-snug">
                 {activeMagnifiedScreen.subtitle}
               </p>
             </div>
 
-            {/* High-Resolution Screen Image Inside Phone Frame */}
-            <div className="w-full max-w-[280px] sm:max-w-[320px] my-auto">
-              <div className="rounded-[2.5rem] p-2 bg-gradient-to-b from-[#253A2F] via-[#12231B] to-[#0A1711] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.18)]">
-                <div className="rounded-[2.1rem] bg-[#031A12] overflow-hidden border border-emerald-950/80">
+            {/* High-Resolution Screen Image Inside Fixed Phone Frame */}
+            <div className="w-full max-w-[260px] sm:max-w-[295px] flex-shrink flex items-center justify-center">
+              <div className="rounded-[2.2rem] p-2 bg-gradient-to-b from-[#253A2F] via-[#12231B] to-[#0A1711] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.18)]">
+                <div className="rounded-[1.9rem] bg-[#031A12] overflow-hidden border border-emerald-950/80">
                   <img
                     src={activeMagnifiedScreen.image}
                     alt={activeMagnifiedScreen.title}
-                    className="w-full max-h-[66vh] object-contain mx-auto select-none rounded-[2rem]"
+                    className="w-full max-h-[54vh] sm:max-h-[58vh] object-contain mx-auto select-none rounded-[1.8rem]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Keyboard shortcut hint */}
-            <div className="mt-3 text-center text-[11px] text-emerald-300/60 hidden sm:block">
+            <div className="mt-2.5 text-center text-[11px] text-emerald-300/60 hidden sm:block flex-shrink-0">
               Use ← and → arrow keys to browse, or Esc to close
             </div>
           </div>

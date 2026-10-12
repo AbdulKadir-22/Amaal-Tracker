@@ -19,17 +19,36 @@ export function AppPreviewCarousel() {
 
   const trackRef = useRef(null);
   const cardRef = useRef(null);
-  const [stride, setStride] = useState(228);
+  const [cardWidth, setCardWidth] = useState(
+    typeof window !== 'undefined'
+      ? window.innerWidth < 640
+        ? 180
+        : window.innerWidth < 768
+        ? 195
+        : 210
+      : 210
+  );
+  const [stride, setStride] = useState(
+    typeof window !== 'undefined'
+      ? window.innerWidth < 640
+        ? 190
+        : window.innerWidth < 768
+        ? 209
+        : 228
+      : 228
+  );
 
   const activeDotIndex = ((displayIndex % total) + total) % total;
 
   // Dynamically compute exact stride between phone cards based on card width + gap
   const updateStride = useCallback(() => {
     if (cardRef.current && trackRef.current) {
-      const cardWidth = cardRef.current.getBoundingClientRect().width;
-      const gap = parseFloat(window.getComputedStyle(trackRef.current).gap) || 18;
-      if (cardWidth > 0) {
-        setStride(cardWidth + gap);
+      const cardRect = cardRef.current.getBoundingClientRect();
+      const cardW = cardRect.width;
+      const gap = parseFloat(window.getComputedStyle(trackRef.current).gap) || 16;
+      if (cardW > 0) {
+        setCardWidth(cardW);
+        setStride(cardW + gap);
       }
     }
   }, []);
@@ -39,6 +58,17 @@ export function AppPreviewCarousel() {
     window.addEventListener('resize', updateStride);
     return () => window.removeEventListener('resize', updateStride);
   }, [updateStride]);
+
+  // Prevent background scroll when lightbox is open
+  useEffect(() => {
+    if (lightboxScreen) {
+      const original = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = original;
+      };
+    }
+  }, [lightboxScreen]);
 
   // Seamless boundary wrap when scrolling past set 0 or set 2
   useEffect(() => {
@@ -117,14 +147,16 @@ export function AppPreviewCarousel() {
           </button>
 
           {/* 5 Visible Phone Mockups Panorama */}
-          <div className="relative w-full py-4 flex items-center justify-center overflow-hidden min-h-[460px] sm:min-h-[500px]">
+          <div className="relative w-full py-4 flex items-center overflow-hidden min-h-[460px] sm:min-h-[500px]">
             <div
               ref={trackRef}
-              className={`flex items-center justify-center gap-2.5 sm:gap-3.5 md:gap-4.5 px-2 ${
+              className={`flex items-center justify-start gap-2.5 sm:gap-3.5 md:gap-4.5 ${
                 isTransitioning ? 'transition-transform duration-500 ease-out' : ''
               }`}
               style={{
-                transform: `translateX(${-(displayIndex - initialIndex) * stride}px)`,
+                position: 'relative',
+                left: '50%',
+                transform: `translateX(-${displayIndex * stride + cardWidth / 2}px)`,
               }}
             >
               {CLONED_SCREENS.map((screen, idx) => {

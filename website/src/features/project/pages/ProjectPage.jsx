@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -30,17 +30,19 @@ import {
 } from '../data/projectData';
 
 export function ProjectPage() {
-  const [activeScreenFilter, setActiveScreenFilter] = useState('All');
   const [lightboxScreen, setLightboxScreen] = useState(null);
   const navigate = useNavigate();
 
-  const screenFilters = ['All', 'Home', 'Salah', "Qur'an", 'Duas', 'Dhikr', 'Auth'];
-
-  const filteredScreens = activeScreenFilter === 'All'
-    ? APP_SHOWCASE_SCREENS
-    : APP_SHOWCASE_SCREENS.filter(
-        (s) => s.category.toLowerCase() === activeScreenFilter.toLowerCase()
-      );
+  // Prevent background scroll when lightbox modal is open
+  useEffect(() => {
+    if (lightboxScreen) {
+      const original = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = original;
+      };
+    }
+  }, [lightboxScreen]);
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -212,14 +214,6 @@ export function ProjectPage() {
                   <span>Explore Screens</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
-
-                <button
-                  onClick={() => scrollTo('overview')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-[#072F1F]/90 hover:bg-[#0B3D2A] border border-emerald-600/40 shadow-sm transition-all duration-200 active:scale-95 cursor-pointer"
-                >
-                  <span>Our Vision</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
               </div>
             </div>
           </div>
@@ -334,8 +328,8 @@ export function ProjectPage() {
         {/* 4. App UI Showcase */}
         <section id="screens" className="py-20 bg-[#FAF9F5] border-t border-[#E8EFEA]/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Top row with heading, category filters, and 'Check All UI Screens' button */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+            {/* Top row with heading and 'Check All UI Screens' button */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/70 text-[#106A46] text-xs font-semibold mb-2">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -349,38 +343,19 @@ export function ProjectPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                {/* Category Filter Pills */}
-                <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 rounded-full border border-[#E2EBE5] shadow-xs">
-                  {screenFilters.map((tab) => (
-                    <button
-                      key={tab}
-                      onClick={() => setActiveScreenFilter(tab)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                        activeScreenFilter === tab
-                          ? 'bg-[#106A46] text-white shadow-xs'
-                          : 'text-[#4A6858] hover:text-[#113322] hover:bg-[#F0F5F2]'
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-
-                {/* 'Check All UI Screens' Button */}
-                <Link
-                  to="/screens"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#106A46] hover:bg-[#0C5437] shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
-                >
-                  <span>Check All UI Screens</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
+              {/* 'Check All UI Screens' Button */}
+              <Link
+                to="/screens"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#106A46] hover:bg-[#0C5437] shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer self-start sm:self-auto flex-shrink-0"
+              >
+                <span>Check All UI Screens</span>
+                <ChevronRight className="w-4 h-4" />
+              </Link>
             </div>
 
             {/* Showcase Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7 justify-center">
-              {filteredScreens.map((screen) => (
+              {APP_SHOWCASE_SCREENS.map((screen) => (
                 <div
                   key={screen.id}
                   onClick={() => setLightboxScreen(screen)}
@@ -422,7 +397,7 @@ export function ProjectPage() {
                 to="/screens"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold text-[#062E1E] bg-[#EBF5EF] hover:bg-[#DEF0E5] border border-emerald-300/60 shadow-sm transition-all duration-200 active:scale-95 cursor-pointer"
               >
-                <span>Check all UI screens ({screenFilters.length > 0 ? '38 Screens' : 'All'})</span>
+                <span>Check all UI screens (38 Screens)</span>
                 <ChevronRight className="w-4 h-4 text-[#106A46]" />
               </Link>
             </div>
