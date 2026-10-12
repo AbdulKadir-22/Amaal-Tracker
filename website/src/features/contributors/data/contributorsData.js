@@ -35,18 +35,6 @@ export const contributors = [
     ],
   },
   {
-    id: 'rukshana-bhamji',
-    name: 'Rukshana Bhamji',
-    role: 'Content Researcher',
-    description: 'Researching authentic duas, Islamic references and content for the app.',
-    category: 'Content & Research',
-    avatar: '/avatars/rukshana-avatar.png',
-    socials: [
-      { type: 'github', href: 'https://github.com/RukshanaBhamji' },
-      { type: 'linkedin', href: 'https://www.linkedin.com/in/alfisha-ansari-5a4608358/' },
-    ],
-  },
-  {
     id: 'rehan-multani',
     name: 'Rehan Multani',
     role: 'Website Developer',
