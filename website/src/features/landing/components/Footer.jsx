@@ -90,10 +90,10 @@ export function Footer({ variant }) {
               </h4>
               <ul className="space-y-2 text-xs text-emerald-200/75">
                 <li>
-                  <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
+                  <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                 </li>
                 <li>
-                  <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
+                  <Link to="/privacy#terms" className="hover:text-white transition-colors">Terms of Service</Link>
                 </li>
               </ul>
             </div>
@@ -122,7 +122,7 @@ export function Footer({ variant }) {
 
           {/* Bottom Copyright Bar */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-300/55 gap-3">
-            <p>© 2025 Amaal Tracker. All rights reserved.</p>
+            <p>© 2026 Amaal Tracker. All rights reserved.</p>
             <p className="flex items-center gap-1.5">
               <span>Built with</span>
               <span className="text-red-400">❤️</span>
@@ -159,6 +159,10 @@ export function Footer({ variant }) {
               <span className="text-emerald-700/80 select-none">|</span>
               <Link to="/contributors" className="hover:text-white transition-colors cursor-pointer">
                 Contributors & Sponsorship
+              </Link>
+              <span className="text-emerald-700/80 select-none">|</span>
+              <Link to="/privacy" className="hover:text-white transition-colors cursor-pointer">
+                Privacy
               </Link>
             </nav>
 

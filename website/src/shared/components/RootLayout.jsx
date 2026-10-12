@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, Suspense } from 'react';
 import { useLocation, Outlet } from 'react-router-dom';
 import Navbar from '../../features/landing/components/Navbar';
+import SEOHead from './SEOHead';
 
 export function RootLayout() {
   const { pathname, hash } = useLocation();
@@ -25,9 +26,12 @@ export function RootLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#022316] text-[#1E2923]">
+      <SEOHead />
       <Navbar />
       <div key={pathname} className="flex-1 flex flex-col page-transition-enter bg-[#022316]">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-emerald-300 text-sm">Loading...</div>}>
+          <Outlet />
+        </Suspense>
       </div>
     </div>
   );

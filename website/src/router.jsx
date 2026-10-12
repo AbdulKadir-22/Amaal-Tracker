@@ -1,8 +1,13 @@
+/* eslint-disable react-refresh/only-export-components */
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from './shared/components/RootLayout';
 import LandingPage from './features/landing/pages/LandingPage';
-import ProjectPage from './features/project/pages/ProjectPage';
-import ContributorsPage from './features/contributors/pages/ContributorsPage';
+
+const ProjectPage = lazy(() => import('./features/project/pages/ProjectPage'));
+const ContributorsPage = lazy(() => import('./features/contributors/pages/ContributorsPage'));
+const PrivacyPage = lazy(() => import('./features/legal/pages/PrivacyPage'));
+const NotFoundPage = lazy(() => import('./shared/pages/NotFoundPage'));
 
 export const router = createBrowserRouter([
   {
@@ -25,8 +30,12 @@ export const router = createBrowserRouter([
         element: <ContributorsPage />,
       },
       {
+        path: '/privacy',
+        element: <PrivacyPage />,
+      },
+      {
         path: '*',
-        element: <LandingPage />,
+        element: <NotFoundPage />,
       },
     ],
   },

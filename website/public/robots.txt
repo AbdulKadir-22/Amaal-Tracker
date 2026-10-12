@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://amaal-tracker.neargrab.in/sitemap.xml
+Host: https://amaal-tracker.neargrab.in

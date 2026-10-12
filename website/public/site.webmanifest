@@ -1,0 +1,21 @@
+{
+  "name": "Amaal Tracker – Daily Islamic Practice & Prayer Tracker",
+  "short_name": "Amaal Tracker",
+  "description": "All-in-one Islamic productivity companion to help Muslims build consistent habits of worship, prayer streaks, Qur'an, and reflection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#022316",
+  "theme_color": "#022316",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
