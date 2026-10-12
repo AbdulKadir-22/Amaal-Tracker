@@ -6,9 +6,11 @@ import Logo from './Logo';
 export function Footer({ variant }) {
   const location = useLocation();
   const isDetailed =
-    variant ? variant === 'detailed' : (location.pathname === '/contributors' || location.pathname === '/project');
+    variant
+      ? variant === 'detailed'
+      : ['/', '/project', '/contributors', '/sponsorship', '/privacy', '/terms'].includes(location.pathname);
 
-  // Detailed Footer (for /project and /contributors as in Screenshots 2 & 3)
+  // Detailed Footer (shared across Landing, Project, Contributors, Privacy, and Terms)
   if (isDetailed) {
     return (
       <footer className="bg-[#021810] text-white pt-16 pb-10 border-t border-emerald-950/80">
@@ -75,6 +77,9 @@ export function Footer({ variant }) {
                   <Link to="/project" className="hover:text-white transition-colors">Project</Link>
                 </li>
                 <li>
+                  <Link to="/screens" className="hover:text-white transition-colors">UI Screens</Link>
+                </li>
+                <li>
                   <Link to="/contributors" className="text-[#E5A93C] font-semibold hover:text-[#F6CE74] transition-colors">Contributors</Link>
                 </li>
                 <li>
@@ -90,10 +95,10 @@ export function Footer({ variant }) {
               </h4>
               <ul className="space-y-2 text-xs text-emerald-200/75">
                 <li>
-                  <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
+                  <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                 </li>
                 <li>
-                  <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
+                  <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
                 </li>
               </ul>
             </div>

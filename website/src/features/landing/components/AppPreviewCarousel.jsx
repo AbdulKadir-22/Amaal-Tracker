@@ -10,8 +10,10 @@ const CLONED_SCREENS = [
 ];
 
 export function AppPreviewCarousel() {
-  // Center initially on "My Habits" (Set 1, index 2 -> 5 + 2 = 7)
-  const [displayIndex, setDisplayIndex] = useState(7);
+  const total = APP_PREVIEW_SCREENS.length;
+  // Center initially on middle of Set 1 (total + floor(total / 2))
+  const initialIndex = total + Math.floor(total / 2);
+  const [displayIndex, setDisplayIndex] = useState(initialIndex);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [lightboxScreen, setLightboxScreen] = useState(null);
 
@@ -19,7 +21,6 @@ export function AppPreviewCarousel() {
   const cardRef = useRef(null);
   const [stride, setStride] = useState(228);
 
-  const total = APP_PREVIEW_SCREENS.length;
   const activeDotIndex = ((displayIndex % total) + total) % total;
 
   // Dynamically compute exact stride between phone cards based on card width + gap
@@ -41,12 +42,12 @@ export function AppPreviewCarousel() {
 
   // Seamless boundary wrap when scrolling past set 0 or set 2
   useEffect(() => {
-    if (displayIndex >= 10 || displayIndex < 5) {
+    if (displayIndex >= total * 2 || displayIndex < total) {
       const timer = setTimeout(() => {
         setIsTransitioning(false);
         setDisplayIndex((prev) => {
-          if (prev >= 10) return prev - 5;
-          if (prev < 5) return prev + 5;
+          if (prev >= total * 2) return prev - total;
+          if (prev < total) return prev + total;
           return prev;
         });
         requestAnimationFrame(() => {
@@ -57,7 +58,7 @@ export function AppPreviewCarousel() {
       }, 500);
       return () => clearTimeout(timer);
     }
-  }, [displayIndex]);
+  }, [displayIndex, total]);
 
   const handlePrev = () => {
     setDisplayIndex((prev) => prev - 1);
@@ -69,8 +70,9 @@ export function AppPreviewCarousel() {
 
   const handleDotClick = (targetIdx) => {
     let diff = targetIdx - activeDotIndex;
-    if (diff > 2) diff -= 5;
-    if (diff < -2) diff += 5;
+    const half = Math.floor(total / 2);
+    if (diff > half) diff -= total;
+    if (diff < -half) diff += total;
     setDisplayIndex((prev) => prev + diff);
   };
 
@@ -122,7 +124,7 @@ export function AppPreviewCarousel() {
                 isTransitioning ? 'transition-transform duration-500 ease-out' : ''
               }`}
               style={{
-                transform: `translateX(${-(displayIndex - 7) * stride}px)`,
+                transform: `translateX(${-(displayIndex - initialIndex) * stride}px)`,
               }}
             >
               {CLONED_SCREENS.map((screen, idx) => {
@@ -145,7 +147,7 @@ export function AppPreviewCarousel() {
                 return (
                   <div
                     key={`${screen.cloneKey}-${screen.id}`}
-                    ref={idx === 7 ? cardRef : null}
+                    ref={idx === initialIndex ? cardRef : null}
                     onClick={() => setDisplayIndex(idx)}
                     className={`relative transition-all duration-500 ease-out cursor-pointer transform flex-shrink-0 w-[180px] sm:w-[195px] md:w-[210px] ${scaleClass}`}
                   >
