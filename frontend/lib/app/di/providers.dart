@@ -52,6 +52,30 @@ import '../../features/journal/domain/usecases/search_journals_usecase.dart';
 import '../../features/journal/domain/usecases/update_journal_usecase.dart';
 import '../../features/journal/presentation/providers/journal_list_provider.dart';
 import '../../features/journal/presentation/providers/journal_form_provider.dart';
+import '../../features/quran/data/datasources/quran_database.dart';
+import '../../features/quran/data/datasources/quran_local_datasource.dart';
+import '../../features/quran/data/repositories/quran_repository_impl.dart';
+import '../../features/quran/domain/repositories/quran_repository.dart';
+import '../../features/quran/domain/usecases/add_bookmark_usecase.dart';
+import '../../features/quran/domain/usecases/calculate_reading_streak_usecase.dart';
+import '../../features/quran/domain/usecases/get_bookmarks_usecase.dart';
+import '../../features/quran/domain/usecases/get_juz_usecase.dart';
+import '../../features/quran/domain/usecases/get_page_ayahs_usecase.dart';
+import '../../features/quran/domain/usecases/get_reading_history_usecase.dart';
+import '../../features/quran/domain/usecases/get_reading_progress_usecase.dart';
+import '../../features/quran/domain/usecases/get_reading_statistics_usecase.dart';
+import '../../features/quran/domain/usecases/get_surah_ayahs_usecase.dart';
+import '../../features/quran/domain/usecases/get_surahs_usecase.dart';
+import '../../features/quran/domain/usecases/get_verse_of_the_day_usecase.dart';
+import '../../features/quran/domain/usecases/record_reading_session_usecase.dart';
+import '../../features/quran/domain/usecases/remove_bookmark_usecase.dart';
+import '../../features/quran/domain/usecases/update_reading_progress_usecase.dart';
+import '../../features/quran/presentation/providers/bookmark_provider.dart';
+import '../../features/quran/presentation/providers/quran_home_provider.dart';
+import '../../features/quran/presentation/providers/quran_reader_provider.dart';
+import '../../features/quran/presentation/providers/reading_goal_provider.dart';
+import '../../features/quran/presentation/providers/reading_progress_provider.dart';
+import '../../features/quran/presentation/providers/surah_list_provider.dart';
 
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -375,4 +399,139 @@ final journalFormNotifierProvider =
     ref.watch(updateJournalUseCaseProvider),
   );
 });
+
+/// ── Quran Providers ──
+
+// Datasources & Repository
+final quranDatabaseProvider = Provider<QuranDatabase>((ref) {
+  return QuranDatabase.instance;
+});
+
+final quranLocalDataSourceProvider = Provider<QuranLocalDatasource>((ref) {
+  final db = ref.watch(quranDatabaseProvider);
+  return QuranLocalDatasourceImpl(database: db);
+});
+
+final quranRepositoryProvider = Provider<QuranRepository>((ref) {
+  final localDataSource = ref.watch(quranLocalDataSourceProvider);
+  return QuranRepositoryImpl(localDatasource: localDataSource);
+});
+
+// Usecases
+final getSurahsUsecaseProvider = Provider<GetSurahsUsecase>((ref) {
+  return GetSurahsUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getSurahAyahsUsecaseProvider = Provider<GetSurahAyahsUsecase>((ref) {
+  return GetSurahAyahsUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getJuzUsecaseProvider = Provider<GetJuzUsecase>((ref) {
+  return GetJuzUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getPageAyahsUsecaseProvider = Provider<GetPageAyahsUsecase>((ref) {
+  return GetPageAyahsUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getBookmarksUsecaseProvider = Provider<GetBookmarksUsecase>((ref) {
+  return GetBookmarksUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final addBookmarkUsecaseProvider = Provider<AddBookmarkUsecase>((ref) {
+  return AddBookmarkUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final removeBookmarkUsecaseProvider = Provider<RemoveBookmarkUsecase>((ref) {
+  return RemoveBookmarkUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getReadingProgressUsecaseProvider = Provider<GetReadingProgressUsecase>((ref) {
+  return GetReadingProgressUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final updateReadingProgressUsecaseProvider = Provider<UpdateReadingProgressUsecase>((ref) {
+  return UpdateReadingProgressUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getReadingHistoryUsecaseProvider = Provider<GetReadingHistoryUsecase>((ref) {
+  return GetReadingHistoryUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final recordReadingSessionUsecaseProvider = Provider<RecordReadingSessionUsecase>((ref) {
+  return RecordReadingSessionUsecase(
+    repository: ref.watch(quranRepositoryProvider),
+    updateReadingProgressUsecase: ref.watch(updateReadingProgressUsecaseProvider),
+  );
+});
+
+final getVerseOfTheDayUsecaseProvider = Provider<GetVerseOfTheDayUsecase>((ref) {
+  return GetVerseOfTheDayUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final calculateReadingStreakUsecaseProvider = Provider<CalculateReadingStreakUsecase>((ref) {
+  return CalculateReadingStreakUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final getReadingStatisticsUsecaseProvider = Provider<GetReadingStatisticsUsecase>((ref) {
+  return GetReadingStatisticsUsecase(ref.watch(quranRepositoryProvider));
+});
+
+// Presentation Notifier Providers
+final quranHomeNotifierProvider =
+    StateNotifierProvider<QuranHomeNotifier, QuranHomeState>((ref) {
+  return QuranHomeNotifier(
+    getProgressUsecase: ref.watch(getReadingProgressUsecaseProvider),
+    getVerseOfTheDayUsecase: ref.watch(getVerseOfTheDayUsecaseProvider),
+    getReadingHistoryUsecase: ref.watch(getReadingHistoryUsecaseProvider),
+    calculateStreakUsecase: ref.watch(calculateReadingStreakUsecaseProvider),
+    getBookmarksUsecase: ref.watch(getBookmarksUsecaseProvider),
+  );
+});
+
+final surahListNotifierProvider =
+    StateNotifierProvider<SurahListNotifier, SurahListState>((ref) {
+  return SurahListNotifier(
+    getSurahsUsecase: ref.watch(getSurahsUsecaseProvider),
+    getJuzUsecase: ref.watch(getJuzUsecaseProvider),
+  );
+});
+
+final quranReaderNotifierProvider =
+    StateNotifierProvider<QuranReaderNotifier, QuranReaderState>((ref) {
+  return QuranReaderNotifier(
+    repository: ref.watch(quranRepositoryProvider),
+    getSurahAyahsUsecase: ref.watch(getSurahAyahsUsecaseProvider),
+    getPageAyahsUsecase: ref.watch(getPageAyahsUsecaseProvider),
+    getJuzUsecase: ref.watch(getJuzUsecaseProvider),
+    addBookmarkUsecase: ref.watch(addBookmarkUsecaseProvider),
+    removeBookmarkUsecase: ref.watch(removeBookmarkUsecaseProvider),
+    recordReadingSessionUsecase: ref.watch(recordReadingSessionUsecaseProvider),
+  );
+});
+
+final bookmarkNotifierProvider =
+    StateNotifierProvider<BookmarkNotifier, BookmarkState>((ref) {
+  return BookmarkNotifier(
+    getBookmarksUsecase: ref.watch(getBookmarksUsecaseProvider),
+    addBookmarkUsecase: ref.watch(addBookmarkUsecaseProvider),
+    removeBookmarkUsecase: ref.watch(removeBookmarkUsecaseProvider),
+  );
+});
+
+final readingProgressNotifierProvider =
+    StateNotifierProvider<ReadingProgressNotifier, ReadingProgressState>((ref) {
+  return ReadingProgressNotifier(
+    getProgressUsecase: ref.watch(getReadingProgressUsecaseProvider),
+    getHistoryUsecase: ref.watch(getReadingHistoryUsecaseProvider),
+    calculateStreakUsecase: ref.watch(calculateReadingStreakUsecaseProvider),
+    getStatisticsUsecase: ref.watch(getReadingStatisticsUsecaseProvider),
+  );
+});
+
+final readingGoalNotifierProvider =
+    StateNotifierProvider<ReadingGoalNotifier, ReadingGoalState>((ref) {
+  return ReadingGoalNotifier();
+});
+
 
