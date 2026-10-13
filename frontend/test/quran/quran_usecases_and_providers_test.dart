@@ -21,23 +21,15 @@ import 'package:amaal_tracker/features/quran/domain/entities/surah_entity.dart';
 import 'package:amaal_tracker/features/quran/domain/repositories/quran_repository.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/add_bookmark_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/calculate_reading_streak_usecase.dart';
-import 'package:amaal_tracker/features/quran/domain/usecases/get_bookmarks_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/get_juz_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/get_page_ayahs_usecase.dart';
-import 'package:amaal_tracker/features/quran/domain/usecases/get_reading_history_usecase.dart';
-import 'package:amaal_tracker/features/quran/domain/usecases/get_reading_progress_usecase.dart';
-import 'package:amaal_tracker/features/quran/domain/usecases/get_reading_statistics_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/get_surah_ayahs_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/get_surahs_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/get_verse_of_the_day_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/record_reading_session_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/remove_bookmark_usecase.dart';
 import 'package:amaal_tracker/features/quran/domain/usecases/update_reading_progress_usecase.dart';
-import 'package:amaal_tracker/features/quran/presentation/providers/bookmark_provider.dart';
-import 'package:amaal_tracker/features/quran/presentation/providers/quran_home_provider.dart';
 import 'package:amaal_tracker/features/quran/presentation/providers/quran_reader_provider.dart';
-import 'package:amaal_tracker/features/quran/presentation/providers/reading_goal_provider.dart';
-import 'package:amaal_tracker/features/quran/presentation/providers/reading_progress_provider.dart';
 import 'package:amaal_tracker/features/quran/presentation/providers/surah_list_provider.dart';
 
 class FakeQuranRepository implements QuranRepository {
@@ -666,6 +658,22 @@ void main() {
       expect(verse!.id >= 1 && verse.id <= 6236, true);
       expect(verse.textArabic.isNotEmpty, true);
       expect(verse.textArabic.length, greaterThan(0));
+    });
+
+    test('SurahListNotifier loads 114 surahs from real DB and searching fatihah matches', () async {
+      final getSurahs = GetSurahsUsecase(realRepo);
+      final getJuz = GetJuzUsecase(realRepo);
+      final notifier = SurahListNotifier(
+        getSurahsUsecase: getSurahs,
+        getJuzUsecase: getJuz,
+      );
+
+      await notifier.load();
+      expect(notifier.state.allSurahs.length, 114);
+      expect(notifier.state.filteredSurahs.length, 114);
+
+      notifier.search('fatihah');
+      expect(notifier.state.filteredSurahs.length, greaterThanOrEqualTo(1));
     });
   });
 }

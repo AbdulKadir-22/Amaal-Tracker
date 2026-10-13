@@ -86,8 +86,23 @@ abstract class RouteNames {
   static const String salahHistory = 'salahHistory';
   static const String salahHistoryPath = '/salah-history';
 
+  // Quran Module Routes
   static const String quran = 'quran';
   static const String quranPath = '/quran';
+  static const String quranHome = 'quranHome';
+  static const String quranHomePath = '/quran';
+  static const String quranSurahList = 'quranSurahList';
+  static const String quranSurahListPath = '/quran/surahs';
+  static const String quranReader = 'quranReader';
+  static const String quranReaderPath = '/quran/reader';
+  static const String quranBookmarks = 'quranBookmarks';
+  static const String quranBookmarksPath = '/quran/bookmarks';
+  static const String quranProgress = 'quranProgress';
+  static const String quranProgressPath = '/quran/progress';
+  static const String quranGoals = 'quranGoals';
+  static const String quranGoalsPath = '/quran/goals';
+  static const String quranCreateGoal = 'quranCreateGoal';
+  static const String quranCreateGoalPath = '/quran/goals/create';
 
   static const String zikr = 'zikr';
   static const String zikrPath = '/zikr';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../theme/app_colors.dart';
 import '../../core/widgets/navigation/main_shell_scaffold.dart';
 import '../../features/auth/presentation/screens/choose_gender_screen.dart';
 import '../../features/auth/presentation/screens/email_verification_screen.dart';
@@ -19,7 +20,10 @@ import '../../features/home/presentation/screens/notifications_placeholder_scree
 import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/home/presentation/screens/settings_placeholder_screen.dart';
 import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.dart';
-import '../../features/quran/presentation/screens/quran_placeholder_screen.dart';
+import '../../features/quran/presentation/providers/surah_list_provider.dart';
+import '../../features/quran/presentation/screens/quran_home_screen.dart';
+import '../../features/quran/presentation/screens/quran_reader_args.dart';
+import '../../features/quran/presentation/screens/surah_list_screen.dart';
 import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
 import '../../features/salah/presentation/screens/salah_detail_screen.dart';
@@ -302,10 +306,65 @@ abstract class AppRouter {
                 builder: (context, state) => const ZikrRemindersScreen(),
               ),
 
+              // ── Quran Module Routes ──
               GoRoute(
-                name: RouteNames.quran,
-                path: RouteNames.quranPath,
-                builder: (context, state) => const QuranPlaceholderScreen(),
+                name: RouteNames.quranHome,
+                path: RouteNames.quranHomePath,
+                builder: (context, state) => const QuranHomeScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.quranSurahList,
+                path: RouteNames.quranSurahListPath,
+                builder: (context, state) {
+                  int? initialAyah;
+                  SurahListViewMode? initialViewMode;
+                  if (state.extra is QuranReaderArgs) {
+                    final args = state.extra as QuranReaderArgs;
+                    initialAyah = args.ayahNumber;
+                    if (args.juz != null) {
+                      initialViewMode = SurahListViewMode.juz;
+                    }
+                  } else if (state.extra is SurahListViewMode) {
+                    initialViewMode = state.extra as SurahListViewMode;
+                  }
+                  return SurahListScreen(
+                    initialAyah: initialAyah,
+                    initialViewMode: initialViewMode,
+                  );
+                },
+              ),
+              // Argument contract for [quranReader]:
+              // QuranReaderArgs { int? surahId, int? ayahNumber, int? page, int? juz }
+              // Passed via `state.extra as QuranReaderArgs?`.
+              GoRoute(
+                name: RouteNames.quranReader,
+                path: RouteNames.quranReaderPath,
+                builder: (context, state) =>
+                    const _QuranComingSoon(title: "Qur'an Reader"),
+              ),
+              GoRoute(
+                name: RouteNames.quranBookmarks,
+                path: RouteNames.quranBookmarksPath,
+                builder: (context, state) =>
+                    const _QuranComingSoon(title: 'Bookmarks'),
+              ),
+              GoRoute(
+                name: RouteNames.quranProgress,
+                path: RouteNames.quranProgressPath,
+                builder: (context, state) =>
+                    const _QuranComingSoon(title: 'Reading Progress'),
+              ),
+              GoRoute(
+                name: RouteNames.quranGoals,
+                path: RouteNames.quranGoalsPath,
+                builder: (context, state) =>
+                    const _QuranComingSoon(title: 'Reading Goals'),
+              ),
+              GoRoute(
+                name: RouteNames.quranCreateGoal,
+                path: RouteNames.quranCreateGoalPath,
+                builder: (context, state) =>
+                    const _QuranComingSoon(title: 'Create Goal'),
               ),
             ],
           ),
@@ -445,5 +504,79 @@ abstract class AppRouter {
       }
     }
     return true;
+  }
+}
+
+/// Private placeholder screen for Quran sub-features in development.
+class _QuranComingSoon extends StatelessWidget {
+  final String title;
+
+  const _QuranComingSoon({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.primaryDark,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+          onPressed: () => context.pop(),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryMedium,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppColors.accentGold.withValues(alpha: 0.3),
+                    width: 2,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.menu_book_rounded,
+                  color: AppColors.accentGold,
+                  size: 48,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'This section is coming soon.',
+                style: TextStyle(
+                  color: AppColors.textMuted,
+                  fontSize: 14,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

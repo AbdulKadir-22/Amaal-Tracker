@@ -71,4 +71,11 @@ abstract class AppTypography {
     fontWeight: FontWeight.w600,
     color: AppColors.navBarActiveIcon,
   );
+
+  static TextStyle arabicBody = GoogleFonts.amiri(
+    fontSize: 22,
+    fontWeight: FontWeight.bold,
+    color: AppColors.onSurface,
+    height: 1.8,
+  );
 }

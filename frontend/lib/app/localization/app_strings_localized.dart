@@ -193,6 +193,57 @@ class LocalizedStrings {
   final String homeEndDay;
   final String homeEndDaySummary;
 
+  // Quran Strings
+  final String quranTitle;
+  final String quranHeaderGreeting;
+  final String quranHeaderPraise;
+  final String quranHeaderSubtitle;
+  final String continueReading;
+  final String startReading;
+  final String startButton;
+  final String lastReadPrefix;
+  final String pagePrefix;
+  final String juzPrefix;
+  final String readQuranTitle;
+  final String readQuranSubtitle;
+  final String juzTitle;
+  final String juzSubtitle;
+  final String readingGoalTitle;
+  final String readingGoalSubtitle;
+  final String surahsTitle;
+  final String surahsSubtitle;
+  final String bookmarksTitle;
+  final String bookmarksSubtitle;
+  final String lastReadTitle;
+  final String lastReadSubtitle;
+  final String todaysProgress;
+  final String viewAll;
+  final String pagesRead;
+  final String ayahsRead;
+  final String surahCompleted;
+  final String dayStreak;
+  final String verseOfTheDay;
+  final String readMore;
+  final String quranRetry;
+  final String quranComingSoon;
+  final String quranSurahListTitle;
+  final String quranSurahListSubtitle;
+  final String quranSearchSurahHint;
+  final String quranTabSurah;
+  final String quranTabJuz;
+  final String quranAllSurahs;
+  final String quranAllJuz;
+  final String quranSortNumberAsc;
+  final String quranSortNumberDesc;
+  final String quranAyahsUnit;
+  final String quranAyahUnit;
+  final String quranMeccan;
+  final String quranMedinan;
+  final String quranNoSurahsFound;
+  final String quranNoJuzFound;
+  final String quranLoadError;
+  final String quranStartsAt;
+
   const LocalizedStrings({
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -366,6 +417,55 @@ class LocalizedStrings {
     required this.homeRamadanModeActive,
     required this.homeEndDay,
     required this.homeEndDaySummary,
+    required this.quranTitle,
+    required this.quranHeaderGreeting,
+    required this.quranHeaderPraise,
+    required this.quranHeaderSubtitle,
+    required this.continueReading,
+    required this.startReading,
+    required this.startButton,
+    required this.lastReadPrefix,
+    required this.pagePrefix,
+    required this.juzPrefix,
+    required this.readQuranTitle,
+    required this.readQuranSubtitle,
+    required this.juzTitle,
+    required this.juzSubtitle,
+    required this.readingGoalTitle,
+    required this.readingGoalSubtitle,
+    required this.surahsTitle,
+    required this.surahsSubtitle,
+    required this.bookmarksTitle,
+    required this.bookmarksSubtitle,
+    required this.lastReadTitle,
+    required this.lastReadSubtitle,
+    required this.todaysProgress,
+    required this.viewAll,
+    required this.pagesRead,
+    required this.ayahsRead,
+    required this.surahCompleted,
+    required this.dayStreak,
+    required this.verseOfTheDay,
+    required this.readMore,
+    required this.quranRetry,
+    required this.quranComingSoon,
+    required this.quranSurahListTitle,
+    required this.quranSurahListSubtitle,
+    required this.quranSearchSurahHint,
+    required this.quranTabSurah,
+    required this.quranTabJuz,
+    required this.quranAllSurahs,
+    required this.quranAllJuz,
+    required this.quranSortNumberAsc,
+    required this.quranSortNumberDesc,
+    required this.quranAyahsUnit,
+    required this.quranAyahUnit,
+    required this.quranMeccan,
+    required this.quranMedinan,
+    required this.quranNoSurahsFound,
+    required this.quranNoJuzFound,
+    required this.quranLoadError,
+    required this.quranStartsAt,
   });
 
 
@@ -547,6 +647,55 @@ class LocalizedStrings {
       homeRamadanModeActive: '🌙 Active',
       homeEndDay: 'End your day with gratitude',
       homeEndDaySummary: 'End Day & See Summary',
+      quranTitle: "Qur'an",
+      quranHeaderGreeting: 'Assalamu Alaikum 🌿',
+      quranHeaderPraise: 'Alhamdulillah! 💚',
+      quranHeaderSubtitle: 'The Qur\'an is the light that guides our hearts.',
+      continueReading: 'Continue Reading',
+      startReading: 'Start Reading',
+      startButton: 'Start',
+      lastReadPrefix: 'Last read:',
+      pagePrefix: 'Page',
+      juzPrefix: 'Juz',
+      readQuranTitle: "Read Qur'an",
+      readQuranSubtitle: 'Read the Holy Qur\'an with translation',
+      juzTitle: 'Juz',
+      juzSubtitle: 'Browse and read by Juz',
+      readingGoalTitle: 'Reading Goal',
+      readingGoalSubtitle: 'Set goals and track your progress',
+      surahsTitle: 'Surahs',
+      surahsSubtitle: 'View all Surahs of the Qur\'an',
+      bookmarksTitle: 'Bookmarks',
+      bookmarksSubtitle: 'View your bookmarked Verses',
+      lastReadTitle: 'Last Read',
+      lastReadSubtitle: 'Resume from where you left',
+      todaysProgress: "Today's Progress",
+      viewAll: 'View All',
+      pagesRead: 'Pages Read',
+      ayahsRead: 'Ayahs Read',
+      surahCompleted: 'Surah Completed',
+      dayStreak: 'Day Streak',
+      verseOfTheDay: 'Verse of the Day',
+      readMore: 'Read more',
+      quranRetry: 'Retry',
+      quranComingSoon: 'Coming Soon',
+      quranSurahListTitle: 'Surah List',
+      quranSurahListSubtitle: "Explore all Surahs of the Qur'an",
+      quranSearchSurahHint: 'Search Surah...',
+      quranTabSurah: 'Surah',
+      quranTabJuz: 'Juz',
+      quranAllSurahs: 'All Surahs',
+      quranAllJuz: 'All Juz',
+      quranSortNumberAsc: 'Number (1 - 114)',
+      quranSortNumberDesc: 'Number (114 - 1)',
+      quranAyahsUnit: 'Ayahs',
+      quranAyahUnit: 'Ayah',
+      quranMeccan: 'Meccan',
+      quranMedinan: 'Medinan',
+      quranNoSurahsFound: 'No Surahs found',
+      quranNoJuzFound: 'No Juz found',
+      quranLoadError: 'Failed to load Surahs',
+      quranStartsAt: 'Starts at',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -725,6 +874,55 @@ class LocalizedStrings {
       homeRamadanModeActive: '🌙 نشط',
       homeEndDay: 'أنهِ يومك بالامتنان',
       homeEndDaySummary: 'إنهاء اليوم ورؤية الملخص',
+      quranTitle: 'القرآن الكريم',
+      quranHeaderGreeting: 'السلام عليكم 🌿',
+      quranHeaderPraise: 'الحمد لله! 💚',
+      quranHeaderSubtitle: 'القرآن هو النور الذي يهدي قلوبنا.',
+      continueReading: 'متابعة القراءة',
+      startReading: 'ابدأ القراءة',
+      startButton: 'ابدأ',
+      lastReadPrefix: 'آخر قراءة:',
+      pagePrefix: 'صفحة',
+      juzPrefix: 'جزء',
+      readQuranTitle: 'قراءة القرآن',
+      readQuranSubtitle: 'اقرأ القرآن الكريم مع الترجمة',
+      juzTitle: 'الأجزاء',
+      juzSubtitle: 'تصفح واقرأ حسب الأجزاء',
+      readingGoalTitle: 'هدف القراءة',
+      readingGoalSubtitle: 'حدد أهدافك وتتبع تقدمك',
+      surahsTitle: 'السور',
+      surahsSubtitle: 'عرض جميع سور القرآن الكريم',
+      bookmarksTitle: 'الإشارات المرجعية',
+      bookmarksSubtitle: 'عرض الآيات المحفوظة لديك',
+      lastReadTitle: 'آخر قراءة',
+      lastReadSubtitle: 'تابع من حيث توقفت',
+      todaysProgress: 'تقدم اليوم',
+      viewAll: 'عرض الكل',
+      pagesRead: 'صفحات مقروءة',
+      ayahsRead: 'آيات مقروءة',
+      surahCompleted: 'سور مكتملة',
+      dayStreak: 'أيام متتالية',
+      verseOfTheDay: 'آية اليوم',
+      readMore: 'اقرأ المزيد',
+      quranRetry: 'إعادة المحاولة',
+      quranComingSoon: 'قريباً',
+      quranSurahListTitle: 'قائمة السور',
+      quranSurahListSubtitle: 'استكشف جميع سور القرآن الكريم',
+      quranSearchSurahHint: 'ابحث عن سورة...',
+      quranTabSurah: 'سورة',
+      quranTabJuz: 'جزء',
+      quranAllSurahs: 'جميع السور',
+      quranAllJuz: 'جميع الأجزاء',
+      quranSortNumberAsc: 'الرقم (1 - 114)',
+      quranSortNumberDesc: 'الرقم (114 - 1)',
+      quranAyahsUnit: 'آيات',
+      quranAyahUnit: 'آية',
+      quranMeccan: 'مكية',
+      quranMedinan: 'مدنية',
+      quranNoSurahsFound: 'لم يتم العثور على سور',
+      quranNoJuzFound: 'لم يتم العثور على أجزاء',
+      quranLoadError: 'فشل تحميل السور',
+      quranStartsAt: 'يبدأ من',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -903,6 +1101,55 @@ class LocalizedStrings {
       homeRamadanModeActive: '🌙 فعال',
       homeEndDay: 'شکرگزاری کے ساتھ دن ختم کریں',
       homeEndDaySummary: 'دن ختم کریں اور خلاصہ دیکھیں',
+      quranTitle: 'قرآن مجید',
+      quranHeaderGreeting: 'السلام علیکم 🌿',
+      quranHeaderPraise: 'الحمد للہ! 💚',
+      quranHeaderSubtitle: 'قرآن وہ نور ہے جو ہمارے دلوں کو ہدایت دیتا ہے۔',
+      continueReading: 'پڑھنا جاری رکھیں',
+      startReading: 'پڑھنا شروع کریں',
+      startButton: 'شروع کریں',
+      lastReadPrefix: 'آخری بار پڑھا:',
+      pagePrefix: 'صفحہ',
+      juzPrefix: 'پارہ',
+      readQuranTitle: 'قرآن پڑھیں',
+      readQuranSubtitle: 'ترجمہ کے ساتھ قرآن پاک پڑھیں',
+      juzTitle: 'پارے',
+      juzSubtitle: 'پاروں کے حساب سے پڑھیں',
+      readingGoalTitle: 'تلاوت کا ہدف',
+      readingGoalSubtitle: 'اہداف طے کریں اور پیش رفت دیکھیں',
+      surahsTitle: 'سورتیں',
+      surahsSubtitle: 'قرآن پاک کی تمام سورتیں دیکھیں',
+      bookmarksTitle: 'بک مارکس',
+      bookmarksSubtitle: 'اپنی محفوظ کردہ آیات دیکھیں',
+      lastReadTitle: 'آخری بار پڑھا',
+      lastReadSubtitle: 'وہیں سے شروع کریں جہاں چھوڑا تھا',
+      todaysProgress: 'آج کی پیش رفت',
+      viewAll: 'سب دیکھیں',
+      pagesRead: 'پڑھے گئے صفحات',
+      ayahsRead: 'پڑھی گئی آیات',
+      surahCompleted: 'مکمل سورتیں',
+      dayStreak: 'مسلسل دن',
+      verseOfTheDay: 'آج کی آیت',
+      readMore: 'مزید پڑھیں',
+      quranRetry: 'دوبارہ کوشش کریں',
+      quranComingSoon: 'جلد آ رہا ہے',
+      quranSurahListTitle: 'سورتوں کی فہرست',
+      quranSurahListSubtitle: 'قرآن پاک کی تمام سورتیں دیکھیں',
+      quranSearchSurahHint: 'سورہ تلاش کریں...',
+      quranTabSurah: 'سورہ',
+      quranTabJuz: 'پارہ',
+      quranAllSurahs: 'تمام سورتیں',
+      quranAllJuz: 'تمام پارے',
+      quranSortNumberAsc: 'نمبر (1 - 114)',
+      quranSortNumberDesc: 'نمبر (114 - 1)',
+      quranAyahsUnit: 'آیات',
+      quranAyahUnit: 'آیت',
+      quranMeccan: 'مکی',
+      quranMedinan: 'مدنی',
+      quranNoSurahsFound: 'کوئی سورہ نہیں ملی',
+      quranNoJuzFound: 'کوئی پارہ نہیں ملا',
+      quranLoadError: 'سورتیں لوڈ کرنے میں ناکامی',
+      quranStartsAt: 'شروع ہوتا ہے',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -1081,6 +1328,55 @@ class LocalizedStrings {
       homeRamadanModeActive: '🌙 सक्रिय',
       homeEndDay: 'शुक्रगुज़ारी के साथ दिन समाप्त करें',
       homeEndDaySummary: 'दिन समाप्त करें और सारांश देखें',
+      quranTitle: 'क़ुरआन मजीद',
+      quranHeaderGreeting: 'अस्सलाम अलैकुम 🌿',
+      quranHeaderPraise: 'अलहम्दुलिल्लाह! 💚',
+      quranHeaderSubtitle: 'क़ुरआन वह नूर है जो हमारे दिलों को राह दिखाता है।',
+      continueReading: 'पढ़ना जारी रखें',
+      startReading: 'पढ़ना शुरू करें',
+      startButton: 'शुरू करें',
+      lastReadPrefix: 'अंतिम बार पढ़ा:',
+      pagePrefix: 'पृष्ठ',
+      juzPrefix: 'पारा',
+      readQuranTitle: 'क़ुरआन पढ़ें',
+      readQuranSubtitle: 'अनुवाद के साथ पवित्र क़ुरआन पढ़ें',
+      juzTitle: 'पारा',
+      juzSubtitle: 'पारे के अनुसार ब्राउज़ करें और पढ़ें',
+      readingGoalTitle: 'पढ़ने का लक्ष्य',
+      readingGoalSubtitle: 'लक्ष्य निर्धारित करें और प्रगति ट्रैक करें',
+      surahsTitle: 'सूरह',
+      surahsSubtitle: 'क़ुरआन की सभी सूरह देखें',
+      bookmarksTitle: 'बुकमार्क',
+      bookmarksSubtitle: 'अपनी सहेजी गई आयतें देखें',
+      lastReadTitle: 'अंतिम पढ़ा हुआ',
+      lastReadSubtitle: 'जहाँ छोड़ा था वहीं से जारी रखें',
+      todaysProgress: 'आज की प्रगति',
+      viewAll: 'सभी देखें',
+      pagesRead: 'पढ़े गए पृष्ठ',
+      ayahsRead: 'पढ़ी गई आयतें',
+      surahCompleted: 'पूर्ण सूरह',
+      dayStreak: 'दिन की स्ट्रीक',
+      verseOfTheDay: 'आज की आयत',
+      readMore: 'और पढ़ें',
+      quranRetry: 'पुनः प्रयास करें',
+      quranComingSoon: 'जल्द आ रहा है',
+      quranSurahListTitle: 'सूरह सूची',
+      quranSurahListSubtitle: 'क़ुरआन की सभी सूरह देखें',
+      quranSearchSurahHint: 'सूरह खोजें...',
+      quranTabSurah: 'सूरह',
+      quranTabJuz: 'पारा',
+      quranAllSurahs: 'सभी सूरह',
+      quranAllJuz: 'सभी पारे',
+      quranSortNumberAsc: 'संख्या (1 - 114)',
+      quranSortNumberDesc: 'संख्या (114 - 1)',
+      quranAyahsUnit: 'आयतें',
+      quranAyahUnit: 'आयत',
+      quranMeccan: 'मक्की',
+      quranMedinan: 'मदनी',
+      quranNoSurahsFound: 'कोई सूरह नहीं मिली',
+      quranNoJuzFound: 'कोई पारा नहीं मिला',
+      quranLoadError: 'सूरह लोड करने में विफल',
+      quranStartsAt: 'शुरू होता है',
     ),
 
   };

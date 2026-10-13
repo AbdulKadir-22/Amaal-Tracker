@@ -48,6 +48,22 @@ class SurahListState {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
     );
   }
+
+  List<JuzEntity> get filteredJuzList {
+    if (query.trim().isEmpty) return juzList;
+    final trimmed = query.trim().toLowerCase();
+    final numberQuery = int.tryParse(trimmed.replaceAll(RegExp(r'[^0-9]'), ''));
+
+    return juzList.where((j) {
+      if (numberQuery != null && j.id == numberQuery) return true;
+      final startSurah = allSurahs.where((s) => s.id == j.startSurahId).firstOrNull;
+      if (startSurah != null) {
+        if (startSurah.nameEnglish.toLowerCase().contains(trimmed)) return true;
+        if (startSurah.nameTransliteration.toLowerCase().contains(trimmed)) return true;
+      }
+      return false;
+    }).toList();
+  }
 }
 
 class SurahListNotifier extends StateNotifier<SurahListState> {
@@ -111,18 +127,38 @@ class SurahListNotifier extends StateNotifier<SurahListState> {
     );
   }
 
+  static String _normalizeLatin(String str) {
+    return str
+        .toLowerCase()
+        .replaceAll(RegExp(r"[\s\-_'’`]"), '')
+        .replaceAll(RegExp(r'^al'), '')
+        .replaceAll('aa', 'a')
+        .replaceAll('ee', 'i')
+        .replaceAll('oo', 'u')
+        .replaceAll(RegExp(r'h$'), '');
+  }
+
   List<SurahEntity> _filter(List<SurahEntity> surahs, String query) {
     if (query.trim().isEmpty) return surahs;
 
     final trimmed = query.trim();
     final lower = trimmed.toLowerCase();
     final cleanArabicQuery = _stripDiacritics(trimmed);
+    final normalizedLatinQuery = _normalizeLatin(trimmed);
     final numberQuery = int.tryParse(trimmed);
 
     return surahs.where((s) {
       if (numberQuery != null && s.id == numberQuery) return true;
       if (s.nameEnglish.toLowerCase().contains(lower)) return true;
       if (s.nameTransliteration.toLowerCase().contains(lower)) return true;
+      if (normalizedLatinQuery.isNotEmpty &&
+          _normalizeLatin(s.nameTransliteration).contains(normalizedLatinQuery)) {
+        return true;
+      }
+      if (normalizedLatinQuery.isNotEmpty &&
+          _normalizeLatin(s.nameEnglish).contains(normalizedLatinQuery)) {
+        return true;
+      }
       if (_stripDiacritics(s.nameArabic).contains(cleanArabicQuery)) return true;
       return false;
     }).toList();
