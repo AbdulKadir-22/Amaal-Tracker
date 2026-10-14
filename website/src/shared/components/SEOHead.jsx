@@ -32,6 +32,12 @@ const ROUTE_METADATA = {
     canonical: 'https://amaal-tracker.neargrab.in/privacy',
     ogType: 'website',
   },
+  '/terms': {
+    title: 'Terms of Service – Amaal Tracker',
+    description: 'Review the terms and conditions for using the Amaal Tracker application and platform.',
+    canonical: 'https://amaal-tracker.neargrab.in/terms',
+    ogType: 'website',
+  },
 };
 
 export function SEOHead() {

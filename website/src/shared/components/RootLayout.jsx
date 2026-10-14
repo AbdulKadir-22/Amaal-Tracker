@@ -27,10 +27,10 @@ export function RootLayout() {
   const isLightPage = ['/privacy', '/terms'].includes(pathname);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#022316] text-[#1E2923]">
+    <div className={`min-h-screen flex flex-col ${isLightPage ? 'bg-[#FAF9F5] text-[#133324]' : 'bg-[#022316] text-[#1E2923]'}`}>
       <SEOHead />
       <Navbar />
-      <div key={pathname} className="flex-1 flex flex-col page-transition-enter bg-[#022316]">
+      <div key={pathname} className={`flex-1 flex flex-col page-transition-enter ${isLightPage ? 'bg-[#FAF9F5]' : 'bg-[#022316]'}`}>
         <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-emerald-300 text-sm">Loading...</div>}>
           <Outlet />
         </Suspense>

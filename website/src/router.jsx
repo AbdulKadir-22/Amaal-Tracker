@@ -6,10 +6,13 @@ import LandingPage from './features/landing/pages/LandingPage';
 
 const ProjectPage = lazy(() => import('./features/project/pages/ProjectPage'));
 const ContributorsPage = lazy(() => import('./features/contributors/pages/ContributorsPage'));
-const PrivacyPage = lazy(() => import('./features/legal/pages/PrivacyPage'));
+const ScreensGalleryPage = lazy(() => import('./features/project/pages/ScreensGalleryPage'));
+const PrivacyPolicyPage = lazy(() => import('./features/legal/pages/PrivacyPolicyPage'));
+const TermsConditionsPage = lazy(() => import('./features/legal/pages/TermsConditionsPage'));
 const NotFoundPage = lazy(() => import('./shared/pages/NotFoundPage'));
 
 export const router = createBrowserRouter([
+
   {
     element: <RootLayout />,
     children: [
@@ -39,7 +42,11 @@ export const router = createBrowserRouter([
       },
       {
         path: '/privacy',
-        element: <PrivacyPage />,
+        element: <PrivacyPolicyPage />,
+      },
+      {
+        path: '/terms',
+        element: <TermsConditionsPage />,
       },
       {
         path: '*',
