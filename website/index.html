@@ -2,17 +2,179 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/app_icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amaal Tracker — Make Every Day Count. Grow Closer to Allah.</title>
-    <meta name="description" content="Amaal Tracker is an all-in-one Islamic productivity companion to help Muslims build consistent habits of worship, remembrance, and reflection." />
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <title>Amaal Tracker – Daily Islamic Practice &amp; Prayer Tracker</title>
+    <meta name="description" content="Amaal Tracker is an all-in-one Islamic productivity companion to help Muslims build consistent habits of worship, prayer streaks, Qur'an, and reflection." />
+    <link rel="canonical" href="https://amaal-tracker.neargrab.in/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#022316" />
+
+    <!-- Favicons and Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Amaal Tracker" />
+    <meta property="og:title" content="Amaal Tracker – Daily Islamic Practice &amp; Prayer Tracker" />
+    <meta property="og:description" content="All-in-one Islamic productivity companion to help Muslims build consistent habits of worship, prayer streaks, Qur'an, and reflection." />
+    <meta property="og:url" content="https://amaal-tracker.neargrab.in/" />
+    <meta property="og:image" content="https://amaal-tracker.neargrab.in/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Amaal Tracker — Daily Islamic Practice &amp; Prayer Tracker" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amaal Tracker – Daily Islamic Practice &amp; Prayer Tracker" />
+    <meta name="twitter:description" content="All-in-one Islamic productivity companion to help Muslims build consistent habits of worship, prayer streaks, Qur'an, and reflection." />
+    <meta name="twitter:image" content="https://amaal-tracker.neargrab.in/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Amaal Tracker App Preview" />
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans with font-display=swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://amaal-tracker.neargrab.in/#website",
+          "name": "Amaal Tracker",
+          "alternateName": [
+            "Amaal App",
+            "Islamic Amaal Tracker",
+            "Daily Ibadah Tracker",
+            "Islamic Habit Tracker"
+          ],
+          "url": "https://amaal-tracker.neargrab.in/",
+          "inLanguage": "en",
+          "description": "Islamic daily practice tracking application to help users maintain consistency in their daily ibadah through practice tracking, prayer streaks, monthly calendars, and authentic duas."
+        },
+        {
+          "@type": ["SoftwareApplication", "MobileApplication"],
+          "@id": "https://amaal-tracker.neargrab.in/#app",
+          "name": "Amaal Tracker",
+          "operatingSystem": "Android",
+          "applicationCategory": "LifestyleApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://amaal-tracker.neargrab.in/",
+          "image": "https://amaal-tracker.neargrab.in/og-image.jpg",
+          "description": "All-in-one Islamic productivity companion to track daily prayers, prayer streaks, Qur'an reading, authentic duas, dhikr counts, and spiritual habit reflections.",
+          "featureList": [
+            "Daily Salah & Ibadah Tracking",
+            "Prayer Streaks & Consistency Insights",
+            "Qur'an Daily Habit Tracker",
+            "Authentic Duas with Translations",
+            "Dhikr & Digital Tasbeeh Counter",
+            "Habit Tracking & Monthly Progress Calendar",
+            "Spiritual Reflection Journal"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://amaal-tracker.neargrab.in/#organization",
+          "name": "Amaal Tracker",
+          "url": "https://amaal-tracker.neargrab.in/",
+          "logo": "https://amaal-tracker.neargrab.in/android-chrome-512x512.png",
+          "email": "contact@amaaltracker.app",
+          "sameAs": [
+            "https://github.com/AbdulKadir-22/Amaal-Tracker"
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="bg-[#FAF9F5] text-[#1E2923] antialiased selection:bg-[#E5A93C]/20 selection:text-[#0C3322]">
-    <div id="root"></div>
+    <div id="root">
+      <header>
+        <nav aria-label="Primary Navigation">
+          <a href="/">Amaal Tracker</a>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/project">Project</a></li>
+            <li><a href="/contributors">Contributors &amp; Sponsorship</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <section aria-labelledby="hero-heading">
+          <h1 id="hero-heading">Amaal Tracker — Daily Islamic Practice &amp; Prayer Tracker</h1>
+          <p>
+            Make Every Day Count. Grow Closer to Allah. Amaal Tracker is an all-in-one Islamic productivity companion to help Muslims build consistent habits of worship, remembrance, and reflection — one day at a time.
+          </p>
+          <p>
+            Track daily prayers, prayer streaks, Qur'an reading, authentic duas, dhikr counter, and spiritual habit reflections on Android.
+          </p>
+          <p>
+            <a href="/project">Explore the Project</a>
+            <a href="/contributors#sponsor-form">Become a Sponsor</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="about-heading">
+          <h2 id="about-heading">What is Amaal Tracker?</h2>
+          <p>
+            Amaal Tracker helps Muslims organize their spiritual life in a simple, beautiful, and motivating way. It brings together daily worship tracking, Qur'an, duas, dhikr, habits, and personal reflection — all in one place.
+          </p>
+          <div>
+            <h3>Our Mission</h3>
+            <p>To make it easier for Muslims to build consistent habits of worship and get closer to Allah.</p>
+            <h3>Our Vision</h3>
+            <p>A globally accessible app that supports a stronger, more mindful Muslim Ummah.</p>
+            <h3>For Everyone</h3>
+            <p>Designed for Muslims of all ages who want to organize their Islamic life.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading">Core Islamic Practice Tracking Features</h2>
+          <ul>
+            <li>
+              <h3>Salah &amp; Ibadah Tracking</h3>
+              <p>Track five daily prayers, maintain prayer consistency streaks, and review monthly worship completion.</p>
+            </li>
+            <li>
+              <h3>Qur'an Daily Habit</h3>
+              <p>Read, log surah and juz progress, and build continuous daily Qur'an reading habits.</p>
+            </li>
+            <li>
+              <h3>Authentic Duas</h3>
+              <p>Browse, recite, and bookmark authentic morning, evening, and daily supplications with translations.</p>
+            </li>
+            <li>
+              <h3>Dhikr &amp; Tasbeeh Counter</h3>
+              <p>Count and preserve daily remembrance of Allah with digital tasbih counts and spiritual milestones.</p>
+            </li>
+            <li>
+              <h3>Habits &amp; Consistency Insights</h3>
+              <p>Cultivate Islamic lifestyle habits, track spiritual streaks, and visualize personal progress.</p>
+            </li>
+            <li>
+              <h3>Spiritual Reflection Journal</h3>
+              <p>Record daily reflections, gratitude notes, and personal spiritual intentions.</p>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer>
+        <p>&copy; 2026 Amaal Tracker. All rights reserved. Built for a better Ummah.</p>
+        <p>Contact: <a href="mailto:contact@amaaltracker.app">contact@amaaltracker.app</a></p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { FaHandshake } from 'react-icons/fa6';
 import heroBg from '../../../assets/background/hero.webp';
@@ -6,16 +6,19 @@ import duaDetailsImg from '../../../assets/screenshot/03 Dua Details.webp';
 import PhoneMockup from './PhoneMockup';
 
 export function HeroSection({ onExploreClick, onSponsorClick }) {
-  const navigate = useNavigate();
 
-  const handleExplore = () => {
-    if (onExploreClick) onExploreClick();
-    else navigate('/project');
+  const handleExplore = (e) => {
+    if (onExploreClick) {
+      e.preventDefault();
+      onExploreClick();
+    }
   };
 
-  const handleSponsor = () => {
-    if (onSponsorClick) onSponsorClick();
-    else navigate('/contributors#sponsor-form');
+  const handleSponsor = (e) => {
+    if (onSponsorClick) {
+      e.preventDefault();
+      onSponsorClick();
+    }
   };
 
   return (
@@ -34,6 +37,7 @@ export function HeroSection({ onExploreClick, onSponsorClick }) {
           {/* Left Column: Headline, Description & CTAs */}
           <div className="lg:col-span-7 xl:col-span-7 text-left">
             <h1 className="font-serif-title text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[55px] font-bold tracking-tight text-white leading-[1.12]">
+              <span className="sr-only">Amaal Tracker — </span>
               <span className="block whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
                 Make Every Day Count.
               </span>
@@ -49,22 +53,24 @@ export function HeroSection({ onExploreClick, onSponsorClick }) {
             {/* CTAs */}
             <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
               {/* Primary CTA */}
-              <button
+              <Link
+                to="/project"
                 onClick={handleExplore}
                 className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-[#0F5A3B] hover:bg-[#146E49] border border-emerald-500/40 shadow-[0_4px_20px_rgba(15,90,59,0.5)] hover:shadow-[0_6px_28px_rgba(20,110,73,0.7)] transition-all duration-200 active:scale-95 cursor-pointer group"
               >
                 <span>Explore the Project</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              </Link>
 
               {/* Secondary CTA */}
-              <button
+              <Link
+                to="/contributors#sponsor-form"
                 onClick={handleSponsor}
                 className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-[#072F1F]/90 hover:bg-[#0B3D2A] border border-emerald-600/40 shadow-sm transition-all duration-200 active:scale-95 cursor-pointer"
               >
                 <FaHandshake className="w-4 h-4 text-[#F2BD5B]" />
                 <span>Become a Sponsor</span>
-              </button>
+              </Link>
             </div>
           </div>
 
