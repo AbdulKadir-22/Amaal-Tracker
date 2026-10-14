@@ -57,11 +57,14 @@ class QuranPageViewState extends State<QuranPageView> {
   void jumpToPage(int page) {
     final clamped = page.clamp(1, 604);
     _currentPage = clamped;
-    if (_pageController.hasClients) {
-      _pageController.jumpToPage(clamped - 1);
-    }
-    _loadPage(clamped);
-    _prefetchAdjacent(clamped);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_pageController.hasClients) {
+        _pageController.jumpToPage(clamped - 1);
+      }
+      _loadPage(clamped);
+      _prefetchAdjacent(clamped);
+    });
   }
 
   void nextPage() {

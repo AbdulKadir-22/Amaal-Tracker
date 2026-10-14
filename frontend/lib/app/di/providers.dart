@@ -57,7 +57,9 @@ import '../../features/quran/data/datasources/quran_local_datasource.dart';
 import '../../features/quran/data/repositories/quran_repository_impl.dart';
 import '../../features/quran/domain/repositories/quran_repository.dart';
 import '../../features/quran/domain/usecases/add_bookmark_usecase.dart';
+import '../../features/quran/domain/usecases/calculate_quran_completion_usecase.dart';
 import '../../features/quran/domain/usecases/calculate_reading_streak_usecase.dart';
+import '../../features/quran/domain/usecases/get_ayah_usecase.dart';
 import '../../features/quran/domain/usecases/get_bookmarks_usecase.dart';
 import '../../features/quran/domain/usecases/get_juz_usecase.dart';
 import '../../features/quran/domain/usecases/get_page_ayahs_usecase.dart';
@@ -477,6 +479,14 @@ final getReadingStatisticsUsecaseProvider = Provider<GetReadingStatisticsUsecase
   return GetReadingStatisticsUsecase(ref.watch(quranRepositoryProvider));
 });
 
+final getAyahUsecaseProvider = Provider<GetAyahUsecase>((ref) {
+  return GetAyahUsecase(ref.watch(quranRepositoryProvider));
+});
+
+final calculateQuranCompletionUsecaseProvider = Provider<CalculateQuranCompletionUsecase>((ref) {
+  return CalculateQuranCompletionUsecase(ref.watch(quranRepositoryProvider));
+});
+
 // Presentation Notifier Providers
 final quranHomeNotifierProvider =
     StateNotifierProvider<QuranHomeNotifier, QuranHomeState>((ref) {
@@ -521,6 +531,8 @@ final bookmarkNotifierProvider =
     getBookmarksUsecase: ref.watch(getBookmarksUsecaseProvider),
     addBookmarkUsecase: ref.watch(addBookmarkUsecaseProvider),
     removeBookmarkUsecase: ref.watch(removeBookmarkUsecaseProvider),
+    getSurahsUsecase: ref.watch(getSurahsUsecaseProvider),
+    getAyahUsecase: ref.watch(getAyahUsecaseProvider),
   );
 });
 
@@ -531,6 +543,8 @@ final readingProgressNotifierProvider =
     getHistoryUsecase: ref.watch(getReadingHistoryUsecaseProvider),
     calculateStreakUsecase: ref.watch(calculateReadingStreakUsecaseProvider),
     getStatisticsUsecase: ref.watch(getReadingStatisticsUsecaseProvider),
+    calculateCompletionUsecase: ref.watch(calculateQuranCompletionUsecaseProvider),
+    getSurahsUsecase: ref.watch(getSurahsUsecaseProvider),
   );
 });
 

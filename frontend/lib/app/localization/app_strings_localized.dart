@@ -280,6 +280,28 @@ class LocalizedStrings {
   final String copyPosition;
   final String copiedToClipboard;
 
+  // Bookmarks & Progress Strings (Phase 6)
+  final String saveCurrentVerse;
+  final String noBookmarksTitle;
+  final String noBookmarksSubtitle;
+  final String browseSurahs;
+  final String undo;
+  final String editNote;
+  final String recentTabLabel;
+  final String myProgressTitle;
+  final String quranJourneySubtitle;
+  final String youHaveRead;
+  final String surahsRead;
+  final String juzCompleted;
+  final String surahProgress;
+  final String readingHistory;
+  final String completionProgress;
+  final String noReadingSessions;
+  final String recentSessions;
+  final String keepGoingTitle;
+  final String keepGoingSubtitle;
+  final String loadMore;
+
   const LocalizedStrings({
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -536,6 +558,26 @@ class LocalizedStrings {
     required this.switchViewMode,
     required this.copyPosition,
     required this.copiedToClipboard,
+    required this.saveCurrentVerse,
+    required this.noBookmarksTitle,
+    required this.noBookmarksSubtitle,
+    required this.browseSurahs,
+    required this.undo,
+    required this.editNote,
+    required this.recentTabLabel,
+    required this.myProgressTitle,
+    required this.quranJourneySubtitle,
+    required this.youHaveRead,
+    required this.surahsRead,
+    required this.juzCompleted,
+    required this.surahProgress,
+    required this.readingHistory,
+    required this.completionProgress,
+    required this.noReadingSessions,
+    required this.recentSessions,
+    required this.keepGoingTitle,
+    required this.keepGoingSubtitle,
+    required this.loadMore,
   });
 
 
@@ -800,6 +842,28 @@ class LocalizedStrings {
       switchViewMode: 'Switch view mode',
       copyPosition: 'Copy position',
       copiedToClipboard: 'Copied to clipboard',
+      saveCurrentVerse: 'Save the current verse',
+      noBookmarksTitle: 'No bookmarks yet',
+      noBookmarksSubtitle:
+          'Save verses while reading to easily revisit them later.',
+      browseSurahs: 'Browse Surahs',
+      undo: 'Undo',
+      editNote: 'Edit note',
+      recentTabLabel: 'Recent',
+      myProgressTitle: 'My Progress',
+      quranJourneySubtitle: "Your journey with the Qur'an",
+      youHaveRead: 'You have read',
+      surahsRead: 'Surahs Read',
+      juzCompleted: 'Juz Completed',
+      surahProgress: 'Surah Progress',
+      readingHistory: 'Reading History',
+      completionProgress: 'Completion Progress',
+      noReadingSessions: 'No reading sessions recorded yet',
+      recentSessions: 'Recent Sessions',
+      keepGoingTitle: 'Keep Going!',
+      keepGoingSubtitle:
+          "Consistency is the key to completing the Qur'an.",
+      loadMore: 'Load more',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -1061,6 +1125,26 @@ class LocalizedStrings {
       switchViewMode: 'تبديل وضع القراءة',
       copyPosition: 'نسخ الموضع الحالي',
       copiedToClipboard: 'تم النسخ إلى الحافظة',
+      saveCurrentVerse: 'احفظ الآية الحالية',
+      noBookmarksTitle: 'لا توجد إشارات مرجعية حتى الآن',
+      noBookmarksSubtitle: 'احفظ الآيات أثناء القراءة للرجوع إليها لاحقاً بسهولة.',
+      browseSurahs: 'تصفح السور',
+      undo: 'تراجع',
+      editNote: 'تعديل الملاحظة',
+      recentTabLabel: 'الأحدث',
+      myProgressTitle: 'تقدمي',
+      quranJourneySubtitle: 'رحلتك مع القرآن الكريم',
+      youHaveRead: 'لقد قرأت',
+      surahsRead: 'السور المقروءة',
+      juzCompleted: 'الأجزاء المكتملة',
+      surahProgress: 'تقدم السور',
+      readingHistory: 'سجل القراءة',
+      completionProgress: 'نسبة الإتمام',
+      noReadingSessions: 'لم يتم تسجيل أي جلسات قراءة بعد',
+      recentSessions: 'الجلسات الأخيرة',
+      keepGoingTitle: 'استمر!',
+      keepGoingSubtitle: 'الاستمرار هو مفتاح ختم القرآن الكريم.',
+      loadMore: 'تحميل المزيد',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -1322,6 +1406,26 @@ class LocalizedStrings {
       switchViewMode: 'پڑھنے کا انداز تبدیل کریں',
       copyPosition: 'موجودہ مقام کاپی کریں',
       copiedToClipboard: 'کاپی کر لیا گیا',
+      saveCurrentVerse: 'موجودہ آیت محفوظ کریں',
+      noBookmarksTitle: 'ابھی کوئی بک مارک نہیں ہے',
+      noBookmarksSubtitle: 'پڑھتے وقت آیات کو بعد میں آسانی سے دیکھنے کے لیے محفوظ کریں۔',
+      browseSurahs: 'سورتیں دیکھیں',
+      undo: 'واپس لیں',
+      editNote: 'نوٹ میں ترمیم کریں',
+      recentTabLabel: 'حالیہ',
+      myProgressTitle: 'میری پیش رفت',
+      quranJourneySubtitle: 'قرآن پاک کے ساتھ آپ کا سفر',
+      youHaveRead: 'آپ نے پڑھا ہے',
+      surahsRead: 'پڑھی گئی سورتیں',
+      juzCompleted: 'مکمل پارے',
+      surahProgress: 'سورتوں کی پیش رفت',
+      readingHistory: 'پڑھنے کی تاریخ',
+      completionProgress: 'تکمیل کی پیش رفت',
+      noReadingSessions: 'ابھی تک پڑھنے کا کوئی سیشن ریکارڈ نہیں ہوا',
+      recentSessions: 'حالیہ سیشن',
+      keepGoingTitle: 'جاری رکھیں!',
+      keepGoingSubtitle: 'قرآن پاک کو مکمل کرنے کی کلید استقامت ہے۔',
+      loadMore: 'مزید لوڈ کریں',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -1583,6 +1687,26 @@ class LocalizedStrings {
       switchViewMode: 'रीडिंग मोड बदलें',
       copyPosition: 'स्थान कॉपी करें',
       copiedToClipboard: 'क्लिपबोर्ड पर कॉपी किया गया',
+      saveCurrentVerse: 'वर्तमान आयत सहेजें',
+      noBookmarksTitle: 'अभी कोई बुकमार्क नहीं है',
+      noBookmarksSubtitle: 'पढ़ते समय बाद में आसानी से देखने के लिए आयतों को सहेजें।',
+      browseSurahs: 'सूरह ब्राउज़ करें',
+      undo: 'पूर्ववत करें',
+      editNote: 'नोट संपादित करें',
+      recentTabLabel: 'हाल ही में',
+      myProgressTitle: 'मेरी प्रगति',
+      quranJourneySubtitle: 'क़ुरआन के साथ आपकी यात्रा',
+      youHaveRead: 'आपने पढ़ा है',
+      surahsRead: 'पढ़ी गई सूरह',
+      juzCompleted: 'पूरे किए गए पारे',
+      surahProgress: 'सूरह प्रगति',
+      readingHistory: 'पठन इतिहास',
+      completionProgress: 'समाप्ति प्रगति',
+      noReadingSessions: 'अभी तक कोई पठन सत्र रिकॉर्ड नहीं हुआ',
+      recentSessions: 'हाल के सत्र',
+      keepGoingTitle: 'जारी रखें!',
+      keepGoingSubtitle: 'क़ुरआन को पूरा करने की कुंजी निरंतरता है।',
+      loadMore: 'और लोड करें',
     ),
 
   };

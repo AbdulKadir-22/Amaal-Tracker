@@ -155,6 +155,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
   int _sessionStartAyah = 1;
   int _sessionMaxAyah = 1;
   final Set<int> _readAyahsInSession = {};
+  final Map<int, Set<int>> _readAyahsBySurah = {};
   bool _sessionEnded = false;
 
   // Debouncing for visible ayah updates
@@ -211,6 +212,8 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
     _sessionMaxAyah = startAyah;
     _readAyahsInSession.clear();
     _readAyahsInSession.add(startAyah);
+    _readAyahsBySurah.clear();
+    _readAyahsBySurah.putIfAbsent(surahId, () => {}).add(startAyah);
     _sessionEnded = false;
   }
 
@@ -426,6 +429,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
     _debounceTimer = Timer(const Duration(milliseconds: 300), () {
       state = state.copyWith(currentAyahNumber: ayahNumber);
       _readAyahsInSession.add(ayahNumber);
+      _readAyahsBySurah.putIfAbsent(surahId, () => {}).add(ayahNumber);
       if (ayahNumber > _sessionMaxAyah) {
         _sessionMaxAyah = ayahNumber;
       }
@@ -439,6 +443,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
     }
     if (lastAyah != null) {
       _readAyahsInSession.add(lastAyah.ayahNumber);
+      _readAyahsBySurah.putIfAbsent(lastAyah.surahId, () => {}).add(lastAyah.ayahNumber);
       if (lastAyah.ayahNumber > _sessionMaxAyah) {
         _sessionMaxAyah = lastAyah.ayahNumber;
       }
@@ -589,25 +594,62 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
 
     final endTime = DateTime.now();
     final durationSeconds = endTime.difference(_sessionStartTime!).inSeconds;
-    final ayahsRead = _readAyahsInSession.length;
 
-    final session = ReadingSessionEntity(
-      id: 'session_${_sessionStartTime!.millisecondsSinceEpoch}',
-      startedAt: _sessionStartTime!,
-      endedAt: endTime,
-      surahId: state.currentSurah?.id ?? state.currentSectionId,
-      startAyah: _sessionStartAyah,
-      endAyah: _sessionMaxAyah,
-      ayahsRead: ayahsRead,
-      durationSeconds: durationSeconds,
-    );
+    if (_readAyahsBySurah.length > 1) {
+      final segments = <ReadingSessionEntity>[];
+      final totalAyahs = _readAyahsBySurah.values.fold<int>(0, (sum, set) => sum + set.length);
+      int segIndex = 0;
+      for (final entry in _readAyahsBySurah.entries) {
+        final surahId = entry.key;
+        final ayahSet = entry.value;
+        if (ayahSet.isEmpty) continue;
+        final sortedAyahs = ayahSet.toList()..sort();
+        final segDuration = totalAyahs > 0
+            ? ((ayahSet.length / totalAyahs) * durationSeconds).round()
+            : (durationSeconds ~/ _readAyahsBySurah.length);
 
-    try {
-      await _recordReadingSessionUsecase(session);
-    } catch (e) {
-      state = state.copyWith(
-        errorMessage: 'Failed to record reading session: $e',
+        segments.add(
+          ReadingSessionEntity(
+            id: 'session_${_sessionStartTime!.millisecondsSinceEpoch}_seg_$segIndex',
+            startedAt: _sessionStartTime!,
+            endedAt: endTime,
+            surahId: surahId,
+            startAyah: sortedAyahs.first,
+            endAyah: sortedAyahs.last,
+            ayahsRead: ayahSet.length,
+            durationSeconds: segDuration < 3 ? 3 : segDuration,
+          ),
+        );
+        segIndex++;
+      }
+
+      try {
+        await _recordReadingSessionUsecase.recordSegments(segments);
+      } catch (e) {
+        state = state.copyWith(
+          errorMessage: 'Failed to record reading session segments: $e',
+        );
+      }
+    } else {
+      final ayahsRead = _readAyahsInSession.length;
+      final session = ReadingSessionEntity(
+        id: 'session_${_sessionStartTime!.millisecondsSinceEpoch}',
+        startedAt: _sessionStartTime!,
+        endedAt: endTime,
+        surahId: state.currentSurah?.id ?? state.currentSectionId,
+        startAyah: _sessionStartAyah,
+        endAyah: _sessionMaxAyah,
+        ayahsRead: ayahsRead,
+        durationSeconds: durationSeconds,
       );
+
+      try {
+        await _recordReadingSessionUsecase(session);
+      } catch (e) {
+        state = state.copyWith(
+          errorMessage: 'Failed to record reading session: $e',
+        );
+      }
     }
   }
 

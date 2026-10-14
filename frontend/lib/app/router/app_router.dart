@@ -21,9 +21,11 @@ import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/home/presentation/screens/settings_placeholder_screen.dart';
 import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
+import '../../features/quran/presentation/screens/bookmarks_screen.dart';
 import '../../features/quran/presentation/screens/quran_home_screen.dart';
 import '../../features/quran/presentation/screens/quran_reader_args.dart';
 import '../../features/quran/presentation/screens/quran_reader_screen.dart';
+import '../../features/quran/presentation/screens/reading_progress_screen.dart';
 import '../../features/quran/presentation/screens/surah_list_screen.dart';
 import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
@@ -348,14 +350,12 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.quranBookmarks,
                 path: RouteNames.quranBookmarksPath,
-                builder: (context, state) =>
-                    const _QuranComingSoon(title: 'Bookmarks'),
+                builder: (context, state) => const BookmarksScreen(),
               ),
               GoRoute(
                 name: RouteNames.quranProgress,
                 path: RouteNames.quranProgressPath,
-                builder: (context, state) =>
-                    const _QuranComingSoon(title: 'Reading Progress'),
+                builder: (context, state) => const ReadingProgressScreen(),
               ),
               GoRoute(
                 name: RouteNames.quranGoals,

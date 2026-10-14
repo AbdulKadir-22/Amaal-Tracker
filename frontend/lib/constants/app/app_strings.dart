@@ -142,4 +142,29 @@ abstract class AppStrings {
   static const String copyPosition = 'Copy position';
   static const String copiedToClipboard = 'Copied to clipboard';
   static const String bismillah = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+
+  // Bookmarks & Progress Strings (Phase 6)
+  static const String saveCurrentVerse = 'Save the current verse';
+  static const String noBookmarksTitle = 'No bookmarks yet';
+  static const String noBookmarksSubtitle =
+      'Save verses while reading to easily revisit them later.';
+  static const String browseSurahs = 'Browse Surahs';
+  static const String undo = 'Undo';
+  static const String editNote = 'Edit note';
+  static const String recentTabLabel = 'Recent';
+  static const String myProgressTitle = 'My Progress';
+  static const String quranJourneySubtitle = "Your journey with the Qur'an";
+  static const String youHaveRead = 'You have read';
+  static const String surahsRead = 'Surahs Read';
+  static const String juzCompleted = 'Juz Completed';
+  static const String surahProgress = 'Surah Progress';
+  static const String readingHistory = 'Reading History';
+  static const String completionProgress = 'Completion Progress';
+  static const String noReadingSessions = 'No reading sessions recorded yet';
+  static const String recentSessions = 'Recent Sessions';
+  static const String keepGoingTitle = 'Keep Going!';
+  static const String keepGoingSubtitle =
+      "Consistency is the key to completing the Qur'an.";
+  static const String loadMore = 'Load more';
 }
+

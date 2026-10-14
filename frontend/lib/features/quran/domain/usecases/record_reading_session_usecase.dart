@@ -48,4 +48,13 @@ class RecordReadingSessionUsecase {
 
     return true;
   }
+
+  /// Records multiple sessions in order (for example, when a session spans multiple surahs).
+  Future<List<bool>> recordSegments(List<ReadingSessionEntity> segments) async {
+    final results = <bool>[];
+    for (final s in segments) {
+      results.add(await call(s));
+    }
+    return results;
+  }
 }
