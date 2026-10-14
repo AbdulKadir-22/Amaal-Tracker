@@ -50,4 +50,121 @@ abstract class AppStrings {
   static const String habitHadithConsistency =
       '"The most beloved deeds to Allah are those that are consistent, even if they are small."\n— Sahih al-Bukhari';
   static const String habitNoInsights = 'Keep tracking to unlock insights.';
+
+  // Quran Strings
+  static const String quranTitle = "Qur'an";
+  static const String quranHeaderGreeting = 'Assalamu Alaikum 🌿';
+  static const String quranHeaderPraise = 'Alhamdulillah! 💚';
+  static const String quranHeaderSubtitle =
+      'The Qur\'an is the light that guides our hearts.';
+  static const String continueReading = 'Continue Reading';
+  static const String startReading = 'Start Reading';
+  static const String continueButton = 'Continue';
+  static const String startButton = 'Start';
+  static const String lastReadPrefix = 'Last read:';
+  static const String pagePrefix = 'Page';
+  static const String juzPrefix = 'Juz';
+  static const String readQuranTitle = "Read Qur'an";
+  static const String readQuranSubtitle =
+      'Read the Holy Qur\'an with translation';
+  static const String juzTitle = 'Juz';
+  static const String juzSubtitle = 'Browse and read by Juz';
+  static const String readingGoalTitle = 'Reading Goal';
+  static const String readingGoalSubtitle =
+      'Set goals and track your progress';
+  static const String surahsTitle = 'Surahs';
+  static const String surahsSubtitle = 'View all Surahs of the Qur\'an';
+  static const String bookmarksTitle = 'Bookmarks';
+  static const String bookmarksSubtitle = 'View your bookmarked Verses';
+  static const String lastReadTitle = 'Last Read';
+  static const String lastReadSubtitle = 'Resume from where you left';
+  static const String todaysProgress = "Today's Progress";
+  static const String viewAll = 'View All';
+  static const String pagesRead = 'Pages Read';
+  static const String ayahsRead = 'Ayahs Read';
+  static const String surahCompleted = 'Surah Completed';
+  static const String dayStreak = 'Day Streak';
+  static const String verseOfTheDay = 'Verse of the Day';
+  static const String readMore = 'Read more';
+  static const String quranRetry = 'Retry';
+  static const String quranComingSoon = 'Coming Soon';
+  static const String quranSurahListTitle = 'Surah List';
+  static const String quranSurahListSubtitle = "Explore all Surahs of the Qur'an";
+  static const String quranSearchSurahHint = 'Search Surah...';
+  static const String quranTabSurah = 'Surah';
+  static const String quranTabJuz = 'Juz';
+  static const String quranAllSurahs = 'All Surahs';
+  static const String quranAllJuz = 'All Juz';
+  static const String quranSortNumberAsc = 'Number (1 - 114)';
+  static const String quranSortNumberDesc = 'Number (114 - 1)';
+  static const String quranAyahsUnit = 'Ayahs';
+  static const String quranAyahUnit = 'Ayah';
+  static const String quranMeccan = 'Meccan';
+  static const String quranMedinan = 'Medinan';
+  static const String quranNoSurahsFound = 'No Surahs found';
+  static const String quranNoJuzFound = 'No Juz found';
+  static const String quranLoadError = 'Failed to load Surahs';
+  static const String quranStartsAt = 'Starts at';
+
+  // Quran Reader Strings
+  static const String readingSessionTitle = 'Reading Session';
+  static const String mushafViewTitle = 'Mushaf view';
+  static const String surahDropdownLabel = 'Surah';
+  static const String pageDropdownLabel = 'Page';
+  static const String juzDropdownLabel = 'Juz';
+  static const String previousButtonLabel = 'Previous';
+  static const String goToButtonLabel = 'Go to';
+  static const String playButtonLabel = 'Play';
+  static const String nextButtonLabel = 'Next';
+  static const String settingsButtonLabel = 'Settings';
+  static const String audioComingSoon = 'Audio playback coming soon';
+  static const String viewModeSetting = 'Reading Mode';
+  static const String viewModeAyahList = 'Ayah List';
+  static const String viewModeMushaf = 'Mushaf View';
+  static const String fontSizeSetting = 'Arabic Font Size';
+  static const String showTranslationSetting = 'Show Translation';
+  static const String resetDefaults = 'Reset to Defaults';
+  static const String copyArabic = 'Copy Arabic';
+  static const String copyArabicAndTranslation = 'Copy Arabic & Translation';
+  static const String shareAyah = 'Share Ayah';
+  static const String setAsLastRead = 'Set as last read';
+  static const String bookmarkAdded = 'Bookmark added';
+  static const String bookmarkRemoved = 'Bookmark removed';
+  static const String lastReadSet = 'Set as last read';
+  static const String goToAyah = 'Go to Ayah';
+  static const String goToPage = 'Go to Page';
+  static const String goToJuz = 'Go to Juz';
+  static const String invalidAyahNumber = 'Invalid ayah number';
+  static const String invalidPageNumber = 'Invalid page number (1-604)';
+  static const String invalidJuzNumber = 'Invalid juz number (1-30)';
+  static const String readerErrorTitle = 'Unable to load Qur\'an';
+  static const String switchViewMode = 'Switch view mode';
+  static const String copyPosition = 'Copy position';
+  static const String copiedToClipboard = 'Copied to clipboard';
+  static const String bismillah = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+
+  // Bookmarks & Progress Strings (Phase 6)
+  static const String saveCurrentVerse = 'Save the current verse';
+  static const String noBookmarksTitle = 'No bookmarks yet';
+  static const String noBookmarksSubtitle =
+      'Save verses while reading to easily revisit them later.';
+  static const String browseSurahs = 'Browse Surahs';
+  static const String undo = 'Undo';
+  static const String editNote = 'Edit note';
+  static const String recentTabLabel = 'Recent';
+  static const String myProgressTitle = 'My Progress';
+  static const String quranJourneySubtitle = "Your journey with the Qur'an";
+  static const String youHaveRead = 'You have read';
+  static const String surahsRead = 'Surahs Read';
+  static const String juzCompleted = 'Juz Completed';
+  static const String surahProgress = 'Surah Progress';
+  static const String readingHistory = 'Reading History';
+  static const String completionProgress = 'Completion Progress';
+  static const String noReadingSessions = 'No reading sessions recorded yet';
+  static const String recentSessions = 'Recent Sessions';
+  static const String keepGoingTitle = 'Keep Going!';
+  static const String keepGoingSubtitle =
+      "Consistency is the key to completing the Qur'an.";
+  static const String loadMore = 'Load more';
 }
+

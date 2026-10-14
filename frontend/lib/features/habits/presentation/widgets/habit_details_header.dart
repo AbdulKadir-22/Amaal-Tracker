@@ -3,6 +3,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/habit_entity.dart';
 import '../../domain/enums/habit_frequency.dart';
+import '../helpers/habit_icon_helper.dart';
 
 class HabitDetailsHeader extends StatelessWidget {
   final HabitEntity habit;
@@ -49,7 +50,7 @@ class HabitDetailsHeader extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(
-                  IconData(habit.iconCodePoint, fontFamily: 'MaterialIcons'),
+                  HabitIconHelper.getIcon(habit.iconCodePoint),
                   color: habitColor,
                   size: 26,
                 ),

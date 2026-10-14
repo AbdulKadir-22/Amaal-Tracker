@@ -71,4 +71,20 @@ abstract class AppTypography {
     fontWeight: FontWeight.w600,
     color: AppColors.navBarActiveIcon,
   );
+
+  static TextStyle arabicBody = const TextStyle(
+    fontFamily: 'AmiriQuran',
+    fontSize: 22,
+    fontWeight: FontWeight.bold,
+    color: AppColors.onSurface,
+    height: 1.8,
+  );
+
+  static TextStyle arabicMushaf = const TextStyle(
+    fontFamily: 'AmiriQuran',
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+    height: 2.0,
+  );
 }
