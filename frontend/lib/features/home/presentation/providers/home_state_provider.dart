@@ -211,8 +211,9 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
   /// Toggle Menstrual Mode
   void toggleMenstrualMode(bool isActive) {
-    if (state.gender != Gender.female)
+    if (state.gender != Gender.female) {
       return; // Only female users can access menstrual mode
+    }
 
     final currentCycle = _hiveStorageService.getMenstrualCycle();
 

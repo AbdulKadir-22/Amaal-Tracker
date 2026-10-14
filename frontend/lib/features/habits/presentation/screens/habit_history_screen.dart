@@ -7,6 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../../core/widgets/module_background.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
+import '../helpers/habit_icon_helper.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../providers/habit_history_provider.dart';
 import '../utils/habit_theme.dart';
@@ -103,10 +104,7 @@ class HabitHistoryScreen extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        IconData(
-                          habit.iconCodePoint,
-                          fontFamily: 'MaterialIcons',
-                        ),
+                        HabitIconHelper.getIcon(habit.iconCodePoint),
                         size: 16,
                         color: AppColors.accentGold,
                       ),

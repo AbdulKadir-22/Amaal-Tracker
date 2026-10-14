@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../domain/models/habit_insight.dart';
+import '../helpers/habit_icon_helper.dart';
 
 class HabitInsightCard extends StatelessWidget {
   final HabitInsight insight;
@@ -62,7 +63,7 @@ class HabitInsightCard extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              IconData(insight.iconCodePoint, fontFamily: 'MaterialIcons'),
+              HabitIconHelper.getIcon(insight.iconCodePoint),
               size: 18,
               color: AppColors.habitPrimary,
             ),

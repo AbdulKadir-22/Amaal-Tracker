@@ -4,6 +4,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/habit_entity.dart';
 import '../../domain/enums/habit_frequency.dart';
 import '../../domain/enums/habit_log_status.dart';
+import '../helpers/habit_icon_helper.dart';
 
 class HabitDashboardTile extends StatelessWidget {
   final HabitEntity habit;
@@ -81,7 +82,7 @@ class HabitDashboardTile extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                IconData(habit.iconCodePoint, fontFamily: 'MaterialIcons'),
+                HabitIconHelper.getIcon(habit.iconCodePoint),
                 color: habitColor,
                 size: 22,
               ),
