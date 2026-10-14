@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../domain/entities/ayah_entity.dart';
 import '../../domain/entities/surah_entity.dart';
+import '../utils/quran_formatters.dart';
 import 'ayah_end_marker.dart';
 
 class AyahCard extends StatelessWidget {
@@ -10,7 +11,7 @@ class AyahCard extends StatelessWidget {
   final double fontSize;
   final bool showTranslation;
   final bool isHighlighted;
-  final VoidCallback onActionMenu;
+  final VoidCallback? onActionMenu;
   final VoidCallback? onTap;
 
   const AyahCard({
@@ -20,7 +21,7 @@ class AyahCard extends StatelessWidget {
     this.fontSize = 24.0,
     this.showTranslation = true,
     this.isHighlighted = false,
-    required this.onActionMenu,
+    this.onActionMenu,
     this.onTap,
   });
 
@@ -28,6 +29,11 @@ class AyahCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final surahName = surah?.nameTransliteration ?? 'Surah ${ayah.surahId}';
     final refString = '($surahName: ${ayah.surahId}:${ayah.ayahNumber})';
+    final displayText = QuranFormatters.formatAyahArabic(
+      ayah.textArabic,
+      surahId: ayah.surahId,
+      ayahNumber: ayah.ayahNumber,
+    );
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
@@ -59,7 +65,7 @@ class AyahCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top Row: Ayah number ornament + Arabic text + menu button
+            // Top Row: Ayah number ornament + Arabic text
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -75,7 +81,7 @@ class AyahCard extends StatelessWidget {
                 // Arabic Text
                 Expanded(
                   child: Text(
-                    ayah.textArabic,
+                    displayText,
                     textDirection: TextDirection.rtl,
                     textAlign: TextAlign.right,
                     style: TextStyle(
@@ -86,20 +92,6 @@ class AyahCard extends StatelessWidget {
                       height: 1.8,
                     ),
                   ),
-                ),
-                const SizedBox(width: 6),
-
-                // Three dots menu
-                IconButton(
-                  icon: const Icon(
-                    Icons.more_vert_rounded,
-                    color: AppColors.onSurfaceMuted,
-                    size: 20,
-                  ),
-                  onPressed: onActionMenu,
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  splashRadius: 18,
                 ),
               ],
             ),

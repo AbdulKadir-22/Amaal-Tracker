@@ -123,7 +123,7 @@ class AyahListViewState extends State<AyahListView> {
       initialScrollIndex: _initialScrollIndex,
       itemScrollController: _scrollController,
       itemPositionsListener: _positionsListener,
-      padding: const EdgeInsets.only(top: 8, bottom: 90),
+      padding: const EdgeInsets.only(top: 8, bottom: 16),
       itemCount: totalItems,
       itemBuilder: (context, index) {
         if (index < 0 || index >= totalItems) {

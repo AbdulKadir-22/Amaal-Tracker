@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../domain/entities/ayah_entity.dart';
 import '../../domain/entities/surah_entity.dart';
+import '../utils/quran_formatters.dart';
 import 'ayah_end_marker.dart';
 import 'mushaf_border_painter.dart';
 
@@ -251,10 +252,16 @@ class _MushafPageState extends State<MushafPage> {
       final isHighlighted = widget.highlightedAyahNumber == ayah.ayahNumber;
       final recognizer = _getRecognizer(ayah);
 
+      final arabicText = QuranFormatters.formatAyahArabic(
+        ayah.textArabic,
+        surahId: ayah.surahId,
+        ayahNumber: ayah.ayahNumber,
+      );
+
       // Ayah Arabic text span
       spans.add(
         TextSpan(
-          text: '${ayah.textArabic} ',
+          text: '$arabicText ',
           recognizer: recognizer,
           style: TextStyle(
             fontFamily: 'AmiriQuran',

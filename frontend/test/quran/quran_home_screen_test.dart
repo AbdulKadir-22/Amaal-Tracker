@@ -194,7 +194,7 @@ void main() {
         // 3. Quick Actions Grid
         expect(find.text('Read Qur\'an'), findsOneWidget);
         expect(find.text('Juz'), findsOneWidget);
-        expect(find.text('Reading Goal'), findsOneWidget);
+        expect(find.text('My Progress'), findsOneWidget);
         expect(find.text('Surahs'), findsOneWidget);
         expect(find.text('Bookmarks'), findsOneWidget);
         expect(find.text('Last Read'), findsOneWidget);
@@ -242,13 +242,13 @@ void main() {
         await tester.pumpWidget(createTestWidget(homeNotifier: homeNotifier));
         await tester.pumpAndSettle();
 
-        // Tap on "Juz" quick action tile
-        expect(find.text('Juz'), findsOneWidget);
-        await tester.tap(find.text('Juz'));
+        // Tap on "My Progress" quick action tile
+        expect(find.text('My Progress'), findsOneWidget);
+        await tester.tap(find.text('My Progress'));
         await tester.pumpAndSettle();
 
-        // Should have pushed Surahs Screen Target
-        expect(find.text('Surahs Screen Target'), findsOneWidget);
+        // Should have pushed Progress Screen Target
+        expect(find.text('Progress Screen Target'), findsOneWidget);
       },
     );
 

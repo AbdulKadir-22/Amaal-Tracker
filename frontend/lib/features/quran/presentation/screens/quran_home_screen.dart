@@ -207,8 +207,8 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                     readQuranSubtitle: s.readQuranSubtitle,
                     juzTitle: s.juzTitle,
                     juzSubtitle: s.juzSubtitle,
-                    readingGoalTitle: s.readingGoalTitle,
-                    readingGoalSubtitle: s.readingGoalSubtitle,
+                    progressTitle: s.myProgressTitle,
+                    progressSubtitle: s.quranJourneySubtitle,
                     surahsTitle: s.surahsTitle,
                     surahsSubtitle: s.surahsSubtitle,
                     bookmarksTitle: s.bookmarksTitle,
@@ -229,8 +229,8 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                     onJuzTap: () {
                       _navigateTo(RouteNames.quranSurahListPath);
                     },
-                    onReadingGoalsTap: () {
-                      _navigateTo(RouteNames.quranGoalsPath);
+                    onProgressTap: () {
+                      _navigateTo(RouteNames.quranProgressPath);
                     },
                     onSurahsTap: () {
                       _navigateTo(RouteNames.quranSurahListPath);

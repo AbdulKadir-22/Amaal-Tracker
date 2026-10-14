@@ -68,6 +68,47 @@ void main() {
       expect(find.text(testAyah.translation!), findsNothing);
       expect(find.text('(Al-Fatiha: 1:1)'), findsOneWidget);
     });
+    testWidgets('does not render three dots menu button in ayah card', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AyahCard(
+              ayah: testAyah,
+              surah: testSurah,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byIcon(Icons.more_vert_rounded), findsNothing);
+    });
+
+    testWidgets('strips Bismillah from Ayah 1 when surahId is not 1 or 9', (tester) async {
+      const ayahBaqarah = AyahEntity(
+        id: 8,
+        surahId: 2,
+        ayahNumber: 1,
+        textArabic: 'بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ الم',
+        textClean: 'بسم الله الرحمن الرحيم الم',
+        translation: 'Alif, Lam, Meem.',
+        juz: 1,
+        hizb: 1,
+        page: 2,
+        sajdah: false,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AyahCard(
+              ayah: ayahBaqarah,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('الم'), findsOneWidget);
+    });
   });
 
   group('QuranReaderControls Widget Tests', () {
@@ -83,9 +124,7 @@ void main() {
               isNextEnabled: false,
               onPrevious: () => previousTapped = true,
               onNext: () => nextTapped = true,
-              onGoTo: () {},
               onSettings: () {},
-              onPlay: () {},
             ),
           ),
         ),
@@ -100,40 +139,40 @@ void main() {
       expect(nextTapped, false);
     });
 
-    testWidgets('Play button triggers onPlay callback and shows snackbar', (tester) async {
-      bool playTapped = false;
+    testWidgets('Settings, Previous, and Next buttons trigger callbacks when enabled', (tester) async {
+      bool previousTapped = false;
+      bool nextTapped = false;
+      bool settingsTapped = false;
 
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: Builder(
-              builder: (context) {
-                return QuranReaderControls(
-                  isPreviousEnabled: true,
-                  isNextEnabled: true,
-                  onPrevious: () {},
-                  onNext: () {},
-                  onGoTo: () {},
-                  onSettings: () {},
-                  onPlay: () {
-                    playTapped = true;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Audio playback coming soon')),
-                    );
-                  },
-                );
-              },
+            body: QuranReaderControls(
+              isPreviousEnabled: true,
+              isNextEnabled: true,
+              onPrevious: () => previousTapped = true,
+              onNext: () => nextTapped = true,
+              onSettings: () => settingsTapped = true,
             ),
           ),
         ),
       );
 
-      await tester.tap(find.byType(InkWell).at(2)); // Play button
+      await tester.tap(find.text('Previous'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      expect(previousTapped, true);
 
-      expect(playTapped, true);
-      expect(find.text('Audio playback coming soon'), findsOneWidget);
+      await tester.tap(find.text('Settings'));
+      await tester.pump();
+      expect(settingsTapped, true);
+
+      await tester.tap(find.text('Next'));
+      await tester.pump();
+      expect(nextTapped, true);
+
+      // Verify Go to and Play are not present
+      expect(find.text('Go to'), findsNothing);
+      expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
     });
   });
 

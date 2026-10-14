@@ -72,4 +72,25 @@ abstract class QuranFormatters {
     }
     return '${hours}h ${remainingMinutes}m';
   }
+
+  static final RegExp _bismillahPrefixRegex = RegExp(
+    r'^(?:بِسْمِ|بِّسْمِ|بِسۡمِ|بِسمِ)\s+.*?(?:الرَّحِيمِ|ٱلرَّحِيمِ|الرَّحِيم|ٱلرَّحيم)\s*',
+    unicode: true,
+  );
+
+  /// Strips leading Bismillah from Ayah 1 of Surahs (except Surah 1 Al-Fatihah,
+  /// where Bismillah is ayah 1, and Surah 9 At-Tawbah, which has no Bismillah).
+  static String formatAyahArabic(
+    String textArabic, {
+    required int surahId,
+    required int ayahNumber,
+  }) {
+    if (surahId != 1 && surahId != 9 && ayahNumber == 1) {
+      final match = _bismillahPrefixRegex.firstMatch(textArabic);
+      if (match != null) {
+        return textArabic.substring(match.end).trim();
+      }
+    }
+    return textArabic;
+  }
 }

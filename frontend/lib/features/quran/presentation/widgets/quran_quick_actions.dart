@@ -6,14 +6,14 @@ import '../../../../app/theme/app_colors.dart';
 /// Provides access to:
 /// 1. Read Qur'an
 /// 2. Juz
-/// 3. Reading Goal
+/// 3. My Progress
 /// 4. Surahs
 /// 5. Bookmarks
 /// 6. Last Read
 class QuranQuickActions extends StatelessWidget {
   final VoidCallback onReadQuranTap;
   final VoidCallback onJuzTap;
-  final VoidCallback onReadingGoalsTap;
+  final VoidCallback onProgressTap;
   final VoidCallback onSurahsTap;
   final VoidCallback onBookmarksTap;
   final VoidCallback onLastReadTap;
@@ -22,8 +22,8 @@ class QuranQuickActions extends StatelessWidget {
   final String readQuranSubtitle;
   final String juzTitle;
   final String juzSubtitle;
-  final String readingGoalTitle;
-  final String readingGoalSubtitle;
+  final String progressTitle;
+  final String progressSubtitle;
   final String surahsTitle;
   final String surahsSubtitle;
   final String bookmarksTitle;
@@ -35,7 +35,7 @@ class QuranQuickActions extends StatelessWidget {
     super.key,
     required this.onReadQuranTap,
     required this.onJuzTap,
-    required this.onReadingGoalsTap,
+    required this.onProgressTap,
     required this.onSurahsTap,
     required this.onBookmarksTap,
     required this.onLastReadTap,
@@ -43,8 +43,8 @@ class QuranQuickActions extends StatelessWidget {
     required this.readQuranSubtitle,
     required this.juzTitle,
     required this.juzSubtitle,
-    required this.readingGoalTitle,
-    required this.readingGoalSubtitle,
+    required this.progressTitle,
+    required this.progressSubtitle,
     required this.surahsTitle,
     required this.surahsSubtitle,
     required this.bookmarksTitle,
@@ -80,11 +80,11 @@ class QuranQuickActions extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: _QuickActionCard(
-                icon: Icons.track_changes_rounded,
-                title: readingGoalTitle,
-                subtitle: readingGoalSubtitle,
+                icon: Icons.trending_up_rounded,
+                title: progressTitle,
+                subtitle: progressSubtitle,
                 isHighlighted: true,
-                onTap: onReadingGoalsTap,
+                onTap: onProgressTap,
               ),
             ),
           ],

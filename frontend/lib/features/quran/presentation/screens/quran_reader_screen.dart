@@ -12,7 +12,6 @@ import '../../domain/entities/surah_entity.dart';
 import '../providers/quran_reader_provider.dart';
 import '../widgets/ayah_action_menu.dart';
 import '../widgets/ayah_list_view.dart';
-import '../widgets/go_to_dialog.dart';
 import '../widgets/quran_page_view.dart';
 import '../widgets/quran_reader_app_bar.dart';
 import '../widgets/quran_reader_controls.dart';
@@ -199,156 +198,100 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
       child: Scaffold(
         backgroundColor: const Color(0xFFF9F6EE), // Warm ivory surface
         body: SafeArea(
-          bottom: false,
-          child: Stack(
+          child: Column(
             children: [
-              Column(
-                children: [
-                  // 1. Top App Bar
-                  QuranReaderAppBar(
-                    title: state.viewMode == ReaderViewMode.mushafPage
-                        ? 'Mushaf view'
-                        : 'Reading Session',
-                    subtitle: subtitle,
-                    isBookmarked: isBookmarked,
-                    onBack: () => context.pop(),
-                    onToggleBookmark: _onToggleBookmark,
-                    onSwitchViewMode: () {
-                      final targetMode = state.viewMode == ReaderViewMode.mushafPage
-                          ? ReaderViewMode.ayahList
-                          : ReaderViewMode.mushafPage;
-                      notifier.setViewMode(targetMode);
-                    },
-                    onCopyPosition: _onCopyPosition,
-                    onShare: _onSharePosition,
-                  ),
-
-                  // 2. Navigation Selector Bar
-                  QuranReaderSelectorBar(
-                    surahName: surahName,
-                    pageNumber: state.currentPage,
-                    juzNumber: state.currentJuz,
-                    onTapSurah: () {
-                      QuranSelectionSheets.showSurahPicker(
-                        context: context,
-                        surahs: _allSurahs,
-                        currentSurahId: state.currentSurahId,
-                        onSelect: (surahId) {
-                          notifier.openSurah(surahId);
-                        },
-                      );
-                    },
-                    onTapPage: () {
-                      QuranSelectionSheets.showPagePicker(
-                        context: context,
-                        currentPage: state.currentPage,
-                        onSelect: (page) {
-                          if (state.viewMode == ReaderViewMode.mushafPage) {
-                            _pageViewKey.currentState?.jumpToPage(page);
-                            notifier.onPageChanged(page);
-                          } else {
-                            notifier.openPage(page);
-                          }
-                        },
-                      );
-                    },
-                    onTapJuz: () {
-                      QuranSelectionSheets.showJuzPicker(
-                        context: context,
-                        currentJuz: state.currentJuz,
-                        onSelect: (juz) {
-                          notifier.openJuz(juz);
-                        },
-                      );
-                    },
-                  ),
-
-                  // 3. Main Reading Area
-                  Expanded(
-                    child: _buildReaderBody(state, notifier),
-                  ),
-                ],
+              // 1. Top App Bar
+              QuranReaderAppBar(
+                title: state.viewMode == ReaderViewMode.mushafPage
+                    ? 'Mushaf view'
+                    : 'Reading Session',
+                subtitle: subtitle,
+                isBookmarked: isBookmarked,
+                onBack: () => context.pop(),
+                onToggleBookmark: _onToggleBookmark,
+                onSwitchViewMode: () {
+                  final targetMode = state.viewMode == ReaderViewMode.mushafPage
+                      ? ReaderViewMode.ayahList
+                      : ReaderViewMode.mushafPage;
+                  notifier.setViewMode(targetMode);
+                },
+                onCopyPosition: _onCopyPosition,
+                onShare: _onSharePosition,
               ),
 
-              // 4. Floating Bottom Controls Bar
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: SafeArea(
-                  top: false,
-                  child: QuranReaderControls(
-                    isPreviousEnabled: isPreviousEnabled,
-                    isNextEnabled: isNextEnabled,
-                    onPrevious: () {
+              // 2. Navigation Selector Bar
+              QuranReaderSelectorBar(
+                surahName: surahName,
+                pageNumber: state.currentPage,
+                juzNumber: state.currentJuz,
+                onTapSurah: () {
+                  QuranSelectionSheets.showSurahPicker(
+                    context: context,
+                    surahs: _allSurahs,
+                    currentSurahId: state.currentSurahId,
+                    onSelect: (surahId) {
+                      notifier.openSurah(surahId);
+                    },
+                  );
+                },
+                onTapPage: () {
+                  QuranSelectionSheets.showPagePicker(
+                    context: context,
+                    currentPage: state.currentPage,
+                    onSelect: (page) {
                       if (state.viewMode == ReaderViewMode.mushafPage) {
-                        _pageViewKey.currentState?.previousPage();
+                        _pageViewKey.currentState?.jumpToPage(page);
+                        notifier.onPageChanged(page);
                       } else {
-                        notifier.previousSection();
+                        notifier.openPage(page);
                       }
                     },
-                    onNext: () {
-                      if (state.viewMode == ReaderViewMode.mushafPage) {
-                        _pageViewKey.currentState?.nextPage();
-                      } else {
-                        notifier.nextSection();
-                      }
+                  );
+                },
+                onTapJuz: () {
+                  QuranSelectionSheets.showJuzPicker(
+                    context: context,
+                    currentJuz: state.currentJuz,
+                    onSelect: (juz) {
+                      notifier.openJuz(juz);
                     },
-                    onGoTo: () {
-                      GoToDialog.show(
-                        context,
-                        surahs: _allSurahs,
-                        currentSurahId: state.currentSurahId,
-                        currentPage: state.currentPage,
-                        currentJuz: state.currentJuz,
-                        onJumpToAyah: (surahId, ayahNumber) async {
-                          if (state.viewMode == ReaderViewMode.mushafPage) {
-                            final page = await ref.read(quranRepositoryProvider).getPageForAyah(surahId, ayahNumber) ?? 1;
-                            _pageViewKey.currentState?.jumpToPage(page);
-                            _pageViewKey.currentState?.setHighlightedAyah(ayahNumber);
-                            notifier.onPageChanged(page);
-                          } else {
-                            if (state.mode == QuranReaderMode.surah && state.currentSectionId == surahId) {
-                              _ayahListKey.currentState?.jumpToAyah(ayahNumber);
-                              notifier.jumpTo(ayahNumber);
-                            } else {
-                              await notifier.openSurah(surahId, initialAyah: ayahNumber);
-                            }
-                          }
-                        },
-                        onJumpToPage: (page) {
-                          if (state.viewMode == ReaderViewMode.mushafPage) {
-                            _pageViewKey.currentState?.jumpToPage(page);
-                            notifier.onPageChanged(page);
-                          } else {
-                            notifier.openPage(page);
-                          }
-                        },
-                        onJumpToJuz: (juz) {
-                          notifier.openJuz(juz);
-                        },
-                      );
-                    },
-                    onSettings: () {
-                      ReaderSettingsSheet.show(
-                        context,
-                        settings: state.settings,
-                        onViewModeChanged: (mode) => notifier.setViewMode(mode),
-                        onFontSizeChanged: (size) => notifier.setFontSize(size),
-                        onShowTranslationChanged: (show) => notifier.setShowTranslation(show),
-                        onReset: () => notifier.resetSettings(),
-                      );
-                    },
-                    onPlay: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Audio playback coming soon'),
-                          duration: Duration(seconds: 2),
-                        ),
-                      );
-                    },
-                  ),
-                ),
+                  );
+                },
+              ),
+
+              // 3. Main Reading Area
+              Expanded(
+                child: _buildReaderBody(state, notifier),
+              ),
+
+              // 4. Bottom Controls Bar
+              QuranReaderControls(
+                isPreviousEnabled: isPreviousEnabled,
+                isNextEnabled: isNextEnabled,
+                onPrevious: () {
+                  if (state.viewMode == ReaderViewMode.mushafPage) {
+                    _pageViewKey.currentState?.previousPage();
+                  } else {
+                    notifier.previousSection();
+                  }
+                },
+                onSettings: () {
+                  ReaderSettingsSheet.show(
+                    context,
+                    settings: state.settings,
+                    onViewModeChanged: (mode) => notifier.setViewMode(mode),
+                    onFontSizeChanged: (size) => notifier.setFontSize(size),
+                    onShowTranslationChanged: (show) => notifier.setShowTranslation(show),
+                    onReset: () => notifier.resetSettings(),
+                  );
+                },
+                onNext: () {
+                  if (state.viewMode == ReaderViewMode.mushafPage) {
+                    _pageViewKey.currentState?.nextPage();
+                  } else {
+                    notifier.nextSection();
+                  }
+                },
               ),
             ],
           ),
