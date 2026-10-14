@@ -499,6 +499,10 @@ final surahListNotifierProvider =
 
 final quranReaderNotifierProvider =
     StateNotifierProvider<QuranReaderNotifier, QuranReaderState>((ref) {
+  PreferenceService? preferenceService;
+  try {
+    preferenceService = ref.watch(preferenceServiceProvider);
+  } catch (_) {}
   return QuranReaderNotifier(
     repository: ref.watch(quranRepositoryProvider),
     getSurahAyahsUsecase: ref.watch(getSurahAyahsUsecaseProvider),
@@ -507,6 +511,7 @@ final quranReaderNotifierProvider =
     addBookmarkUsecase: ref.watch(addBookmarkUsecaseProvider),
     removeBookmarkUsecase: ref.watch(removeBookmarkUsecaseProvider),
     recordReadingSessionUsecase: ref.watch(recordReadingSessionUsecaseProvider),
+    preferenceService: preferenceService,
   );
 });
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/storage/preference_service.dart';
 import '../../domain/entities/ayah_entity.dart';
 import '../../domain/entities/bookmark_entity.dart';
 import '../../domain/entities/reading_session_entity.dart';
@@ -18,45 +19,121 @@ enum QuranReaderMode {
   juz,
 }
 
+enum ReaderViewMode {
+  ayahList,
+  mushafPage,
+}
+
+class ReaderSettings {
+  final ReaderViewMode viewMode;
+  final double arabicFontSize;
+  final bool showTranslation;
+
+  const ReaderSettings({
+    this.viewMode = ReaderViewMode.ayahList,
+    this.arabicFontSize = 26.0,
+    this.showTranslation = true,
+  });
+
+  ReaderSettings copyWith({
+    ReaderViewMode? viewMode,
+    double? arabicFontSize,
+    bool? showTranslation,
+  }) {
+    return ReaderSettings(
+      viewMode: viewMode ?? this.viewMode,
+      arabicFontSize: arabicFontSize ?? this.arabicFontSize,
+      showTranslation: showTranslation ?? this.showTranslation,
+    );
+  }
+}
+
 class QuranReaderState {
   final QuranReaderMode mode;
+  final ReaderViewMode viewMode;
+  final ReaderSettings settings;
   final int currentSectionId; // surahId (1..114), pageNumber (1..604), or juzNumber (1..30)
   final int currentAyahNumber;
+  final int currentPageNumber;
   final List<AyahEntity> ayahs;
   final SurahEntity? currentSurah;
   final Set<int> bookmarkedAyahNumbers;
+  final Set<String> bookmarkedKeys;
   final bool isLoading;
   final String? errorMessage;
 
   const QuranReaderState({
     this.mode = QuranReaderMode.surah,
+    this.viewMode = ReaderViewMode.ayahList,
+    this.settings = const ReaderSettings(),
     this.currentSectionId = 1,
     this.currentAyahNumber = 1,
+    this.currentPageNumber = 1,
     this.ayahs = const [],
     this.currentSurah,
     this.bookmarkedAyahNumbers = const {},
+    this.bookmarkedKeys = const {},
     this.isLoading = false,
     this.errorMessage,
   });
 
+  AyahEntity? get currentAyah {
+    try {
+      return ayahs.firstWhere((a) => a.ayahNumber == currentAyahNumber);
+    } catch (_) {
+      return ayahs.isNotEmpty ? ayahs.first : null;
+    }
+  }
+
+  int get currentPage {
+    if (mode == QuranReaderMode.page) return currentSectionId;
+    return currentAyah?.page ?? currentPageNumber;
+  }
+
+  int get currentJuz {
+    if (mode == QuranReaderMode.juz) return currentSectionId;
+    return currentAyah?.juz ?? 1;
+  }
+
+  int get currentSurahId {
+    if (mode == QuranReaderMode.surah) return currentSectionId;
+    return currentAyah?.surahId ?? currentSurah?.id ?? 1;
+  }
+
+  bool isAyahBookmarked(int surahId, int ayahNumber) {
+    return bookmarkedKeys.contains('$surahId:$ayahNumber') ||
+        (currentSurah?.id == surahId && bookmarkedAyahNumbers.contains(ayahNumber));
+  }
+
   QuranReaderState copyWith({
     QuranReaderMode? mode,
+    ReaderViewMode? viewMode,
+    ReaderSettings? settings,
     int? currentSectionId,
     int? currentAyahNumber,
+    int? currentPageNumber,
     List<AyahEntity>? ayahs,
     SurahEntity? currentSurah,
     Set<int>? bookmarkedAyahNumbers,
+    Set<String>? bookmarkedKeys,
     bool? isLoading,
     String? errorMessage,
     bool clearError = false,
   }) {
+    final newViewMode = viewMode ?? this.viewMode;
+    final newSettings = (settings ?? this.settings).copyWith(viewMode: newViewMode);
+
     return QuranReaderState(
       mode: mode ?? this.mode,
+      viewMode: newViewMode,
+      settings: newSettings,
       currentSectionId: currentSectionId ?? this.currentSectionId,
       currentAyahNumber: currentAyahNumber ?? this.currentAyahNumber,
+      currentPageNumber: currentPageNumber ?? this.currentPageNumber,
       ayahs: ayahs ?? this.ayahs,
       currentSurah: currentSurah ?? this.currentSurah,
       bookmarkedAyahNumbers: bookmarkedAyahNumbers ?? this.bookmarkedAyahNumbers,
+      bookmarkedKeys: bookmarkedKeys ?? this.bookmarkedKeys,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
     );
@@ -71,6 +148,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
   final AddBookmarkUsecase _addBookmarkUsecase;
   final RemoveBookmarkUsecase _removeBookmarkUsecase;
   final RecordReadingSessionUsecase _recordReadingSessionUsecase;
+  final PreferenceService? _preferenceService;
 
   // Session tracking fields
   DateTime? _sessionStartTime;
@@ -90,6 +168,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
     required AddBookmarkUsecase addBookmarkUsecase,
     required RemoveBookmarkUsecase removeBookmarkUsecase,
     required RecordReadingSessionUsecase recordReadingSessionUsecase,
+    PreferenceService? preferenceService,
   })  : _repository = repository,
         _getSurahAyahsUsecase = getSurahAyahsUsecase,
         _getPageAyahsUsecase = getPageAyahsUsecase,
@@ -97,7 +176,34 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
         _addBookmarkUsecase = addBookmarkUsecase,
         _removeBookmarkUsecase = removeBookmarkUsecase,
         _recordReadingSessionUsecase = recordReadingSessionUsecase,
-        super(const QuranReaderState());
+        _preferenceService = preferenceService,
+        super(_initialState(preferenceService));
+
+  static QuranReaderState _initialState(PreferenceService? preferenceService) {
+    var mode = ReaderViewMode.ayahList;
+    var fontSize = 26.0;
+    var showTranslation = true;
+
+    if (preferenceService != null) {
+      final savedMode = preferenceService.getQuranReaderViewMode();
+      if (savedMode == ReaderViewMode.mushafPage.name) {
+        mode = ReaderViewMode.mushafPage;
+      }
+      fontSize = preferenceService.getQuranReaderFontSize() ?? 26.0;
+      showTranslation = preferenceService.getQuranReaderShowTranslation() ?? true;
+    }
+
+    final settings = ReaderSettings(
+      viewMode: mode,
+      arabicFontSize: fontSize,
+      showTranslation: showTranslation,
+    );
+
+    return QuranReaderState(
+      viewMode: mode,
+      settings: settings,
+    );
+  }
 
   void _startNewSession(int surahId, int startAyah) {
     _sessionStartTime = DateTime.now();
@@ -131,16 +237,32 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
       final surah = results[1] as SurahEntity?;
       final bookmarks = results[2] as List<BookmarkEntity>;
 
+      AyahEntity? initialAyahObj;
+      for (final a in ayahs) {
+        if (a.ayahNumber == startAyah) {
+          initialAyahObj = a;
+          break;
+        }
+      }
+      initialAyahObj ??= ayahs.isNotEmpty ? ayahs.first : null;
+      final initialPage = initialAyahObj?.page ?? surah?.startPage ?? 1;
+
       final bookmarkedAyahs = bookmarks
           .where((b) => b.surahId == surahId)
           .map((b) => b.ayahNumber)
+          .toSet();
+
+      final allBookmarkKeys = bookmarks
+          .map((b) => '${b.surahId}:${b.ayahNumber}')
           .toSet();
 
       if (!mounted) return;
       state = state.copyWith(
         ayahs: ayahs,
         currentSurah: surah,
+        currentPageNumber: initialPage,
         bookmarkedAyahNumbers: bookmarkedAyahs,
+        bookmarkedKeys: allBookmarkKeys,
         isLoading: false,
         clearError: true,
       );
@@ -158,6 +280,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
       isLoading: true,
       mode: QuranReaderMode.page,
       currentSectionId: pageNumber,
+      currentPageNumber: pageNumber,
       clearError: true,
     );
 
@@ -177,12 +300,18 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
           .map((b) => b.ayahNumber)
           .toSet();
 
+      final allBookmarkKeys = bookmarks
+          .map((b) => '${b.surahId}:${b.ayahNumber}')
+          .toSet();
+
       if (!mounted) return;
       state = state.copyWith(
         currentAyahNumber: ayahNumber,
+        currentPageNumber: pageNumber,
         ayahs: ayahs,
         currentSurah: surah,
         bookmarkedAyahNumbers: bookmarkedAyahs,
+        bookmarkedKeys: allBookmarkKeys,
         isLoading: false,
         clearError: true,
       );
@@ -208,6 +337,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
       final firstAyah = ayahs.isNotEmpty ? ayahs.first : null;
       final surahId = firstAyah?.surahId ?? 1;
       final ayahNumber = firstAyah?.ayahNumber ?? 1;
+      final initialPage = firstAyah?.page ?? 1;
 
       _startNewSession(surahId, ayahNumber);
 
@@ -219,12 +349,18 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
           .map((b) => b.ayahNumber)
           .toSet();
 
+      final allBookmarkKeys = bookmarks
+          .map((b) => '${b.surahId}:${b.ayahNumber}')
+          .toSet();
+
       if (!mounted) return;
       state = state.copyWith(
         currentAyahNumber: ayahNumber,
+        currentPageNumber: initialPage,
         ayahs: ayahs,
         currentSurah: surah,
         bookmarkedAyahNumbers: bookmarkedAyahs,
+        bookmarkedKeys: allBookmarkKeys,
         isLoading: false,
         clearError: true,
       );
@@ -296,26 +432,133 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
     });
   }
 
+  void onPageChanged(int pageNumber, {AyahEntity? firstAyah, AyahEntity? lastAyah}) {
+    state = state.copyWith(currentPageNumber: pageNumber);
+    if (firstAyah != null) {
+      onAyahVisible(firstAyah.surahId, firstAyah.ayahNumber);
+    }
+    if (lastAyah != null) {
+      _readAyahsInSession.add(lastAyah.ayahNumber);
+      if (lastAyah.ayahNumber > _sessionMaxAyah) {
+        _sessionMaxAyah = lastAyah.ayahNumber;
+      }
+    }
+  }
+
+  Future<void> setViewMode(ReaderViewMode mode) async {
+    if (state.viewMode == mode) return;
+
+    _preferenceService?.setQuranReaderViewMode(mode.name);
+    final newSettings = state.settings.copyWith(viewMode: mode);
+
+    if (mode == ReaderViewMode.mushafPage) {
+      // Switching to Mushaf mode: ensure currentPageNumber points to current ayah's page
+      int targetPage = state.currentPage;
+      if (state.currentAyah == null) {
+        final surahId = state.currentSurah?.id ?? (state.ayahs.isNotEmpty ? state.ayahs.first.surahId : state.currentSectionId);
+        final dbPage = await _repository.getPageForAyah(surahId, state.currentAyahNumber);
+        if (dbPage != null) targetPage = dbPage;
+      }
+      state = state.copyWith(
+        viewMode: mode,
+        settings: newSettings,
+        currentPageNumber: targetPage,
+      );
+    } else {
+      // Switching to Ayah List mode: preserve the ayah from the mushaf page
+      int targetAyah = state.currentAyahNumber;
+      if (state.mode == QuranReaderMode.surah) {
+        // If currentAyah is not on the currentPageNumber, load page's ayahs to find top ayah
+        if (state.currentAyah?.page != state.currentPageNumber) {
+          final pageAyahs = await _repository.getAyahsByPage(state.currentPageNumber);
+          if (pageAyahs.isNotEmpty) {
+            final pageFirst = pageAyahs.first;
+            if (pageFirst.surahId != state.currentSectionId) {
+              await openSurah(pageFirst.surahId, initialAyah: pageFirst.ayahNumber);
+              targetAyah = pageFirst.ayahNumber;
+            } else {
+              targetAyah = pageFirst.ayahNumber;
+              jumpTo(targetAyah);
+            }
+          }
+        }
+      } else if (state.mode == QuranReaderMode.page) {
+        if (state.currentSectionId != state.currentPageNumber) {
+          await openPage(state.currentPageNumber);
+        }
+      }
+      state = state.copyWith(
+        viewMode: mode,
+        settings: newSettings,
+        currentAyahNumber: targetAyah,
+      );
+    }
+  }
+
+  void setFontSize(double size) {
+    final clamped = size.clamp(20.0, 44.0);
+    _preferenceService?.setQuranReaderFontSize(clamped);
+    state = state.copyWith(
+      settings: state.settings.copyWith(arabicFontSize: clamped),
+    );
+  }
+
+  void setShowTranslation(bool show) {
+    _preferenceService?.setQuranReaderShowTranslation(show);
+    state = state.copyWith(
+      settings: state.settings.copyWith(showTranslation: show),
+    );
+  }
+
+  void resetSettings() {
+    const defaultSettings = ReaderSettings();
+    _preferenceService?.setQuranReaderViewMode(defaultSettings.viewMode.name);
+    _preferenceService?.setQuranReaderFontSize(defaultSettings.arabicFontSize);
+    _preferenceService?.setQuranReaderShowTranslation(defaultSettings.showTranslation);
+    state = state.copyWith(
+      viewMode: defaultSettings.viewMode,
+      settings: defaultSettings,
+    );
+  }
+
   Future<void> toggleBookmark(AyahEntity ayah) async {
-    final isCurrentlyBookmarked = state.bookmarkedAyahNumbers.contains(ayah.ayahNumber);
-    final updatedSet = Set<int>.from(state.bookmarkedAyahNumbers);
+    final isCurrentlyBookmarked = state.isAyahBookmarked(ayah.surahId, ayah.ayahNumber);
+    final updatedNumbers = Set<int>.from(state.bookmarkedAyahNumbers);
+    final updatedKeys = Set<String>.from(state.bookmarkedKeys);
+    final key = '${ayah.surahId}:${ayah.ayahNumber}';
 
     if (isCurrentlyBookmarked) {
-      updatedSet.remove(ayah.ayahNumber);
-      state = state.copyWith(bookmarkedAyahNumbers: updatedSet);
+      if (state.currentSurah?.id == ayah.surahId) {
+        updatedNumbers.remove(ayah.ayahNumber);
+      }
+      updatedKeys.remove(key);
+      state = state.copyWith(
+        bookmarkedAyahNumbers: updatedNumbers,
+        bookmarkedKeys: updatedKeys,
+      );
       try {
         await _removeBookmarkUsecase.byAyah(ayah.surahId, ayah.ayahNumber);
       } catch (e) {
         // Rollback
-        updatedSet.add(ayah.ayahNumber);
+        if (state.currentSurah?.id == ayah.surahId) {
+          updatedNumbers.add(ayah.ayahNumber);
+        }
+        updatedKeys.add(key);
         state = state.copyWith(
-          bookmarkedAyahNumbers: updatedSet,
+          bookmarkedAyahNumbers: updatedNumbers,
+          bookmarkedKeys: updatedKeys,
           errorMessage: 'Failed to remove bookmark: $e',
         );
       }
     } else {
-      updatedSet.add(ayah.ayahNumber);
-      state = state.copyWith(bookmarkedAyahNumbers: updatedSet);
+      if (state.currentSurah?.id == ayah.surahId) {
+        updatedNumbers.add(ayah.ayahNumber);
+      }
+      updatedKeys.add(key);
+      state = state.copyWith(
+        bookmarkedAyahNumbers: updatedNumbers,
+        bookmarkedKeys: updatedKeys,
+      );
       try {
         final newBookmark = BookmarkEntity(
           id: '${ayah.surahId}_${ayah.ayahNumber}_${DateTime.now().millisecondsSinceEpoch}',
@@ -327,9 +570,13 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
         await _addBookmarkUsecase(newBookmark);
       } catch (e) {
         // Rollback
-        updatedSet.remove(ayah.ayahNumber);
+        if (state.currentSurah?.id == ayah.surahId) {
+          updatedNumbers.remove(ayah.ayahNumber);
+        }
+        updatedKeys.remove(key);
         state = state.copyWith(
-          bookmarkedAyahNumbers: updatedSet,
+          bookmarkedAyahNumbers: updatedNumbers,
+          bookmarkedKeys: updatedKeys,
           errorMessage: 'Failed to add bookmark: $e',
         );
       }

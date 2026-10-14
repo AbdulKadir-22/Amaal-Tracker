@@ -21,4 +21,28 @@ class PreferenceService {
   Future<bool> setLanguage(AppLanguage language) async {
     return await _prefs.setString(StorageKeys.selectedLanguage, language.code);
   }
+
+  /// Get stored Quran reader view mode ('ayahList' or 'mushafPage')
+  String? getQuranReaderViewMode() =>
+      _prefs.getString(StorageKeys.quranReaderViewMode);
+
+  /// Save Quran reader view mode
+  Future<bool> setQuranReaderViewMode(String mode) =>
+      _prefs.setString(StorageKeys.quranReaderViewMode, mode);
+
+  /// Get stored Quran reader font size
+  double? getQuranReaderFontSize() =>
+      _prefs.getDouble(StorageKeys.quranReaderFontSize);
+
+  /// Save Quran reader font size
+  Future<bool> setQuranReaderFontSize(double size) =>
+      _prefs.setDouble(StorageKeys.quranReaderFontSize, size);
+
+  /// Get stored Quran reader show translation
+  bool? getQuranReaderShowTranslation() =>
+      _prefs.getBool(StorageKeys.quranReaderShowTranslation);
+
+  /// Save Quran reader show translation
+  Future<bool> setQuranReaderShowTranslation(bool show) =>
+      _prefs.setBool(StorageKeys.quranReaderShowTranslation, show);
 }

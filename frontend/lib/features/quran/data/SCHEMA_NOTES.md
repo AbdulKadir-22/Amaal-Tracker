@@ -22,3 +22,16 @@
   - `ayahs`: `id`, `surah_id`, `ayah_number`, `text_arabic`, `text_clean`, `translation`, `transliteration`, `juz`, `hizb`, `page`, `sajdah`
   - `juz`: `id`, `start_surah_id`, `start_ayah_number`, `end_surah_id`, `end_ayah_number`, `start_page`
   - `meta`: `key`, `value`
+
+## Phase 5: Step 0 Bounded Data Audit Results
+1. **Pages**: Exactly 604 distinct page values (`MIN(page) = 1`, `MAX(page) = 604`). Follows the canonical 604-page Madani Mushaf standard.
+2. **Per-line layout data**: None. The `ayahs` table does not contain line numbers or per-word line coordinates. Per decision rule, Mushaf mode renders as justified, continuous RTL flowing text inside the decorative frame with banners at surah transitions. Mode labeled "Mushaf view" (not "13 Lines").
+3. **Hizb, Ruku, Manzil**:
+   - `hizb`: Present in `ayahs` (1..60).
+   - `ruku`: Not present in database; omitted from headers/footers.
+   - `manzil`: Not present in database; omitted from headers/footers.
+4. **Arabic Fonts**:
+   - No Arabic font was declared in `pubspec.yaml` (previously only `google_fonts` runtime dependency).
+   - Added `AmiriQuran-Regular.ttf` (SIL Open Font License) to `assets/fonts/` and registered under `fonts:` in `pubspec.yaml`.
+   - Updated `AppTypography.arabicBody` and added `AppTypography.arabicMushaf`.
+

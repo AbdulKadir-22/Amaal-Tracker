@@ -105,4 +105,41 @@ abstract class AppStrings {
   static const String quranNoJuzFound = 'No Juz found';
   static const String quranLoadError = 'Failed to load Surahs';
   static const String quranStartsAt = 'Starts at';
+
+  // Quran Reader Strings
+  static const String readingSessionTitle = 'Reading Session';
+  static const String mushafViewTitle = 'Mushaf view';
+  static const String surahDropdownLabel = 'Surah';
+  static const String pageDropdownLabel = 'Page';
+  static const String juzDropdownLabel = 'Juz';
+  static const String previousButtonLabel = 'Previous';
+  static const String goToButtonLabel = 'Go to';
+  static const String playButtonLabel = 'Play';
+  static const String nextButtonLabel = 'Next';
+  static const String settingsButtonLabel = 'Settings';
+  static const String audioComingSoon = 'Audio playback coming soon';
+  static const String viewModeSetting = 'Reading Mode';
+  static const String viewModeAyahList = 'Ayah List';
+  static const String viewModeMushaf = 'Mushaf View';
+  static const String fontSizeSetting = 'Arabic Font Size';
+  static const String showTranslationSetting = 'Show Translation';
+  static const String resetDefaults = 'Reset to Defaults';
+  static const String copyArabic = 'Copy Arabic';
+  static const String copyArabicAndTranslation = 'Copy Arabic & Translation';
+  static const String shareAyah = 'Share Ayah';
+  static const String setAsLastRead = 'Set as last read';
+  static const String bookmarkAdded = 'Bookmark added';
+  static const String bookmarkRemoved = 'Bookmark removed';
+  static const String lastReadSet = 'Set as last read';
+  static const String goToAyah = 'Go to Ayah';
+  static const String goToPage = 'Go to Page';
+  static const String goToJuz = 'Go to Juz';
+  static const String invalidAyahNumber = 'Invalid ayah number';
+  static const String invalidPageNumber = 'Invalid page number (1-604)';
+  static const String invalidJuzNumber = 'Invalid juz number (1-30)';
+  static const String readerErrorTitle = 'Unable to load Qur\'an';
+  static const String switchViewMode = 'Switch view mode';
+  static const String copyPosition = 'Copy position';
+  static const String copiedToClipboard = 'Copied to clipboard';
+  static const String bismillah = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 }

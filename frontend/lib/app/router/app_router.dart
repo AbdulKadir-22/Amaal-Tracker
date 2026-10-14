@@ -23,6 +23,7 @@ import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.d
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
 import '../../features/quran/presentation/screens/quran_home_screen.dart';
 import '../../features/quran/presentation/screens/quran_reader_args.dart';
+import '../../features/quran/presentation/screens/quran_reader_screen.dart';
 import '../../features/quran/presentation/screens/surah_list_screen.dart';
 import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
@@ -339,8 +340,10 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.quranReader,
                 path: RouteNames.quranReaderPath,
-                builder: (context, state) =>
-                    const _QuranComingSoon(title: "Qur'an Reader"),
+                builder: (context, state) {
+                  final args = state.extra as QuranReaderArgs?;
+                  return QuranReaderScreen(args: args);
+                },
               ),
               GoRoute(
                 name: RouteNames.quranBookmarks,
@@ -497,6 +500,10 @@ abstract class AppRouter {
   /// Helper to determine if the bottom navigation bar should be shown.
   /// Specific screens can opt out by passing `extra: {'showBottomNav': false}` in GoRouter navigation.
   static bool _shouldShowBottomNav(GoRouterState state) {
+    if (state.matchedLocation == RouteNames.quranReaderPath ||
+        state.matchedLocation.startsWith('${RouteNames.quranReaderPath}/')) {
+      return false;
+    }
     if (state.extra is Map<String, dynamic>) {
       final map = state.extra as Map<String, dynamic>;
       if (map.containsKey('showBottomNav')) {

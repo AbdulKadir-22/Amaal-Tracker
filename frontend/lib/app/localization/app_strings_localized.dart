@@ -244,6 +244,42 @@ class LocalizedStrings {
   final String quranLoadError;
   final String quranStartsAt;
 
+  // Quran Reader Strings
+  final String readingSessionTitle;
+  final String mushafViewTitle;
+  final String surahDropdownLabel;
+  final String pageDropdownLabel;
+  final String juzDropdownLabel;
+  final String previousButtonLabel;
+  final String goToButtonLabel;
+  final String playButtonLabel;
+  final String nextButtonLabel;
+  final String settingsButtonLabel;
+  final String audioComingSoon;
+  final String viewModeSetting;
+  final String viewModeAyahList;
+  final String viewModeMushaf;
+  final String fontSizeSetting;
+  final String showTranslationSetting;
+  final String resetDefaults;
+  final String copyArabic;
+  final String copyArabicAndTranslation;
+  final String shareAyah;
+  final String setAsLastRead;
+  final String bookmarkAdded;
+  final String bookmarkRemoved;
+  final String lastReadSet;
+  final String goToAyah;
+  final String goToPage;
+  final String goToJuz;
+  final String invalidAyahNumber;
+  final String invalidPageNumber;
+  final String invalidJuzNumber;
+  final String readerErrorTitle;
+  final String switchViewMode;
+  final String copyPosition;
+  final String copiedToClipboard;
+
   const LocalizedStrings({
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -466,6 +502,40 @@ class LocalizedStrings {
     required this.quranNoJuzFound,
     required this.quranLoadError,
     required this.quranStartsAt,
+    required this.readingSessionTitle,
+    required this.mushafViewTitle,
+    required this.surahDropdownLabel,
+    required this.pageDropdownLabel,
+    required this.juzDropdownLabel,
+    required this.previousButtonLabel,
+    required this.goToButtonLabel,
+    required this.playButtonLabel,
+    required this.nextButtonLabel,
+    required this.settingsButtonLabel,
+    required this.audioComingSoon,
+    required this.viewModeSetting,
+    required this.viewModeAyahList,
+    required this.viewModeMushaf,
+    required this.fontSizeSetting,
+    required this.showTranslationSetting,
+    required this.resetDefaults,
+    required this.copyArabic,
+    required this.copyArabicAndTranslation,
+    required this.shareAyah,
+    required this.setAsLastRead,
+    required this.bookmarkAdded,
+    required this.bookmarkRemoved,
+    required this.lastReadSet,
+    required this.goToAyah,
+    required this.goToPage,
+    required this.goToJuz,
+    required this.invalidAyahNumber,
+    required this.invalidPageNumber,
+    required this.invalidJuzNumber,
+    required this.readerErrorTitle,
+    required this.switchViewMode,
+    required this.copyPosition,
+    required this.copiedToClipboard,
   });
 
 
@@ -696,6 +766,40 @@ class LocalizedStrings {
       quranNoJuzFound: 'No Juz found',
       quranLoadError: 'Failed to load Surahs',
       quranStartsAt: 'Starts at',
+      readingSessionTitle: 'Reading Session',
+      mushafViewTitle: 'Mushaf view',
+      surahDropdownLabel: 'Surah',
+      pageDropdownLabel: 'Page',
+      juzDropdownLabel: 'Juz',
+      previousButtonLabel: 'Previous',
+      goToButtonLabel: 'Go to',
+      playButtonLabel: 'Play',
+      nextButtonLabel: 'Next',
+      settingsButtonLabel: 'Settings',
+      audioComingSoon: 'Audio playback coming soon',
+      viewModeSetting: 'Reading Mode',
+      viewModeAyahList: 'Ayah List',
+      viewModeMushaf: 'Mushaf View',
+      fontSizeSetting: 'Arabic Font Size',
+      showTranslationSetting: 'Show Translation',
+      resetDefaults: 'Reset to Defaults',
+      copyArabic: 'Copy Arabic',
+      copyArabicAndTranslation: 'Copy Arabic & Translation',
+      shareAyah: 'Share Ayah',
+      setAsLastRead: 'Set as last read',
+      bookmarkAdded: 'Bookmark added',
+      bookmarkRemoved: 'Bookmark removed',
+      lastReadSet: 'Marked as last read',
+      goToAyah: 'Go to Ayah',
+      goToPage: 'Go to Page',
+      goToJuz: 'Go to Juz',
+      invalidAyahNumber: 'Invalid ayah number',
+      invalidPageNumber: 'Invalid page number (1-604)',
+      invalidJuzNumber: 'Invalid juz number (1-30)',
+      readerErrorTitle: 'Unable to load Qur\'an',
+      switchViewMode: 'Switch view mode',
+      copyPosition: 'Copy position',
+      copiedToClipboard: 'Copied to clipboard',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -923,6 +1027,40 @@ class LocalizedStrings {
       quranNoJuzFound: 'لم يتم العثور على أجزاء',
       quranLoadError: 'فشل تحميل السور',
       quranStartsAt: 'يبدأ من',
+      readingSessionTitle: 'جلسة القراءة',
+      mushafViewTitle: 'عرض المصحف',
+      surahDropdownLabel: 'سورة',
+      pageDropdownLabel: 'صفحة',
+      juzDropdownLabel: 'جزء',
+      previousButtonLabel: 'السابق',
+      goToButtonLabel: 'انتقال إلى',
+      playButtonLabel: 'تشغيل',
+      nextButtonLabel: 'التالي',
+      settingsButtonLabel: 'الإعدادات',
+      audioComingSoon: 'التشغيل الصوتي قريباً',
+      viewModeSetting: 'وضع القراءة',
+      viewModeAyahList: 'قائمة الآيات',
+      viewModeMushaf: 'عرض المصحف',
+      fontSizeSetting: 'حجم الخط العربي',
+      showTranslationSetting: 'عرض الترجمة',
+      resetDefaults: 'استعادة الإعدادات الافتراضية',
+      copyArabic: 'نسخ النص العربي',
+      copyArabicAndTranslation: 'نسخ العربي والترجمة',
+      shareAyah: 'مشاركة الآية',
+      setAsLastRead: 'تعيين كآخر قراءة',
+      bookmarkAdded: 'تمت إضافة الإشارة المرجعية',
+      bookmarkRemoved: 'تمت إزالة الإشارة المرجعية',
+      lastReadSet: 'تم التعيين كآخر قراءة',
+      goToAyah: 'انتقال إلى آية',
+      goToPage: 'انتقال إلى صفحة',
+      goToJuz: 'انتقال إلى جزء',
+      invalidAyahNumber: 'رقم آية غير صحيح',
+      invalidPageNumber: 'رقم صفحة غير صحيح (1-604)',
+      invalidJuzNumber: 'رقم جزء غير صحيح (1-30)',
+      readerErrorTitle: 'تعذر تحميل القرآن',
+      switchViewMode: 'تبديل وضع القراءة',
+      copyPosition: 'نسخ الموضع الحالي',
+      copiedToClipboard: 'تم النسخ إلى الحافظة',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -1150,6 +1288,40 @@ class LocalizedStrings {
       quranNoJuzFound: 'کوئی پارہ نہیں ملا',
       quranLoadError: 'سورتیں لوڈ کرنے میں ناکامی',
       quranStartsAt: 'شروع ہوتا ہے',
+      readingSessionTitle: 'تلاوت سیشن',
+      mushafViewTitle: 'مصحف منظر',
+      surahDropdownLabel: 'سورہ',
+      pageDropdownLabel: 'صفحہ',
+      juzDropdownLabel: 'پارہ',
+      previousButtonLabel: 'پچھلا',
+      goToButtonLabel: 'جائیں',
+      playButtonLabel: 'چلائیں',
+      nextButtonLabel: 'اگلا',
+      settingsButtonLabel: 'ترتیبات',
+      audioComingSoon: 'آڈیو جلد دستیاب ہوگی',
+      viewModeSetting: 'پڑھنے کا انداز',
+      viewModeAyahList: 'آیات کی فہرست',
+      viewModeMushaf: 'مصحف منظر',
+      fontSizeSetting: 'عربی فونٹ کا سائز',
+      showTranslationSetting: 'ترجمہ دکھائیں',
+      resetDefaults: 'پہلے جیسا کریں',
+      copyArabic: 'عربی کاپی کریں',
+      copyArabicAndTranslation: 'عربی اور ترجمہ کاپی کریں',
+      shareAyah: 'آیت شیئر کریں',
+      setAsLastRead: 'آخری پڑھی گئی کے طور پر محفوظ کریں',
+      bookmarkAdded: 'بک مارک محفوظ ہوگیا',
+      bookmarkRemoved: 'بک مارک ہٹا دیا گیا',
+      lastReadSet: 'آخری پڑھی گئی نشان زد کر دیا گیا',
+      goToAyah: 'آیت پر جائیں',
+      goToPage: 'صفحے پر جائیں',
+      goToJuz: 'پارے پر جائیں',
+      invalidAyahNumber: 'غلط آیت نمبر',
+      invalidPageNumber: 'غلط صفحہ نمبر (1-604)',
+      invalidJuzNumber: 'غلط پارہ نمبر (1-30)',
+      readerErrorTitle: 'قرآن لوڈ کرنے میں ناکامی',
+      switchViewMode: 'پڑھنے کا انداز تبدیل کریں',
+      copyPosition: 'موجودہ مقام کاپی کریں',
+      copiedToClipboard: 'کاپی کر لیا گیا',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -1377,6 +1549,40 @@ class LocalizedStrings {
       quranNoJuzFound: 'कोई पारा नहीं मिला',
       quranLoadError: 'सूरह लोड करने में विफल',
       quranStartsAt: 'शुरू होता है',
+      readingSessionTitle: 'क़ुरआन पठन',
+      mushafViewTitle: 'मुस़हफ़ दृश्य',
+      surahDropdownLabel: 'सूरह',
+      pageDropdownLabel: 'पृष्ठ',
+      juzDropdownLabel: 'पारा',
+      previousButtonLabel: 'पिछला',
+      goToButtonLabel: 'जाएं',
+      playButtonLabel: 'चलाएं',
+      nextButtonLabel: 'अगला',
+      settingsButtonLabel: 'सेटिंग्स',
+      audioComingSoon: 'ऑडियो जल्द आ रहा है',
+      viewModeSetting: 'पठन मोड',
+      viewModeAyahList: 'आयात सूची',
+      viewModeMushaf: 'मुस़हफ़ दृश्य',
+      fontSizeSetting: 'अरबी फ़ॉन्ट आकार',
+      showTranslationSetting: 'अनुवाद दिखाएं',
+      resetDefaults: 'डिफ़ॉल्ट पर रीसेट करें',
+      copyArabic: 'अरबी कॉपी करें',
+      copyArabicAndTranslation: 'अरबी और अनुवाद कॉपी करें',
+      shareAyah: 'आयत साझा करें',
+      setAsLastRead: 'अंतिम पढ़ा के रूप में सेट करें',
+      bookmarkAdded: 'बुकमार्क जोड़ा गया',
+      bookmarkRemoved: 'बुकमार्क हटाया गया',
+      lastReadSet: 'अंतिम पढ़ा के रूप में चिह्नित किया गया',
+      goToAyah: 'आयत पर जाएं',
+      goToPage: 'पृष्ठ पर जाएं',
+      goToJuz: 'पारे पर जाएं',
+      invalidAyahNumber: 'अमान्य आयत संख्या',
+      invalidPageNumber: 'अमान्य पृष्ठ संख्या (1-604)',
+      invalidJuzNumber: 'अमान्य पारा संख्या (1-30)',
+      readerErrorTitle: 'क़ुरआन लोड करने में असमर्थ',
+      switchViewMode: 'रीडिंग मोड बदलें',
+      copyPosition: 'स्थान कॉपी करें',
+      copiedToClipboard: 'क्लिपबोर्ड पर कॉपी किया गया',
     ),
 
   };

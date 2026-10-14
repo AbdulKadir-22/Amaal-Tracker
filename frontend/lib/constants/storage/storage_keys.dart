@@ -13,6 +13,9 @@ abstract class StorageKeys {
   static const String quranBookmarksBox = 'quran_bookmarks';
   static const String quranProgressBox = 'quran_progress';
   static const String quranSessionsBox = 'quran_sessions';
+  static const String quranReaderViewMode = 'quran_reader_view_mode';
+  static const String quranReaderFontSize = 'quran_reader_font_size';
+  static const String quranReaderShowTranslation = 'quran_reader_show_translation';
 }
 
 
