@@ -42,18 +42,25 @@ export function Navbar({ onSponsorClick }) {
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'Project', path: '/project' },
+    { label: 'UI Screens', path: '/screens' },
     {
-      label: location.pathname === '/' ? 'Contributors & Sponsorship' : 'Contributors',
+      label: 'Contributors',
       path: '/contributors',
     },
   ];
+
+  const isLightPage = ['/privacy', '/terms'].includes(location.pathname);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#021F14]/95 backdrop-blur-md py-3.5 shadow-lg shadow-black/30 border-b border-emerald-900/40'
-          : 'bg-transparent py-5 sm:py-6'
+          ? isLightPage
+            ? 'bg-[#FAF9F5]/95 backdrop-blur-md py-3.5 shadow-md border-b border-[#E3ECE6]'
+            : 'bg-[#021F14]/95 backdrop-blur-md py-3.5 shadow-lg shadow-black/30 border-b border-emerald-900/40'
+          : isLightPage
+            ? 'bg-[#FAF9F5]/80 backdrop-blur-sm py-5 sm:py-6 border-b border-[#EAEFEA]'
+            : 'bg-transparent py-5 sm:py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -64,7 +71,7 @@ export function Navbar({ onSponsorClick }) {
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C] rounded-lg"
             aria-label="Amaal Tracker Home"
           >
-            <Logo variant="light" />
+            <Logo variant={isLightPage ? 'dark' : 'light'} />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -77,8 +84,12 @@ export function Navbar({ onSponsorClick }) {
                   to={link.path}
                   className={`relative text-sm lg:text-[15px] font-medium transition-colors duration-200 cursor-pointer ${
                     active
-                      ? 'text-white font-semibold'
-                      : 'text-emerald-100/75 hover:text-white'
+                      ? isLightPage
+                        ? 'text-[#062D1D] font-bold'
+                        : 'text-white font-semibold'
+                      : isLightPage
+                        ? 'text-[#2D4A3E] hover:text-[#062D1D]'
+                        : 'text-emerald-100/75 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -105,7 +116,11 @@ export function Navbar({ onSponsorClick }) {
           <div className="flex md:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-emerald-100 hover:text-white hover:bg-emerald-800/40 transition-colors cursor-pointer"
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                isLightPage
+                  ? 'text-[#062D1D] hover:bg-[#E8EFEA]'
+                  : 'text-emerald-100 hover:text-white hover:bg-emerald-800/40'
+              }`}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

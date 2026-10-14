@@ -14,10 +14,12 @@ import {
   Download,
   CheckCircle2,
   AlertCircle,
+  Loader2,
   BookOpen,
   Globe,
   Users,
 } from 'lucide-react';
+import { sendSponsorshipInquiry } from '../services/sponsorshipService';
 import {
   FaGithub,
   FaLinkedinIn,
@@ -51,6 +53,8 @@ export function ContributorsPage() {
     message: '',
   });
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const filteredContributors =
@@ -86,6 +90,9 @@ export function ContributorsPage() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
   const validateForm = () => {
@@ -106,10 +113,23 @@ export function ContributorsPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await sendSponsorshipInquiry(formData);
+      setIsSubmitted(true);
+    } catch (err) {
+      console.error('Failed to submit sponsorship inquiry:', err);
+      setSubmitError(
+        err.message || 'Something went wrong while sending your inquiry. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const renderSocialIcon = (type) => {
@@ -260,46 +280,66 @@ export function ContributorsPage() {
             {filteredContributors.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filteredContributors.map((person) => (
-                  <div
-                    key={person.id}
-                    className="bg-white rounded-3xl p-6 border border-[#E4ECE7] shadow-sm hover:shadow-md hover:border-[#106A46]/30 transition-all flex flex-col items-center text-center group"
-                  >
-                    {/* Portrait Avatar */}
-                    <div className="mb-4 transition-transform duration-300 group-hover:scale-105">
-                      <img
-                        src={person.avatar}
-                        alt={person.name}
-                        className="w-20 h-20 rounded-full shadow-xs object-cover"
-                      />
+                    <div
+                      key={person.id}
+                      className="relative bg-white rounded-3xl p-6 border border-[#E2EBE5] shadow-[0_4px_20px_rgba(2,35,22,0.04)] hover:shadow-[0_12px_32px_rgba(2,35,22,0.1)] hover:border-[#106A46]/40 transition-all duration-300 flex flex-col items-center text-center group overflow-hidden"
+                    >
+                      {/* Subtle top decorative accent line */}
+                      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#E5A93C]/40 to-transparent group-hover:via-[#E5A93C] transition-all" />
+
+                      {/* Portrait Avatar with Premium Emerald/Gold Double Ring */}
+                      <div className="relative mb-4">
+                        <div className="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-[#0D4E33] via-[#E5A93C] to-[#F6CE74] shadow-md group-hover:scale-105 transition-transform duration-300">
+                          <img
+                            src={person.avatar}
+                            alt={person.name}
+                            className="w-full h-full rounded-full object-cover bg-[#EAF3ED]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Name & Role */}
+                      <h3 className="font-serif-title text-lg font-bold text-[#103020] tracking-tight group-hover:text-[#0D4E33] transition-colors">
+                        {person.name}
+                      </h3>
+
+                      <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold text-[#0D4E33] bg-[#EAF5EF] border border-[#CCE2D5] mt-1.5 mb-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#106A46]" />
+                        {person.role}
+                      </span>
+
+                      <p className="text-xs text-[#526F60] leading-relaxed flex-1 mb-5">
+                        {person.description}
+                      </p>
+
+                      {/* Social & Portfolio Links with enhanced styling */}
+                      <div className="flex items-center justify-center gap-2 pt-3.5 border-t border-[#EAEFEA] w-full">
+                        {person.socials?.map((soc, idx) => {
+                          const isWebsite = soc.type === 'globe';
+                          return (
+                            <a
+                              key={idx}
+                              href={soc.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={isWebsite ? `Visit ${soc.href.replace('https://', '')}` : soc.type}
+                              className={`h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                                isWebsite
+                                  ? 'px-3 gap-1.5 bg-[#FAF3E3] hover:bg-[#FCECC8] text-[#91620E] border border-[#F6CE74] shadow-xs hover:scale-105'
+                                  : 'w-8 bg-[#F4F7F5] hover:bg-[#E8F0EA] text-[#244234] hover:text-[#0D4E33] hover:scale-105'
+                              }`}
+                            >
+                              {renderSocialIcon(soc.type)}
+                              {isWebsite && (
+                                <span className="text-[11px] font-bold font-mono">
+                                  {soc.href.replace('https://', '')}
+                                </span>
+                              )}
+                            </a>
+                          );
+                        })}
+                      </div>
                     </div>
-
-                    <h3 className="font-serif-title text-base sm:text-[17px] font-bold text-[#113322]">
-                      {person.name}
-                    </h3>
-
-                    <span className="text-xs font-semibold text-[#106A46] mt-0.5 mb-2.5">
-                      {person.role}
-                    </span>
-
-                    <p className="text-xs text-[#556E5F] leading-relaxed flex-1 mb-5">
-                      {person.description}
-                    </p>
-
-                    {/* Social & Profile Icons */}
-                    <div className="flex items-center justify-center gap-2 pt-3 border-t border-gray-100 w-full">
-                      {person.socials?.map((soc, idx) => (
-                        <a
-                          key={idx}
-                          href={soc.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-7 h-7 rounded-full bg-[#F4F7F5] hover:bg-[#EBF5EF] flex items-center justify-center transition-colors"
-                        >
-                          {renderSocialIcon(soc.type)}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
                 ))}
               </div>
             ) : (
@@ -323,15 +363,21 @@ export function ContributorsPage() {
         </section>
 
         {/* 3. Sponsorship Opportunities */}
-        <section
-          className="relative py-20 bg-[#FAF9F5] border-t border-[#E8EFEA]/80 overflow-hidden"
-          style={{
-            backgroundImage: `url(${sponsorshipBg})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'right 0 top 0',
-            backgroundSize: 'contain',
-          }}
-        >
+        <section className="relative py-20 bg-[#FAF9F5] border-t border-[#E8EFEA]/80 overflow-hidden">
+          {/* Full-width panoramic background image container */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: `url(${sponsorshipBg})`,
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center right',
+              backgroundSize: 'cover',
+            }}
+          />
+
+          {/* Gentle gradient wash so text & cards have crisp readability and left background blends cleanly */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF9F5]/95 via-[#FAF9F5]/85 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F5] via-transparent to-[#FAF9F5] pointer-events-none" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
             <div className="max-w-2xl mb-12 text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-600/30 bg-[#EBF5EF] text-[#106A46] text-xs font-semibold mb-3">
@@ -502,6 +548,7 @@ export function ContributorsPage() {
                     <button
                       onClick={() => {
                         setIsSubmitted(false);
+                        setSubmitError(null);
                         setFormData({
                           name: '',
                           organization: '',
@@ -636,14 +683,37 @@ export function ContributorsPage() {
                       )}
                     </div>
 
+                    {/* Submission Error Banner */}
+                    {submitError && (
+                      <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-in fade-in">
+                        <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold">Unable to submit inquiry</p>
+                          <p className="text-[11px] mt-0.5 text-red-600 leading-relaxed">
+                            {submitError}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Submit Button */}
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#0F5A3B] hover:bg-[#146E49] shadow-md transition-all active:scale-95 cursor-pointer"
+                        disabled={isSubmitting}
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#0F5A3B] hover:bg-[#146E49] disabled:opacity-70 disabled:cursor-not-allowed shadow-md transition-all active:scale-95 cursor-pointer"
                       >
-                        <Send className="w-4 h-4" />
-                        <span>Send Inquiry</span>
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Sending Inquiry...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4" />
+                            <span>Send Inquiry</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </form>

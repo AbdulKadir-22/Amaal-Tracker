@@ -22,6 +22,14 @@ export const router = createBrowserRouter([
         element: <ProjectPage />,
       },
       {
+        path: '/screens',
+        element: <ScreensGalleryPage />,
+      },
+      {
+        path: '/project/screens',
+        element: <ScreensGalleryPage />,
+      },
+      {
         path: '/contributors',
         element: <ContributorsPage />,
       },

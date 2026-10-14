@@ -77,13 +77,23 @@ export const EXPLORE_FEATURES = [
   },
 ];
 
+import { getScreenshot } from '../../../shared/data/screenshotsData';
+
 export const APP_PREVIEW_SCREENS = [
   {
     id: 'welcome-home',
-    title: 'Assalamu Alaikum',
+    title: 'Daily Dashboard',
     subtitle: 'Daily Dashboard & Prayer Times',
     category: 'Home',
-    image: null,
+    image: getScreenshot('home-dashboard.webp'),
+    mockType: 'home',
+  },
+  {
+    id: 'salah-tracking',
+    title: 'Salah Tracker',
+    subtitle: 'Daily Prayers & Adhan Times',
+    category: 'Salah',
+    image: getScreenshot('salah-tracking.webp'),
     mockType: 'home',
   },
   {
@@ -91,32 +101,32 @@ export const APP_PREVIEW_SCREENS = [
     title: 'Read Quran',
     subtitle: 'Juz & Surah Reader Tracker',
     category: "Qur'an",
-    image: null,
+    image: getScreenshot('quran-reading.webp'),
     mockType: 'quran',
-  },
-  {
-    id: 'my-habits',
-    title: 'My Habits',
-    subtitle: 'Daily Progress & Consistency',
-    category: 'Habits',
-    image: null,
-    mockType: 'habits',
   },
   {
     id: 'my-duas',
     title: 'My Duas',
     subtitle: 'Authentic Adhkar & Supplications',
     category: 'Duas',
-    image: null,
-    mockType: 'duas',
+    image: getScreenshot('dua-details.webp'),
+    mockType: 'dua-details',
   },
   {
-    id: 'my-journal',
-    title: 'My Journal',
-    subtitle: 'Spiritual Reflections & Gratitude',
-    category: 'Journal',
-    image: null,
-    mockType: 'journal',
+    id: 'dhikr-counter',
+    title: 'Tasbih & Dhikr',
+    subtitle: 'Remembrance & Daily Goals',
+    category: 'Dhikr',
+    image: getScreenshot('dhikr-counter.webp'),
+    mockType: 'dhikr',
+  },
+  {
+    id: 'my-habits',
+    title: 'Daily Activity',
+    subtitle: 'Habits & Spiritual Consistency',
+    category: 'Home',
+    image: getScreenshot('home-activity.webp'),
+    mockType: 'habits',
   },
 ];
 

@@ -24,6 +24,8 @@ export function RootLayout() {
     }
   }, [pathname, hash]);
 
+  const isLightPage = ['/privacy', '/terms'].includes(pathname);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#022316] text-[#1E2923]">
       <SEOHead />
