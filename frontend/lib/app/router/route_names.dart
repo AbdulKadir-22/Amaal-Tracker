@@ -54,6 +54,12 @@ abstract class RouteNames {
   static const String progress = 'progress';
   static const String progressPath = '/progress';
 
+  // Reports Module Routes
+  static const String reports = 'reports';
+  static const String reportsPath = '/reports';
+  static const String reportDetail = 'reportDetail';
+  static const String reportDetailPath = '/reports/detail/:type';
+
   static const String profile = 'profile';
   static const String profilePath = '/profile';
 

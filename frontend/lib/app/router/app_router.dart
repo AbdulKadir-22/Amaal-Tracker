@@ -12,7 +12,6 @@ import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/auth/presentation/screens/signup_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/auth/presentation/screens/welcome_screen.dart';
-import '../../features/daily_habits/presentation/screens/daily_habits_placeholder_screen.dart';
 import '../../features/home/presentation/screens/fasting_placeholder_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/menstrual_mode_screen.dart';
@@ -54,6 +53,9 @@ import '../../features/habits/presentation/screens/habit_dashboard_screen.dart';
 import '../../features/habits/presentation/screens/habit_details_screen.dart';
 import '../../features/habits/presentation/screens/habit_history_screen.dart';
 import '../../features/habits/presentation/screens/habit_streak_insights_screen.dart';
+import '../../features/reports/domain/models/ibadah_progress.dart';
+import '../../features/reports/presentation/screens/report_detail_screen.dart';
+import '../../features/reports/presentation/screens/reports_screen.dart';
 import 'route_names.dart';
 
 abstract class AppRouter {
@@ -378,8 +380,22 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.progress,
                 path: RouteNames.progressPath,
-                builder: (context, state) =>
-                    const DailyHabitsPlaceholderScreen(),
+                builder: (context, state) => const ReportsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.reports,
+                path: RouteNames.reportsPath,
+                builder: (context, state) => const ReportsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.reportDetail,
+                path: RouteNames.reportDetailPath,
+                builder: (context, state) {
+                  final typeKey = state.pathParameters['type'] ?? 'salah';
+                  final type =
+                      IbadahType.tryFromKey(typeKey) ?? IbadahType.salah;
+                  return ReportDetailScreen(type: type);
+                },
               ),
               GoRoute(
                 name: RouteNames.dailyHabits,
