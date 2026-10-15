@@ -78,6 +78,15 @@ import '../../features/quran/presentation/providers/quran_reader_provider.dart';
 import '../../features/quran/presentation/providers/reading_goal_provider.dart';
 import '../../features/quran/presentation/providers/reading_progress_provider.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
+import '../../features/habits/presentation/providers/habit_provider.dart';
+import '../../features/reports/data/datasources/reports_local_datasource.dart';
+import '../../features/reports/data/repositories/reports_repository_impl.dart';
+import '../../features/reports/domain/repositories/reports_repository.dart';
+import '../../features/reports/domain/usecases/get_completion_trend_usecase.dart';
+import '../../features/reports/domain/usecases/get_daily_completion_stats_usecase.dart';
+import '../../features/reports/domain/usecases/get_ibadah_progress_usecase.dart';
+import '../../features/reports/domain/usecases/get_report_date_range_usecase.dart';
+import '../../features/reports/domain/usecases/get_report_summary_usecase.dart';
 
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -551,6 +560,60 @@ final readingProgressNotifierProvider =
 final readingGoalNotifierProvider =
     StateNotifierProvider<ReadingGoalNotifier, ReadingGoalState>((ref) {
   return ReadingGoalNotifier();
+});
+
+/// ── Reports Providers ──
+
+/// Reports overridable clock / today provider
+final reportsClockProvider = Provider<DateTime Function()>((ref) {
+  return () => ref.read(dayRolloverProvider);
+});
+
+final reportsLocalDataSourceProvider = Provider<ReportsLocalDataSource>((ref) {
+  final salahRepo = ref.watch(salahRepositoryProvider);
+  final quranRepo = ref.watch(quranRepositoryProvider);
+  final zikrRepo = ref.watch(zikrRepositoryProvider);
+  final duaRepo = ref.watch(duaRepositoryProvider);
+  final habitRepo = ref.watch(habitRepositoryProvider);
+  final clock = ref.watch(reportsClockProvider);
+
+  return ReportsLocalDataSourceImpl(
+    salahRepository: salahRepo,
+    quranRepository: quranRepo,
+    zikrRepository: zikrRepo,
+    duaRepository: duaRepo,
+    habitRepository: habitRepo,
+    clock: clock,
+  );
+});
+
+final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
+  final localDataSource = ref.watch(reportsLocalDataSourceProvider);
+  return ReportsRepositoryImpl(localDataSource: localDataSource);
+});
+
+final getReportDateRangeUseCaseProvider = Provider<GetReportDateRangeUseCase>((ref) {
+  return const GetReportDateRangeUseCase();
+});
+
+final getReportSummaryUseCaseProvider = Provider<GetReportSummaryUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetReportSummaryUseCase(repo);
+});
+
+final getIbadahProgressUseCaseProvider = Provider<GetIbadahProgressUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetIbadahProgressUseCase(repo);
+});
+
+final getDailyCompletionStatsUseCaseProvider = Provider<GetDailyCompletionStatsUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetDailyCompletionStatsUseCase(repo);
+});
+
+final getCompletionTrendUseCaseProvider = Provider<GetCompletionTrendUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetCompletionTrendUseCase(repo);
 });
 
 
