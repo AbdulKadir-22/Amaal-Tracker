@@ -231,5 +231,45 @@ abstract class AppStrings {
   static const String today = 'Today';
   static const String reportDetailStubTitle = 'Report Details';
   static const String reportDetailStubMessage = 'Detailed history and deep dive statistics will be available here.';
+
+  // Report Detail Strings
+  static const String todayProgress = "Today's Progress";
+  static const String thisWeekProgress = "This Week's Progress";
+  static const String thisMonthProgress = "This Month's Progress";
+  static const String thisYearProgress = "This Year's Progress";
+  static const String perfectDays = 'Perfect Days';
+  static const String bestDay = 'Best Day';
+  static const String goalMetDays = 'Days Goal Met';
+  static const String averagePerDay = 'Daily Average';
+  static const String activeDays = 'Active Days';
+  static const String totalCount = 'Total Count';
+  static const String prayersCompleted = 'Prayers Completed';
+  static const String habitsCompleted = 'Habits Completed';
+  static const String targetGoal = 'Target Goal';
+  static const String activityHistory = 'Activity History';
+  static const String showMore = 'Show More';
+  static const String showLess = 'Show Less';
+  static const String noHistoryFound = 'No activity recorded in this period';
+  static const String noGoalSetBanner = 'No target goal defined for this category';
+  static const String activityTrend = 'Activity Trend';
+  static const String prayersUnit = 'prayers';
+  static const String pagesUnit = 'pages';
+  static const String countUnit = 'count';
+  static const String duasUnit = 'duas';
+  static const String habitsUnit = 'habits';
+
+  // Quran & Dhikr Strings
+  static const String quranDhikrSubtitle = 'Track your recitation and remembrance and stay connected with Allah.';
+  static const String quranProgress = 'Quran Progress';
+  static const String dhikrProgress = 'Dhikr Progress';
+  static const String pagesToday = 'Pages Today';
+  static const String currentStreak = 'Current Streak';
+  static const String recentReading = 'Recent Reading';
+  static const String pgsUnit = 'pgs';
+  static const String todaysCount = "Today's Count";
+  static const String dailyCountLast7Days = 'Daily Count (Last 7 Days)';
+  static const String quranDhikrQuote = 'The more you remember Allah, the more peace you will find.';
+  static const String daysUnit = 'Days';
+  static const String noGoalSet = 'No goal set';
 }
 

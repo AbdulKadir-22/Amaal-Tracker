@@ -18,6 +18,12 @@ class ProgressSectionHeader extends StatelessWidget {
   /// Callback when the hamburger icon is tapped. Defaults to opening the scaffold drawer.
   final VoidCallback? onMenuTap;
 
+  /// Whether to display a back button instead of the hamburger menu.
+  final bool showBackButton;
+
+  /// Callback when the back button is tapped. Defaults to [Navigator.of(context).maybePop()].
+  final VoidCallback? onBackTap;
+
   /// Optional trailing action widget placed to the right of the hamburger row.
   final Widget? trailing;
 
@@ -26,6 +32,8 @@ class ProgressSectionHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onMenuTap,
+    this.showBackButton = false,
+    this.onBackTap,
     this.trailing,
   });
 
@@ -39,32 +47,56 @@ class ProgressSectionHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top Action Row (Hamburger Menu & optional trailing)
+          // Top Action Row (Back or Hamburger Menu & optional trailing)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Semantics(
-                button: true,
-                label: 'Open navigation menu',
-                child: GestureDetector(
-                  onTap: onMenuTap ?? () => Scaffold.of(context).openDrawer(),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.12),
+              if (showBackButton)
+                Semantics(
+                  button: true,
+                  label: 'Back',
+                  child: GestureDetector(
+                    onTap: onBackTap ?? () => Navigator.of(context).maybePop(),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.12),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.arrow_back_rounded,
+                          color: Colors.white,
+                          size: 22,
+                        ),
+                      ),
                     ),
-                    child: const Center(
-                      child: Icon(
-                        Icons.menu_rounded,
-                        color: Colors.white,
-                        size: 22,
+                  ),
+                )
+              else
+                Semantics(
+                  button: true,
+                  label: 'Open navigation menu',
+                  child: GestureDetector(
+                    onTap: onMenuTap ?? () => Scaffold.of(context).openDrawer(),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.12),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.menu_rounded,
+                          color: Colors.white,
+                          size: 22,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
               ?trailing,
             ],
           ),

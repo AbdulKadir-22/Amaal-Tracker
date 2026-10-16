@@ -356,9 +356,47 @@ class LocalizedStrings {
   final String reportsErrorMessage;
   final String reportsRetry;
   final String comingSoon;
-  final String today;
   final String reportDetailStubTitle;
   final String reportDetailStubMessage;
+
+  // Report Detail Strings
+  final String today;
+  final String todayProgress;
+  final String thisWeekProgress;
+  final String thisMonthProgress;
+  final String thisYearProgress;
+  final String perfectDays;
+  final String bestDay;
+  final String goalMetDays;
+  final String averagePerDay;
+  final String activeDays;
+  final String totalCount;
+  final String prayersCompleted;
+  final String habitsCompleted;
+  final String targetGoal;
+  final String activityHistory;
+  final String showMore;
+  final String showLess;
+  final String noHistoryFound;
+  final String noGoalSetBanner;
+  final String activityTrend;
+  final String prayersUnit;
+  final String pagesUnit;
+  final String countUnit;
+  final String duasUnit;
+  final String habitsUnit;
+  final String quranDhikrSubtitle;
+  final String quranProgress;
+  final String dhikrProgress;
+  final String pagesToday;
+  final String currentStreak;
+  final String recentReading;
+  final String pgsUnit;
+  final String todaysCount;
+  final String dailyCountLast7Days;
+  final String quranDhikrQuote;
+  final String daysUnit;
+  final String noGoalSet;
 
   const LocalizedStrings({
     required this.welcomeTitle,
@@ -685,6 +723,42 @@ class LocalizedStrings {
     required this.today,
     required this.reportDetailStubTitle,
     required this.reportDetailStubMessage,
+    required this.todayProgress,
+    required this.thisWeekProgress,
+    required this.thisMonthProgress,
+    required this.thisYearProgress,
+    required this.perfectDays,
+    required this.bestDay,
+    required this.goalMetDays,
+    required this.averagePerDay,
+    required this.activeDays,
+    required this.totalCount,
+    required this.prayersCompleted,
+    required this.habitsCompleted,
+    required this.targetGoal,
+    required this.activityHistory,
+    required this.showMore,
+    required this.showLess,
+    required this.noHistoryFound,
+    required this.noGoalSetBanner,
+    required this.activityTrend,
+    required this.prayersUnit,
+    required this.pagesUnit,
+    required this.countUnit,
+    required this.duasUnit,
+    required this.habitsUnit,
+    required this.quranDhikrSubtitle,
+    required this.quranProgress,
+    required this.dhikrProgress,
+    required this.pagesToday,
+    required this.currentStreak,
+    required this.recentReading,
+    required this.pgsUnit,
+    required this.todaysCount,
+    required this.dailyCountLast7Days,
+    required this.quranDhikrQuote,
+    required this.daysUnit,
+    required this.noGoalSet,
   });
 
 
@@ -1020,6 +1094,44 @@ class LocalizedStrings {
       today: 'Today',
       reportDetailStubTitle: 'Report Details',
       reportDetailStubMessage: 'Detailed history and deep dive statistics will be available here.',
+      todayProgress: "Today's Progress",
+      thisWeekProgress: "This Week's Progress",
+      thisMonthProgress: "This Month's Progress",
+      thisYearProgress: "This Year's Progress",
+      perfectDays: 'Perfect Days',
+      bestDay: 'Best Day',
+      goalMetDays: 'Days Goal Met',
+      averagePerDay: 'Daily Average',
+      activeDays: 'Active Days',
+      totalCount: 'Total Count',
+      prayersCompleted: 'Prayers Completed',
+      habitsCompleted: 'Habits Completed',
+      targetGoal: 'Target Goal',
+      activityHistory: 'Activity History',
+      showMore: 'Show More',
+      showLess: 'Show Less',
+      noHistoryFound: 'No activity recorded in this period',
+      noGoalSetBanner: 'No target goal defined for this category',
+      activityTrend: 'Activity Trend',
+      prayersUnit: 'prayers',
+      pagesUnit: 'pages',
+      countUnit: 'count',
+      duasUnit: 'duas',
+      habitsUnit: 'habits',
+      quranDhikrSubtitle:
+          'Track your recitation and remembrance and stay connected with Allah.',
+      quranProgress: 'Quran Progress',
+      dhikrProgress: 'Dhikr Progress',
+      pagesToday: 'Pages Today',
+      currentStreak: 'Current Streak',
+      recentReading: 'Recent Reading',
+      pgsUnit: 'pgs',
+      todaysCount: "Today's Count",
+      dailyCountLast7Days: 'Daily Count (Last 7 Days)',
+      quranDhikrQuote:
+          'The more you remember Allah, the more peace you will find.',
+      daysUnit: 'Days',
+      noGoalSet: 'No goal set',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -1350,6 +1462,44 @@ class LocalizedStrings {
       today: 'اليوم',
       reportDetailStubTitle: 'تفاصيل التقرير',
       reportDetailStubMessage: 'السجل المفصل والإحصائيات العميقة ستكون متاحة هنا.',
+      todayProgress: 'تقدم اليوم',
+      thisWeekProgress: 'تقدم هذا الأسبوع',
+      thisMonthProgress: 'تقدم هذا الشهر',
+      thisYearProgress: 'تقدم هذا العام',
+      perfectDays: 'أيام مثالية',
+      bestDay: 'أفضل يوم',
+      goalMetDays: 'أيام تحقيق الهدف',
+      averagePerDay: 'المعدل اليومي',
+      activeDays: 'الأيام النشطة',
+      totalCount: 'العدد الإجمالي',
+      prayersCompleted: 'الصلوات المكتملة',
+      habitsCompleted: 'العادات المكتملة',
+      targetGoal: 'الهدف المحدد',
+      activityHistory: 'سجل النشاط',
+      showMore: 'عرض المزيد',
+      showLess: 'عرض أقل',
+      noHistoryFound: 'لم يتم تسجيل أي نشاط في هذه الفترة',
+      noGoalSetBanner: 'لم يتم تحديد هدف لهذه الفئة',
+      activityTrend: 'مؤشر النشاط',
+      prayersUnit: 'صلوات',
+      pagesUnit: 'صفحات',
+      countUnit: 'تسبيحة',
+      duasUnit: 'أدعية',
+      habitsUnit: 'عادات',
+      quranDhikrSubtitle:
+          'تتبع تلاوتك وذكرك وابقَ على اتصال دائم مع الله.',
+      quranProgress: 'تقدم القرآن',
+      dhikrProgress: 'تقدم الذكر',
+      pagesToday: 'صفحات اليوم',
+      currentStreak: 'السلسلة الحالية',
+      recentReading: 'القراءة الحديثة',
+      pgsUnit: 'ص',
+      todaysCount: 'عدد اليوم',
+      dailyCountLast7Days: 'العدد اليومي (آخر ٧ أيام)',
+      quranDhikrQuote:
+          'كلما أكثرت من ذكر الله، وجدت المزيد من الطمأنينة والسلام.',
+      daysUnit: 'أيام',
+      noGoalSet: 'لم يتم تحديد هدف',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -1680,6 +1830,44 @@ class LocalizedStrings {
       today: 'آج',
       reportDetailStubTitle: 'رپورٹ کی تفصیلات',
       reportDetailStubMessage: 'تفصیلی ہسٹری اور گہرے اعداد و شمار یہاں دستیاب ہوں گے۔',
+      todayProgress: 'آج کی پیش رفت',
+      thisWeekProgress: 'اس ہفتے کی پیش رفت',
+      thisMonthProgress: 'اس مہینے کی پیش رفت',
+      thisYearProgress: 'اس سال کی پیش رفت',
+      perfectDays: 'مکمل دن',
+      bestDay: 'بہترین دن',
+      goalMetDays: 'ہدف پورا کرنے کے دن',
+      averagePerDay: 'روزانہ کی اوسط',
+      activeDays: 'فعال دن',
+      totalCount: 'کل تعداد',
+      prayersCompleted: 'مکمل نمازیں',
+      habitsCompleted: 'مکمل عادات',
+      targetGoal: 'مقررہ ہدف',
+      activityHistory: 'سرگرمی کی تاریخ',
+      showMore: 'مزید دکھائیں',
+      showLess: 'کم دکھائیں',
+      noHistoryFound: 'اس مدت میں کوئی سرگرمی ریکارڈ نہیں ہوئی',
+      noGoalSetBanner: 'اس زمرے کے لیے کوئی ہدف مقرر نہیں',
+      activityTrend: 'سرگرمی کا رجحان',
+      prayersUnit: 'نمازیں',
+      pagesUnit: 'صفحات',
+      countUnit: 'تعداد',
+      duasUnit: 'دعائیں',
+      habitsUnit: 'عادات',
+      quranDhikrSubtitle:
+          'اپنی تلاوت اور ذکر کا سراغ لگائیں اور اللہ سے جڑے رہیں۔',
+      quranProgress: 'قرآن کی پیش رفت',
+      dhikrProgress: 'ذکر کی پیش رفت',
+      pagesToday: 'آج کے صفحات',
+      currentStreak: 'موجودہ سلسلہ',
+      recentReading: 'حالیہ تلاوت',
+      pgsUnit: 'صفحات',
+      todaysCount: 'آج کی گنتی',
+      dailyCountLast7Days: 'روزانہ گنتی (گزشتہ 7 دن)',
+      quranDhikrQuote:
+          'جتنا زیادہ آپ اللہ کو یاد کریں گے، اتنا ہی زیادہ سکون پائیں گے۔',
+      daysUnit: 'دن',
+      noGoalSet: 'کوئی ہدف مقرر نہیں',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -2010,6 +2198,44 @@ class LocalizedStrings {
       today: 'आज',
       reportDetailStubTitle: 'रिपोर्ट विवरण',
       reportDetailStubMessage: 'विस्तृत इतिहास और गहन आंकड़े यहां उपलब्ध होंगे।',
+      todayProgress: 'आज की प्रगति',
+      thisWeekProgress: 'इस सप्ताह की प्रगति',
+      thisMonthProgress: 'इस महीने की प्रगति',
+      thisYearProgress: 'इस वर्ष की प्रगति',
+      perfectDays: 'उत्कृष्ट दिन',
+      bestDay: 'सर्वश्रेष्ठ दिन',
+      goalMetDays: 'लक्ष्य प्राप्ति के दिन',
+      averagePerDay: 'दैनिक औसत',
+      activeDays: 'सक्रिय दिन',
+      totalCount: 'कुल संख्या',
+      prayersCompleted: 'पूर्ण नमाज़ें',
+      habitsCompleted: 'पूर्ण आदतें',
+      targetGoal: 'निर्धारित लक्ष्य',
+      activityHistory: 'गतिविधि इतिहास',
+      showMore: 'और देखें',
+      showLess: 'कम देखें',
+      noHistoryFound: 'इस अवधि में कोई गतिविधि दर्ज नहीं है',
+      noGoalSetBanner: 'इस श्रेणी के लिए कोई लक्ष्य निर्धारित नहीं है',
+      activityTrend: 'गतिविधि का रुझान',
+      prayersUnit: 'नमाज़ें',
+      pagesUnit: 'पृष्ठ',
+      countUnit: 'गिनती',
+      duasUnit: 'दुआएं',
+      habitsUnit: 'आदतें',
+      quranDhikrSubtitle:
+          'अपने पाठ और धिक्र को ट्रैक करें और अल्लाह से जुड़े रहें।',
+      quranProgress: 'क़ुरआन प्रगति',
+      dhikrProgress: 'धिक्र प्रगति',
+      pagesToday: 'आज के पृष्ठ',
+      currentStreak: 'वर्तमान स्ट्रीक',
+      recentReading: 'हाल का पाठ',
+      pgsUnit: 'पृष्ठ',
+      todaysCount: 'आज की गिनती',
+      dailyCountLast7Days: 'दैनिक गिनती (पिछले 7 दिन)',
+      quranDhikrQuote:
+          'जितना अधिक आप अल्लाह को याद करेंगे, उतनी ही अधिक शांति आपको मिलेगी।',
+      daysUnit: 'दिन',
+      noGoalSet: 'कोई लक्ष्य निर्धारित नहीं',
     ),
 
   };

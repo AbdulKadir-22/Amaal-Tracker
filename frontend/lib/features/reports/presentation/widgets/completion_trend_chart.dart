@@ -21,11 +21,13 @@ import '../utils/report_formatters.dart';
 class CompletionTrendChart extends StatefulWidget {
   final List<CompletionTrendPoint> points;
   final ReportPeriod period;
+  final String? title;
 
   const CompletionTrendChart({
     super.key,
     required this.points,
     required this.period,
+    this.title,
   });
 
   @override
@@ -69,7 +71,7 @@ class _CompletionTrendChartState extends State<CompletionTrendChart> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                strings.completionTrend,
+                widget.title ?? strings.completionTrend,
                 style: GoogleFonts.playfairDisplay(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,

@@ -56,6 +56,7 @@ import '../../features/habits/presentation/screens/habit_streak_insights_screen.
 import '../../features/reports/domain/models/ibadah_progress.dart';
 import '../../features/reports/presentation/screens/report_detail_screen.dart';
 import '../../features/reports/presentation/screens/reports_screen.dart';
+import '../../features/reports/presentation/screens/quran_dhikr_screen.dart';
 import 'route_names.dart';
 
 abstract class AppRouter {
@@ -386,6 +387,11 @@ abstract class AppRouter {
                 name: RouteNames.reports,
                 path: RouteNames.reportsPath,
                 builder: (context, state) => const ReportsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.quranDhikr,
+                path: RouteNames.quranDhikrPath,
+                builder: (context, state) => const QuranDhikrScreen(),
               ),
               GoRoute(
                 name: RouteNames.reportDetail,

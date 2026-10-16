@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../app/localization/app_strings_localized.dart';
+import '../../app/router/route_names.dart';
 import '../../app/theme/app_colors.dart';
 import '../../constants/enums/app_language.dart';
+import 'package:go_router/go_router.dart';
 
 /// Available tabs in the Progress module section.
 enum ProgressTab {
@@ -26,13 +28,14 @@ class ProgressTabBar extends StatefulWidget {
   /// The currently active tab.
   final ProgressTab selectedTab;
 
-  /// Callback when a tab is tapped.
-  final ValueChanged<ProgressTab> onTabSelected;
+  /// Optional custom callback when a tab is tapped.
+  /// If null, [ProgressTabNavigation.handleTabSelection] is called.
+  final ValueChanged<ProgressTab>? onTabSelected;
 
   const ProgressTabBar({
     super.key,
     required this.selectedTab,
-    required this.onTabSelected,
+    this.onTabSelected,
   });
 
   @override
@@ -139,7 +142,17 @@ class _ProgressTabBarState extends State<ProgressTabBar> {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: () => widget.onTabSelected(tab),
+            onTap: () {
+              if (widget.onTabSelected != null) {
+                widget.onTabSelected!(tab);
+              } else {
+                ProgressTabNavigation.handleTabSelection(
+                  context,
+                  tab,
+                  widget.selectedTab,
+                );
+              }
+            },
             borderRadius: BorderRadius.circular(16),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
@@ -214,6 +227,62 @@ class _ProgressTabBarState extends State<ProgressTabBar> {
         return (Icons.emoji_events_outlined, strings.progressTabAchievements);
       case ProgressTab.share:
         return (Icons.share_outlined, strings.progressTabShare);
+    }
+  }
+}
+
+/// Central routing handler for Progress tabs.
+///
+/// Ensures tab switching REPLACES the current route (via [context.go])
+/// without stacking navigation history, while un-implemented tabs display
+/// a friendly non-crashing snackbar.
+class ProgressTabNavigation {
+  /// Route paths for registered Progress screens.
+  static const Map<ProgressTab, String> tabRoutes = {
+    ProgressTab.reports: RouteNames.reportsPath,
+    ProgressTab.quranDhikr: RouteNames.quranDhikrPath,
+    // Overview, Prayer, Achievements, Share routes will be registered in Phases 7-9
+  };
+
+  /// Dispatches navigation or coming-soon feedback.
+  static void handleTabSelection(
+    BuildContext context,
+    ProgressTab targetTab,
+    ProgressTab currentTab,
+  ) {
+    if (targetTab == currentTab) return;
+
+    final route = tabRoutes[targetTab];
+    if (route != null) {
+      context.go(route);
+    } else {
+      final label = _tabLabel(targetTab);
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$label tab coming soon'),
+          duration: const Duration(seconds: 2),
+          backgroundColor: AppColors.primaryDark,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  static String _tabLabel(ProgressTab tab) {
+    switch (tab) {
+      case ProgressTab.overview:
+        return 'Overview';
+      case ProgressTab.reports:
+        return 'Reports';
+      case ProgressTab.prayer:
+        return 'Prayer';
+      case ProgressTab.quranDhikr:
+        return 'Quran & Dhikr';
+      case ProgressTab.achievements:
+        return 'Achievements';
+      case ProgressTab.share:
+        return 'Share';
     }
   }
 }

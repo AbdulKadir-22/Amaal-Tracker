@@ -87,6 +87,11 @@ import '../../features/reports/domain/usecases/get_daily_completion_stats_usecas
 import '../../features/reports/domain/usecases/get_ibadah_progress_usecase.dart';
 import '../../features/reports/domain/usecases/get_report_date_range_usecase.dart';
 import '../../features/reports/domain/usecases/get_report_summary_usecase.dart';
+import '../../features/reports/domain/repositories/quran_dhikr_report_repository.dart';
+import '../../features/reports/data/repositories/quran_dhikr_report_repository_impl.dart';
+import '../../features/reports/domain/usecases/calculate_dhikr_streak_usecase.dart';
+import '../../features/reports/domain/usecases/get_quran_progress_summary_usecase.dart';
+import '../../features/reports/domain/usecases/get_dhikr_progress_summary_usecase.dart';
 
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -614,6 +619,31 @@ final getDailyCompletionStatsUseCaseProvider = Provider<GetDailyCompletionStatsU
 final getCompletionTrendUseCaseProvider = Provider<GetCompletionTrendUseCase>((ref) {
   final repo = ref.watch(reportsRepositoryProvider);
   return GetCompletionTrendUseCase(repo);
+});
+
+final calculateDhikrStreakUseCaseProvider = Provider<CalculateDhikrStreakUseCase>((ref) {
+  return const CalculateDhikrStreakUseCase();
+});
+
+final quranDhikrReportRepositoryProvider = Provider<QuranDhikrReportRepository>((ref) {
+  return QuranDhikrReportRepositoryImpl(
+    quranRepository: ref.watch(quranRepositoryProvider),
+    zikrRepository: ref.watch(zikrRepositoryProvider),
+    quranStreakUsecase: ref.watch(calculateReadingStreakUsecaseProvider),
+    quranCompletionUsecase: ref.watch(calculateQuranCompletionUsecaseProvider),
+    dhikrStreakUsecase: ref.watch(calculateDhikrStreakUseCaseProvider),
+    clock: ref.watch(reportsClockProvider),
+  );
+});
+
+final getQuranProgressSummaryUseCaseProvider = Provider<GetQuranProgressSummaryUseCase>((ref) {
+  final repo = ref.watch(quranDhikrReportRepositoryProvider);
+  return GetQuranProgressSummaryUseCase(repo);
+});
+
+final getDhikrProgressSummaryUseCaseProvider = Provider<GetDhikrProgressSummaryUseCase>((ref) {
+  final repo = ref.watch(quranDhikrReportRepositoryProvider);
+  return GetDhikrProgressSummaryUseCase(repo);
 });
 
 

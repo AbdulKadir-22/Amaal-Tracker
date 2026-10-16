@@ -59,6 +59,8 @@ abstract class RouteNames {
   static const String reportsPath = '/reports';
   static const String reportDetail = 'reportDetail';
   static const String reportDetailPath = '/reports/detail/:type';
+  static const String quranDhikr = 'quranDhikr';
+  static const String quranDhikrPath = '/progress/quran-dhikr';
 
   static const String profile = 'profile';
   static const String profilePath = '/profile';

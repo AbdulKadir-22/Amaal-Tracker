@@ -81,23 +81,8 @@ class ReportsScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── 1. Progress Tab Bar (Shared) ──
-                ProgressTabBar(
+                const ProgressTabBar(
                   selectedTab: ProgressTab.reports,
-                  onTabSelected: (tab) {
-                    if (tab != ProgressTab.reports) {
-                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            '${_tabTitle(tab, strings)} tab coming soon',
-                          ),
-                          duration: const Duration(seconds: 2),
-                          backgroundColor: AppColors.primaryDark,
-                          behavior: SnackBarBehavior.floating,
-                        ),
-                      );
-                    }
-                  },
                 ),
 
                 const SizedBox(height: AppSpacing.md),
@@ -350,22 +335,5 @@ class ReportsScreen extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  String _tabTitle(ProgressTab tab, LocalizedStrings strings) {
-    switch (tab) {
-      case ProgressTab.overview:
-        return strings.progressTabOverview;
-      case ProgressTab.reports:
-        return strings.progressTabReports;
-      case ProgressTab.prayer:
-        return strings.progressTabPrayer;
-      case ProgressTab.quranDhikr:
-        return strings.progressTabQuranDhikr;
-      case ProgressTab.achievements:
-        return strings.progressTabAchievements;
-      case ProgressTab.share:
-        return strings.progressTabShare;
-    }
   }
 }
