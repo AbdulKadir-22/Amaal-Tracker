@@ -57,6 +57,10 @@ import '../../features/reports/domain/models/ibadah_progress.dart';
 import '../../features/reports/presentation/screens/report_detail_screen.dart';
 import '../../features/reports/presentation/screens/reports_screen.dart';
 import '../../features/reports/presentation/screens/quran_dhikr_screen.dart';
+import '../../features/reports/presentation/screens/achievements_screen.dart';
+import '../../features/reports/presentation/screens/share_progress_screen.dart';
+import '../../features/reports/presentation/screens/overview_screen.dart';
+import '../../features/reports/presentation/screens/prayer_report_screen.dart';
 import 'route_names.dart';
 
 abstract class AppRouter {
@@ -381,7 +385,12 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.progress,
                 path: RouteNames.progressPath,
-                builder: (context, state) => const ReportsScreen(),
+                builder: (context, state) => const OverviewScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.overview,
+                path: RouteNames.overviewPath,
+                builder: (context, state) => const OverviewScreen(),
               ),
               GoRoute(
                 name: RouteNames.reports,
@@ -389,9 +398,24 @@ abstract class AppRouter {
                 builder: (context, state) => const ReportsScreen(),
               ),
               GoRoute(
+                name: RouteNames.prayer,
+                path: RouteNames.prayerPath,
+                builder: (context, state) => const PrayerReportScreen(),
+              ),
+              GoRoute(
                 name: RouteNames.quranDhikr,
                 path: RouteNames.quranDhikrPath,
                 builder: (context, state) => const QuranDhikrScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.achievements,
+                path: RouteNames.achievementsPath,
+                builder: (context, state) => const AchievementsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.shareProgress,
+                path: RouteNames.shareProgressPath,
+                builder: (context, state) => const ShareProgressScreen(),
               ),
               GoRoute(
                 name: RouteNames.reportDetail,

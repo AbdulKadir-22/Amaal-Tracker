@@ -27,7 +27,14 @@ class _FakeReportsRepository implements ReportsRepository {
   Future<List<IbadahProgress>> getIbadahProgress(ReportDateRange range) async {
     return [];
   }
+
+  @override
+  Future<List<DailyCompletionStats>> getHistoricalDailyStats({
+    DateTime? referenceDate,
+    int days = 365,
+  }) async => const [];
 }
+
 
 void main() {
   group('GetReportDateRangeUseCase', () {

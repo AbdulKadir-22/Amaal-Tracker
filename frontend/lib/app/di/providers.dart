@@ -92,6 +92,12 @@ import '../../features/reports/data/repositories/quran_dhikr_report_repository_i
 import '../../features/reports/domain/usecases/calculate_dhikr_streak_usecase.dart';
 import '../../features/reports/domain/usecases/get_quran_progress_summary_usecase.dart';
 import '../../features/reports/domain/usecases/get_dhikr_progress_summary_usecase.dart';
+import '../../features/reports/domain/usecases/calculate_overall_streak_usecase.dart';
+import '../../features/reports/domain/usecases/get_overall_progress_summary_usecase.dart';
+import '../../features/reports/domain/usecases/get_overall_streak_usecase.dart';
+import '../../features/reports/domain/usecases/get_achievements_usecase.dart';
+import '../../features/reports/domain/usecases/get_share_card_data_usecase.dart';
+import '../../features/reports/domain/services/share_card_exporter.dart';
 
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -644,6 +650,42 @@ final getQuranProgressSummaryUseCaseProvider = Provider<GetQuranProgressSummaryU
 final getDhikrProgressSummaryUseCaseProvider = Provider<GetDhikrProgressSummaryUseCase>((ref) {
   final repo = ref.watch(quranDhikrReportRepositoryProvider);
   return GetDhikrProgressSummaryUseCase(repo);
+});
+
+final calculateOverallStreakUseCaseProvider = Provider<CalculateOverallStreakUseCase>((ref) {
+  return const CalculateOverallStreakUseCase();
+});
+
+final getOverallStreakUseCaseProvider = Provider<GetOverallStreakUseCase>((ref) {
+  return GetOverallStreakUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final getOverallProgressSummaryUseCaseProvider = Provider<GetOverallProgressSummaryUseCase>((ref) {
+  return GetOverallProgressSummaryUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final getAchievementsUseCaseProvider = Provider<GetAchievementsUseCase>((ref) {
+  return GetAchievementsUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final getShareCardDataUseCaseProvider = Provider<GetShareCardDataUseCase>((ref) {
+  return GetShareCardDataUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final shareCardExporterProvider = Provider<ShareCardExporter>((ref) {
+  return const DefaultShareCardExporter();
 });
 
 

@@ -20,4 +20,8 @@ abstract class ReportsCompletionPolicy {
 
   /// Canonical conversion factor for Quran: 15 ayahs approximately equals 1 Madani page.
   static const double ayahsPerPage = 15.0;
+
+  /// Completion percentage threshold (0.0 to 100.0) required for a day to qualify as 'complete'.
+  /// In the design, a full checkmark indicates 100% completion of counted items.
+  static const double qualifyingDayThresholdPercent = 100.0;
 }

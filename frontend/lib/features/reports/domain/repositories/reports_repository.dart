@@ -36,4 +36,13 @@ abstract class ReportsRepository {
   ///
   /// Throws [Exception] if fetching data fails.
   Future<List<DailyCompletionStats>> getDailyCompletionStats(ReportDateRange range);
+
+  /// Fetches historical day-by-day stats for the past [days] (default 365) up to [referenceDate].
+  /// Used for overall streak calculation and all-time totals.
+  Future<List<DailyCompletionStats>> getHistoricalDailyStats({
+    DateTime? referenceDate,
+    int days = 365,
+  }) async => const [];
 }
+
+

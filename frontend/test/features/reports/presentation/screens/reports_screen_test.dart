@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'package:amaal_tracker/app/router/route_names.dart';
 import 'package:amaal_tracker/features/home/presentation/providers/home_state_provider.dart';
 import 'package:amaal_tracker/features/reports/domain/models/completion_trend_point.dart';
 import 'package:amaal_tracker/features/reports/domain/models/ibadah_progress.dart';
@@ -371,19 +373,44 @@ void main() {
         ),
       );
 
+      String? navigatedRoute;
+      final testRouter = GoRouter(
+        initialLocation: RouteNames.reportsPath,
+        routes: [
+          GoRoute(
+            path: RouteNames.reportsPath,
+            builder: (context, state) => const ReportsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.prayerPath,
+            builder: (context, state) {
+              navigatedRoute = RouteNames.prayerPath;
+              return const Scaffold(body: Text('Prayer Target Screen'));
+            },
+          ),
+        ],
+      );
+
       await tester.pumpWidget(
-        createWidgetUnderTest(
-          reportsNotifier: reportsNotifier,
-          periodNotifier: periodNotifier,
+        ProviderScope(
+          overrides: [
+            homeStateProvider.overrideWith((ref) => FakeHomeNotifier()),
+            reportPeriodProvider.overrideWith((ref) => periodNotifier),
+            reportsProvider.overrideWith((ref) => reportsNotifier),
+          ],
+          child: MaterialApp.router(
+            routerConfig: testRouter,
+          ),
         ),
       );
       await tester.pumpAndSettle();
 
       // Tap Prayer tab
       await tester.tap(find.text('Prayer'));
-      await tester.pump();
+      await tester.pumpAndSettle();
 
-      expect(find.text('Prayer tab coming soon'), findsOneWidget);
+      expect(navigatedRoute, RouteNames.prayerPath);
+      expect(find.text('Prayer Target Screen'), findsOneWidget);
     });
   });
 }

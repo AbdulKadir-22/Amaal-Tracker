@@ -75,7 +75,14 @@ class _ControllableReportsRepository implements ReportsRepository {
     if (shouldThrow) throw Exception('Repository error');
     return [];
   }
+
+  @override
+  Future<List<DailyCompletionStats>> getHistoricalDailyStats({
+    DateTime? referenceDate,
+    int days = 365,
+  }) async => const [];
 }
+
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -257,4 +264,11 @@ class _EmptyReportsRepository implements ReportsRepository {
   Future<List<DailyCompletionStats>> getDailyCompletionStats(ReportDateRange range) async {
     return [];
   }
+
+  @override
+  Future<List<DailyCompletionStats>> getHistoricalDailyStats({
+    DateTime? referenceDate,
+    int days = 365,
+  }) async => const [];
 }
+

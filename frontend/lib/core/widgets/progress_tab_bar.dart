@@ -239,9 +239,12 @@ class _ProgressTabBarState extends State<ProgressTabBar> {
 class ProgressTabNavigation {
   /// Route paths for registered Progress screens.
   static const Map<ProgressTab, String> tabRoutes = {
+    ProgressTab.overview: RouteNames.progressPath,
     ProgressTab.reports: RouteNames.reportsPath,
+    ProgressTab.prayer: RouteNames.prayerPath,
     ProgressTab.quranDhikr: RouteNames.quranDhikrPath,
-    // Overview, Prayer, Achievements, Share routes will be registered in Phases 7-9
+    ProgressTab.achievements: RouteNames.achievementsPath,
+    ProgressTab.share: RouteNames.shareProgressPath,
   };
 
   /// Dispatches navigation or coming-soon feedback.
