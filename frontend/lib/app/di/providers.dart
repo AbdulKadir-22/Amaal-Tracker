@@ -78,6 +78,26 @@ import '../../features/quran/presentation/providers/quran_reader_provider.dart';
 import '../../features/quran/presentation/providers/reading_goal_provider.dart';
 import '../../features/quran/presentation/providers/reading_progress_provider.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
+import '../../features/habits/presentation/providers/habit_provider.dart';
+import '../../features/reports/data/datasources/reports_local_datasource.dart';
+import '../../features/reports/data/repositories/reports_repository_impl.dart';
+import '../../features/reports/domain/repositories/reports_repository.dart';
+import '../../features/reports/domain/usecases/get_completion_trend_usecase.dart';
+import '../../features/reports/domain/usecases/get_daily_completion_stats_usecase.dart';
+import '../../features/reports/domain/usecases/get_ibadah_progress_usecase.dart';
+import '../../features/reports/domain/usecases/get_report_date_range_usecase.dart';
+import '../../features/reports/domain/usecases/get_report_summary_usecase.dart';
+import '../../features/reports/domain/repositories/quran_dhikr_report_repository.dart';
+import '../../features/reports/data/repositories/quran_dhikr_report_repository_impl.dart';
+import '../../features/reports/domain/usecases/calculate_dhikr_streak_usecase.dart';
+import '../../features/reports/domain/usecases/get_quran_progress_summary_usecase.dart';
+import '../../features/reports/domain/usecases/get_dhikr_progress_summary_usecase.dart';
+import '../../features/reports/domain/usecases/calculate_overall_streak_usecase.dart';
+import '../../features/reports/domain/usecases/get_overall_progress_summary_usecase.dart';
+import '../../features/reports/domain/usecases/get_overall_streak_usecase.dart';
+import '../../features/reports/domain/usecases/get_achievements_usecase.dart';
+import '../../features/reports/domain/usecases/get_share_card_data_usecase.dart';
+import '../../features/reports/domain/services/share_card_exporter.dart';
 
 
 /// SharedPreferences instance provider (overridden in main.dart)
@@ -551,6 +571,121 @@ final readingProgressNotifierProvider =
 final readingGoalNotifierProvider =
     StateNotifierProvider<ReadingGoalNotifier, ReadingGoalState>((ref) {
   return ReadingGoalNotifier();
+});
+
+/// ── Reports Providers ──
+
+/// Reports overridable clock / today provider
+final reportsClockProvider = Provider<DateTime Function()>((ref) {
+  return () => ref.read(dayRolloverProvider);
+});
+
+final reportsLocalDataSourceProvider = Provider<ReportsLocalDataSource>((ref) {
+  final salahRepo = ref.watch(salahRepositoryProvider);
+  final quranRepo = ref.watch(quranRepositoryProvider);
+  final zikrRepo = ref.watch(zikrRepositoryProvider);
+  final duaRepo = ref.watch(duaRepositoryProvider);
+  final habitRepo = ref.watch(habitRepositoryProvider);
+  final clock = ref.watch(reportsClockProvider);
+
+  return ReportsLocalDataSourceImpl(
+    salahRepository: salahRepo,
+    quranRepository: quranRepo,
+    zikrRepository: zikrRepo,
+    duaRepository: duaRepo,
+    habitRepository: habitRepo,
+    clock: clock,
+  );
+});
+
+final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
+  final localDataSource = ref.watch(reportsLocalDataSourceProvider);
+  return ReportsRepositoryImpl(localDataSource: localDataSource);
+});
+
+final getReportDateRangeUseCaseProvider = Provider<GetReportDateRangeUseCase>((ref) {
+  return const GetReportDateRangeUseCase();
+});
+
+final getReportSummaryUseCaseProvider = Provider<GetReportSummaryUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetReportSummaryUseCase(repo);
+});
+
+final getIbadahProgressUseCaseProvider = Provider<GetIbadahProgressUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetIbadahProgressUseCase(repo);
+});
+
+final getDailyCompletionStatsUseCaseProvider = Provider<GetDailyCompletionStatsUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetDailyCompletionStatsUseCase(repo);
+});
+
+final getCompletionTrendUseCaseProvider = Provider<GetCompletionTrendUseCase>((ref) {
+  final repo = ref.watch(reportsRepositoryProvider);
+  return GetCompletionTrendUseCase(repo);
+});
+
+final calculateDhikrStreakUseCaseProvider = Provider<CalculateDhikrStreakUseCase>((ref) {
+  return const CalculateDhikrStreakUseCase();
+});
+
+final quranDhikrReportRepositoryProvider = Provider<QuranDhikrReportRepository>((ref) {
+  return QuranDhikrReportRepositoryImpl(
+    quranRepository: ref.watch(quranRepositoryProvider),
+    zikrRepository: ref.watch(zikrRepositoryProvider),
+    quranStreakUsecase: ref.watch(calculateReadingStreakUsecaseProvider),
+    quranCompletionUsecase: ref.watch(calculateQuranCompletionUsecaseProvider),
+    dhikrStreakUsecase: ref.watch(calculateDhikrStreakUseCaseProvider),
+    clock: ref.watch(reportsClockProvider),
+  );
+});
+
+final getQuranProgressSummaryUseCaseProvider = Provider<GetQuranProgressSummaryUseCase>((ref) {
+  final repo = ref.watch(quranDhikrReportRepositoryProvider);
+  return GetQuranProgressSummaryUseCase(repo);
+});
+
+final getDhikrProgressSummaryUseCaseProvider = Provider<GetDhikrProgressSummaryUseCase>((ref) {
+  final repo = ref.watch(quranDhikrReportRepositoryProvider);
+  return GetDhikrProgressSummaryUseCase(repo);
+});
+
+final calculateOverallStreakUseCaseProvider = Provider<CalculateOverallStreakUseCase>((ref) {
+  return const CalculateOverallStreakUseCase();
+});
+
+final getOverallStreakUseCaseProvider = Provider<GetOverallStreakUseCase>((ref) {
+  return GetOverallStreakUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final getOverallProgressSummaryUseCaseProvider = Provider<GetOverallProgressSummaryUseCase>((ref) {
+  return GetOverallProgressSummaryUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final getAchievementsUseCaseProvider = Provider<GetAchievementsUseCase>((ref) {
+  return GetAchievementsUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final getShareCardDataUseCaseProvider = Provider<GetShareCardDataUseCase>((ref) {
+  return GetShareCardDataUseCase(
+    repository: ref.watch(reportsRepositoryProvider),
+    calculateStreakUseCase: ref.watch(calculateOverallStreakUseCaseProvider),
+  );
+});
+
+final shareCardExporterProvider = Provider<ShareCardExporter>((ref) {
+  return const DefaultShareCardExporter();
 });
 
 

@@ -67,6 +67,11 @@ abstract class AppColors {
   static const Color warningBg = Color(0xFFFFF3CD);
   static const Color warningBorder = Color(0xFFFFEEBA);
   static const Color warningText = Color(0xFF856404);
+  static const Color successBg = Color(0xFFF0FDF4);
+  static const Color errorBg = Color(0xFFFEF2F2);
+  static const Color streakFlame = Color(0xFFF97316);
+  static const Color progressTrack = Color(0xFFE2E8F0);
+  static const Color surfaceVariant = Color(0xFFF8FAFC);
 
   // ── Habits Module ──
   static const Color habitPrimary = Color(0xFF185538);

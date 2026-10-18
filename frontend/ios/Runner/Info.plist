@@ -81,5 +81,7 @@
 	<string>Amaal Tracker requires location access to calculate the Qibla direction from your location.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Amaal Tracker requires location access to calculate the Qibla direction from your location.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Amaal Tracker needs access to your photo library to save your progress card.</string>
 </dict>
 </plist>

@@ -166,5 +166,110 @@ abstract class AppStrings {
   static const String keepGoingSubtitle =
       "Consistency is the key to completing the Qur'an.";
   static const String loadMore = 'Load more';
+
+  // ── Reports Module Strings ──
+  static const String reportsTitle = 'Reports';
+  static const String reportsSubtitle = 'See your progress and reflect on your ibadah journey.';
+  static const String progressSectionTitle = 'Progress';
+  static const String progressSectionSubtitle = 'Your journey, one step at a time.';
+
+  // Progress Tabs
+  static const String progressTabOverview = 'Overview';
+  static const String progressTabReports = 'Reports';
+  static const String progressTabPrayer = 'Prayer';
+  static const String progressTabQuranDhikr = 'Quran & Dhikr';
+  static const String progressTabAchievements = 'Achievements';
+  static const String progressTabShare = 'Share';
+
+  // Report Periods
+  static const String periodDaily = 'Daily';
+  static const String periodWeekly = 'Weekly';
+  static const String periodMonthly = 'Monthly';
+  static const String periodYearly = 'Yearly';
+
+  // Overview Card
+  static const String dailyOverview = 'Daily Overview';
+  static const String weeklyOverview = 'Weekly Overview';
+  static const String monthlyOverview = 'Monthly Overview';
+  static const String yearlyOverview = 'Yearly Overview';
+  static const String completed = 'Completed';
+  static const String missed = 'Missed';
+  static const String skipped = 'Skipped';
+  static const String pending = 'Pending';
+  static const String pendingToday = 'pending today';
+
+  // Ibadah Progress Section
+  static const String ibadahProgress = 'Ibadah Progress';
+  static const String viewDetails = 'View Details';
+  static const String ibadahSalah = 'Salah';
+  static const String ibadahQuran = 'Quran';
+  static const String ibadahDhikr = 'Dhikr';
+  static const String ibadahDuas = 'Duas';
+  static const String ibadahHabits = 'Habits';
+  static const String noGoal = 'No goal';
+  static const String noData = 'No data';
+
+  // Completion Trend
+  static const String completionTrend = 'Completion Trend';
+  static const String last7Days = 'Last 7 Days';
+  static const String thisWeek = 'This Week';
+  static const String thisMonth = 'This Month';
+  static const String thisYear = 'This Year';
+
+  // Motivational Quotes
+  static const String reportQuote1 = 'Every consistent step brings you closer to Allah.';
+  static const String reportQuote2 = 'Small steps lead to lasting change.';
+  static const String reportQuote3 = 'The most beloved deeds to Allah are those that are consistent, even if they are small.';
+
+  // Reports States
+  static const String reportsEmptyTitle = 'No activity tracked yet';
+  static const String reportsEmptyMessage = 'Keep tracking your daily ibadah to see your progress and trends here.';
+  static const String reportsErrorTitle = 'Unable to load reports';
+  static const String reportsErrorMessage = 'An error occurred while loading your reports data. Please try again.';
+  static const String reportsRetry = 'Retry';
+  static const String comingSoon = 'Coming soon';
+  static const String today = 'Today';
+  static const String reportDetailStubTitle = 'Report Details';
+  static const String reportDetailStubMessage = 'Detailed history and deep dive statistics will be available here.';
+
+  // Report Detail Strings
+  static const String todayProgress = "Today's Progress";
+  static const String thisWeekProgress = "This Week's Progress";
+  static const String thisMonthProgress = "This Month's Progress";
+  static const String thisYearProgress = "This Year's Progress";
+  static const String perfectDays = 'Perfect Days';
+  static const String bestDay = 'Best Day';
+  static const String goalMetDays = 'Days Goal Met';
+  static const String averagePerDay = 'Daily Average';
+  static const String activeDays = 'Active Days';
+  static const String totalCount = 'Total Count';
+  static const String prayersCompleted = 'Prayers Completed';
+  static const String habitsCompleted = 'Habits Completed';
+  static const String targetGoal = 'Target Goal';
+  static const String activityHistory = 'Activity History';
+  static const String showMore = 'Show More';
+  static const String showLess = 'Show Less';
+  static const String noHistoryFound = 'No activity recorded in this period';
+  static const String noGoalSetBanner = 'No target goal defined for this category';
+  static const String activityTrend = 'Activity Trend';
+  static const String prayersUnit = 'prayers';
+  static const String pagesUnit = 'pages';
+  static const String countUnit = 'count';
+  static const String duasUnit = 'duas';
+  static const String habitsUnit = 'habits';
+
+  // Quran & Dhikr Strings
+  static const String quranDhikrSubtitle = 'Track your recitation and remembrance and stay connected with Allah.';
+  static const String quranProgress = 'Quran Progress';
+  static const String dhikrProgress = 'Dhikr Progress';
+  static const String pagesToday = 'Pages Today';
+  static const String currentStreak = 'Current Streak';
+  static const String recentReading = 'Recent Reading';
+  static const String pgsUnit = 'pgs';
+  static const String todaysCount = "Today's Count";
+  static const String dailyCountLast7Days = 'Daily Count (Last 7 Days)';
+  static const String quranDhikrQuote = 'The more you remember Allah, the more peace you will find.';
+  static const String daysUnit = 'Days';
+  static const String noGoalSet = 'No goal set';
 }
 

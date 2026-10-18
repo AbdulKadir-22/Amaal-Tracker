@@ -302,6 +302,102 @@ class LocalizedStrings {
   final String keepGoingSubtitle;
   final String loadMore;
 
+  // Reports Module
+  final String reportsTitle;
+  final String reportsSubtitle;
+  final String progressSectionTitle;
+  final String progressSectionSubtitle;
+
+  final String progressTabOverview;
+  final String progressTabReports;
+  final String progressTabPrayer;
+  final String progressTabQuranDhikr;
+  final String progressTabAchievements;
+  final String progressTabShare;
+
+  final String periodDaily;
+  final String periodWeekly;
+  final String periodMonthly;
+  final String periodYearly;
+
+  final String dailyOverview;
+  final String weeklyOverview;
+  final String monthlyOverview;
+  final String yearlyOverview;
+  final String completed;
+  final String missed;
+  final String skipped;
+  final String pending;
+  final String pendingToday;
+
+  final String ibadahProgress;
+  final String viewDetails;
+  final String ibadahSalah;
+  final String ibadahQuran;
+  final String ibadahDhikr;
+  final String ibadahDuas;
+  final String ibadahHabits;
+  final String noGoal;
+  final String noData;
+
+  final String completionTrend;
+  final String last7Days;
+  final String thisWeek;
+  final String thisMonth;
+  final String thisYear;
+
+  final String reportQuote1;
+  final String reportQuote2;
+  final String reportQuote3;
+
+  final String reportsEmptyTitle;
+  final String reportsEmptyMessage;
+  final String reportsErrorTitle;
+  final String reportsErrorMessage;
+  final String reportsRetry;
+  final String comingSoon;
+  final String reportDetailStubTitle;
+  final String reportDetailStubMessage;
+
+  // Report Detail Strings
+  final String today;
+  final String todayProgress;
+  final String thisWeekProgress;
+  final String thisMonthProgress;
+  final String thisYearProgress;
+  final String perfectDays;
+  final String bestDay;
+  final String goalMetDays;
+  final String averagePerDay;
+  final String activeDays;
+  final String totalCount;
+  final String prayersCompleted;
+  final String habitsCompleted;
+  final String targetGoal;
+  final String activityHistory;
+  final String showMore;
+  final String showLess;
+  final String noHistoryFound;
+  final String noGoalSetBanner;
+  final String activityTrend;
+  final String prayersUnit;
+  final String pagesUnit;
+  final String countUnit;
+  final String duasUnit;
+  final String habitsUnit;
+  final String quranDhikrSubtitle;
+  final String quranProgress;
+  final String dhikrProgress;
+  final String pagesToday;
+  final String currentStreak;
+  final String recentReading;
+  final String pgsUnit;
+  final String todaysCount;
+  final String dailyCountLast7Days;
+  final String quranDhikrQuote;
+  final String daysUnit;
+  final String noGoalSet;
+
   const LocalizedStrings({
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -578,6 +674,91 @@ class LocalizedStrings {
     required this.keepGoingTitle,
     required this.keepGoingSubtitle,
     required this.loadMore,
+    required this.reportsTitle,
+    required this.reportsSubtitle,
+    required this.progressSectionTitle,
+    required this.progressSectionSubtitle,
+    required this.progressTabOverview,
+    required this.progressTabReports,
+    required this.progressTabPrayer,
+    required this.progressTabQuranDhikr,
+    required this.progressTabAchievements,
+    required this.progressTabShare,
+    required this.periodDaily,
+    required this.periodWeekly,
+    required this.periodMonthly,
+    required this.periodYearly,
+    required this.dailyOverview,
+    required this.weeklyOverview,
+    required this.monthlyOverview,
+    required this.yearlyOverview,
+    required this.completed,
+    required this.missed,
+    required this.skipped,
+    required this.pending,
+    required this.pendingToday,
+    required this.ibadahProgress,
+    required this.viewDetails,
+    required this.ibadahSalah,
+    required this.ibadahQuran,
+    required this.ibadahDhikr,
+    required this.ibadahDuas,
+    required this.ibadahHabits,
+    required this.noGoal,
+    required this.noData,
+    required this.completionTrend,
+    required this.last7Days,
+    required this.thisWeek,
+    required this.thisMonth,
+    required this.thisYear,
+    required this.reportQuote1,
+    required this.reportQuote2,
+    required this.reportQuote3,
+    required this.reportsEmptyTitle,
+    required this.reportsEmptyMessage,
+    required this.reportsErrorTitle,
+    required this.reportsErrorMessage,
+    required this.reportsRetry,
+    required this.comingSoon,
+    required this.today,
+    required this.reportDetailStubTitle,
+    required this.reportDetailStubMessage,
+    required this.todayProgress,
+    required this.thisWeekProgress,
+    required this.thisMonthProgress,
+    required this.thisYearProgress,
+    required this.perfectDays,
+    required this.bestDay,
+    required this.goalMetDays,
+    required this.averagePerDay,
+    required this.activeDays,
+    required this.totalCount,
+    required this.prayersCompleted,
+    required this.habitsCompleted,
+    required this.targetGoal,
+    required this.activityHistory,
+    required this.showMore,
+    required this.showLess,
+    required this.noHistoryFound,
+    required this.noGoalSetBanner,
+    required this.activityTrend,
+    required this.prayersUnit,
+    required this.pagesUnit,
+    required this.countUnit,
+    required this.duasUnit,
+    required this.habitsUnit,
+    required this.quranDhikrSubtitle,
+    required this.quranProgress,
+    required this.dhikrProgress,
+    required this.pagesToday,
+    required this.currentStreak,
+    required this.recentReading,
+    required this.pgsUnit,
+    required this.todaysCount,
+    required this.dailyCountLast7Days,
+    required this.quranDhikrQuote,
+    required this.daysUnit,
+    required this.noGoalSet,
   });
 
 
@@ -864,6 +1045,93 @@ class LocalizedStrings {
       keepGoingSubtitle:
           "Consistency is the key to completing the Qur'an.",
       loadMore: 'Load more',
+      reportsTitle: 'Reports',
+      reportsSubtitle: 'See your progress and reflect on your ibadah journey.',
+      progressSectionTitle: 'Progress',
+      progressSectionSubtitle: 'Your journey, one step at a time.',
+      progressTabOverview: 'Overview',
+      progressTabReports: 'Reports',
+      progressTabPrayer: 'Prayer',
+      progressTabQuranDhikr: 'Quran & Dhikr',
+      progressTabAchievements: 'Achievements',
+      progressTabShare: 'Share',
+      periodDaily: 'Daily',
+      periodWeekly: 'Weekly',
+      periodMonthly: 'Monthly',
+      periodYearly: 'Yearly',
+      dailyOverview: 'Daily Overview',
+      weeklyOverview: 'Weekly Overview',
+      monthlyOverview: 'Monthly Overview',
+      yearlyOverview: 'Yearly Overview',
+      completed: 'Completed',
+      missed: 'Missed',
+      skipped: 'Skipped',
+      pending: 'Pending',
+      pendingToday: 'pending today',
+      ibadahProgress: 'Ibadah Progress',
+      viewDetails: 'View Details',
+      ibadahSalah: 'Salah',
+      ibadahQuran: 'Quran',
+      ibadahDhikr: 'Dhikr',
+      ibadahDuas: 'Duas',
+      ibadahHabits: 'Habits',
+      noGoal: 'No goal',
+      noData: 'No data',
+      completionTrend: 'Completion Trend',
+      last7Days: 'Last 7 Days',
+      thisWeek: 'This Week',
+      thisMonth: 'This Month',
+      thisYear: 'This Year',
+      reportQuote1: 'Every consistent step brings you closer to Allah.',
+      reportQuote2: 'Small steps lead to lasting change.',
+      reportQuote3: 'The most beloved deeds to Allah are those that are consistent, even if they are small.',
+      reportsEmptyTitle: 'No activity tracked yet',
+      reportsEmptyMessage: 'Keep tracking your daily ibadah to see your progress and trends here.',
+      reportsErrorTitle: 'Unable to load reports',
+      reportsErrorMessage: 'An error occurred while loading your reports data. Please try again.',
+      reportsRetry: 'Retry',
+      comingSoon: 'Coming soon',
+      today: 'Today',
+      reportDetailStubTitle: 'Report Details',
+      reportDetailStubMessage: 'Detailed history and deep dive statistics will be available here.',
+      todayProgress: "Today's Progress",
+      thisWeekProgress: "This Week's Progress",
+      thisMonthProgress: "This Month's Progress",
+      thisYearProgress: "This Year's Progress",
+      perfectDays: 'Perfect Days',
+      bestDay: 'Best Day',
+      goalMetDays: 'Days Goal Met',
+      averagePerDay: 'Daily Average',
+      activeDays: 'Active Days',
+      totalCount: 'Total Count',
+      prayersCompleted: 'Prayers Completed',
+      habitsCompleted: 'Habits Completed',
+      targetGoal: 'Target Goal',
+      activityHistory: 'Activity History',
+      showMore: 'Show More',
+      showLess: 'Show Less',
+      noHistoryFound: 'No activity recorded in this period',
+      noGoalSetBanner: 'No target goal defined for this category',
+      activityTrend: 'Activity Trend',
+      prayersUnit: 'prayers',
+      pagesUnit: 'pages',
+      countUnit: 'count',
+      duasUnit: 'duas',
+      habitsUnit: 'habits',
+      quranDhikrSubtitle:
+          'Track your recitation and remembrance and stay connected with Allah.',
+      quranProgress: 'Quran Progress',
+      dhikrProgress: 'Dhikr Progress',
+      pagesToday: 'Pages Today',
+      currentStreak: 'Current Streak',
+      recentReading: 'Recent Reading',
+      pgsUnit: 'pgs',
+      todaysCount: "Today's Count",
+      dailyCountLast7Days: 'Daily Count (Last 7 Days)',
+      quranDhikrQuote:
+          'The more you remember Allah, the more peace you will find.',
+      daysUnit: 'Days',
+      noGoalSet: 'No goal set',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -1145,6 +1413,93 @@ class LocalizedStrings {
       keepGoingTitle: 'استمر!',
       keepGoingSubtitle: 'الاستمرار هو مفتاح ختم القرآن الكريم.',
       loadMore: 'تحميل المزيد',
+      reportsTitle: 'التقارير',
+      reportsSubtitle: 'شاهد تقدمك وتأمّل في رحلتك مع العبادة.',
+      progressSectionTitle: 'التقدم',
+      progressSectionSubtitle: 'رحلتك، خطوة بخطوة.',
+      progressTabOverview: 'نظرة عامة',
+      progressTabReports: 'التقارير',
+      progressTabPrayer: 'الصلاة',
+      progressTabQuranDhikr: 'القرآن والذكر',
+      progressTabAchievements: 'الإنجازات',
+      progressTabShare: 'مشاركة',
+      periodDaily: 'يومي',
+      periodWeekly: 'أسبوعي',
+      periodMonthly: 'شهري',
+      periodYearly: 'سنوي',
+      dailyOverview: 'نظرة عامة يومية',
+      weeklyOverview: 'نظرة عامة أسبوعية',
+      monthlyOverview: 'نظرة عامة شهرية',
+      yearlyOverview: 'نظرة عامة سنوية',
+      completed: 'مكتمل',
+      missed: 'فائت',
+      skipped: 'معذور',
+      pending: 'قيد الانتظار',
+      pendingToday: 'متبقٍ اليوم',
+      ibadahProgress: 'تقدم العبادات',
+      viewDetails: 'عرض التفاصيل',
+      ibadahSalah: 'الصلاة',
+      ibadahQuran: 'القرآن',
+      ibadahDhikr: 'الذكر',
+      ibadahDuas: 'الأدعية',
+      ibadahHabits: 'العادات',
+      noGoal: 'لا يوجد هدف',
+      noData: 'لا توجد بيانات',
+      completionTrend: 'مؤشر الإتمام',
+      last7Days: 'آخر 7 أيام',
+      thisWeek: 'هذا الأسبوع',
+      thisMonth: 'هذا الشهر',
+      thisYear: 'هذا العام',
+      reportQuote1: 'كل خطوة مستمرة تقربك أكثر إلى الله.',
+      reportQuote2: 'الخطوات الصغيرة تقود إلى تغيير دائم.',
+      reportQuote3: 'أحب الأعمال إلى الله أدومها وإن قل.',
+      reportsEmptyTitle: 'لم يتم تسجيل أي نشاط بعد',
+      reportsEmptyMessage: 'استمر في تتبع عباداتك اليومية لترى تقدمك ومؤشراتك هنا.',
+      reportsErrorTitle: 'تعذر تحميل التقارير',
+      reportsErrorMessage: 'حدث خطأ أثناء تحميل بيانات التقارير. يرجى المحاولة مرة أخرى.',
+      reportsRetry: 'إعادة المحاولة',
+      comingSoon: 'قريباً',
+      today: 'اليوم',
+      reportDetailStubTitle: 'تفاصيل التقرير',
+      reportDetailStubMessage: 'السجل المفصل والإحصائيات العميقة ستكون متاحة هنا.',
+      todayProgress: 'تقدم اليوم',
+      thisWeekProgress: 'تقدم هذا الأسبوع',
+      thisMonthProgress: 'تقدم هذا الشهر',
+      thisYearProgress: 'تقدم هذا العام',
+      perfectDays: 'أيام مثالية',
+      bestDay: 'أفضل يوم',
+      goalMetDays: 'أيام تحقيق الهدف',
+      averagePerDay: 'المعدل اليومي',
+      activeDays: 'الأيام النشطة',
+      totalCount: 'العدد الإجمالي',
+      prayersCompleted: 'الصلوات المكتملة',
+      habitsCompleted: 'العادات المكتملة',
+      targetGoal: 'الهدف المحدد',
+      activityHistory: 'سجل النشاط',
+      showMore: 'عرض المزيد',
+      showLess: 'عرض أقل',
+      noHistoryFound: 'لم يتم تسجيل أي نشاط في هذه الفترة',
+      noGoalSetBanner: 'لم يتم تحديد هدف لهذه الفئة',
+      activityTrend: 'مؤشر النشاط',
+      prayersUnit: 'صلوات',
+      pagesUnit: 'صفحات',
+      countUnit: 'تسبيحة',
+      duasUnit: 'أدعية',
+      habitsUnit: 'عادات',
+      quranDhikrSubtitle:
+          'تتبع تلاوتك وذكرك وابقَ على اتصال دائم مع الله.',
+      quranProgress: 'تقدم القرآن',
+      dhikrProgress: 'تقدم الذكر',
+      pagesToday: 'صفحات اليوم',
+      currentStreak: 'السلسلة الحالية',
+      recentReading: 'القراءة الحديثة',
+      pgsUnit: 'ص',
+      todaysCount: 'عدد اليوم',
+      dailyCountLast7Days: 'العدد اليومي (آخر ٧ أيام)',
+      quranDhikrQuote:
+          'كلما أكثرت من ذكر الله، وجدت المزيد من الطمأنينة والسلام.',
+      daysUnit: 'أيام',
+      noGoalSet: 'لم يتم تحديد هدف',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -1426,6 +1781,93 @@ class LocalizedStrings {
       keepGoingTitle: 'جاری رکھیں!',
       keepGoingSubtitle: 'قرآن پاک کو مکمل کرنے کی کلید استقامت ہے۔',
       loadMore: 'مزید لوڈ کریں',
+      reportsTitle: 'رپورٹس',
+      reportsSubtitle: 'اپنی پیش رفت دیکھیں اور اپنے عبادتی سفر پر غور کریں۔',
+      progressSectionTitle: 'پیش رفت',
+      progressSectionSubtitle: 'آپ کا سفر، ایک وقت میں ایک قدم۔',
+      progressTabOverview: 'جائزہ',
+      progressTabReports: 'رپورٹس',
+      progressTabPrayer: 'نماز',
+      progressTabQuranDhikr: 'قرآن و اذکار',
+      progressTabAchievements: 'کامیابیاں',
+      progressTabShare: 'شیئر',
+      periodDaily: 'روزانہ',
+      periodWeekly: 'ہفتہ وار',
+      periodMonthly: 'ماہانہ',
+      periodYearly: 'سالانہ',
+      dailyOverview: 'روزانہ جائزہ',
+      weeklyOverview: 'ہفتہ وار جائزہ',
+      monthlyOverview: 'ماہانہ جائزہ',
+      yearlyOverview: 'سالانہ جائزہ',
+      completed: 'مکمل',
+      missed: 'چھوٹی ہوئی',
+      skipped: 'چھوڑی گئی',
+      pending: 'باقی',
+      pendingToday: 'آج باقی ہیں',
+      ibadahProgress: 'عبادات کی پیش رفت',
+      viewDetails: 'تفصیلات دیکھیں',
+      ibadahSalah: 'نماز',
+      ibadahQuran: 'قرآن',
+      ibadahDhikr: 'اذکار',
+      ibadahDuas: 'دعائیں',
+      ibadahHabits: 'عادات',
+      noGoal: 'کوئی ہدف نہیں',
+      noData: 'کوئی ڈیٹا نہیں',
+      completionTrend: 'تکمیل کا رجحان',
+      last7Days: 'پچھلے 7 دن',
+      thisWeek: 'اس ہفتے',
+      thisMonth: 'اس ماہ',
+      thisYear: 'اس سال',
+      reportQuote1: 'ہر مستقل قدم آپ کو اللہ کے قریب کرتا ہے۔',
+      reportQuote2: 'چھوٹے قدم دیرپا تبدیلی لاتے ہیں۔',
+      reportQuote3: 'اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو مستقل ہو، اگرچہ تھوڑا ہی ہو۔',
+      reportsEmptyTitle: 'ابھی تک کوئی سرگرمی ریکارڈ نہیں ہوئی',
+      reportsEmptyMessage: 'اپنی پیش رفت اور رجحانات دیکھنے کے لیے اپنی روزانہ کی عبادات ٹریک کرتے رہیں۔',
+      reportsErrorTitle: 'رپورٹس لوڈ کرنے میں ناکامی',
+      reportsErrorMessage: 'رپورٹس کا ڈیٹا لوڈ کرتے وقت ایک خرابی پیش آگئی۔ براہ کرم دوبارہ کوشش کریں۔',
+      reportsRetry: 'دوبارہ کوشش کریں',
+      comingSoon: 'جلد آ رہا ہے',
+      today: 'آج',
+      reportDetailStubTitle: 'رپورٹ کی تفصیلات',
+      reportDetailStubMessage: 'تفصیلی ہسٹری اور گہرے اعداد و شمار یہاں دستیاب ہوں گے۔',
+      todayProgress: 'آج کی پیش رفت',
+      thisWeekProgress: 'اس ہفتے کی پیش رفت',
+      thisMonthProgress: 'اس مہینے کی پیش رفت',
+      thisYearProgress: 'اس سال کی پیش رفت',
+      perfectDays: 'مکمل دن',
+      bestDay: 'بہترین دن',
+      goalMetDays: 'ہدف پورا کرنے کے دن',
+      averagePerDay: 'روزانہ کی اوسط',
+      activeDays: 'فعال دن',
+      totalCount: 'کل تعداد',
+      prayersCompleted: 'مکمل نمازیں',
+      habitsCompleted: 'مکمل عادات',
+      targetGoal: 'مقررہ ہدف',
+      activityHistory: 'سرگرمی کی تاریخ',
+      showMore: 'مزید دکھائیں',
+      showLess: 'کم دکھائیں',
+      noHistoryFound: 'اس مدت میں کوئی سرگرمی ریکارڈ نہیں ہوئی',
+      noGoalSetBanner: 'اس زمرے کے لیے کوئی ہدف مقرر نہیں',
+      activityTrend: 'سرگرمی کا رجحان',
+      prayersUnit: 'نمازیں',
+      pagesUnit: 'صفحات',
+      countUnit: 'تعداد',
+      duasUnit: 'دعائیں',
+      habitsUnit: 'عادات',
+      quranDhikrSubtitle:
+          'اپنی تلاوت اور ذکر کا سراغ لگائیں اور اللہ سے جڑے رہیں۔',
+      quranProgress: 'قرآن کی پیش رفت',
+      dhikrProgress: 'ذکر کی پیش رفت',
+      pagesToday: 'آج کے صفحات',
+      currentStreak: 'موجودہ سلسلہ',
+      recentReading: 'حالیہ تلاوت',
+      pgsUnit: 'صفحات',
+      todaysCount: 'آج کی گنتی',
+      dailyCountLast7Days: 'روزانہ گنتی (گزشتہ 7 دن)',
+      quranDhikrQuote:
+          'جتنا زیادہ آپ اللہ کو یاد کریں گے، اتنا ہی زیادہ سکون پائیں گے۔',
+      daysUnit: 'دن',
+      noGoalSet: 'کوئی ہدف مقرر نہیں',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -1707,6 +2149,93 @@ class LocalizedStrings {
       keepGoingTitle: 'जारी रखें!',
       keepGoingSubtitle: 'क़ुरआन को पूरा करने की कुंजी निरंतरता है।',
       loadMore: 'और लोड करें',
+      reportsTitle: 'रिपोर्ट्स',
+      reportsSubtitle: 'अपनी प्रगति देखें और अपनी इबादत यात्रा पर विचार करें।',
+      progressSectionTitle: 'प्रगति',
+      progressSectionSubtitle: 'आपकी यात्रा, एक समय में एक कदम।',
+      progressTabOverview: 'अवलोकन',
+      progressTabReports: 'रिपोर्ट्स',
+      progressTabPrayer: 'नमाज़',
+      progressTabQuranDhikr: 'क़ुरआन और ज़िक्र',
+      progressTabAchievements: 'उपलब्धियां',
+      progressTabShare: 'साझा करें',
+      periodDaily: 'दैनिक',
+      periodWeekly: 'साप्ताहिक',
+      periodMonthly: 'मासिक',
+      periodYearly: 'वार्षिक',
+      dailyOverview: 'दैनिक अवलोकन',
+      weeklyOverview: 'साप्ताहिक अवलोकन',
+      monthlyOverview: 'मासिक अवलोकन',
+      yearlyOverview: 'वार्षिक अवलोकन',
+      completed: 'पूर्ण',
+      missed: 'छूटा हुआ',
+      skipped: 'छोड़ा गया',
+      pending: 'लंबित',
+      pendingToday: 'आज लंबित हैं',
+      ibadahProgress: 'इबादत प्रगति',
+      viewDetails: 'विवरण देखें',
+      ibadahSalah: 'नमाज़',
+      ibadahQuran: 'क़ुरआन',
+      ibadahDhikr: 'ज़िक्र',
+      ibadahDuas: 'दुआएं',
+      ibadahHabits: 'आदतें',
+      noGoal: 'कोई लक्ष्य नहीं',
+      noData: 'कोई डेटा नहीं',
+      completionTrend: 'पूर्णता रुझान',
+      last7Days: 'पिछले 7 दिन',
+      thisWeek: 'इस सप्ताह',
+      thisMonth: 'इस महीने',
+      thisYear: 'इस वर्ष',
+      reportQuote1: 'हर निरंतर कदम आपको अल्लाह के करीब लाता है।',
+      reportQuote2: 'छोटे कदम स्थायी बदलाव लाते हैं।',
+      reportQuote3: 'अल्लाह को सबसे प्रिय कार्य वह है जो निरंतर हो, भले ही वह छोटा हो।',
+      reportsEmptyTitle: 'अभी तक कोई गतिविधि ट्रैक नहीं हुई',
+      reportsEmptyMessage: 'अपनी प्रगति और रुझान देखने के लिए अपनी दैनिक इबादत को ट्रैक करते रहें।',
+      reportsErrorTitle: 'रिपोर्ट लोड करने में असमर्थ',
+      reportsErrorMessage: 'आपकी रिपोर्ट डेटा लोड करते समय एक त्रुटि हुई। कृपया पुन: प्रयास करें।',
+      reportsRetry: 'पुन: प्रयास करें',
+      comingSoon: 'जल्द आ रहा है',
+      today: 'आज',
+      reportDetailStubTitle: 'रिपोर्ट विवरण',
+      reportDetailStubMessage: 'विस्तृत इतिहास और गहन आंकड़े यहां उपलब्ध होंगे।',
+      todayProgress: 'आज की प्रगति',
+      thisWeekProgress: 'इस सप्ताह की प्रगति',
+      thisMonthProgress: 'इस महीने की प्रगति',
+      thisYearProgress: 'इस वर्ष की प्रगति',
+      perfectDays: 'उत्कृष्ट दिन',
+      bestDay: 'सर्वश्रेष्ठ दिन',
+      goalMetDays: 'लक्ष्य प्राप्ति के दिन',
+      averagePerDay: 'दैनिक औसत',
+      activeDays: 'सक्रिय दिन',
+      totalCount: 'कुल संख्या',
+      prayersCompleted: 'पूर्ण नमाज़ें',
+      habitsCompleted: 'पूर्ण आदतें',
+      targetGoal: 'निर्धारित लक्ष्य',
+      activityHistory: 'गतिविधि इतिहास',
+      showMore: 'और देखें',
+      showLess: 'कम देखें',
+      noHistoryFound: 'इस अवधि में कोई गतिविधि दर्ज नहीं है',
+      noGoalSetBanner: 'इस श्रेणी के लिए कोई लक्ष्य निर्धारित नहीं है',
+      activityTrend: 'गतिविधि का रुझान',
+      prayersUnit: 'नमाज़ें',
+      pagesUnit: 'पृष्ठ',
+      countUnit: 'गिनती',
+      duasUnit: 'दुआएं',
+      habitsUnit: 'आदतें',
+      quranDhikrSubtitle:
+          'अपने पाठ और धिक्र को ट्रैक करें और अल्लाह से जुड़े रहें।',
+      quranProgress: 'क़ुरआन प्रगति',
+      dhikrProgress: 'धिक्र प्रगति',
+      pagesToday: 'आज के पृष्ठ',
+      currentStreak: 'वर्तमान स्ट्रीक',
+      recentReading: 'हाल का पाठ',
+      pgsUnit: 'पृष्ठ',
+      todaysCount: 'आज की गिनती',
+      dailyCountLast7Days: 'दैनिक गिनती (पिछले 7 दिन)',
+      quranDhikrQuote:
+          'जितना अधिक आप अल्लाह को याद करेंगे, उतनी ही अधिक शांति आपको मिलेगी।',
+      daysUnit: 'दिन',
+      noGoalSet: 'कोई लक्ष्य निर्धारित नहीं',
     ),
 
   };

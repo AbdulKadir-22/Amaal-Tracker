@@ -136,6 +136,33 @@ class HomeSidebar extends ConsumerWidget {
                       ),
                     ),
 
+                    // ── Reports ──
+                    ListTile(
+                      leading: const Icon(
+                        Icons.insert_chart_outlined_rounded,
+                        color: AppColors.textSecondary,
+                        size: 22,
+                      ),
+                      title: const Text(
+                        'Reports',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(context).pop(); // close drawer
+                        context.push(RouteNames.reportsPath);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                    ),
+
                     // ── Settings ──
                     ListTile(
                       leading: const Icon(
