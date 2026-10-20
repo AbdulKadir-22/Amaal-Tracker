@@ -17,7 +17,9 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/menstrual_mode_screen.dart';
 import '../../features/home/presentation/screens/notifications_placeholder_screen.dart';
 import '../../features/qibla/presentation/screens/qibla_screen.dart';
-import '../../features/home/presentation/screens/settings_placeholder_screen.dart';
+import '../../features/settings/presentation/screens/edit_profile_screen.dart';
+import '../../features/settings/presentation/screens/profile_screen.dart';
+import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
 import '../../features/quran/presentation/screens/bookmarks_screen.dart';
@@ -529,12 +531,19 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.profile,
                 path: RouteNames.profilePath,
-                builder: (context, state) => const SettingsPlaceholderScreen(),
+                builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    name: RouteNames.editProfile,
+                    path: 'edit',
+                    builder: (context, state) => const EditProfileScreen(),
+                  ),
+                ],
               ),
               GoRoute(
                 name: RouteNames.settings,
                 path: RouteNames.settingsPath,
-                builder: (context, state) => const SettingsPlaceholderScreen(),
+                builder: (context, state) => const SettingsScreen(),
               ),
             ],
           ),

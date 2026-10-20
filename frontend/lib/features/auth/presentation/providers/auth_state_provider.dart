@@ -315,11 +315,15 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<bool> updateProfile({
     String? name,
     Gender? gender,
+    DateTime? dateOfBirth,
+    String? country,
   }) async {
     try {
       final updatedUser = await _authRepository.updateProfile(
         name: name,
         gender: gender,
+        dateOfBirth: dateOfBirth,
+        country: country,
       );
       state = AuthAuthenticated(
         updatedUser,

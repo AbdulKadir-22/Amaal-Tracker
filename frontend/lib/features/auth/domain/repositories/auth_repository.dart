@@ -43,6 +43,8 @@ abstract class AuthRepository {
   Future<UserEntity> updateProfile({
     String? name,
     Gender? gender,
+    DateTime? dateOfBirth,
+    String? country,
   });
 
   Future<UserEntity?> getCachedUser();

@@ -145,29 +145,20 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<UserEntity> updateProfile({
     String? name,
     Gender? gender,
+    DateTime? dateOfBirth,
+    String? country,
   }) async {
     final currentUser = localDataSource.getUser();
     
-    // Once gender is set, it becomes immutable locally.
-    final effectiveGender = currentUser?.gender ?? gender;
+    final effectiveGender = gender ?? currentUser?.gender;
+    final effectiveDob = dateOfBirth ?? currentUser?.dateOfBirth;
+    final effectiveCountry = country ?? currentUser?.country;
     
     final payload = <String, dynamic>{};
     if (name != null) payload['name'] = name;
     if (effectiveGender != null) payload['gender'] = effectiveGender.value;
-
-    final isOnline = connectivityService.isOnline;
-
-    if (isOnline) {
-      try {
-        final updatedUser = await remoteDataSource.completeProfile(
-          gender: effectiveGender?.value ?? Gender.male.value,
-        );
-        await localDataSource.saveUser(updatedUser);
-        return updatedUser;
-      } on NetworkException {
-        // Fall back to offline flow if network failed mid-request
-      }
-    }
+    if (effectiveDob != null) payload['date_of_birth'] = effectiveDob.toIso8601String();
+    if (effectiveCountry != null) payload['country'] = effectiveCountry;
 
     final offlineCurrentUser = currentUser ??
         UserModel(
@@ -175,6 +166,8 @@ class AuthRepositoryImpl implements AuthRepository {
           name: name ?? 'User',
           email: 'user@local.app',
           gender: effectiveGender,
+          dateOfBirth: effectiveDob,
+          country: effectiveCountry,
           isVerified: true,
           createdAt: DateTime.now(),
         );
@@ -183,13 +176,39 @@ class AuthRepositoryImpl implements AuthRepository {
       id: offlineCurrentUser.id,
       name: name ?? offlineCurrentUser.name,
       email: offlineCurrentUser.email,
-      gender: offlineCurrentUser.gender ?? effectiveGender,
+      gender: effectiveGender,
+      dateOfBirth: effectiveDob,
+      country: effectiveCountry,
       isVerified: offlineCurrentUser.isVerified,
       createdAt: offlineCurrentUser.createdAt,
     );
 
     // Save immediately to local Hive database so UI updates instantly offline
     await localDataSource.saveUser(updatedUser);
+
+    final isOnline = connectivityService.isOnline;
+    if (isOnline) {
+      try {
+        final remoteUser = await remoteDataSource.completeProfile(
+          gender: effectiveGender?.value ?? Gender.male.value,
+        );
+        // Merge local extra fields (DOB, Country) with remote response
+        final mergedUser = UserModel(
+          id: remoteUser.id,
+          name: remoteUser.name.isNotEmpty ? remoteUser.name : updatedUser.name,
+          email: remoteUser.email.isNotEmpty ? remoteUser.email : updatedUser.email,
+          gender: remoteUser.gender ?? updatedUser.gender,
+          dateOfBirth: remoteUser.dateOfBirth ?? updatedUser.dateOfBirth,
+          country: remoteUser.country ?? updatedUser.country,
+          isVerified: remoteUser.isVerified,
+          createdAt: remoteUser.createdAt,
+        );
+        await localDataSource.saveUser(mergedUser);
+        return mergedUser;
+      } on NetworkException {
+        // Fall back to offline flow if network failed mid-request
+      }
+    }
 
     // Enqueue pending synchronization action for automatic background sync when reconnected
     await syncService.enqueueAction(

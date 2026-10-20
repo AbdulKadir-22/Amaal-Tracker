@@ -72,6 +72,8 @@ abstract class RouteNames {
 
   static const String profile = 'profile';
   static const String profilePath = '/profile';
+  static const String editProfile = 'editProfile';
+  static const String editProfilePath = '/profile/edit';
 
   // Tab Labels
   static const String tabHomeLabel = 'Home';
