@@ -70,8 +70,16 @@ class WidgetTestAuthRepository implements AuthRepository {
   Future<UserEntity> completeProfile({required Gender gender}) async =>
       UserModel(id: '1', name: 'User', email: 'u@g.com', createdAt: DateTime.now());
   @override
-  Future<UserEntity> updateProfile({String? name, Gender? gender}) async =>
-      UserModel(id: '1', name: 'User', email: 'u@g.com', createdAt: DateTime.now());
+  Future<UserEntity> updateProfile({String? name, Gender? gender, DateTime? dateOfBirth, String? country}) async =>
+      UserModel(
+        id: '1',
+        name: name ?? 'User',
+        email: 'u@g.com',
+        gender: gender,
+        dateOfBirth: dateOfBirth,
+        country: country,
+        createdAt: DateTime.now(),
+      );
   @override
   Future<UserEntity?> getCachedUser() async => null;
   @override

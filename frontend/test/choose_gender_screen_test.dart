@@ -99,8 +99,16 @@ class TestMockAuthRepository implements AuthRepository {
       UserModel(id: '1', name: 'User', email: 'u@example.com', gender: gender, createdAt: DateTime.now());
 
   @override
-  Future<UserEntity> updateProfile({String? name, Gender? gender}) async =>
-      UserModel(id: '1', name: name ?? 'User', email: 'u@example.com', gender: gender, createdAt: DateTime.now());
+  Future<UserEntity> updateProfile({String? name, Gender? gender, DateTime? dateOfBirth, String? country}) async =>
+      UserModel(
+        id: '1',
+        name: name ?? 'User',
+        email: 'u@example.com',
+        gender: gender,
+        dateOfBirth: dateOfBirth,
+        country: country,
+        createdAt: DateTime.now(),
+      );
 
   @override
   Future<UserEntity?> getCachedUser() async => null;
