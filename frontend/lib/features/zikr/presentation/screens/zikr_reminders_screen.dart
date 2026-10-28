@@ -80,26 +80,35 @@ class ZikrRemindersScreen extends ConsumerWidget {
                 icon: Icons.arrow_back_rounded,
                 onTap: () => context.pop(),
               ),
-              Column(
-                children: const [
-                  Text(
-                    'Dhikr Reminders',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Text(
+                      'Dhikr Reminders',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    'Set reminders to help you remember your daily dhikr. 💚',
-                    style: TextStyle(
-                      color: Color(0xFFD1FAE5),
-                      fontSize: 11,
+                    SizedBox(height: 2),
+                    Text(
+                      'Set reminders to help you remember your daily dhikr. 💚',
+                      style: TextStyle(
+                        color: Color(0xFFD1FAE5),
+                        fontSize: 11,
+                      ),
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               Row(
                 children: [
                   const Icon(Icons.nights_stay_rounded, color: AppColors.accentGold, size: 18),
