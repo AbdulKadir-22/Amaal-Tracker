@@ -34,6 +34,12 @@ import '../../features/salah/data/repositories/salah_repository_impl.dart';
 import '../../features/salah/domain/models/streak_result.dart';
 import '../../features/salah/domain/repositories/salah_repository.dart';
 import '../../features/salah/domain/usecases/calculate_streak_usecase.dart';
+import '../../features/salah/domain/usecases/get_nafl_catalog_usecase.dart';
+import '../../features/salah/domain/usecases/get_nafl_weekly_progress_usecase.dart';
+import '../../features/salah/domain/usecases/log_nafl_prayer_usecase.dart';
+import '../../features/salah/domain/usecases/remove_nafl_log_usecase.dart';
+import '../../features/salah/domain/usecases/set_nafl_weekly_goal_usecase.dart';
+import '../../features/salah/domain/usecases/toggle_nafl_favorite_usecase.dart';
 import '../../features/salah/presentation/providers/salah_calendar_provider.dart';
 import '../../features/salah/presentation/providers/salah_history_provider.dart';
 import '../../features/salah/presentation/providers/salah_state_provider.dart';
@@ -294,6 +300,36 @@ final salahRepositoryProvider = Provider<SalahRepository>((ref) {
     storageService: hiveStorageService,
     calculateStreakUseCase: calculateStreakUseCase,
   );
+});
+
+final getNaflCatalogUseCaseProvider = Provider<GetNaflCatalogUseCase>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return GetNaflCatalogUseCase(repo);
+});
+
+final logNaflPrayerUseCaseProvider = Provider<LogNaflPrayerUseCase>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return LogNaflPrayerUseCase(repo);
+});
+
+final removeNaflLogUseCaseProvider = Provider<RemoveNaflLogUseCase>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return RemoveNaflLogUseCase(repo);
+});
+
+final toggleNaflFavoriteUseCaseProvider = Provider<ToggleNaflFavoriteUseCase>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return ToggleNaflFavoriteUseCase(repo);
+});
+
+final setNaflWeeklyGoalUseCaseProvider = Provider<SetNaflWeeklyGoalUseCase>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return SetNaflWeeklyGoalUseCase(repo);
+});
+
+final getNaflWeeklyProgressUseCaseProvider = Provider<GetNaflWeeklyProgressUseCase>((ref) {
+  final repo = ref.watch(salahRepositoryProvider);
+  return GetNaflWeeklyProgressUseCase(repo);
 });
 
 final salahStateNotifierProvider =

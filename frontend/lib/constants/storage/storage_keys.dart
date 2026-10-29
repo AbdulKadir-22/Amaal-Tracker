@@ -27,6 +27,11 @@ abstract class StorageKeys {
   static const String lastKnownLatitude = 'last_known_latitude';
   static const String lastKnownLongitude = 'last_known_longitude';
   static const String lastKnownTimezone = 'last_known_timezone';
+  // Nafl Prayers Storage Keys
+  static const String naflCatalogBox = 'nafl_catalog_box';
+  static const String naflLogsBox = 'nafl_logs_box';
+  static const String naflUserPrefBox = 'nafl_user_pref_box';
+  static const String naflCatalogVersion = 'nafl_catalog_version';
 }
 
 

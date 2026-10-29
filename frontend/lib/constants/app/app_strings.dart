@@ -293,5 +293,40 @@ abstract class AppStrings {
   static const String dailyReportDefaultBody = 'Check how your day went in Amaal Tracker.';
   static const String dhikrReminder = 'Dhikr Reminder';
   static const String dhikrDefaultBody = "Don't forget to do your daily dhikr. Keep your heart connected.";
+
+  // Nafl Prayers Strings
+  static const String naflPrayersTitle = 'Nafl Prayers';
+  static const String naflPrayersSubtitle = 'Optional prayers for additional rewards';
+  static const String naflLearn = 'Learn';
+  static const String naflBannerText =
+      'These are recommended voluntary prayers. Rewards are immense, and you can practice them at your own pace.';
+  static const String naflSectionTitle = 'Nafl Prayers';
+  static const String naflSectionSubtitle =
+      'Other recommended voluntary prayers you can practice regularly.';
+  static const String naflBestTime = 'Best Time';
+  static const String naflRakat = 'Rakat';
+  static const String naflVirtues = 'Virtues';
+  static const String naflScholarlyNote = 'Scholarly Note';
+  static const String naflHowToPray = 'How to Pray';
+  static const String naflViewFullGuide = 'View Full Guide';
+  static const String naflYourProgress = 'Your Progress';
+  static const String naflSetDailyGoal = 'Set Daily Goal';
+  static const String naflSetWeeklyGoal = 'Set Weekly Goal';
+  static const String naflGoalPrefix = 'Goal:';
+  static const String naflDaysPerWeek = 'days/week';
+  static const String naflMarkAsCompleted = 'Mark as Completed';
+  static const String naflUpdateLog = 'Update Log';
+  static const String naflMarkPrayerCompleted = 'Mark this prayer as completed';
+  static const String naflRakatCompleted = 'Rakat Completed';
+  static const String naflAddNoteOptional = 'Add Note (Optional)';
+  static const String naflNoteHint = 'e.g. Felt more focused today...';
+  static const String naflRemoveLogConfirmTitle = 'Remove Log?';
+  static const String naflRemoveLogConfirmBody =
+      'Are you sure you want to remove today\'s completed log for this prayer?';
+  static const String naflRemove = 'Remove';
+  static const String naflCancel = 'Cancel';
+  static const String naflLearnTitle = 'About Nafl Prayers';
+  static const String naflLearnDescription =
+      'Nafl (voluntary) prayers are optional prayers performed beyond obligatory (Fard) and emphasized Sunnah prayers. They provide a beautiful means of drawing closer to Allah, expiating shortcomings in obligatory worship, and elevating one\'s spiritual state.';
 }
 

@@ -106,4 +106,11 @@ class PreferenceService {
 
   Future<bool> setLastTimezone(String tz) =>
       _prefs.setString(StorageKeys.lastKnownTimezone, tz);
+
+  /// Nafl catalog seeded version
+  int getNaflCatalogVersion() =>
+      _prefs.getInt(StorageKeys.naflCatalogVersion) ?? 0;
+
+  Future<bool> setNaflCatalogVersion(int version) =>
+      _prefs.setInt(StorageKeys.naflCatalogVersion, version);
 }

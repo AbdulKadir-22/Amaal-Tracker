@@ -22,7 +22,6 @@ import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/settings/presentation/screens/edit_profile_screen.dart';
 import '../../features/settings/presentation/screens/profile_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
-import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
 import '../../features/quran/presentation/screens/bookmarks_screen.dart';
 import '../../features/quran/presentation/screens/quran_home_screen.dart';
@@ -33,6 +32,8 @@ import '../../features/quran/presentation/screens/surah_list_screen.dart';
 import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
 import '../../features/salah/presentation/screens/salah_detail_screen.dart';
+import '../../features/salah/presentation/screens/nafl_prayer_details_screen.dart';
+import '../../features/salah/presentation/screens/nafl_prayers_screen.dart';
 import '../../features/salah/presentation/screens/salah_overview_screen.dart';
 import '../../features/dua/domain/entities/category_entity.dart';
 import '../../features/dua/domain/entities/custom_dua_entity.dart';
@@ -201,11 +202,17 @@ abstract class AppRouter {
                 builder: (context, state) => const SalahOverviewScreen(),
               ),
               GoRoute(
-                name: RouteNames.salahDetail,
-                path: RouteNames.salahDetailPath,
+                name: RouteNames.naflPrayers,
+                path: RouteNames.naflPrayersPath,
+                builder: (context, state) => const NaflPrayersScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.naflPrayerDetails,
+                path: RouteNames.naflPrayerDetailsPath,
                 builder: (context, state) {
-                  final salahName = state.pathParameters['salahName'] ?? 'Fajr';
-                  return SalahDetailScreen(salahName: salahName);
+                  final prayerId =
+                      state.pathParameters['prayerId'] ?? 'tahajjud';
+                  return NaflPrayerDetailsScreen(prayerId: prayerId);
                 },
               ),
               GoRoute(
@@ -217,6 +224,14 @@ abstract class AppRouter {
                 name: RouteNames.salahHistory,
                 path: RouteNames.salahHistoryPath,
                 builder: (context, state) => const PrayerHistoryScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.salahDetail,
+                path: RouteNames.salahDetailPath,
+                builder: (context, state) {
+                  final salahName = state.pathParameters['salahName'] ?? 'Fajr';
+                  return SalahDetailScreen(salahName: salahName);
+                },
               ),
             ],
           ),
@@ -526,7 +541,7 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.nawafil,
                 path: RouteNames.nawafilPath,
-                builder: (context, state) => const NawafilPlaceholderScreen(),
+                builder: (context, state) => const NaflPrayersScreen(),
               ),
               GoRoute(
                 name: RouteNames.fasting,

@@ -110,6 +110,12 @@ abstract class RouteNames {
   static const String salahHistory = 'salahHistory';
   static const String salahHistoryPath = '/salah-history';
 
+  static const String naflPrayers = 'naflPrayers';
+  static const String naflPrayersPath = '/salah/nafl';
+
+  static const String naflPrayerDetails = 'naflPrayerDetails';
+  static const String naflPrayerDetailsPath = '/salah/nafl/:prayerId';
+
   // Quran Module Routes
   static const String quran = 'quran';
   static const String quranPath = '/quran';
