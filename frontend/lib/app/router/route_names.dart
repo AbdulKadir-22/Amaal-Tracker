@@ -92,6 +92,12 @@ abstract class RouteNames {
   static const String notifications = 'notifications';
   static const String notificationsPath = '/notifications';
 
+  static const String notificationSettings = 'notificationSettings';
+  static const String notificationSettingsPath = '/settings/notifications';
+
+  static const String permissionOnboarding = 'permissionOnboarding';
+  static const String permissionOnboardingPath = '/permission-onboarding';
+
   static const String salah = 'salah';
   static const String salahPath = '/salah';
 

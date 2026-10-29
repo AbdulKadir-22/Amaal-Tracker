@@ -10,6 +10,7 @@ import '../../features/zikr/data/zikr_hive_registrar.dart';
 import '../../features/journal/data/journal_hive_registrar.dart';
 import '../../features/habits/data/habit_hive_registrar.dart';
 import '../../features/quran/data/quran_hive_registrar.dart';
+import '../../features/notifications/data/notification_hive_registrar.dart';
 
 class HiveStorageService {
   static const String userBoxName = 'user_box';
@@ -36,6 +37,7 @@ class HiveStorageService {
     await JournalHiveRegistrar.registerAndOpenBox();
     await HabitHiveRegistrar.registerAdaptersAndOpenBoxes();
     await QuranHiveRegistrar.registerAdaptersAndOpenBoxes();
+    await NotificationHiveRegistrar.registerAdaptersAndOpenBoxes();
   }
 
 

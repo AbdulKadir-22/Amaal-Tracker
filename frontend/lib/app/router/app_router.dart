@@ -15,7 +15,9 @@ import '../../features/auth/presentation/screens/welcome_screen.dart';
 import '../../features/home/presentation/screens/fasting_placeholder_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/menstrual_mode_screen.dart';
-import '../../features/home/presentation/screens/notifications_placeholder_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/notifications/presentation/screens/notification_settings_screen.dart';
+import '../../features/notifications/presentation/screens/permission_onboarding_screen.dart';
 import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/settings/presentation/screens/edit_profile_screen.dart';
 import '../../features/settings/presentation/screens/profile_screen.dart';
@@ -139,6 +141,16 @@ abstract class AppRouter {
         path: RouteNames.qiblaPath,
         builder: (context, state) => const QiblaScreen(),
       ),
+      GoRoute(
+        name: RouteNames.permissionOnboarding,
+        path: RouteNames.permissionOnboardingPath,
+        builder: (context, state) => const PermissionOnboardingScreen(),
+      ),
+      GoRoute(
+        name: RouteNames.notificationSettings,
+        path: RouteNames.notificationSettingsPath,
+        builder: (context, state) => const NotificationSettingsScreen(),
+      ),
 
       // ── Main Shell Route with Stateful Tab Branches ──
       StatefulShellRoute.indexedStack(
@@ -165,8 +177,7 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.notifications,
                 path: RouteNames.notificationsPath,
-                builder: (context, state) =>
-                    const NotificationsPlaceholderScreen(),
+                builder: (context, state) => const NotificationsScreen(),
               ),
               GoRoute(
                 name: RouteNames.menstrualMode,

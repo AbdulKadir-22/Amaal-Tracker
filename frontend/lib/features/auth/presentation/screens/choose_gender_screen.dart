@@ -36,7 +36,14 @@ class _ChooseGenderScreenState extends ConsumerState<ChooseGenderScreen> {
         .completeProfile(gender: _selectedGender!);
 
     if (mounted && success) {
-      context.go(RouteNames.homePath);
+      final prefService = ref.read(preferenceServiceProvider);
+      final hasCompletedOnboarding =
+          prefService.getPermissionOnboardingCompleted();
+      if (!hasCompletedOnboarding) {
+        context.go(RouteNames.permissionOnboardingPath);
+      } else {
+        context.go(RouteNames.homePath);
+      }
     }
   }
 

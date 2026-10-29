@@ -3,13 +3,59 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 import '../constants/app/app_strings.dart';
+import '../core/notifications/notification_service.dart';
 import 'widgets/day_rollover_lifecycle.dart';
+import 'di/providers.dart';
 
-class AmaalApp extends ConsumerWidget {
+class AmaalApp extends ConsumerStatefulWidget {
   const AmaalApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AmaalApp> createState() => _AmaalAppState();
+}
+
+class _AmaalAppState extends ConsumerState<AmaalApp> {
+  @override
+  void initState() {
+    super.initState();
+    _setupNotifications();
+  }
+
+  void _setupNotifications() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final notifService = NotificationService();
+      await notifService.init();
+
+      // Setup tap navigation handler
+      notifService.onNotificationTapped = (payload) {
+        if (payload.route.isNotEmpty) {
+          try {
+            AppRouter.router.push(payload.route);
+          } catch (_) {
+            AppRouter.router.go(payload.route);
+          }
+        }
+      };
+
+      // Check if launched from notification tap while app was terminated
+      final launchPayload = await notifService.getLaunchNotificationPayload();
+      if (launchPayload != null && launchPayload.route.isNotEmpty) {
+        try {
+          AppRouter.router.push(launchPayload.route);
+        } catch (_) {
+          AppRouter.router.go(launchPayload.route);
+        }
+      }
+
+      // Initial schedule / top-up
+      if (mounted) {
+        ref.read(notificationSchedulerProvider).rescheduleAllDebounced();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       title: AppStrings.appTitle,
       debugShowCheckedModeBanner: false,

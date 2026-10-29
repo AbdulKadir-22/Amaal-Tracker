@@ -17,6 +17,7 @@ import 'package:amaal_tracker/features/auth/domain/repositories/auth_repository.
 import 'package:amaal_tracker/features/auth/presentation/screens/choose_gender_screen.dart';
 import 'package:amaal_tracker/features/auth/presentation/widgets/gender_selection_card.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TestMockTokenStorage extends TokenStorage {
   @override
@@ -119,6 +120,14 @@ class TestMockAuthRepository implements AuthRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late SharedPreferences prefs;
+
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({
+      'permission_onboarding_completed': true,
+    });
+    prefs = await SharedPreferences.getInstance();
+  });
 
   Widget createTestableWidget({required GoRouter router}) {
     final conn = TestMockConnectivityService();
@@ -130,6 +139,7 @@ void main() {
 
     return ProviderScope(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
         languageProvider.overrideWithValue(AppLanguage.english),
         connectivityServiceProvider.overrideWithValue(conn),
         authLocalDataSourceProvider.overrideWithValue(local),

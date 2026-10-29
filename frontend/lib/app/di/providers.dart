@@ -10,6 +10,12 @@ import '../../core/storage/preference_service.dart';
 import '../../core/storage/token_storage.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/time/day_rollover.dart';
+import '../../core/permissions/permission_service.dart';
+import '../../core/notifications/notification_service.dart';
+import '../../core/notifications/notification_scheduler.dart';
+import '../../features/notifications/data/datasources/notification_local_datasource.dart';
+import '../../features/notifications/data/repositories/notification_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notification_repository.dart';
 import '../../features/auth/data/datasources/api_auth_remote_datasource.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
@@ -372,7 +378,8 @@ final zikrHistoryStateNotifierProvider =
 final zikrReminderStateNotifierProvider =
     StateNotifierProvider<ZikrReminderNotifier, ZikrReminderState>((ref) {
   final repo = ref.watch(zikrRepositoryProvider);
-  return ZikrReminderNotifier(repo);
+  final scheduler = ref.watch(notificationSchedulerProvider);
+  return ZikrReminderNotifier(repo, scheduler);
 });
 
 /// ── Journal Providers ──
@@ -687,5 +694,45 @@ final getShareCardDataUseCaseProvider = Provider<GetShareCardDataUseCase>((ref) 
 final shareCardExporterProvider = Provider<ShareCardExporter>((ref) {
   return const DefaultShareCardExporter();
 });
+
+/// Notifications Module Providers
+final permissionServiceProvider = Provider<PermissionService>((ref) {
+  return PermissionServiceImpl();
+});
+
+final notificationLocalDataSourceProvider =
+    Provider<NotificationLocalDataSource>((ref) {
+  return NotificationLocalDataSourceImpl();
+});
+
+final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
+  final localDataSource = ref.watch(notificationLocalDataSourceProvider);
+  return NotificationRepositoryImpl(localDataSource);
+});
+
+final notificationSchedulerProvider = Provider<NotificationScheduler>((ref) {
+  final gateway = NotificationService().gateway;
+  final permissions = ref.watch(permissionServiceProvider);
+  final prefs = ref.watch(preferenceServiceProvider);
+  final location = ref.watch(locationServiceProvider);
+  final zikrRepo = ref.watch(zikrRepositoryProvider);
+  final notifRepo = ref.watch(notificationRepositoryProvider);
+  final dailyStats = ref.watch(getDailyCompletionStatsUseCaseProvider);
+  final overallStreak = ref.watch(getOverallStreakUseCaseProvider);
+  final dhikrSummary = ref.watch(getDhikrProgressSummaryUseCaseProvider);
+
+  return NotificationScheduler(
+    gateway: gateway,
+    permissionService: permissions,
+    preferenceService: prefs,
+    locationService: location,
+    zikrRepository: zikrRepo,
+    notificationRepository: notifRepo,
+    dailyStatsUseCase: dailyStats,
+    overallStreakUseCase: overallStreak,
+    dhikrSummaryUseCase: dhikrSummary,
+  );
+});
+
 
 

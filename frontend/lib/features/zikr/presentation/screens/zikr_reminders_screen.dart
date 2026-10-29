@@ -8,6 +8,9 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/zikr_reminder_entity.dart';
 import '../widgets/add_zikr_sheet.dart';
 import '../../../../core/widgets/module_background.dart';
+import '../../../../core/permissions/permission_service.dart';
+import '../../../notifications/presentation/providers/notification_settings_provider.dart';
+import '../../../notifications/presentation/widgets/permission_status_banner.dart';
 
 class ZikrRemindersScreen extends ConsumerWidget {
   const ZikrRemindersScreen({super.key});
@@ -134,6 +137,21 @@ class ZikrRemindersScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 12),
+
+              // Silent Permission Status Banner (if notifications are disabled)
+              Consumer(
+                builder: (context, ref, _) {
+                  final settings = ref.watch(notificationSettingsProvider);
+                  if (settings.notificationPermission != AppPermissionStatus.granted) {
+                    return PermissionStatusBanner(
+                      title: 'Notifications Disabled',
+                      message: 'Enable notifications in Settings to receive your dhikr reminders.',
+                      onAction: () => ref.read(notificationSettingsProvider.notifier).openSettings(),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
 
               // ── Info Banner ──
               Container(

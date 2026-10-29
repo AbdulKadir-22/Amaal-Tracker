@@ -38,6 +38,8 @@ dependencies:
   share_plus: ^12.0.2
   gal: ^2.3.3
   url_launcher: ^6.3.3
+  permission_handler: ^11.3.1
+  flutter_timezone: ^5.1.1
 
 
 dev_dependencies:

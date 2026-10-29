@@ -271,5 +271,27 @@ abstract class AppStrings {
   static const String quranDhikrQuote = 'The more you remember Allah, the more peace you will find.';
   static const String daysUnit = 'Days';
   static const String noGoalSet = 'No goal set';
+
+  // Notifications
+  static const String notificationsTitle = 'Notifications';
+  static const String notificationsSubtitle = 'Stay updated with your spiritual journey';
+  static const String searchNotifications = 'Search notifications...';
+  static const String markAllAsRead = 'Mark all as read';
+  static const String noNotificationsYet = 'No notifications yet';
+  static const String noNotificationsSub = 'You will receive reminders for prayer times, dhikr, and daily reports.';
+  static const String fajrPrayerTime = 'Fajr Prayer Time';
+  static const String fajrNotificationBody = "Prayer is better than sleep. It's time for Fajr prayer.";
+  static const String dhuhrPrayerTime = 'Dhuhr Prayer Time';
+  static const String dhuhrNotificationBody = "Pause your day and remember Allah. It's time for Dhuhr prayer.";
+  static const String asrPrayerTime = 'Asr Prayer Time';
+  static const String asrNotificationBody = "Guard your prayers strictly. It's time for Asr prayer.";
+  static const String maghribPrayerTime = 'Maghrib Prayer Time';
+  static const String maghribNotificationBody = "It's time for Maghrib prayer. Strengthen your connection with Allah.";
+  static const String ishaPrayerTime = 'Isha Prayer Time';
+  static const String ishaNotificationBody = "End your day in worship. It's time for Isha prayer.";
+  static const String dailyProgressReport = 'Daily Progress Report';
+  static const String dailyReportDefaultBody = 'Check how your day went in Amaal Tracker.';
+  static const String dhikrReminder = 'Dhikr Reminder';
+  static const String dhikrDefaultBody = "Don't forget to do your daily dhikr. Keep your heart connected.";
 }
 
