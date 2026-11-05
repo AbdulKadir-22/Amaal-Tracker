@@ -63,7 +63,21 @@ class ZikrNotificationPlanner {
       );
 
       final days = rem.repeatDays;
-      if (days.isEmpty) {
+      final uniqueWeekdays = <int>{};
+      for (final dayStr in days) {
+        final normalized = dayStr.trim().toLowerCase();
+        final weekday = _dayNameToWeekday[normalized];
+        if (weekday != null) {
+          uniqueWeekdays.add(weekday);
+        }
+      }
+
+      // If repeatDays is empty OR contains all 7 days of the week, it's a daily reminder.
+      // Schedule exactly ONE daily recurring notification (weekday: null, NotificationIds.forZikr(id, 0))
+      // instead of 7 separate weekly notifications that all trigger today.
+      final isDaily = uniqueWeekdays.isEmpty || uniqueWeekdays.length == 7;
+
+      if (isDaily) {
         // Daily repeating
         final id = NotificationIds.forZikr(rem.id, 0);
         planned.add(
@@ -79,23 +93,20 @@ class ZikrNotificationPlanner {
         );
       } else {
         // Schedule weekly repeating per specified day
-        for (final dayStr in days) {
-          final normalized = dayStr.trim().toLowerCase();
-          final weekday = _dayNameToWeekday[normalized];
-          if (weekday != null) {
-            final id = NotificationIds.forZikr(rem.id, weekday);
-            planned.add(
-              ScheduledZikrEntry(
-                notificationId: id,
-                hour: timeOfDay.hour,
-                minute: timeOfDay.minute,
-                weekday: weekday,
-                title: title,
-                body: body,
-                payload: payload,
-              ),
-            );
-          }
+        final sortedWeekdays = uniqueWeekdays.toList()..sort();
+        for (final weekday in sortedWeekdays) {
+          final id = NotificationIds.forZikr(rem.id, weekday);
+          planned.add(
+            ScheduledZikrEntry(
+              notificationId: id,
+              hour: timeOfDay.hour,
+              minute: timeOfDay.minute,
+              weekday: weekday,
+              title: title,
+              body: body,
+              payload: payload,
+            ),
+          );
         }
       }
     }

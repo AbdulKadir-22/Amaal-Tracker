@@ -98,6 +98,9 @@ abstract class RouteNames {
   static const String contributors = 'contributors';
   static const String contributorsPath = '/contributors';
 
+  static const String shareSuggestion = 'shareSuggestion';
+  static const String shareSuggestionPath = '/settings/suggestion';
+
   static const String contributorDetails = 'contributorDetails';
   static const String contributorDetailsPath = '/contributors/:id';
 

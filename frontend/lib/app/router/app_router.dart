@@ -22,6 +22,7 @@ import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/settings/presentation/screens/edit_profile_screen.dart';
 import '../../features/settings/presentation/screens/profile_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
+import '../../features/settings/presentation/screens/share_suggestion_screen.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
 import '../../features/quran/presentation/screens/bookmarks_screen.dart';
 import '../../features/quran/presentation/screens/quran_home_screen.dart';
@@ -573,6 +574,11 @@ abstract class AppRouter {
                 name: RouteNames.settings,
                 path: RouteNames.settingsPath,
                 builder: (context, state) => const SettingsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.shareSuggestion,
+                path: RouteNames.shareSuggestionPath,
+                builder: (context, state) => const ShareSuggestionScreen(),
               ),
               GoRoute(
                 name: RouteNames.contributors,
