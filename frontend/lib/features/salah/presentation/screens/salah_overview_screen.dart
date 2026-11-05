@@ -103,7 +103,57 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
               // Tab Row (Overview, History, Calendar)
               _buildTabRow(),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
+
+              // Nafl Prayers Button
+              Align(
+                alignment: Alignment.centerRight,
+                child: InkWell(
+                  onTap: () => context.push(RouteNames.naflPrayersPath),
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFDCFCE7).withValues(alpha: 0.8),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFF86EFAC),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.spa_rounded,
+                          size: 14,
+                          color: Color(0xFF15803D),
+                        ),
+                        SizedBox(width: 4),
+                        Text(
+                          'Nafl Prayers',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF15803D),
+                          ),
+                        ),
+                        SizedBox(width: 2),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 14,
+                          color: Color(0xFF15803D),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
 
               // Today's Summary Card
               SalahSummaryCard(

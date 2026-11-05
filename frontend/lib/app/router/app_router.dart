@@ -15,12 +15,13 @@ import '../../features/auth/presentation/screens/welcome_screen.dart';
 import '../../features/home/presentation/screens/fasting_placeholder_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/menstrual_mode_screen.dart';
-import '../../features/home/presentation/screens/notifications_placeholder_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/notifications/presentation/screens/notification_settings_screen.dart';
+import '../../features/notifications/presentation/screens/permission_onboarding_screen.dart';
 import '../../features/qibla/presentation/screens/qibla_screen.dart';
 import '../../features/settings/presentation/screens/edit_profile_screen.dart';
 import '../../features/settings/presentation/screens/profile_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
-import '../../features/nawafil/presentation/screens/nawafil_placeholder_screen.dart';
 import '../../features/quran/presentation/providers/surah_list_provider.dart';
 import '../../features/quran/presentation/screens/bookmarks_screen.dart';
 import '../../features/quran/presentation/screens/quran_home_screen.dart';
@@ -31,6 +32,8 @@ import '../../features/quran/presentation/screens/surah_list_screen.dart';
 import '../../features/salah/presentation/screens/monthly_calendar_screen.dart';
 import '../../features/salah/presentation/screens/prayer_history_screen.dart';
 import '../../features/salah/presentation/screens/salah_detail_screen.dart';
+import '../../features/salah/presentation/screens/nafl_prayer_details_screen.dart';
+import '../../features/salah/presentation/screens/nafl_prayers_screen.dart';
 import '../../features/salah/presentation/screens/salah_overview_screen.dart';
 import '../../features/dua/domain/entities/category_entity.dart';
 import '../../features/dua/domain/entities/custom_dua_entity.dart';
@@ -63,6 +66,9 @@ import '../../features/reports/presentation/screens/achievements_screen.dart';
 import '../../features/reports/presentation/screens/share_progress_screen.dart';
 import '../../features/reports/presentation/screens/overview_screen.dart';
 import '../../features/reports/presentation/screens/prayer_report_screen.dart';
+import '../../features/contributors/data/contributors_repository.dart';
+import '../../features/contributors/presentation/screens/contributors_listing_screen.dart';
+import '../../features/contributors/presentation/screens/contributor_details_screen.dart';
 import 'route_names.dart';
 
 abstract class AppRouter {
@@ -139,6 +145,16 @@ abstract class AppRouter {
         path: RouteNames.qiblaPath,
         builder: (context, state) => const QiblaScreen(),
       ),
+      GoRoute(
+        name: RouteNames.permissionOnboarding,
+        path: RouteNames.permissionOnboardingPath,
+        builder: (context, state) => const PermissionOnboardingScreen(),
+      ),
+      GoRoute(
+        name: RouteNames.notificationSettings,
+        path: RouteNames.notificationSettingsPath,
+        builder: (context, state) => const NotificationSettingsScreen(),
+      ),
 
       // ── Main Shell Route with Stateful Tab Branches ──
       StatefulShellRoute.indexedStack(
@@ -165,8 +181,7 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.notifications,
                 path: RouteNames.notificationsPath,
-                builder: (context, state) =>
-                    const NotificationsPlaceholderScreen(),
+                builder: (context, state) => const NotificationsScreen(),
               ),
               GoRoute(
                 name: RouteNames.menstrualMode,
@@ -190,11 +205,17 @@ abstract class AppRouter {
                 builder: (context, state) => const SalahOverviewScreen(),
               ),
               GoRoute(
-                name: RouteNames.salahDetail,
-                path: RouteNames.salahDetailPath,
+                name: RouteNames.naflPrayers,
+                path: RouteNames.naflPrayersPath,
+                builder: (context, state) => const NaflPrayersScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.naflPrayerDetails,
+                path: RouteNames.naflPrayerDetailsPath,
                 builder: (context, state) {
-                  final salahName = state.pathParameters['salahName'] ?? 'Fajr';
-                  return SalahDetailScreen(salahName: salahName);
+                  final prayerId =
+                      state.pathParameters['prayerId'] ?? 'tahajjud';
+                  return NaflPrayerDetailsScreen(prayerId: prayerId);
                 },
               ),
               GoRoute(
@@ -206,6 +227,14 @@ abstract class AppRouter {
                 name: RouteNames.salahHistory,
                 path: RouteNames.salahHistoryPath,
                 builder: (context, state) => const PrayerHistoryScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.salahDetail,
+                path: RouteNames.salahDetailPath,
+                builder: (context, state) {
+                  final salahName = state.pathParameters['salahName'] ?? 'Fajr';
+                  return SalahDetailScreen(salahName: salahName);
+                },
               ),
             ],
           ),
@@ -515,7 +544,7 @@ abstract class AppRouter {
               GoRoute(
                 name: RouteNames.nawafil,
                 path: RouteNames.nawafilPath,
-                builder: (context, state) => const NawafilPlaceholderScreen(),
+                builder: (context, state) => const NaflPrayersScreen(),
               ),
               GoRoute(
                 name: RouteNames.fasting,
@@ -544,6 +573,25 @@ abstract class AppRouter {
                 name: RouteNames.settings,
                 path: RouteNames.settingsPath,
                 builder: (context, state) => const SettingsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.contributors,
+                path: RouteNames.contributorsPath,
+                builder: (context, state) => const ContributorsListingScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.contributorDetails,
+                path: RouteNames.contributorDetailsPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'] ?? '';
+                  final contributor = state.extra is Contributor
+                      ? state.extra as Contributor
+                      : null;
+                  return ContributorDetailsScreen(
+                    contributorId: id,
+                    initialContributor: contributor,
+                  );
+                },
               ),
             ],
           ),

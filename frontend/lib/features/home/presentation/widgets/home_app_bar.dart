@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/icon_assets.dart';
+import '../../../notifications/presentation/providers/notification_list_provider.dart';
 
 /// Home screen app bar with hamburger menu, logo, Qibla and notification icons.
-class HomeAppBar extends StatelessWidget {
+class HomeAppBar extends ConsumerWidget {
   final bool isDark;
   const HomeAppBar({super.key, this.isDark = true});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unreadCount = ref.watch(unreadCountProvider);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 4.0),
       child: Row(
@@ -101,7 +105,7 @@ class HomeAppBar extends StatelessWidget {
               const SizedBox(width: 8),
               // Notification bell with unread dot
               _NotificationButton(
-                hasUnread: true,
+                hasUnread: unreadCount > 0,
                 onTap: () => context.push(RouteNames.notificationsPath),
                 isDark: isDark,
               ),

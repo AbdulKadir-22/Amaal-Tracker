@@ -10,4 +10,8 @@ abstract class ImageAssets {
   // Qibla
   static const String qiblaBg = 'assets/images/backgrounds/qibla-bg.webp';
 
+  // Contributors
+  static const String contributorAbdulkadir = 'assets/images/contributers/abdulkadir-avatar.webp';
+  static const String contributorAlfisha = 'assets/images/contributers/alfisha-avatar.webp';
+  static const String contributorRehan = 'assets/images/contributers/rehan-avatar.webp';
 }

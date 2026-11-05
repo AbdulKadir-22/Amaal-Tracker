@@ -74,6 +74,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   void _navigateBasedOnSession() {
     if (!mounted) return;
     try {
+      final prefService = ref.read(preferenceServiceProvider);
+      final hasCompletedOnboarding =
+          prefService.getPermissionOnboardingCompleted();
+
       if (_hasExistingSession == true) {
         final authState = ref.read(authStateNotifierProvider);
         if (authState is AuthAuthenticated) {
@@ -83,6 +87,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             return;
           }
         }
+
+        if (!hasCompletedOnboarding) {
+          context.go(RouteNames.permissionOnboardingPath);
+          return;
+        }
+
         context.go(RouteNames.homePath);
       } else {
         context.go(RouteNames.welcomePath);

@@ -92,6 +92,18 @@ abstract class RouteNames {
   static const String notifications = 'notifications';
   static const String notificationsPath = '/notifications';
 
+  static const String notificationSettings = 'notificationSettings';
+  static const String notificationSettingsPath = '/settings/notifications';
+
+  static const String contributors = 'contributors';
+  static const String contributorsPath = '/contributors';
+
+  static const String contributorDetails = 'contributorDetails';
+  static const String contributorDetailsPath = '/contributors/:id';
+
+  static const String permissionOnboarding = 'permissionOnboarding';
+  static const String permissionOnboardingPath = '/permission-onboarding';
+
   static const String salah = 'salah';
   static const String salahPath = '/salah';
 
@@ -103,6 +115,12 @@ abstract class RouteNames {
 
   static const String salahHistory = 'salahHistory';
   static const String salahHistoryPath = '/salah-history';
+
+  static const String naflPrayers = 'naflPrayers';
+  static const String naflPrayersPath = '/salah/nafl';
+
+  static const String naflPrayerDetails = 'naflPrayerDetails';
+  static const String naflPrayerDetailsPath = '/salah/nafl/:prayerId';
 
   // Quran Module Routes
   static const String quran = 'quran';

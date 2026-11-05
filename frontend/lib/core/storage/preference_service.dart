@@ -45,4 +45,72 @@ class PreferenceService {
   /// Save Quran reader show translation
   Future<bool> setQuranReaderShowTranslation(bool show) =>
       _prefs.setBool(StorageKeys.quranReaderShowTranslation, show);
+
+  // --- Notification & Permission Preferences ---
+
+  /// Whether user has completed the one-time permission onboarding
+  bool getPermissionOnboardingCompleted() =>
+      _prefs.getBool(StorageKeys.permissionOnboardingCompleted) ?? false;
+
+  Future<bool> setPermissionOnboardingCompleted(bool completed) =>
+      _prefs.setBool(StorageKeys.permissionOnboardingCompleted, completed);
+
+  /// Salah prayer notifications master toggle (defaults to true)
+  bool getSalahNotificationEnabled() =>
+      _prefs.getBool(StorageKeys.notificationSettingsSalah) ??
+      _prefs.getBool(StorageKeys.notificationSettingsMaghrib) ??
+      true;
+
+  Future<bool> setSalahNotificationEnabled(bool enabled) async {
+    await _prefs.setBool(StorageKeys.notificationSettingsMaghrib, enabled);
+    return _prefs.setBool(StorageKeys.notificationSettingsSalah, enabled);
+  }
+
+  /// Backward-compatible Maghrib getter & setter
+  bool getMaghribNotificationEnabled() => getSalahNotificationEnabled();
+
+  Future<bool> setMaghribNotificationEnabled(bool enabled) =>
+      setSalahNotificationEnabled(enabled);
+
+  /// Zikr reminder notifications master toggle (defaults to true)
+  bool getZikrNotificationEnabled() =>
+      _prefs.getBool(StorageKeys.notificationSettingsZikr) ?? true;
+
+  Future<bool> setZikrNotificationEnabled(bool enabled) =>
+      _prefs.setBool(StorageKeys.notificationSettingsZikr, enabled);
+
+  /// Daily report 9 PM notification toggle (defaults to true)
+  bool getDailyReportNotificationEnabled() =>
+      _prefs.getBool(StorageKeys.notificationSettingsDailyReport) ?? true;
+
+  Future<bool> setDailyReportNotificationEnabled(bool enabled) =>
+      _prefs.setBool(StorageKeys.notificationSettingsDailyReport, enabled);
+
+  /// Cached device coordinates
+  ({double latitude, double longitude})? getCachedLocation() {
+    final lat = _prefs.getDouble(StorageKeys.lastKnownLatitude);
+    final lng = _prefs.getDouble(StorageKeys.lastKnownLongitude);
+    if (lat != null && lng != null) {
+      return (latitude: lat, longitude: lng);
+    }
+    return null;
+  }
+
+  Future<void> setCachedLocation(double lat, double lng) async {
+    await _prefs.setDouble(StorageKeys.lastKnownLatitude, lat);
+    await _prefs.setDouble(StorageKeys.lastKnownLongitude, lng);
+  }
+
+  /// Cached device timezone name
+  String? getLastTimezone() => _prefs.getString(StorageKeys.lastKnownTimezone);
+
+  Future<bool> setLastTimezone(String tz) =>
+      _prefs.setString(StorageKeys.lastKnownTimezone, tz);
+
+  /// Nafl catalog seeded version
+  int getNaflCatalogVersion() =>
+      _prefs.getInt(StorageKeys.naflCatalogVersion) ?? 0;
+
+  Future<bool> setNaflCatalogVersion(int version) =>
+      _prefs.setInt(StorageKeys.naflCatalogVersion, version);
 }

@@ -347,6 +347,15 @@ class SettingsScreen extends ConsumerWidget {
                 _buildSectionCard(
                   children: [
                     SettingsCardItem(
+                      icon: Icons.notifications_none_rounded,
+                      iconColor: AppColors.emeraldDeep,
+                      iconBgColor: const Color(0xFFE8F5E9),
+                      title: 'Notification Settings',
+                      subtitle: 'Configure Maghrib, dhikr, report & exact alarm alerts',
+                      showDivider: true,
+                      onTap: () => context.push(RouteNames.notificationSettingsPath),
+                    ),
+                    SettingsCardItem(
                       icon: Icons.notifications_active_outlined,
                       iconColor: AppColors.emeraldDeep,
                       iconBgColor: const Color(0xFFE8F5E9),
@@ -406,8 +415,17 @@ class SettingsScreen extends ConsumerWidget {
                       iconBgColor: const Color(0xFFE8F5E9),
                       title: 'Privacy Policy',
                       subtitle: 'Terms of service & privacy guidelines',
-                      showDivider: false,
+                      showDivider: true,
                       onTap: () => _launchUrl(context, _privacyUrl),
+                    ),
+                    SettingsCardItem(
+                      icon: Icons.people_outline_rounded,
+                      iconColor: AppColors.emeraldDeep,
+                      iconBgColor: const Color(0xFFE8F5E9),
+                      title: 'Contributors',
+                      subtitle: 'Meet the team behind Amaal Tracker',
+                      showDivider: false,
+                      onTap: () => context.push(RouteNames.contributorsPath),
                     ),
                   ],
                 ),

@@ -8,16 +8,26 @@ import '../../domain/models/streak_result.dart';
 import '../../domain/repositories/salah_repository.dart';
 import '../../domain/usecases/calculate_streak_usecase.dart';
 import '../models/daily_prayer_log.dart';
+import '../models/nafl_log_model.dart';
+import '../models/nafl_prayer_model.dart';
+import '../models/nafl_user_pref_model.dart';
 import '../models/prayer_component_entry.dart';
 import '../models/prayer_entry.dart';
 import '../models/prayer_status.dart';
 import '../models/prayer_type.dart';
+import '../salah_hive_registrar.dart';
+import '../../domain/entities/nafl_log_entity.dart';
+import '../../domain/entities/nafl_prayer_entity.dart';
+import '../../domain/entities/nafl_user_pref_entity.dart';
 
 class SalahRepositoryImpl implements SalahRepository {
   final HiveStorageService _storageService;
   final CalculateStreakUseCase _calculateStreakUseCase;
   final Box<PrayerEntry>? _entriesBoxOverride;
   final Box<DailyPrayerLog>? _logsBoxOverride;
+  final Box<NaflPrayerModel>? _naflCatalogBoxOverride;
+  final Box<NaflLogModel>? _naflLogsBoxOverride;
+  final Box<NaflUserPrefModel>? _naflUserPrefBoxOverride;
 
   // Fallback coordinates (Mecca) when device location is unavailable.
   static const double defaultLat = AppConstants.kaabaLatitude;
@@ -28,16 +38,31 @@ class SalahRepositoryImpl implements SalahRepository {
     CalculateStreakUseCase calculateStreakUseCase = const CalculateStreakUseCase(),
     Box<PrayerEntry>? entriesBox,
     Box<DailyPrayerLog>? logsBox,
+    Box<NaflPrayerModel>? naflCatalogBox,
+    Box<NaflLogModel>? naflLogsBox,
+    Box<NaflUserPrefModel>? naflUserPrefBox,
   })  : _storageService = storageService,
         _calculateStreakUseCase = calculateStreakUseCase,
         _entriesBoxOverride = entriesBox,
-        _logsBoxOverride = logsBox;
+        _logsBoxOverride = logsBox,
+        _naflCatalogBoxOverride = naflCatalogBox,
+        _naflLogsBoxOverride = naflLogsBox,
+        _naflUserPrefBoxOverride = naflUserPrefBox;
 
   Box<PrayerEntry> get _entriesBox =>
       _entriesBoxOverride ?? Hive.box<PrayerEntry>(StorageKeys.salahPrayerEntriesBox);
 
   Box<DailyPrayerLog> get _logsBox =>
       _logsBoxOverride ?? Hive.box<DailyPrayerLog>(StorageKeys.salahDailyLogsBox);
+
+  Box<NaflPrayerModel> get _naflCatalogBox =>
+      _naflCatalogBoxOverride ?? Hive.box<NaflPrayerModel>(StorageKeys.naflCatalogBox);
+
+  Box<NaflLogModel> get _naflLogsBox =>
+      _naflLogsBoxOverride ?? Hive.box<NaflLogModel>(StorageKeys.naflLogsBox);
+
+  Box<NaflUserPrefModel> get _naflUserPrefBox =>
+      _naflUserPrefBoxOverride ?? Hive.box<NaflUserPrefModel>(StorageKeys.naflUserPrefBox);
 
   @override
   Future<bool> isTodayPeriodMode({DateTime? date}) async {
@@ -398,5 +423,117 @@ class SalahRepositoryImpl implements SalahRepository {
     final m = dt.month.toString().padLeft(2, '0');
     final d = dt.day.toString().padLeft(2, '0');
     return '$y-$m-$d';
+  }
+
+  String _makeNaflLogKey(String prayerId, String dateKey) => '${prayerId}_$dateKey';
+
+  // ── Nafl Prayers Implementation ──
+  @override
+  Future<List<NaflPrayerEntity>> getNaflCatalog() async {
+    if (_naflCatalogBox.isEmpty) {
+      await SalahHiveRegistrar.seedNaflCatalogIfNeeded(
+        catalogBoxOverride: _naflCatalogBox,
+      );
+    }
+    final models = _naflCatalogBox.values.toList()
+      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<NaflPrayerEntity?> getNaflPrayer(String id) async {
+    if (_naflCatalogBox.isEmpty) {
+      await SalahHiveRegistrar.seedNaflCatalogIfNeeded(
+        catalogBoxOverride: _naflCatalogBox,
+      );
+    }
+    return _naflCatalogBox.get(id)?.toEntity();
+  }
+
+  @override
+  Future<NaflLogEntity?> getNaflLog(String prayerId, String dateKey) async {
+    final key = _makeNaflLogKey(prayerId, dateKey);
+    return _naflLogsBox.get(key)?.toEntity();
+  }
+
+  @override
+  Future<Map<String, NaflLogEntity>> getTodayNaflLogs(String dateKey) async {
+    final map = <String, NaflLogEntity>{};
+    for (final log in _naflLogsBox.values) {
+      if (log.dateKey == dateKey) {
+        map[log.prayerId] = log.toEntity();
+      }
+    }
+    return map;
+  }
+
+  @override
+  Future<void> logNaflPrayer({
+    required String prayerId,
+    required String dateKey,
+    required int rakat,
+    String? note,
+  }) async {
+    final key = _makeNaflLogKey(prayerId, dateKey);
+    final existing = _naflLogsBox.get(key);
+    final logModel = NaflLogModel(
+      id: key,
+      prayerId: prayerId,
+      dateKey: dateKey,
+      rakat: rakat,
+      note: note,
+      createdAt: existing?.createdAt ?? DateTime.now(),
+    );
+    await _naflLogsBox.put(key, logModel);
+  }
+
+  @override
+  Future<void> removeNaflLog(String prayerId, String dateKey) async {
+    final key = _makeNaflLogKey(prayerId, dateKey);
+    await _naflLogsBox.delete(key);
+  }
+
+  @override
+  Future<NaflUserPrefEntity> getNaflUserPref(String prayerId) async {
+    final model = _naflUserPrefBox.get(prayerId);
+    return model?.toEntity() ?? NaflUserPrefEntity(prayerId: prayerId);
+  }
+
+  @override
+  Future<void> toggleNaflFavorite(String prayerId) async {
+    final existing = _naflUserPrefBox.get(prayerId);
+    final newModel = NaflUserPrefModel(
+      prayerId: prayerId,
+      isFavorite: !(existing?.isFavorite ?? false),
+      weeklyGoal: existing?.weeklyGoal,
+    );
+    await _naflUserPrefBox.put(prayerId, newModel);
+  }
+
+  @override
+  Future<void> setNaflWeeklyGoal(String prayerId, int? goalDays) async {
+    final existing = _naflUserPrefBox.get(prayerId);
+    final newModel = NaflUserPrefModel(
+      prayerId: prayerId,
+      isFavorite: existing?.isFavorite ?? false,
+      weeklyGoal: goalDays,
+    );
+    await _naflUserPrefBox.put(prayerId, newModel);
+  }
+
+  @override
+  Future<List<bool>> getNaflWeeklyProgress(
+    String prayerId,
+    DateTime weekDate,
+  ) async {
+    final norm = _normalizeDate(weekDate);
+    final monday = norm.subtract(Duration(days: norm.weekday - 1));
+    final progress = <bool>[];
+    for (int i = 0; i < 7; i++) {
+      final day = monday.add(Duration(days: i));
+      final key = _makeNaflLogKey(prayerId, _dateKey(day));
+      progress.add(_naflLogsBox.containsKey(key));
+    }
+    return progress;
   }
 }

@@ -17,6 +17,7 @@ import 'package:amaal_tracker/features/auth/domain/repositories/auth_repository.
 import 'package:amaal_tracker/features/auth/presentation/screens/choose_gender_screen.dart';
 import 'package:amaal_tracker/features/auth/presentation/widgets/gender_selection_card.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TestMockTokenStorage extends TokenStorage {
   @override
@@ -99,8 +100,16 @@ class TestMockAuthRepository implements AuthRepository {
       UserModel(id: '1', name: 'User', email: 'u@example.com', gender: gender, createdAt: DateTime.now());
 
   @override
-  Future<UserEntity> updateProfile({String? name, Gender? gender}) async =>
-      UserModel(id: '1', name: name ?? 'User', email: 'u@example.com', gender: gender, createdAt: DateTime.now());
+  Future<UserEntity> updateProfile({String? name, Gender? gender, DateTime? dateOfBirth, String? country}) async =>
+      UserModel(
+        id: '1',
+        name: name ?? 'User',
+        email: 'u@example.com',
+        gender: gender,
+        dateOfBirth: dateOfBirth,
+        country: country,
+        createdAt: DateTime.now(),
+      );
 
   @override
   Future<UserEntity?> getCachedUser() async => null;
@@ -111,6 +120,14 @@ class TestMockAuthRepository implements AuthRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late SharedPreferences prefs;
+
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({
+      'permission_onboarding_completed': true,
+    });
+    prefs = await SharedPreferences.getInstance();
+  });
 
   Widget createTestableWidget({required GoRouter router}) {
     final conn = TestMockConnectivityService();
@@ -122,6 +139,7 @@ void main() {
 
     return ProviderScope(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
         languageProvider.overrideWithValue(AppLanguage.english),
         connectivityServiceProvider.overrideWithValue(conn),
         authLocalDataSourceProvider.overrideWithValue(local),

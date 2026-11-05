@@ -1,0 +1,98 @@
+[
+  {
+    "id": "abdulkadir-shaikh",
+    "name": "Abdulkadir Shaikh",
+    "role": "App Developer",
+    "roleIcon": "code",
+    "avatar": "assets/images/contributers/abdulkadir-avatar.webp",
+    "summary": "Developing and maintaining the mobile application, backend and core features.",
+    "about": "Developing and maintaining the mobile application, backend and core features of Amaal Tracker.",
+    "contributions": [
+      "Built and maintained the Flutter application.",
+      "Designed and implemented core APIs and services.",
+      "Implemented the Salah module (tracking, reminders, and history).",
+      "Set up the database and overall app architecture.",
+      "Configured builds and published the app to Play Store."
+    ],
+    "links": [
+      {
+        "type": "website",
+        "label": "abdulkadir.in",
+        "url": "https://abdulkadir.in"
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "url": "https://github.com/Abdulkadir-22"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/Abdulkadir-Shaikh"
+      }
+    ]
+  },
+  {
+    "id": "alfisha-ansari",
+    "name": "Alfisha Ansari",
+    "role": "UI/UX Designer",
+    "roleIcon": "design",
+    "avatar": "assets/images/contributers/alfisha-avatar.webp",
+    "summary": "Designed the complete UI/UX, user flows and design system for Amaal Tracker.",
+    "about": "Designed the complete UI/UX, user flows and design system for Amaal Tracker.",
+    "contributions": [
+      "Designed the complete mobile application UI/UX flows in Figma.",
+      "Created the design system, color palette, and Islamic motifs.",
+      "Designed the Salah, Dhikr, Dua, and Habits user experiences.",
+      "Iterated on user feedback for accessible, spiritually uplifting design."
+    ],
+    "links": [
+      {
+        "type": "website",
+        "label": "alfisha.in",
+        "url": "https://alfisha.in"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/alfisha-ansari"
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "url": "https://github.com/alfisha-28"
+      }
+    ]
+  },
+  {
+    "id": "rehan-multani",
+    "name": "Rehan Multani",
+    "role": "Website Developer",
+    "roleIcon": "web",
+    "avatar": "assets/images/contributers/rehan-avatar.webp",
+    "summary": "Contributed in developing the website.",
+    "about": "Contributed in developing the landing page, documentation, and web presence for Amaal Tracker.",
+    "contributions": [
+      "Developed and maintained the official promotional website.",
+      "Built landing pages for feature highlights and app showcase.",
+      "Assisted with web deployment, SEO, and responsive design."
+    ],
+    "links": [
+      {
+        "type": "website",
+        "label": "rehanmultani.com",
+        "url": "https://rehanmultani.com"
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "url": "https://github.com/rehanmultani"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/rehanmultani"
+      }
+    ]
+  }
+]

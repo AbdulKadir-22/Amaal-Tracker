@@ -24,6 +24,9 @@ import 'package:amaal_tracker/features/salah/data/models/daily_prayer_log.dart';
 import 'package:amaal_tracker/features/salah/data/models/prayer_entry.dart';
 import 'package:amaal_tracker/features/salah/data/models/prayer_status.dart';
 import 'package:amaal_tracker/features/salah/data/models/prayer_type.dart';
+import 'package:amaal_tracker/features/salah/domain/entities/nafl_log_entity.dart';
+import 'package:amaal_tracker/features/salah/domain/entities/nafl_prayer_entity.dart';
+import 'package:amaal_tracker/features/salah/domain/entities/nafl_user_pref_entity.dart';
 import 'package:amaal_tracker/features/salah/domain/models/streak_result.dart';
 import 'package:amaal_tracker/features/salah/domain/repositories/salah_repository.dart';
 import 'package:amaal_tracker/features/zikr/domain/entities/zikr_entity.dart';
@@ -63,6 +66,36 @@ class _FakeSalahRepository implements SalahRepository {
 
   @override
   Future<void> updatePrayerStatus(String id, PrayerStatus status, {List? components, bool? isReminderEnabled}) async {}
+
+  @override
+  Future<List<NaflPrayerEntity>> getNaflCatalog() async => [];
+
+  @override
+  Future<NaflPrayerEntity?> getNaflPrayer(String id) async => null;
+
+  @override
+  Future<NaflLogEntity?> getNaflLog(String prayerId, String dateKey) async => null;
+
+  @override
+  Future<Map<String, NaflLogEntity>> getTodayNaflLogs(String dateKey) async => {};
+
+  @override
+  Future<void> logNaflPrayer({required String prayerId, required String dateKey, required int rakat, String? note}) async {}
+
+  @override
+  Future<void> removeNaflLog(String prayerId, String dateKey) async {}
+
+  @override
+  Future<NaflUserPrefEntity> getNaflUserPref(String prayerId) async => NaflUserPrefEntity(prayerId: prayerId);
+
+  @override
+  Future<void> toggleNaflFavorite(String prayerId) async {}
+
+  @override
+  Future<void> setNaflWeeklyGoal(String prayerId, int? goalDays) async {}
+
+  @override
+  Future<List<bool>> getNaflWeeklyProgress(String prayerId, DateTime weekDate) async => List.filled(7, false);
 }
 
 class _FakeQuranRepository implements QuranRepository {

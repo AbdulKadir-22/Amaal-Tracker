@@ -36,6 +36,7 @@ class _DayRolloverLifecycleState extends ConsumerState<DayRolloverLifecycle>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.read(dayRolloverProvider.notifier).checkForRollover();
+      ref.read(notificationSchedulerProvider).rescheduleAllDebounced();
     }
   }
 

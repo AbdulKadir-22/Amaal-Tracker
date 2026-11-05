@@ -2,6 +2,9 @@ import '../../data/models/daily_prayer_log.dart';
 import '../../data/models/prayer_component_entry.dart';
 import '../../data/models/prayer_entry.dart';
 import '../../data/models/prayer_status.dart';
+import '../entities/nafl_log_entity.dart';
+import '../entities/nafl_prayer_entity.dart';
+import '../entities/nafl_user_pref_entity.dart';
 import '../models/streak_result.dart';
 
 abstract class SalahRepository {
@@ -33,4 +36,40 @@ abstract class SalahRepository {
 
   /// Checks if period mode is currently active from MenstrualCycleModel.
   Future<bool> isTodayPeriodMode();
+
+  // ── Nafl Prayers ──
+  /// Returns the complete Nafl prayer catalog sorted by sortOrder.
+  Future<List<NaflPrayerEntity>> getNaflCatalog();
+
+  /// Returns a specific Nafl prayer by its slug ID.
+  Future<NaflPrayerEntity?> getNaflPrayer(String id);
+
+  /// Returns a log for a specific prayer on a specific dateKey (yyyy-MM-dd).
+  Future<NaflLogEntity?> getNaflLog(String prayerId, String dateKey);
+
+  /// Returns all logs for today, keyed by prayerId.
+  Future<Map<String, NaflLogEntity>> getTodayNaflLogs(String dateKey);
+
+  /// Logs or updates completion of a Nafl prayer on a given dateKey.
+  Future<void> logNaflPrayer({
+    required String prayerId,
+    required String dateKey,
+    required int rakat,
+    String? note,
+  });
+
+  /// Removes today's log for a Nafl prayer.
+  Future<void> removeNaflLog(String prayerId, String dateKey);
+
+  /// Gets user preferences (favorite status and weekly goal) for a prayer.
+  Future<NaflUserPrefEntity> getNaflUserPref(String prayerId);
+
+  /// Toggles favorite status for a Nafl prayer.
+  Future<void> toggleNaflFavorite(String prayerId);
+
+  /// Sets or clears the weekly goal (1-7 days) for a Nafl prayer.
+  Future<void> setNaflWeeklyGoal(String prayerId, int? goalDays);
+
+  /// Returns a 7-element list of booleans representing Mon-Sun completion for the given week.
+  Future<List<bool>> getNaflWeeklyProgress(String prayerId, DateTime weekDate);
 }
