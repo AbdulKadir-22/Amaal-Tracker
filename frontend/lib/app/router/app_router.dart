@@ -66,6 +66,9 @@ import '../../features/reports/presentation/screens/achievements_screen.dart';
 import '../../features/reports/presentation/screens/share_progress_screen.dart';
 import '../../features/reports/presentation/screens/overview_screen.dart';
 import '../../features/reports/presentation/screens/prayer_report_screen.dart';
+import '../../features/contributors/data/contributors_repository.dart';
+import '../../features/contributors/presentation/screens/contributors_listing_screen.dart';
+import '../../features/contributors/presentation/screens/contributor_details_screen.dart';
 import 'route_names.dart';
 
 abstract class AppRouter {
@@ -570,6 +573,25 @@ abstract class AppRouter {
                 name: RouteNames.settings,
                 path: RouteNames.settingsPath,
                 builder: (context, state) => const SettingsScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.contributors,
+                path: RouteNames.contributorsPath,
+                builder: (context, state) => const ContributorsListingScreen(),
+              ),
+              GoRoute(
+                name: RouteNames.contributorDetails,
+                path: RouteNames.contributorDetailsPath,
+                builder: (context, state) {
+                  final id = state.pathParameters['id'] ?? '';
+                  final contributor = state.extra is Contributor
+                      ? state.extra as Contributor
+                      : null;
+                  return ContributorDetailsScreen(
+                    contributorId: id,
+                    initialContributor: contributor,
+                  );
+                },
               ),
             ],
           ),

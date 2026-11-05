@@ -58,6 +58,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/images/backgrounds/
+    - assets/images/contributers/
     - assets/data/
     - assets/db/
     - assets/fonts/
