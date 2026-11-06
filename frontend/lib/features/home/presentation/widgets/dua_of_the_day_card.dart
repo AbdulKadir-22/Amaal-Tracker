@@ -1,18 +1,108 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../dua/domain/entities/dua_entity.dart';
+import '../../../reports/domain/services/share_card_exporter.dart';
+import 'shareable_dua_card.dart';
 
 /// Card displaying the Dua of the Day with Arabic text,
-/// English translation, decorative lantern icon, and share button.
-class DuaOfTheDayCard extends StatelessWidget {
+/// English translation, decorative lantern icon, empty state, and share/download actions.
+class DuaOfTheDayCard extends ConsumerStatefulWidget {
   final DuaEntity? dua;
   final bool isLoading;
 
   const DuaOfTheDayCard({super.key, required this.dua, this.isLoading = false});
 
   @override
+  ConsumerState<DuaOfTheDayCard> createState() => _DuaOfTheDayCardState();
+}
+
+class _DuaOfTheDayCardState extends ConsumerState<DuaOfTheDayCard> {
+  final GlobalKey _shareBoundaryKey = GlobalKey();
+  bool _isProcessing = false;
+
+  Future<void> _shareDua(LocalizedStrings s) async {
+    if (widget.dua == null || _isProcessing) return;
+    setState(() => _isProcessing = true);
+    try {
+      final exporter = ref.read(shareCardExporterProvider);
+      final bytes = await exporter.captureBoundary(_shareBoundaryKey);
+      if (bytes == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(s.homeShareDuaError)),
+          );
+        }
+        return;
+      }
+      final message = '${widget.dua!.arabic}\n\n"${widget.dua!.translation}"\n\n${s.homeDuaShareMessage}';
+      await exporter.shareImage(
+        bytes,
+        text: message,
+        subject: s.homeShareDuaSubject,
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(s.homeShareDuaError)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isProcessing = false);
+    }
+  }
+
+  Future<void> _downloadDua(LocalizedStrings s) async {
+    if (widget.dua == null || _isProcessing) return;
+    setState(() => _isProcessing = true);
+    try {
+      final exporter = ref.read(shareCardExporterProvider);
+      final bytes = await exporter.captureBoundary(_shareBoundaryKey);
+      if (bytes == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(s.homeDownloadDuaError)),
+          );
+        }
+        return;
+      }
+      final status = await exporter.saveImageToGallery(
+        bytes,
+        fileName: 'dua_of_the_day_${DateTime.now().millisecondsSinceEpoch}',
+      );
+      if (mounted) {
+        if (status == ShareExportStatus.success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(s.homeDownloadDuaSuccess)),
+          );
+        } else if (status == ShareExportStatus.permissionDenied) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(s.homeDownloadDuaPermission)),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(s.homeDownloadDuaError)),
+          );
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(s.homeDownloadDuaError)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isProcessing = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (isLoading) {
+    final s = LocalizedStrings.of(ref.watch(languageProvider));
+
+    if (widget.isLoading) {
       return Container(
         width: double.infinity,
         padding: const EdgeInsets.all(20),
@@ -30,91 +120,184 @@ class DuaOfTheDayCard extends StatelessWidget {
       );
     }
 
-    if (dua == null) return const SizedBox.shrink();
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: _cardDecoration(),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // ── Decorative lantern icon ──
-          _LanternDecoration(),
-          const SizedBox(width: 12),
-
-          // ── Dua content ──
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header row with title and share icon
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Dua of the Day',
-                      style: TextStyle(
-                        color: AppColors.accentGold,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
+    if (widget.dua == null) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: _cardDecoration(),
+        child: Row(
+          children: [
+            _LanternDecoration(),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Dua of the Day',
+                    style: TextStyle(
+                      color: AppColors.accentGold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
                     ),
-                    GestureDetector(
-                      onTap: () {
-                        // TODO: Phase 3 — share functionality
-                      },
-                      child: Icon(
-                        Icons.share_outlined,
-                        color: AppColors.textMuted.withValues(alpha: 0.6),
-                        size: 18,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-
-                // Arabic text
-                Text(
-                  dua!.arabic,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    height: 1.6,
                   ),
-                  textDirection: TextDirection.rtl,
-                ),
-                const SizedBox(height: 10),
-
-                // English translation
-                Text(
-                  '"${dua!.translation}"',
-                  style: TextStyle(
-                    color: AppColors.textPrimary.withValues(alpha: 0.75),
-                    fontSize: 12.5,
-                    fontStyle: FontStyle.italic,
-                    height: 1.5,
-                  ),
-                ),
-
-                // Reference
-                if (dua!.reference != null && dua!.reference!.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(
-                    '— ${dua!.reference}',
+                    s.homeDuaEmpty,
+                    style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    s.homeDuaEmptySub,
                     style: TextStyle(
-                      color: AppColors.accentGold.withValues(alpha: 0.7),
+                      color: AppColors.textPrimary.withValues(alpha: 0.65),
                       fontSize: 11,
-                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
-              ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final dua = widget.dua!;
+
+    return Stack(
+      children: [
+        // Offscreen repaint boundary for pixel-perfect card capture
+        Positioned(
+          left: -9999,
+          top: -9999,
+          child: SizedBox(
+            width: 400,
+            child: ShareableDuaCard(
+              boundaryKey: _shareBoundaryKey,
+              dua: dua,
             ),
           ),
-        ],
-      ),
+        ),
+
+        // Visible Card
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: _cardDecoration(),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ── Decorative lantern icon ──
+              _LanternDecoration(),
+              const SizedBox(width: 12),
+
+              // ── Dua content ──
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Header row with title and action buttons
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Dua of the Day',
+                          style: TextStyle(
+                            color: AppColors.accentGold,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (_isProcessing)
+                          const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.accentGold,
+                            ),
+                          )
+                        else
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              GestureDetector(
+                                onTap: () => _downloadDua(s),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4.0),
+                                  child: Icon(
+                                    Icons.file_download_outlined,
+                                    color: AppColors.accentGold.withValues(alpha: 0.9),
+                                    size: 19,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              GestureDetector(
+                                onTap: () => _shareDua(s),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4.0),
+                                  child: Icon(
+                                    Icons.share_outlined,
+                                    color: AppColors.accentGold.withValues(alpha: 0.9),
+                                    size: 19,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Arabic text
+                    Text(
+                      dua.arabic,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        height: 1.6,
+                      ),
+                      textDirection: TextDirection.rtl,
+                    ),
+                    const SizedBox(height: 10),
+
+                    // English translation
+                    Text(
+                      '"${dua.translation}"',
+                      style: TextStyle(
+                        color: AppColors.textPrimary.withValues(alpha: 0.75),
+                        fontSize: 12.5,
+                        fontStyle: FontStyle.italic,
+                        height: 1.5,
+                      ),
+                    ),
+
+                    // Reference
+                    if (dua.reference != null && dua.reference!.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        '— ${dua.reference}',
+                        style: TextStyle(
+                          color: AppColors.accentGold.withValues(alpha: 0.7),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

@@ -16,6 +16,8 @@ class SalahRowWidget extends StatelessWidget {
   final LocalizedStrings strings;
   final String todaysSalahLabel;
   final String viewAllLabel;
+  final bool hasLocation;
+  final VoidCallback? onEnableLocation;
   final void Function(PrayerEntry entry)? onRadioTap;
 
   const SalahRowWidget({
@@ -24,6 +26,8 @@ class SalahRowWidget extends StatelessWidget {
     required this.strings,
     this.todaysSalahLabel = "Today's Salah",
     this.viewAllLabel = 'View All',
+    this.hasLocation = true,
+    this.onEnableLocation,
     this.onRadioTap,
   });
 
@@ -78,6 +82,7 @@ class SalahRowWidget extends StatelessWidget {
         SalahCardsRow(
           prayers: prayers,
           strings: strings,
+          hasLocation: hasLocation,
           onRadioTap: onRadioTap,
         ),
       ],

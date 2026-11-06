@@ -183,18 +183,21 @@ class HomeScreen extends ConsumerWidget {
                       state: state,
                       notifier: notifier,
                       prayers: prayers,
+                      hasLocation: salahState.hasLocation,
                       s: s,
                     )
                   else if (state.isRamadanMode)
                     _RamadanModeContent(
                       prayers: prayers,
                       isAllSalahPerformed: isAllSalahPerformed,
+                      hasLocation: salahState.hasLocation,
                       s: s,
                     )
                   else
                     _DefaultModeContent(
                       prayers: prayers,
                       isAllSalahPerformed: isAllSalahPerformed,
+                      hasLocation: salahState.hasLocation,
                       s: s,
                     ),
 
@@ -291,11 +294,13 @@ class _LocationNotice extends ConsumerWidget {
 class _DefaultModeContent extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final bool isAllSalahPerformed;
+  final bool hasLocation;
   final LocalizedStrings s;
 
   const _DefaultModeContent({
     required this.prayers,
     required this.isAllSalahPerformed,
+    this.hasLocation = true,
     required this.s,
   });
 
@@ -310,6 +315,7 @@ class _DefaultModeContent extends ConsumerWidget {
           strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
+          hasLocation: hasLocation,
           onRadioTap: (entry) =>
               showFardQuickMarkBottomSheet(context, ref, entry, s),
         ),
@@ -340,11 +346,13 @@ class _DefaultModeContent extends ConsumerWidget {
 class _RamadanModeContent extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final bool isAllSalahPerformed;
+  final bool hasLocation;
   final LocalizedStrings s;
 
   const _RamadanModeContent({
     required this.prayers,
     required this.isAllSalahPerformed,
+    this.hasLocation = true,
     required this.s,
   });
 
@@ -359,6 +367,7 @@ class _RamadanModeContent extends ConsumerWidget {
           strings: s,
           todaysSalahLabel: s.homeTodaysSalah,
           viewAllLabel: s.homeViewAll,
+          hasLocation: hasLocation,
           onRadioTap: (entry) =>
               showFardQuickMarkBottomSheet(context, ref, entry, s),
         ),
@@ -397,12 +406,14 @@ class _MenstrualModeContent extends StatelessWidget {
   final HomeState state;
   final HomeNotifier notifier;
   final List<PrayerEntry> prayers;
+  final bool hasLocation;
   final LocalizedStrings s;
 
   const _MenstrualModeContent({
     required this.state,
     required this.notifier,
     required this.prayers,
+    this.hasLocation = true,
     required this.s,
   });
 
@@ -444,7 +455,12 @@ class _MenstrualModeContent extends StatelessWidget {
           prefixIconColor: MenstrualColors.menstrualDisabledText,
         ),
         const SizedBox(height: 12),
-        SalahCardsRow(prayers: prayers, strings: s, isLocked: true),
+        SalahCardsRow(
+          prayers: prayers,
+          strings: s,
+          isLocked: true,
+          hasLocation: hasLocation,
+        ),
         const SizedBox(height: 6),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4.0),

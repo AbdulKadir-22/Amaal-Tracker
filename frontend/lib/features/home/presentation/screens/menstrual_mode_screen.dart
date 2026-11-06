@@ -10,6 +10,7 @@ import '../../../salah/data/models/prayer_entry.dart';
 import '../providers/home_state_provider.dart';
 import '../widgets/home_background.dart';
 import '../widgets/ibadah_small_tile.dart';
+import '../widgets/menstrual_calendar_bottom_sheet.dart';
 import '../widgets/salah_cards_row.dart';
 
 /// Real Menstrual Mode screen matching design specifications.
@@ -22,7 +23,8 @@ class MenstrualModeScreen extends ConsumerWidget {
     final state = ref.watch(homeStateProvider);
     final notifier = ref.read(homeStateProvider.notifier);
     final isActive = state.isMenstrualModeActive;
-    final prayers = ref.watch(salahTodayPrayersProvider);
+    final salahState = ref.watch(salahStateNotifierProvider);
+    final prayers = salahState.todayPrayers;
     final s = LocalizedStrings.of(ref.watch(languageProvider));
 
     return Scaffold(
@@ -103,7 +105,7 @@ class MenstrualModeScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // ── 1. Status Card ──
-                          _buildStatusCard(context, state, notifier, isActive),
+                          _buildStatusCard(context, state, notifier, isActive, s),
                           const SizedBox(height: 16),
 
                           // ── 2. Salah is paused Info Banner ──
@@ -111,11 +113,11 @@ class MenstrualModeScreen extends ConsumerWidget {
                           const SizedBox(height: 20),
 
                           // ── 3. Salah Prayers (Paused) Section ──
-                          _buildSalahPausedSection(prayers, s),
+                          _buildSalahPausedSection(prayers, s, hasLocation: salahState.hasLocation),
                           const SizedBox(height: 20),
 
                           // ── 4. Other Ibadah (Active) Section ──
-                          _buildOtherIbadahSection(context),
+                          _buildOtherIbadahSection(context, s),
                           const SizedBox(height: 20),
 
                           // ── 5. Reassurance Card ──
@@ -143,6 +145,7 @@ class MenstrualModeScreen extends ConsumerWidget {
     HomeState state,
     HomeNotifier notifier,
     bool isActive,
+    LocalizedStrings s,
   ) {
     return Container(
       width: double.infinity,
@@ -230,44 +233,52 @@ class MenstrualModeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 14),
 
-                    // View Period Calendar Button (Stub)
-                    GestureDetector(
-                      onTap: () {
-                        // TODO: Phase 4 — Period Calendar view
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: MenstrualColors.menstrualCard,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: MenstrualColors.menstrualBorder,
-                            width: 1,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Icon(
-                              Icons.calendar_month_rounded,
-                              color: MenstrualColors.menstrualDark,
-                              size: 16,
+                    // View Period Calendar Button
+                    Consumer(
+                      builder: (context, ref, _) {
+                        return GestureDetector(
+                          onTap: () {
+                            MenstrualCalendarBottomSheet.show(
+                              context,
+                              storageService: ref.read(hiveStorageServiceProvider),
+                              strings: s,
+                            );
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
                             ),
-                            SizedBox(width: 6),
-                            Text(
-                              'View Period Calendar',
-                              style: TextStyle(
-                                color: MenstrualColors.menstrualTextPrimary,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w600,
+                            decoration: BoxDecoration(
+                              color: MenstrualColors.menstrualCard,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: MenstrualColors.menstrualBorder,
+                                width: 1,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.calendar_month_rounded,
+                                  color: MenstrualColors.menstrualDark,
+                                  size: 16,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  s.homeMenstrualViewCalendar,
+                                  style: const TextStyle(
+                                    color: MenstrualColors.menstrualTextPrimary,
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -418,8 +429,9 @@ class MenstrualModeScreen extends ConsumerWidget {
   /// 3. Salah Prayers (Paused) Section
   Widget _buildSalahPausedSection(
     List<PrayerEntry> prayers,
-    LocalizedStrings s,
-  ) {
+    LocalizedStrings s, {
+    bool hasLocation = true,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -444,7 +456,12 @@ class MenstrualModeScreen extends ConsumerWidget {
         const SizedBox(height: 12),
 
         // Row of 5 locked Salah cards
-        SalahCardsRow(prayers: prayers, strings: s, isLocked: true),
+        SalahCardsRow(
+          prayers: prayers,
+          strings: s,
+          isLocked: true,
+          hasLocation: hasLocation,
+        ),
         const SizedBox(height: 8),
         const Text(
           'Salah will be automatically enabled after your period ends.',
@@ -458,7 +475,7 @@ class MenstrualModeScreen extends ConsumerWidget {
   }
 
   /// 4. Other Ibadah (Active) Section
-  Widget _buildOtherIbadahSection(BuildContext context) {
+  Widget _buildOtherIbadahSection(BuildContext context, LocalizedStrings s) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -517,8 +534,9 @@ class MenstrualModeScreen extends ConsumerWidget {
             Expanded(
               child: IbadahSmallTile(
                 icon: Icons.record_voice_over_rounded,
-                title: "Du'a",
-                subtitle: "Keep making du'a",
+                title: s.homeDua,
+                subtitle: s.homeDuaSubtitle,
+                route: RouteNames.duaPath,
                 style: IbadahSmallTileStyle.menstrual,
               ),
             ),
@@ -530,27 +548,29 @@ class MenstrualModeScreen extends ConsumerWidget {
             Expanded(
               child: IbadahSmallTile(
                 icon: Icons.checklist_rounded,
-                title: 'Daily Habits',
-                subtitle: 'Build good habits',
-                route: RouteNames.dailyHabitsPath,
+                title: s.homeDailyHabits,
+                subtitle: s.homeDailyHabitsSubtitle,
+                route: RouteNames.habitDashboardPath,
                 style: IbadahSmallTileStyle.menstrual,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: IbadahSmallTile(
-                icon: Icons.assignment_rounded,
-                title: 'Ibadah Log',
-                subtitle: 'Track your ibadah',
+                icon: Icons.book_rounded,
+                title: s.homeJournal,
+                subtitle: s.homeJournalSubtitle,
+                route: RouteNames.journalListPath,
                 style: IbadahSmallTileStyle.menstrual,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: IbadahSmallTile(
-                icon: Icons.edit_note_rounded,
-                title: 'Notes',
-                subtitle: 'Write reflections',
+                icon: Icons.person_rounded,
+                title: s.homeProfile,
+                subtitle: s.homeProfileSubtitle,
+                route: RouteNames.profilePath,
                 style: IbadahSmallTileStyle.menstrual,
               ),
             ),

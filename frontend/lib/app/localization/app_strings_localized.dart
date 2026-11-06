@@ -1825,6 +1825,11 @@ class LocalizedStrings {
       homeDownloadDuaPermission: 'گیلری کی اجازت مسترد کر دی گئی۔',
       homeShareDuaError: 'دعا کارڈ شیئر کرنے میں ناکامی۔',
       homeShareDuaSubject: 'آج کی دعا - اعمال ٹریکر',
+      homeSalahNoLocationTitle: 'مقام فعال کریں',
+      homeSalahNoLocationSub:
+          'آپ کے شہر کے لیے نماز کے درست اوقات معلوم کرنے کے لیے مقام کی ضرورت ہے۔',
+      homeSalahEnableLocationCta: 'مقام فعال کریں',
+      homeSalahTimeUnknown: '--:--',
       homeMenstrualMode: 'حیض موڈ',
       homeMenstrualModeSubtitle: 'نماز کا ریکارڈ معطل ہے۔ دیگر عبادات کا ریکارڈ جاری رہے گا۔',
       homeMenstrualActiveLabel: '♥ فعال',
@@ -2224,6 +2229,11 @@ class LocalizedStrings {
       homeDownloadDuaPermission: 'गैलरी अनुमति अस्वीकृत।',
       homeShareDuaError: 'दुआ कार्ड साझा करने में विफल।',
       homeShareDuaSubject: 'आज की दुआ - अमाल ट्रैकर',
+      homeSalahNoLocationTitle: 'स्थान सक्षम करें',
+      homeSalahNoLocationSub:
+          'आपके शहर के लिए नमाज़ का सही समय जानने के लिए स्थान की आवश्यकता है।',
+      homeSalahEnableLocationCta: 'स्थान सक्षम करें',
+      homeSalahTimeUnknown: '--:--',
       homeMenstrualMode: 'माहवारी मोड',
       homeMenstrualModeSubtitle: 'नमाज़ ट्रैकिंग रुकी हुई है। अन्य इबादत ट्रैकिंग जारी रहेगी।',
       homeMenstrualActiveLabel: '♥ सक्रिय',

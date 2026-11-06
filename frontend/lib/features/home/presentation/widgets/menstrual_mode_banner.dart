@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/localization/app_strings_localized.dart';
-import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../providers/home_state_provider.dart';
 
@@ -80,28 +78,12 @@ class MenstrualModeBanner extends ConsumerWidget {
           ),
           const SizedBox(width: 8),
 
-          // Switch toggle + chevron button
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Switch(
-                value: false,
-                onChanged: (val) => notifier.toggleMenstrualMode(val),
-                activeThumbColor: AppColors.primaryMedium,
-                activeTrackColor: AppColors.surfaceBorderAccent,
-              ),
-              GestureDetector(
-                onTap: () => context.push(RouteNames.menstrualModePath),
-                child: const Padding(
-                  padding: EdgeInsets.all(4.0),
-                  child: Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.onSurfaceMuted,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ],
+          // Switch toggle
+          Switch(
+            value: false,
+            onChanged: (val) => notifier.toggleMenstrualMode(val),
+            activeThumbColor: AppColors.primaryMedium,
+            activeTrackColor: AppColors.surfaceBorderAccent,
           ),
         ],
       ),

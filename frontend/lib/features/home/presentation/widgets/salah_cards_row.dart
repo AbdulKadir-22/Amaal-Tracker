@@ -15,6 +15,7 @@ class SalahCardsRow extends ConsumerWidget {
   final List<PrayerEntry> prayers;
   final LocalizedStrings strings;
   final bool isLocked;
+  final bool hasLocation;
   final void Function(PrayerEntry entry)? onRadioTap;
 
   const SalahCardsRow({
@@ -22,6 +23,7 @@ class SalahCardsRow extends ConsumerWidget {
     required this.prayers,
     required this.strings,
     this.isLocked = false,
+    this.hasLocation = true,
     this.onRadioTap,
   });
 
@@ -45,7 +47,9 @@ class SalahCardsRow extends ConsumerWidget {
                     prayer.date,
                     userGender,
                   ),
-                  time: DateTimeFormatter.time(prayer.scheduledTime),
+                  time: hasLocation
+                      ? DateTimeFormatter.time(prayer.scheduledTime)
+                      : strings.homeSalahTimeUnknown,
                   icon: iconForPrayer(prayer.prayerType),
                   isCompleted: prayer.isPerformed,
                   isLocked: isLocked,
