@@ -161,6 +161,20 @@ class HomeNotifier extends StateNotifier<HomeState> {
     final isMenstrualActive = await _salahRepository.isTodayPeriodMode();
     if (!mounted) return;
 
+    if (isMenstrualActive && cycle != null) {
+      final now = DateTime.now();
+      final todayNorm = DateTime(now.year, now.month, now.day);
+      final activeDates = List<DateTime>.from(cycle.activeDates);
+      if (!activeDates.any((d) =>
+          d.year == todayNorm.year &&
+          d.month == todayNorm.month &&
+          d.day == todayNorm.day)) {
+        activeDates.add(todayNorm);
+        final updatedCycle = cycle.copyWith(activeDates: activeDates);
+        _hiveStorageService.saveMenstrualCycle(updatedCycle);
+      }
+    }
+
     state = HomeState(
       hijriDate: _computeHijriDate(),
       gregorianDate: _computeGregorianDate(),
@@ -220,11 +234,20 @@ class HomeNotifier extends StateNotifier<HomeState> {
     if (isActive) {
       final now = DateTime.now();
       final expectedEnd = now.add(const Duration(days: 7));
+      final activeDates = List<DateTime>.from(currentCycle?.activeDates ?? []);
+      final todayNorm = DateTime(now.year, now.month, now.day);
+      if (!activeDates.any((d) =>
+          d.year == todayNorm.year &&
+          d.month == todayNorm.month &&
+          d.day == todayNorm.day)) {
+        activeDates.add(todayNorm);
+      }
       final newCycle = MenstrualCycleModel(
         startDate: now,
         expectedEndDate: expectedEnd,
         isActive: true,
         history: currentCycle?.history ?? [],
+        activeDates: activeDates,
       );
 
       _hiveStorageService.saveMenstrualCycle(newCycle);
@@ -239,6 +262,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
       final history = List<MenstrualCycleEntry>.from(
         currentCycle?.history ?? [],
       );
+      final activeDates = List<DateTime>.from(currentCycle?.activeDates ?? []);
       if (currentCycle?.startDate != null) {
         history.add(
           MenstrualCycleEntry(
@@ -253,6 +277,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
         expectedEndDate: null,
         isActive: false,
         history: history,
+        activeDates: activeDates,
       );
 
       _hiveStorageService.saveMenstrualCycle(updatedCycle);
@@ -284,12 +309,16 @@ final homeStateProvider = StateNotifierProvider<HomeNotifier, HomeState>((ref) {
   final currentAuth = ref.read(authStateNotifierProvider);
   if (currentAuth is AuthAuthenticated) {
     notifier.syncGender(currentAuth.user.gender);
+  } else if (currentAuth is AuthGuest) {
+    notifier.syncGender(currentAuth.gender);
   }
 
   // Listen to Auth state to automatically sync Gender on subsequent changes
   ref.listen(authStateNotifierProvider, (previous, current) {
     if (current is AuthAuthenticated) {
       notifier.syncGender(current.user.gender);
+    } else if (current is AuthGuest) {
+      notifier.syncGender(current.gender);
     }
   });
 

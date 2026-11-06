@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../../core/widgets/module_background.dart';
@@ -84,6 +85,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         initialDob =
             '${_selectedDob!.day} ${months[_selectedDob!.month - 1]} ${_selectedDob!.year}';
       }
+    } else if (authState is AuthGuest) {
+      initialName = authState.name;
+      _selectedGender = authState.gender;
+      initialEmail = '';
     }
 
     _nameController = TextEditingController(text: initialName);
@@ -238,6 +243,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final homeState = ref.watch(homeStateProvider);
+    final authState = ref.watch(authStateNotifierProvider);
+    final currentLanguage = ref.watch(languageProvider);
+    final localized = LocalizedStrings.of(currentLanguage);
+    final isGuest = authState is AuthGuest;
 
     HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
     if (homeState.isRamadanMode) {
@@ -350,21 +359,61 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   ),
                   const SizedBox(height: 18),
 
-                  // ── Email Address (Read-only) ──
-                  _buildFieldLabel('Email Address'),
-                  TextFormField(
-                    controller: _emailController,
-                    enabled: false,
-                    style: const TextStyle(
-                      color: AppColors.onSurfaceStrong,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                  // ── Email Address (Read-only / Guest mode) ──
+                  if (isGuest) ...[
+                    _buildFieldLabel('Account Status'),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.surfaceBorder, width: 1.2),
+                      ),
+                      child: Row(
+                        children: [
+                          _buildIconPrefix(Icons.person_outline_rounded),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  localized.guestModeBadge,
+                                  style: const TextStyle(
+                                    color: AppColors.onSurfaceStrong,
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Text(
+                                  localized.guestNoEmail,
+                                  style: const TextStyle(
+                                    color: AppColors.onSurfaceMuted,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    decoration: _inputDecoration(
-                      icon: Icons.mail_outline_rounded,
-                      hintText: 'Not set',
+                  ] else ...[
+                    _buildFieldLabel('Email Address'),
+                    TextFormField(
+                      controller: _emailController,
+                      enabled: false,
+                      style: const TextStyle(
+                        color: AppColors.onSurfaceStrong,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      decoration: _inputDecoration(
+                        icon: Icons.mail_outline_rounded,
+                        hintText: 'Not set',
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: 18),
 
                   // ── Date of Birth ──

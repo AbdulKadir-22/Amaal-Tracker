@@ -13,9 +13,11 @@ This directory contains the feature-first implementation of the **Authentication
    - [4. Profile Completion (Gender Selection)](#4-profile-completion-gender-selection)
    - [5. Password Reset Flow](#5-password-reset-flow)
    - [6. Logout & Session Invalidation](#6-logout--session-invalidation)
+   - [7. Guest Mode (Skip Signup) Flow](#7-guest-mode-skip-signup-flow)
 3. [Offline-First Architecture & Sync Strategy](#offline-first-architecture--sync-strategy)
 4. [Token Storage & Security](#token-storage--security)
-5. [Layer Structure & Key Files](#layer-structure--key-files)
+5. [Guest Mode Storage Keys](#storage-keys-for-guest-mode)
+6. [Layer Structure & Key Files](#layer-structure--key-files)
 
 ---
 
@@ -55,7 +57,8 @@ This directory contains the feature-first implementation of the **Authentication
 The authentication module relies on a single source of truth managed by `AuthNotifier` (`AuthState`). It maintains one of the following states:
 - **`AuthInitial`**: Uninitialized auth state.
 - **`AuthLoading`**: Async operation in progress.
-- **`AuthAuthenticated(UserEntity user, ...)`**: User actively logged in.
+- **`AuthAuthenticated(UserEntity user, ...)`**: User actively logged in with verified tokens.
+- **`AuthGuest(String name, Gender? gender, bool isComplete)`**: Guest session active with purely local persistence.
 - **`AuthUnauthenticated`**: User logged out or session invalid.
 - **`AuthError(String message)`**: Error during authentication action.
 
@@ -146,9 +149,47 @@ App Launch ──> SplashScreen ──> AuthNotifier.checkExistingSession()
 1. Triggered via Settings screen or Drawer sidebar.
 2. `AuthNotifier.logout()` executes:
    - `TokenStorage.clearTokens()` deletes `access_token`, `refresh_token`, and `reset_token`.
-   - `AuthLocalDataSource.clearAll()` clears cached user profile and pending sync queue in Hive.
+   - `AuthLocalDataSource.clearAll()` clears cached user profile, guest session keys, and pending sync queue in Hive.
    - State becomes `AuthUnauthenticated`.
 3. GoRouter navigates to `/welcome` and resets navigation stack.
+
+---
+
+### 7. Guest Mode (Skip Signup) Flow
+```
+WelcomeScreen ──["Skip Signup"]──> GuestNameModal (name input)
+                                           │
+                                           ▼
+                                  ChooseGenderScreen
+                                           │
+                                           ▼
+                           PermissionOnboarding / HomeScreen
+```
+1. **Name Modal**:
+   - User taps "Skip Signup" on `WelcomeScreen`.
+   - `GuestNameModal` collects trimmed name (2–40 characters, Unicode/Arabic/Urdu supported).
+   - Calling `startGuestSession(name)` saves `guest_name` in Hive `user_box` with `is_guest: true`, `is_guest_complete: false`.
+2. **Gender Selection**:
+   - Router navigates to `ChooseGenderScreen` with `isGuest: true`.
+   - On confirmation, `completeGuestProfile(gender)` sets `guest_gender` and `is_guest_complete: true`.
+   - Does **not** call any remote API endpoints or enqueue sync items.
+   - Navigates to `/home` (clearing auth stack) or `/permission-onboarding` if first launch.
+3. **Session Bootstrap**:
+   - On app restart, `SplashScreen` calls `checkExistingSession()`.
+   - If a complete guest profile is found, the app boots directly into `/home`.
+   - If partial (name saved, gender missing), it resumes at `/choose-gender`.
+4. **Data Isolation & Upgrade**:
+   - Guests never store tokens in Flutter Secure Storage.
+   - `SyncService` is guarded: offline sync queue and network requests are bypassed for guests.
+   - When a guest subsequently logs in or signs up, the guest flags are cleared while preserving all local ibadah logs (salah, habits, journal, zikr, quran).
+
+---
+
+## Storage Keys for Guest Mode
+- `StorageKeys.guestName`: `'guest_name'`
+- `StorageKeys.guestGender`: `'guest_gender'`
+- `StorageKeys.isGuest`: `'is_guest'`
+- `StorageKeys.isGuestComplete`: `'is_guest_complete'`
 
 ---
 
@@ -184,15 +225,18 @@ features/auth/
 │       └── auth_repository_impl.dart      # Orchestrates local/remote datasources & sync
 ├── domain/
 │   ├── entities/
+│   │   ├── guest_profile_entity.dart      # Guest domain entity (name, gender, completion)
 │   │   └── user_entity.dart               # Core domain entity (User)
 │   ├── repositories/
 │   │   └── auth_repository.dart           # Repository interface contract
 │   └── usecases/
+│       ├── complete_guest_profile_usecase.dart
 │       ├── complete_profile_usecase.dart
 │       ├── login_usecase.dart
 │       ├── request_password_reset_usecase.dart
 │       ├── resend_verification_code_usecase.dart
 │       ├── reset_password_usecase.dart
+│       ├── save_guest_name_usecase.dart
 │       ├── signup_usecase.dart
 │       ├── social_login_usecase.dart
 │       └── verify_email_usecase.dart
@@ -210,5 +254,6 @@ features/auth/
     │   ├── splash_screen.dart
     │   └── welcome_screen.dart
     └── widgets/
-        └── gender_selection_card.dart
+        ├── gender_selection_card.dart
+        └── guest_name_modal.dart
 ```

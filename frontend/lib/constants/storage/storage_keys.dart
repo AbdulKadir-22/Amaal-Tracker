@@ -17,6 +17,12 @@ abstract class StorageKeys {
   static const String quranReaderFontSize = 'quran_reader_font_size';
   static const String quranReaderShowTranslation = 'quran_reader_show_translation';
 
+  // Guest Mode Storage Keys
+  static const String guestName = 'guest_name';
+  static const String guestGender = 'guest_gender';
+  static const String isGuest = 'is_guest';
+  static const String isGuestComplete = 'is_guest_complete';
+
   // Notifications & Permissions
   static const String permissionOnboardingCompleted = 'permission_onboarding_completed';
   static const String notificationsBox = 'notifications_box';

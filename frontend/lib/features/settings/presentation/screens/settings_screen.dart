@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/app_language.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../../core/widgets/module_background.dart';
+import '../../../auth/presentation/providers/auth_state_provider.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
 import '../widgets/settings_card_item.dart';
@@ -280,6 +282,9 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final homeState = ref.watch(homeStateProvider);
     final currentLanguage = ref.watch(languageProvider);
+    final localized = LocalizedStrings.of(currentLanguage);
+    final authState = ref.watch(authStateNotifierProvider);
+    final isGuest = authState is AuthGuest;
 
     HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
     if (homeState.isRamadanMode) {
@@ -443,31 +448,58 @@ class SettingsScreen extends ConsumerWidget {
 
                 // Account Actions
                 _buildSectionHeader('ACCOUNT'),
-                Container(
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF7F7),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: const Color(0xFFFFE3E3),
-                      width: 1,
+                if (isGuest)
+                  Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFBF0),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: AppColors.accentGold.withValues(alpha: 0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: SettingsCardItem(
+                      icon: Icons.login_rounded,
+                      iconColor: AppColors.accentGold,
+                      iconBgColor: AppColors.accentGold.withValues(alpha: 0.15),
+                      title: localized.guestSignInOrCreateAccount,
+                      titleColor: AppColors.accentGold,
+                      subtitle: localized.guestSignInSubtitle,
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.accentGold,
+                        size: 20,
+                      ),
+                      showDivider: false,
+                      onTap: () => context.push(RouteNames.loginPath),
+                    ),
+                  )
+                else
+                  Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF7F7),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: const Color(0xFFFFE3E3),
+                        width: 1,
+                      ),
+                    ),
+                    child: SettingsCardItem(
+                      icon: Icons.logout_rounded,
+                      iconColor: const Color(0xFFFF4D4F),
+                      iconBgColor: const Color(0xFFFFECEC),
+                      title: 'Log Out',
+                      titleColor: const Color(0xFFFF4D4F),
+                      subtitle: 'Sign out from this device',
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: Color(0xFFFF4D4F),
+                        size: 20,
+                      ),
+                      showDivider: false,
+                      onTap: () => _showLogoutDialog(context, ref),
                     ),
                   ),
-                  child: SettingsCardItem(
-                    icon: Icons.logout_rounded,
-                    iconColor: const Color(0xFFFF4D4F),
-                    iconBgColor: const Color(0xFFFFECEC),
-                    title: 'Log Out',
-                    titleColor: const Color(0xFFFF4D4F),
-                    subtitle: 'Sign out from this device',
-                    trailing: const Icon(
-                      Icons.chevron_right_rounded,
-                      color: Color(0xFFFF4D4F),
-                      size: 20,
-                    ),
-                    showDivider: false,
-                    onTap: () => _showLogoutDialog(context, ref),
-                  ),
-                ),
 
                 const SizedBox(height: 32),
 

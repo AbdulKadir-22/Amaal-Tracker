@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
@@ -220,6 +221,10 @@ class ProfileScreen extends ConsumerWidget {
     final homeState = ref.watch(homeStateProvider);
     final authState = ref.watch(authStateNotifierProvider);
     final profileState = ref.watch(profileStateNotifierProvider);
+    final currentLanguage = ref.watch(languageProvider);
+    final localized = LocalizedStrings.of(currentLanguage);
+
+    final isGuest = authState is AuthGuest;
 
     HomeBackgroundMode bgMode = HomeBackgroundMode.defaultMode;
     if (homeState.isRamadanMode) {
@@ -230,7 +235,7 @@ class ProfileScreen extends ConsumerWidget {
     }
 
     String name = 'User';
-    String email = 'Not set';
+    String email = isGuest ? localized.guestNoEmail : 'Not set';
     Gender? userGender;
     String genderText = 'Not set';
     String dobText = 'Not set';
@@ -242,6 +247,8 @@ class ProfileScreen extends ConsumerWidget {
       }
       if (profileState.profile.email.isNotEmpty) {
         email = profileState.profile.email;
+      } else if (isGuest) {
+        email = localized.guestNoEmail;
       }
       userGender = profileState.profile.gender;
       if (userGender != null) {
@@ -271,6 +278,15 @@ class ProfileScreen extends ConsumerWidget {
       if (authState.user.country != null &&
           authState.user.country!.isNotEmpty) {
         countryText = authState.user.country!;
+      }
+    } else if (authState is AuthGuest) {
+      if (authState.name.isNotEmpty) {
+        name = authState.name;
+      }
+      email = localized.guestNoEmail;
+      userGender = authState.gender;
+      if (userGender != null) {
+        genderText = userGender == Gender.female ? 'Female' : 'Male';
       }
     }
 
@@ -522,32 +538,59 @@ class ProfileScreen extends ConsumerWidget {
 
                 const SizedBox(height: 16),
 
-                // ── Logout Card ──
-                Container(
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF7F7),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: const Color(0xFFFFE3E3),
-                      width: 1,
+                // ── Logout or Guest Sign In Card ──
+                if (isGuest)
+                  Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFBF0),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppColors.accentGold.withValues(alpha: 0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: SettingsCardItem(
+                      icon: Icons.login_rounded,
+                      iconColor: AppColors.accentGold,
+                      iconBgColor: AppColors.accentGold.withValues(alpha: 0.15),
+                      title: localized.guestSignInOrCreateAccount,
+                      titleColor: AppColors.accentGold,
+                      subtitle: localized.guestSignInSubtitle,
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.accentGold,
+                        size: 20,
+                      ),
+                      showDivider: false,
+                      onTap: () => context.push(RouteNames.loginPath),
+                    ),
+                  )
+                else
+                  Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF7F7),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFFFFE3E3),
+                        width: 1,
+                      ),
+                    ),
+                    child: SettingsCardItem(
+                      icon: Icons.logout_rounded,
+                      iconColor: const Color(0xFFFF4D4F),
+                      iconBgColor: const Color(0xFFFFECEC),
+                      title: 'Logout',
+                      titleColor: const Color(0xFFFF4D4F),
+                      subtitle: 'Sign out from your account',
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: Color(0xFFFF4D4F),
+                        size: 20,
+                      ),
+                      showDivider: false,
+                      onTap: () => _showLogoutDialog(context, ref),
                     ),
                   ),
-                  child: SettingsCardItem(
-                    icon: Icons.logout_rounded,
-                    iconColor: const Color(0xFFFF4D4F),
-                    iconBgColor: const Color(0xFFFFECEC),
-                    title: 'Logout',
-                    titleColor: const Color(0xFFFF4D4F),
-                    subtitle: 'Sign out from your account',
-                    trailing: const Icon(
-                      Icons.chevron_right_rounded,
-                      color: Color(0xFFFF4D4F),
-                      size: 20,
-                    ),
-                    showDivider: false,
-                    onTap: () => _showLogoutDialog(context, ref),
-                  ),
-                ),
 
                 const SizedBox(height: 40),
               ],

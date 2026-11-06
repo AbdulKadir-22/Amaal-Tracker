@@ -86,6 +86,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             context.go(RouteNames.chooseGenderPath);
             return;
           }
+        } else if (authState is AuthGuest) {
+          if (!authState.isComplete || authState.gender == null) {
+            context.go(
+              RouteNames.chooseGenderPath,
+              extra: {'isGuest': true},
+            );
+            return;
+          }
         }
 
         if (!hasCompletedOnboarding) {

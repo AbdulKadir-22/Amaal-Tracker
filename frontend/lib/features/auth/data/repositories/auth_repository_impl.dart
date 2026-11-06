@@ -4,6 +4,7 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/network/connectivity_service.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../../../core/sync/sync_service.dart';
+import '../../domain/entities/guest_profile_entity.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_local_datasource.dart';
@@ -65,6 +66,9 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
     );
     await localDataSource.saveUser(user);
+    // TODO(backend): When upgrading from guest to registered account, trigger guest-to-account remote data sync here.
+    // Local Hive data (salah, habits, journal, zikr, quran progress) is preserved untouched.
+    await clearGuestProfile();
     return user;
   }
 
@@ -81,6 +85,9 @@ class AuthRepositoryImpl implements AuthRepository {
     );
     if (user.id.isNotEmpty) {
       await localDataSource.saveUser(user);
+      // TODO(backend): When upgrading from guest to registered account, trigger guest-to-account remote data sync here.
+      // Local Hive data (salah, habits, journal, zikr, quran progress) is preserved untouched.
+      await clearGuestProfile();
     }
     return user;
   }
@@ -89,6 +96,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<UserEntity> loginWithGoogle() async {
     final user = await remoteDataSource.loginWithGoogle();
     await localDataSource.saveUser(user);
+    // TODO(backend): When upgrading from guest to registered account, trigger guest-to-account remote data sync here.
+    // Local Hive data (salah, habits, journal, zikr, quran progress) is preserved untouched.
+    await clearGuestProfile();
     return user;
   }
 
@@ -105,6 +115,9 @@ class AuthRepositoryImpl implements AuthRepository {
     );
     if (!isPasswordReset && user.id.isNotEmpty) {
       await localDataSource.saveUser(user);
+      // TODO(backend): When upgrading from guest to registered account, trigger guest-to-account remote data sync here.
+      // Local Hive data (salah, habits, journal, zikr, quran progress) is preserved untouched.
+      await clearGuestProfile();
     }
     return user;
   }
@@ -222,6 +235,29 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<void> saveGuestName(String name) async {
+    await localDataSource.saveGuestProfile(
+      name: name,
+      isComplete: false,
+    );
+  }
+
+  @override
+  Future<void> completeGuestProfile({required Gender gender}) async {
+    await localDataSource.saveGuestGender(gender);
+  }
+
+  @override
+  GuestProfileEntity? getGuestProfile() {
+    return localDataSource.getGuestProfile();
+  }
+
+  @override
+  Future<void> clearGuestProfile() async {
+    await localDataSource.clearGuestProfile();
+  }
+
+  @override
   Future<UserEntity?> getCachedUser() async {
     return localDataSource.getUser();
   }
@@ -230,5 +266,6 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> logout() async {
     await tokenStorage.clearTokens();
     await localDataSource.clearAll();
+    await clearGuestProfile();
   }
 }

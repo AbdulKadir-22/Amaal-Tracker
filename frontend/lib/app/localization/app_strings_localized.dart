@@ -12,6 +12,19 @@ class LocalizedStrings {
   final String getStarted;
   final String alreadyHaveAccount;
   final String privacyNotice;
+  final String skipSignup;
+  final String guestNameModalTitle;
+  final String guestNameModalSubtitle;
+  final String guestNameLabel;
+  final String guestNameHint;
+  final String guestNameEmptyError;
+  final String guestNameTooShortError;
+  final String guestNameTooLongError;
+  final String cancel;
+  final String guestSignInOrCreateAccount;
+  final String guestSignInSubtitle;
+  final String guestModeBadge;
+  final String guestNoEmail;
 
   // Auth Strings
   final String welcomeBack;
@@ -172,6 +185,25 @@ class LocalizedStrings {
   final String homeIbadahLogSubtitle;
   final String homeNotes;
   final String homeNotesSubtitle;
+  final String homeProfile;
+  final String homeProfileSubtitle;
+  final String homeJournal;
+  final String homeJournalSubtitle;
+  final String homeDuaShareMessage;
+  final String homeDuaEmpty;
+  final String homeDuaEmptySub;
+  final String homeMenstrualCalendarTitle;
+  final String homeMenstrualNoDaysYet;
+  final String homeMenstrualNoDaysSub;
+  final String homeDownloadDuaSuccess;
+  final String homeDownloadDuaError;
+  final String homeDownloadDuaPermission;
+  final String homeShareDuaError;
+  final String homeShareDuaSubject;
+  final String homeSalahNoLocationTitle;
+  final String homeSalahNoLocationSub;
+  final String homeSalahEnableLocationCta;
+  final String homeSalahTimeUnknown;
   final String homeMenstrualMode;
   final String homeMenstrualModeSubtitle;
   final String homeMenstrualActiveLabel;
@@ -410,6 +442,19 @@ class LocalizedStrings {
     required this.getStarted,
     required this.alreadyHaveAccount,
     required this.privacyNotice,
+    required this.skipSignup,
+    required this.guestNameModalTitle,
+    required this.guestNameModalSubtitle,
+    required this.guestNameLabel,
+    required this.guestNameHint,
+    required this.guestNameEmptyError,
+    required this.guestNameTooShortError,
+    required this.guestNameTooLongError,
+    required this.cancel,
+    required this.guestSignInOrCreateAccount,
+    required this.guestSignInSubtitle,
+    required this.guestModeBadge,
+    required this.guestNoEmail,
     required this.welcomeBack,
     required this.loginSubTitle,
     required this.createYourAccount,
@@ -551,6 +596,25 @@ class LocalizedStrings {
     required this.homeIbadahLogSubtitle,
     required this.homeNotes,
     required this.homeNotesSubtitle,
+    required this.homeProfile,
+    required this.homeProfileSubtitle,
+    required this.homeJournal,
+    required this.homeJournalSubtitle,
+    required this.homeDuaShareMessage,
+    required this.homeDuaEmpty,
+    required this.homeDuaEmptySub,
+    required this.homeMenstrualCalendarTitle,
+    required this.homeMenstrualNoDaysYet,
+    required this.homeMenstrualNoDaysSub,
+    required this.homeDownloadDuaSuccess,
+    required this.homeDownloadDuaError,
+    required this.homeDownloadDuaPermission,
+    required this.homeShareDuaError,
+    required this.homeShareDuaSubject,
+    required this.homeSalahNoLocationTitle,
+    required this.homeSalahNoLocationSub,
+    required this.homeSalahEnableLocationCta,
+    required this.homeSalahTimeUnknown,
     required this.homeMenstrualMode,
     required this.homeMenstrualModeSubtitle,
     required this.homeMenstrualActiveLabel,
@@ -776,6 +840,20 @@ class LocalizedStrings {
       getStarted: 'Get Started',
       alreadyHaveAccount: 'I Already Have an Account',
       privacyNotice: 'Your data is private and secure',
+      skipSignup: 'Skip Signup',
+      guestNameModalTitle: 'Welcome, Guest',
+      guestNameModalSubtitle:
+          'Please enter your name so we can personalize your experience.',
+      guestNameLabel: 'Your Name',
+      guestNameHint: 'e.g. Abdullah',
+      guestNameEmptyError: 'Please enter your name',
+      guestNameTooShortError: 'Name must be at least 2 characters',
+      guestNameTooLongError: 'Name cannot exceed 40 characters',
+      cancel: 'Cancel',
+      guestSignInOrCreateAccount: 'Sign in / Create account',
+      guestSignInSubtitle: 'Sync your data and access account features',
+      guestModeBadge: 'Guest Mode',
+      guestNoEmail: 'Not signed in (Guest)',
       welcomeBack: 'Welcome back',
       loginSubTitle: 'Login to continue your spiritual journey',
       createYourAccount: 'Create your account',
@@ -920,6 +998,28 @@ class LocalizedStrings {
       homeIbadahLogSubtitle: 'Track your ibadah',
       homeNotes: 'Notes',
       homeNotesSubtitle: 'Write reflections',
+      homeProfile: 'Profile',
+      homeProfileSubtitle: 'View your profile',
+      homeJournal: 'Journal',
+      homeJournalSubtitle: 'My Reflections',
+      homeDuaShareMessage:
+          'Read, track and reflect on your daily duas and ibadah with Amaal Tracker. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      homeDuaEmpty: 'No Dua available for today.',
+      homeDuaEmptySub: 'Check back soon for daily reflections.',
+      homeMenstrualCalendarTitle: 'Menstrual History',
+      homeMenstrualNoDaysYet: 'No menstrual days recorded yet.',
+      homeMenstrualNoDaysSub:
+          'When Menstrual Mode is active, your dates will be tracked here.',
+      homeDownloadDuaSuccess: 'Dua card saved to gallery!',
+      homeDownloadDuaError: 'Failed to save Dua card.',
+      homeDownloadDuaPermission: 'Gallery permission denied.',
+      homeShareDuaError: 'Failed to share Dua card.',
+      homeShareDuaSubject: 'Dua of the Day - Amaal Tracker',
+      homeSalahNoLocationTitle: 'Enable Location',
+      homeSalahNoLocationSub:
+          'Location is needed to calculate accurate prayer times for your city.',
+      homeSalahEnableLocationCta: 'Enable Location',
+      homeSalahTimeUnknown: '--:--',
       homeMenstrualMode: 'Menstrual Mode',
       homeMenstrualModeSubtitle: 'Salah tracking is paused. Other ibadah tracking will continue.',
       homeMenstrualActiveLabel: '♥ Active',
@@ -1146,6 +1246,20 @@ class LocalizedStrings {
       getStarted: 'ابدأ الآن',
       alreadyHaveAccount: 'لدي حساب بالفعل',
       privacyNotice: 'بياناتك خاصة وآمنة',
+      skipSignup: 'تخطي التسجيل',
+      guestNameModalTitle: 'مرحباً بالضيف',
+      guestNameModalSubtitle:
+          'يرجى إدخال اسمك لنتمكن من تخصيص تجربتك.',
+      guestNameLabel: 'اسمك',
+      guestNameHint: 'مثال: عبد الله',
+      guestNameEmptyError: 'يرجى إدخال اسمك',
+      guestNameTooShortError: 'يجب ألا يقل الاسم عن حرفين',
+      guestNameTooLongError: 'لا يمكن أن يتجاوز الاسم 40 حرفاً',
+      cancel: 'إلغاء',
+      guestSignInOrCreateAccount: 'تسجيل الدخول / إنشاء حساب',
+      guestSignInSubtitle: 'مزامنة بياناتك والوصول إلى ميزات الحساب',
+      guestModeBadge: 'وضع الضيف',
+      guestNoEmail: 'لم يتم تسجيل الدخول (ضيف)',
       welcomeBack: 'مرحباً بعودتك',
       loginSubTitle: 'سجل الدخول لمتابعة رحلتك الروحية',
       createYourAccount: 'أنشئ حسابك',
@@ -1290,6 +1404,28 @@ class LocalizedStrings {
       homeIbadahLogSubtitle: 'تتبع عبادتك',
       homeNotes: 'الملاحظات',
       homeNotesSubtitle: 'اكتب تأملاتك',
+      homeProfile: 'الملف الشخصي',
+      homeProfileSubtitle: 'عرض ملفك الشخصي',
+      homeJournal: 'اليوميات',
+      homeJournalSubtitle: 'تأملاتي',
+      homeDuaShareMessage:
+          'اقرأ وتتبع وتأمل في أدعيتك وعباداتك اليومية مع تطبيق أمال. حمله الآن: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      homeDuaEmpty: 'لا يوجد دعاء متاح لليوم.',
+      homeDuaEmptySub: 'عد قريباً لمزيد من التأملات اليومية.',
+      homeMenstrualCalendarTitle: 'سجل الحيض',
+      homeMenstrualNoDaysYet: 'لا توجد أيام مسجلة بعد.',
+      homeMenstrualNoDaysSub:
+          'عند تفعيل وضع الحيض، سيتم تتبع تواريخك هنا.',
+      homeDownloadDuaSuccess: 'تم حفظ بطاقة الدعاء في المعرض!',
+      homeDownloadDuaError: 'فشل حفظ بطاقة الدعاء.',
+      homeDownloadDuaPermission: 'تم رفض إذن المعرض.',
+      homeShareDuaError: 'فشلت مشاركة بطاقة الدعاء.',
+      homeShareDuaSubject: 'دعاء اليوم - أمال',
+      homeSalahNoLocationTitle: 'تفعيل الموقع',
+      homeSalahNoLocationSub:
+          'يلزم تحديد الموقع لحساب أوقات الصلاة الدقيقة لمدينتك.',
+      homeSalahEnableLocationCta: 'تفعيل الموقع',
+      homeSalahTimeUnknown: '--:--',
       homeMenstrualMode: 'وضع الحيض',
       homeMenstrualModeSubtitle: 'تتبع الصلاة موقوف. سيستمر تتبع العبادات الأخرى.',
       homeMenstrualActiveLabel: '♥ نشط',
@@ -1514,6 +1650,20 @@ class LocalizedStrings {
       getStarted: 'شروع کریں',
       alreadyHaveAccount: 'میرا پہلے سے اکاؤنٹ ہے',
       privacyNotice: 'آپ کا ڈیٹا نجی اور محفوظ ہے',
+      skipSignup: 'سائن اپ چھوڑیں',
+      guestNameModalTitle: 'خوش آمدید، مہمان',
+      guestNameModalSubtitle:
+          'براہ کرم اپنا نام درج کریں تاکہ ہم آپ کے تجربے کو ذاتی بنا سکیں۔',
+      guestNameLabel: 'آپ کا نام',
+      guestNameHint: 'مثلاً عبداللہ',
+      guestNameEmptyError: 'براہ کرم اپنا نام درج کریں',
+      guestNameTooShortError: 'نام کم از کم 2 حروف پر مشتمل ہونا چاہیے',
+      guestNameTooLongError: 'نام 40 حروف سے زیادہ نہیں ہو سکتا',
+      cancel: 'منسوخ کریں',
+      guestSignInOrCreateAccount: 'سائن ان کریں / اکاؤنٹ بنائیں',
+      guestSignInSubtitle: 'اپنا ڈیٹا محفوظ اور اکاؤنٹ فیچرز حاصل کریں',
+      guestModeBadge: 'مہمان موڈ',
+      guestNoEmail: 'سائن ان نہیں ہیں (مہمان)',
       welcomeBack: 'خوش آمدید',
       loginSubTitle: 'اپنے روحانی سفر کو جاری رکھنے کے لیے لاگ ان کریں',
       createYourAccount: 'اپنا اکاؤنٹ بنائیں',
@@ -1658,6 +1808,23 @@ class LocalizedStrings {
       homeIbadahLogSubtitle: 'اپنی عبادت ریکارڈ کریں',
       homeNotes: 'نوٹس',
       homeNotesSubtitle: 'تأملات لکھیں',
+      homeProfile: 'پروفائل',
+      homeProfileSubtitle: 'اپنا پروفائل دیکھیں',
+      homeJournal: 'روزنامچہ',
+      homeJournalSubtitle: 'میرے تأملات',
+      homeDuaShareMessage:
+          'اعمال ٹریکر کے ساتھ اپنی روزمرہ کی دعائیں اور عبادات پڑھیں، ٹریک کریں اور غور کریں۔ ابھی ڈاؤن لوڈ کریں: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      homeDuaEmpty: 'آج کے لیے کوئی دعا دستیاب نہیں ہے۔',
+      homeDuaEmptySub: 'روزانہ کے تأملات کے لیے جلد دوبارہ دیکھیں۔',
+      homeMenstrualCalendarTitle: 'حیض کی تاریخ',
+      homeMenstrualNoDaysYet: 'ابھی تک کوئی دن ریکارڈ نہیں ہوا۔',
+      homeMenstrualNoDaysSub:
+          'حیض موڈ فعال ہونے پر، آپ کی تاریخیں یہاں ریکارڈ ہوں گی۔',
+      homeDownloadDuaSuccess: 'دعا کارڈ گیلری میں محفوظ ہو گیا!',
+      homeDownloadDuaError: 'دعا کارڈ محفوظ کرنے میں ناکامی۔',
+      homeDownloadDuaPermission: 'گیلری کی اجازت مسترد کر دی گئی۔',
+      homeShareDuaError: 'دعا کارڈ شیئر کرنے میں ناکامی۔',
+      homeShareDuaSubject: 'آج کی دعا - اعمال ٹریکر',
       homeMenstrualMode: 'حیض موڈ',
       homeMenstrualModeSubtitle: 'نماز کا ریکارڈ معطل ہے۔ دیگر عبادات کا ریکارڈ جاری رہے گا۔',
       homeMenstrualActiveLabel: '♥ فعال',
@@ -1882,6 +2049,20 @@ class LocalizedStrings {
       getStarted: 'शुरू करें',
       alreadyHaveAccount: 'मेरा पहले से एक खाता है',
       privacyNotice: 'आपका डेटा निजी और सुरक्षित है',
+      skipSignup: 'साइन अप छोड़ें',
+      guestNameModalTitle: 'स्वागत है, अतिथि',
+      guestNameModalSubtitle:
+          'कृपया अपना नाम दर्ज करें ताकि हम आपके अनुभव को बेहतर बना सकें।',
+      guestNameLabel: 'आपका नाम',
+      guestNameHint: 'उदा. अब्दुल्लाह',
+      guestNameEmptyError: 'कृपया अपना नाम दर्ज करें',
+      guestNameTooShortError: 'नाम कम से कम 2 अक्षरों का होना चाहिए',
+      guestNameTooLongError: 'नाम 40 अक्षरों से अधिक नहीं हो सकता',
+      cancel: 'रद्द करें',
+      guestSignInOrCreateAccount: 'साइन इन करें / खाता बनाएं',
+      guestSignInSubtitle: 'अपना डेटा सिंक करें और खाते की सुविधाएं पाएं',
+      guestModeBadge: 'अतिथि मोड',
+      guestNoEmail: 'साइन इन नहीं हैं (अतिथि)',
       welcomeBack: 'वापसी पर आपका स्वागत है',
       loginSubTitle: 'अपनी आध्यात्मिक यात्रा जारी रखने के लिए लॉगिन करें',
       createYourAccount: 'अपना खाता बनाएं',
@@ -2026,6 +2207,23 @@ class LocalizedStrings {
       homeIbadahLogSubtitle: 'अपनी इबादत रिकॉर्ड करें',
       homeNotes: 'नोट्स',
       homeNotesSubtitle: 'विचार लिखें',
+      homeProfile: 'प्रोफ़ाइल',
+      homeProfileSubtitle: 'अपनी प्रोफ़ाइल देखें',
+      homeJournal: 'डायरी',
+      homeJournalSubtitle: 'मेरे विचार',
+      homeDuaShareMessage:
+          'अमाल ट्रैकर के साथ अपनी दैनिक दुआओं और इबादत को पढ़ें, ट्रैक करें और मनन करें। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      homeDuaEmpty: 'आज के लिए कोई दुआ उपलब्ध नहीं है।',
+      homeDuaEmptySub: 'दैनिक चिंतन के लिए जल्द ही दोबारा देखें।',
+      homeMenstrualCalendarTitle: 'माहवारी इतिहास',
+      homeMenstrualNoDaysYet: 'अभी तक कोई दिन दर्ज नहीं हुआ।',
+      homeMenstrualNoDaysSub:
+          'जब माहवारी मोड सक्रिय होगा, तो आपकी तारीखें यहां ट्रैक होंगी।',
+      homeDownloadDuaSuccess: 'दुआ कार्ड गैलरी में सहेजा गया!',
+      homeDownloadDuaError: 'दुआ कार्ड सहेजने में विफल।',
+      homeDownloadDuaPermission: 'गैलरी अनुमति अस्वीकृत।',
+      homeShareDuaError: 'दुआ कार्ड साझा करने में विफल।',
+      homeShareDuaSubject: 'आज की दुआ - अमाल ट्रैकर',
       homeMenstrualMode: 'माहवारी मोड',
       homeMenstrualModeSubtitle: 'नमाज़ ट्रैकिंग रुकी हुई है। अन्य इबादत ट्रैकिंग जारी रहेगी।',
       homeMenstrualActiveLabel: '♥ सक्रिय',

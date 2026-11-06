@@ -9,6 +9,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../constants/app_constants.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
+import '../widgets/guest_name_modal.dart';
 import 'splash_screen.dart';
 
 class WelcomeScreen extends ConsumerWidget {
@@ -60,120 +61,168 @@ class WelcomeScreen extends ConsumerWidget {
 
             // 3. Main Content
             SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-                child: Column(
-                  children: [
-                    // Top Bar - Language Selector Button
-                    Align(
-                      alignment: currentLanguage.isRtl
-                          ? Alignment.centerLeft
-                          : Alignment.centerRight,
-                      child: const LanguageSelectorButton(),
-                    ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isShort = constraints.maxHeight < 700;
 
-                    const SizedBox(height: 12),
-
-                    // Logo Emblem
-                    _buildLogoEmblem(screenSize),
-
-                    const SizedBox(height: 12),
-
-                    // Brand Name: Amaal TRACKER
-                    Text(
-                      AppStrings.amaal,
-                      style: AppTypography.brandAmaal.copyWith(fontSize: 42),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 2),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 6.0),
-                      child: Text(
-                        AppStrings.tracker,
-                        style: AppTypography.brandTracker.copyWith(fontSize: 22, letterSpacing: 7.0),
-                        textAlign: TextAlign.center,
+                  return SingleChildScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
                       ),
-                    ),
+                      child: IntrinsicHeight(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 20.0,
+                            vertical: isShort ? 6.0 : 10.0,
+                          ),
+                          child: Column(
+                            children: [
+                              // Top Bar - Language Selector Button
+                              Align(
+                                alignment: currentLanguage.isRtl
+                                    ? Alignment.centerLeft
+                                    : Alignment.centerRight,
+                                child: const LanguageSelectorButton(),
+                              ),
 
-                    const SizedBox(height: 10),
+                              SizedBox(height: isShort ? 6 : 10),
 
-                    // Ornamental Divider
-                    _buildOrnamentalDivider(),
+                              // Logo Emblem
+                              _buildLogoEmblem(screenSize, isShort: isShort),
 
-                    const SizedBox(height: 16),
+                              SizedBox(height: isShort ? 6 : 10),
 
-                    // Welcome Title
-                    Text(
-                      localized.welcomeTitle,
-                      style: AppTypography.headlineMedium.copyWith(
-                        fontSize: 30,
-                        height: 1.15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                              // Brand Name: Amaal TRACKER
+                              Text(
+                                AppStrings.amaal,
+                                style: AppTypography.brandAmaal.copyWith(
+                                  fontSize: isShort ? 34 : 40,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 2),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 6.0),
+                                child: Text(
+                                  AppStrings.tracker,
+                                  style: AppTypography.brandTracker.copyWith(
+                                    fontSize: isShort ? 18 : 22,
+                                    letterSpacing: isShort ? 5.0 : 7.0,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
 
-                    const SizedBox(height: 10),
+                              SizedBox(height: isShort ? 6 : 10),
 
-                    // Subtitle / Description
-                    Text(
-                      localized.welcomeSubtitle,
-                      style: AppTypography.bodyMedium.copyWith(
-                        color: const Color(0xFFDFB243),
-                        fontSize: 13.5,
-                        height: 1.35,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                              // Ornamental Divider
+                              _buildOrnamentalDivider(),
 
-                    const SizedBox(height: 10),
+                              SizedBox(height: isShort ? 8 : 14),
 
-                    const Spacer(),
+                              // Welcome Title
+                              Text(
+                                localized.welcomeTitle,
+                                style: AppTypography.headlineMedium.copyWith(
+                                  fontSize: isShort ? 24 : 28,
+                                  height: 1.15,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
 
-                    // 3 Feature Pillars Row
-                    _buildFeaturePillars(localized),
+                              SizedBox(height: isShort ? 6 : 8),
 
-                    const Spacer(),
+                              // Subtitle / Description
+                              Text(
+                                localized.welcomeSubtitle,
+                                style: AppTypography.bodyMedium.copyWith(
+                                  color: const Color(0xFFDFB243),
+                                  fontSize: isShort ? 12.5 : 13.5,
+                                  height: 1.3,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
 
-                    // Action Buttons (Shared AppButton Components)
-                    AppButton.primary(
-                      text: localized.getStarted,
-                      icon: Icons.arrow_forward_rounded,
-                      onPressed: () => context.push(RouteNames.signupPath),
-                    ),
+                              SizedBox(height: isShort ? 6 : 10),
 
-                    const SizedBox(height: 12),
+                              const Spacer(),
 
-                    AppButton.secondary(
-                      text: localized.alreadyHaveAccount,
-                      onPressed: () => context.push(RouteNames.loginPath),
-                    ),
+                              // 3 Feature Pillars Row
+                              _buildFeaturePillars(localized, isShort: isShort),
 
-                    const SizedBox(height: 14),
+                              const Spacer(),
 
-                    // Privacy Footer
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.lock_outline_rounded,
-                          size: 13,
-                          color: AppColors.textMuted,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          localized.privacyNotice,
-                          style: const TextStyle(
-                            color: AppColors.textMuted,
-                            fontSize: 12,
+                              // Action Buttons (Shared AppButton Components)
+                              AppButton.primary(
+                                text: localized.getStarted,
+                                icon: Icons.arrow_forward_rounded,
+                                height: isShort ? 48.0 : 52.0,
+                                onPressed: () => context.push(RouteNames.signupPath),
+                              ),
+
+                              SizedBox(height: isShort ? 8 : 10),
+
+                              AppButton.secondary(
+                                text: localized.alreadyHaveAccount,
+                                height: isShort ? 48.0 : 52.0,
+                                onPressed: () => context.push(RouteNames.loginPath),
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              // Skip Signup (Guest Mode) Button
+                              TextButton(
+                                onPressed: () => GuestNameModal.show(context),
+                                style: TextButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 6,
+                                    horizontal: 16,
+                                  ),
+                                ),
+                                child: Text(
+                                  localized.skipSignup,
+                                  style: const TextStyle(
+                                    color: AppColors.accentGold,
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 0.3,
+                                  ),
+                                ),
+                              ),
+
+                              SizedBox(height: isShort ? 6 : 8),
+
+                              // Privacy Footer
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.lock_outline_rounded,
+                                    size: 13,
+                                    color: AppColors.textMuted,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    localized.privacyNotice,
+                                    style: const TextStyle(
+                                      color: AppColors.textMuted,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const SizedBox(height: 4),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
-
-                    const SizedBox(height: 8),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
           ],
@@ -182,8 +231,10 @@ class WelcomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildLogoEmblem(Size screenSize) {
-    final double logoSize = (screenSize.height * 0.14).clamp(90.0, 130.0);
+  Widget _buildLogoEmblem(Size screenSize, {bool isShort = false}) {
+    final double logoSize = isShort
+        ? (screenSize.height * 0.10).clamp(60.0, 85.0)
+        : (screenSize.height * 0.12).clamp(75.0, 110.0);
 
     return Container(
       width: logoSize,
@@ -240,9 +291,12 @@ class WelcomeScreen extends ConsumerWidget {
   }
 
 
-  Widget _buildFeaturePillars(LocalizedStrings localized) {
+  Widget _buildFeaturePillars(LocalizedStrings localized, {bool isShort = false}) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+      padding: EdgeInsets.symmetric(
+        vertical: isShort ? 8 : 12,
+        horizontal: 8,
+      ),
       decoration: BoxDecoration(
         color: const Color(0x3302291B),
         borderRadius: BorderRadius.circular(16),

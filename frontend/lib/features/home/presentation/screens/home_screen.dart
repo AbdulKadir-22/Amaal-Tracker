@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
@@ -17,6 +18,7 @@ import '../widgets/home_app_bar.dart';
 import '../widgets/home_background.dart';
 import '../widgets/home_sidebar.dart';
 import '../widgets/ibadah_small_tile.dart';
+import '../widgets/menstrual_calendar_bottom_sheet.dart';
 import '../widgets/menstrual_mode_banner.dart';
 import '../widgets/ramadan_progress_card.dart';
 import '../widgets/salah_cards_row.dart';
@@ -24,7 +26,9 @@ import '../widgets/salah_completion_banner.dart';
 import '../widgets/salah_row_widget.dart';
 import '../widgets/section_header_widget.dart';
 import '../../../../core/widgets/module_background.dart';
+import '../../../auth/presentation/providers/auth_state_provider.dart';
 import '../../../salah/presentation/salah_labels.dart';
+import '../../../settings/presentation/providers/profile_state_provider.dart';
 
 /// Main Home Screen.
 /// Assembles all home widgets over a mode-aware background with overlay.
@@ -43,6 +47,23 @@ class HomeScreen extends ConsumerWidget {
 
     final isFemale = state.gender == Gender.female;
     final isMenstrualActive = isFemale && state.isMenstrualModeActive;
+
+    final authState = ref.watch(authStateNotifierProvider);
+    final profileState = ref.watch(profileStateNotifierProvider);
+
+    String userName = '';
+    if (profileState is ProfileLoaded && profileState.profile.name.isNotEmpty) {
+      userName = profileState.profile.name;
+    } else if (authState is AuthAuthenticated && authState.user.name.isNotEmpty) {
+      userName = authState.user.name;
+    } else if (authState is AuthGuest && authState.name.isNotEmpty) {
+      userName = authState.name;
+    }
+
+    final comma = isRtl ? '،' : ',';
+    final greetingSmallText = userName.isNotEmpty
+        ? '${s.homeGreetingSmall.replaceAll('🌿', '').trim()}$comma $userName 🌿'
+        : s.homeGreetingSmall;
 
     // Today's real prayers and streak — the single source of truth that the
     // Salah detail screen also writes to.
@@ -93,7 +114,7 @@ class HomeScreen extends ConsumerWidget {
                 child: Directionality(
                   textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
                   child: GreetingDateCard(
-                    greetingSmall: s.homeGreetingSmall,
+                    greetingSmall: greetingSmallText,
                     greetingLarge: state.isRamadanMode
                         ? s.homeRamadanGreetingLarge
                         : s.homeGreetingLarge,
@@ -581,41 +602,51 @@ class _MenstrualStatusCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 // View Period Calendar Button
-                GestureDetector(
-                  onTap: () {},
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: MenstrualColors.menstrualCard,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: MenstrualColors.menstrualBorder,
-                        width: 1,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.calendar_month_rounded,
-                          color: MenstrualColors.menstrualDark,
-                          size: 16,
+                Consumer(
+                  builder: (context, ref, _) {
+                    return GestureDetector(
+                      onTap: () {
+                        MenstrualCalendarBottomSheet.show(
+                          context,
+                          storageService: ref.read(hiveStorageServiceProvider),
+                          strings: s,
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
                         ),
-                        const SizedBox(width: 6),
-                        Text(
-                          s.homeMenstrualViewCalendar,
-                          style: const TextStyle(
-                            color: MenstrualColors.menstrualTextPrimary,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
+                        decoration: BoxDecoration(
+                          color: MenstrualColors.menstrualCard,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: MenstrualColors.menstrualBorder,
+                            width: 1,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.calendar_month_rounded,
+                              color: MenstrualColors.menstrualDark,
+                              size: 16,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              s.homeMenstrualViewCalendar,
+                              style: const TextStyle(
+                                color: MenstrualColors.menstrualTextPrimary,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -929,6 +960,7 @@ class _IbadahQuickGrid extends StatelessWidget {
         icon: Icons.record_voice_over_rounded,
         title: s.homeDua,
         subtitle: s.homeDuaSubtitle,
+        route: RouteNames.duaPath,
         style: style,
       ),
       IbadahSmallTile(
@@ -940,15 +972,16 @@ class _IbadahQuickGrid extends StatelessWidget {
       ),
       IbadahSmallTile(
         icon: Icons.book_rounded,
-        title: 'Journal',
-        subtitle: 'My Reflections',
+        title: s.homeJournal,
+        subtitle: s.homeJournalSubtitle,
         route: RouteNames.journalListPath,
         style: style,
       ),
       IbadahSmallTile(
-        icon: Icons.edit_note_rounded,
-        title: s.homeNotes,
-        subtitle: s.homeNotesSubtitle,
+        icon: Icons.person_rounded,
+        title: s.homeProfile,
+        subtitle: s.homeProfileSubtitle,
+        route: RouteNames.profilePath,
         style: style,
       ),
     ];
@@ -1017,7 +1050,7 @@ class _EndDayBanner extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           GestureDetector(
-            onTap: () {},
+            onTap: () => context.go(RouteNames.reportsPath),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(

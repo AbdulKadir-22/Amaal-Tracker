@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/icon_assets.dart';
 import '../../../../constants/enums/app_language.dart';
+import '../../../auth/presentation/providers/auth_state_provider.dart';
+import '../../../settings/presentation/providers/profile_state_provider.dart';
 import '../providers/home_state_provider.dart';
 
 /// Drawer sidebar for the Home screen.
@@ -19,6 +22,24 @@ class HomeSidebar extends ConsumerWidget {
     final notifier = ref.read(homeStateProvider.notifier);
     final currentLanguage = ref.watch(languageProvider);
     final languageNotifier = ref.read(languageNotifierProvider.notifier);
+    final localized = LocalizedStrings.of(currentLanguage);
+    final authState = ref.watch(authStateNotifierProvider);
+    final profileState = ref.watch(profileStateNotifierProvider);
+
+    final isGuest = authState is AuthGuest;
+    String displayName = '';
+    String displayEmail = '';
+
+    if (profileState is ProfileLoaded && profileState.profile.name.isNotEmpty) {
+      displayName = profileState.profile.name;
+      displayEmail = profileState.profile.email;
+    } else if (authState is AuthAuthenticated) {
+      displayName = authState.user.name;
+      displayEmail = authState.user.email;
+    } else if (authState is AuthGuest) {
+      displayName = authState.name;
+      displayEmail = localized.guestNoEmail;
+    }
 
     return Drawer(
       backgroundColor: AppColors.primaryDark,
@@ -75,6 +96,70 @@ class HomeSidebar extends ConsumerWidget {
             ),
 
             Divider(color: Colors.white.withValues(alpha: 0.08), height: 1),
+
+            // ── User / Guest Info Card ──
+            if (displayName.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: isGuest
+                          ? AppColors.accentGold.withValues(alpha: 0.3)
+                          : Colors.white.withValues(alpha: 0.1),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 16,
+                        backgroundColor: isGuest
+                            ? AppColors.accentGold.withValues(alpha: 0.2)
+                            : AppColors.primaryMedium,
+                        child: Icon(
+                          isGuest
+                              ? Icons.person_outline_rounded
+                              : Icons.person_rounded,
+                          size: 18,
+                          color: isGuest ? AppColors.accentGold : Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              displayName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              isGuest ? localized.guestModeBadge : displayEmail,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
 
             Expanded(
               child: SingleChildScrollView(
@@ -373,37 +458,71 @@ class HomeSidebar extends ConsumerWidget {
                     ),
                     const SizedBox(height: 8),
 
-                    // ── Logout ──
-                    ListTile(
-                      leading: const Icon(
-                        Icons.logout_rounded,
-                        color: Color(0xFFFF6B6B), // A soft red for logout
-                        size: 22,
-                      ),
-                      title: const Text(
-                        'Logout',
-                        style: TextStyle(
+                    // ── Logout or Guest Sign In ──
+                    if (isGuest)
+                      ListTile(
+                        leading: const Icon(
+                          Icons.login_rounded,
+                          color: AppColors.accentGold,
+                          size: 22,
+                        ),
+                        title: Text(
+                          localized.guestSignInOrCreateAccount,
+                          style: const TextStyle(
+                            color: AppColors.accentGold,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        subtitle: Text(
+                          localized.guestSignInSubtitle,
+                          style: const TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 11,
+                          ),
+                        ),
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          context.push(RouteNames.loginPath);
+                        },
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                        ),
+                      )
+                    else
+                      ListTile(
+                        leading: const Icon(
+                          Icons.logout_rounded,
                           color: Color(0xFFFF6B6B),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                          size: 22,
+                        ),
+                        title: const Text(
+                          'Logout',
+                          style: TextStyle(
+                            color: Color(0xFFFF6B6B),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        onTap: () async {
+                          Navigator.of(context).pop();
+                          await ref
+                              .read(authStateNotifierProvider.notifier)
+                              .logout();
+                          if (context.mounted) {
+                            context.go(RouteNames.welcomePath);
+                          }
+                        },
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20,
                         ),
                       ),
-                      onTap: () async {
-                        Navigator.of(context).pop(); // close drawer
-                        await ref
-                            .read(authStateNotifierProvider.notifier)
-                            .logout();
-                        if (context.mounted) {
-                          context.go(RouteNames.welcomePath);
-                        }
-                      },
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                      ),
-                    ),
                     const SizedBox(height: 12),
                   ],
                 ),

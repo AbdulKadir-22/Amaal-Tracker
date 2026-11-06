@@ -33,11 +33,15 @@ class SyncService {
   Stream<bool> get onIsSyncingChanged => _isSyncingController.stream;
   bool get isSyncing => _isSyncing;
 
-  int get pendingCount => _localDataSource.getPendingSyncQueue().length;
+  bool get _isGuest =>
+      _localDataSource.getUser() == null &&
+      _localDataSource.getGuestProfile() != null;
+
+  int get pendingCount => _isGuest ? 0 : _localDataSource.getPendingSyncQueue().length;
 
   void _init() {
     _connectivitySub = _connectivityService.onConnectivityChanged.listen((isOnline) {
-      if (isOnline) {
+      if (isOnline && !_isGuest) {
         debugPrint('Network connection restored. Auto-triggering pending sync queue...');
         processQueue();
       }
@@ -47,12 +51,17 @@ class SyncService {
     _notifyCountChanged();
   }
 
-  Future<PendingSyncItem> enqueueAction({
+  Future<PendingSyncItem?> enqueueAction({
     required String actionType,
     required String endpoint,
     required String method,
     required Map<String, dynamic> payload,
   }) async {
+    if (_isGuest) {
+      debugPrint('SyncService: Skipping enqueueAction for guest mode.');
+      return null;
+    }
+
     final item = PendingSyncItem(
       id: 'sync_${DateTime.now().millisecondsSinceEpoch}_${payload.hashCode}',
       actionType: actionType,
@@ -76,6 +85,7 @@ class SyncService {
 
   Future<void> processQueue() async {
     if (_isSyncing) return;
+    if (_isGuest) return;
     if (!_connectivityService.isOnline) return;
 
     final queue = _localDataSource.getPendingSyncQueue();

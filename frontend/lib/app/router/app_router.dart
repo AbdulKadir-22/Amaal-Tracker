@@ -139,7 +139,16 @@ abstract class AppRouter {
       GoRoute(
         name: RouteNames.chooseGender,
         path: RouteNames.chooseGenderPath,
-        builder: (context, state) => const ChooseGenderScreen(),
+        builder: (context, state) {
+          bool isGuest = false;
+          if (state.extra is Map<String, dynamic>) {
+            final map = state.extra as Map<String, dynamic>;
+            isGuest = map['isGuest'] as bool? ?? false;
+          } else if (state.extra is bool) {
+            isGuest = state.extra as bool;
+          }
+          return ChooseGenderScreen(isGuest: isGuest);
+        },
       ),
       GoRoute(
         name: RouteNames.qibla,

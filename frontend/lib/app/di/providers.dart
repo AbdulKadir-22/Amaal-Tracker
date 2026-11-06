@@ -21,10 +21,12 @@ import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/complete_profile_usecase.dart';
+import '../../features/auth/domain/usecases/complete_guest_profile_usecase.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/request_password_reset_usecase.dart';
 import '../../features/auth/domain/usecases/resend_verification_code_usecase.dart';
 import '../../features/auth/domain/usecases/reset_password_usecase.dart';
+import '../../features/auth/domain/usecases/save_guest_name_usecase.dart';
 import '../../features/auth/domain/usecases/signup_usecase.dart';
 import '../../features/auth/domain/usecases/social_login_usecase.dart';
 import '../../features/auth/domain/usecases/verify_email_usecase.dart';
@@ -266,6 +268,17 @@ final completeProfileUseCaseProvider = Provider<CompleteProfileUseCase>((ref) {
   return CompleteProfileUseCase(repo);
 });
 
+final saveGuestNameUseCaseProvider = Provider<SaveGuestNameUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return SaveGuestNameUseCase(repo);
+});
+
+final completeGuestProfileUseCaseProvider =
+    Provider<CompleteGuestProfileUseCase>((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return CompleteGuestProfileUseCase(repo);
+});
+
 /// Auth State Notifier Provider
 final authStateNotifierProvider =
     StateNotifierProvider<AuthNotifier, AuthState>((ref) {
@@ -283,6 +296,8 @@ final authStateNotifierProvider =
     requestPasswordResetUseCase: ref.watch(requestPasswordResetUseCaseProvider),
     resetPasswordUseCase: ref.watch(resetPasswordUseCaseProvider),
     completeProfileUseCase: ref.watch(completeProfileUseCaseProvider),
+    saveGuestNameUseCase: ref.watch(saveGuestNameUseCaseProvider),
+    completeGuestProfileUseCase: ref.watch(completeGuestProfileUseCaseProvider),
     connectivityService: connectivityService,
     syncService: syncService,
   );

@@ -33,24 +33,30 @@ class ProfileRepositoryImpl implements ProfileRepository {
     String? country,
   }) async {
     final current = localDataSource.getProfile();
+    final isGuest = current?.id == 'usr_guest';
 
     final effectiveGender = gender ?? current?.gender;
     final effectiveDob = dateOfBirth ?? current?.dateOfBirth;
     final effectiveCountry = country ?? current?.country;
 
     final updatedModel = UserProfileModel(
-      id: current?.id ?? 'usr_local',
+      id: current?.id ?? (isGuest ? 'usr_guest' : 'usr_local'),
       name: name ?? current?.name ?? 'User',
       email: current?.email ?? '',
       gender: effectiveGender,
       dateOfBirth: effectiveDob,
       country: effectiveCountry,
-      isVerified: current?.isVerified ?? true,
+      isVerified: current?.isVerified ?? (!isGuest),
       createdAt: current?.createdAt ?? DateTime.now(),
     );
 
     // 1. Save to local Hive immediately
     await localDataSource.saveProfile(updatedModel);
+
+    // If guest mode, do not sync with remote or enqueue background sync
+    if (isGuest) {
+      return updatedModel;
+    }
 
     // 2. Sync with remote if connected
     if (connectivityService.isOnline) {
