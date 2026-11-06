@@ -185,54 +185,21 @@ class SelectedDayDetailCard extends StatelessWidget {
           color: const Color(0xFFDCFCE7),
         ),
       ),
-      child: Row(
+      child: const Row(
         children: [
-          const Icon(
+          Icon(
             Icons.star_rounded,
             color: Color(0xFF16A34A),
             size: 16,
           ),
-          const SizedBox(width: 6),
-          const Expanded(
+          SizedBox(width: 6),
+          Expanded(
             child: Text(
               'Alhamdulillah! Consistency is the key to success.',
               style: TextStyle(
                 fontSize: 10.5,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF15803D),
-              ),
-            ),
-          ),
-          InkWell(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Sharing coming soon!'),
-                  duration: Duration(seconds: 1),
-                ),
-              );
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFD1D5DB)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Icon(Icons.share_outlined, size: 12, color: AppColors.primaryDark),
-                  SizedBox(width: 4),
-                  Text(
-                    'Share',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryDark,
-                    ),
-                  ),
-                ],
               ),
             ),
           ),

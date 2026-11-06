@@ -479,10 +479,7 @@ class _NaflPrayerDetailsScreenState
 
                     // ── 5. Your Progress Section ──
                     NaflWeeklyProgressRow(
-                      prayerId: prayer.id,
-                      prayerName: prayer.name,
                       weeklyProgress: detailState.weeklyProgress,
-                      weeklyGoal: detailState.userPref.weeklyGoal,
                     ),
 
                     const SizedBox(height: 20),

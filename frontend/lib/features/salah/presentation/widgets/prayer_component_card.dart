@@ -3,13 +3,14 @@ import '../../../../app/theme/app_colors.dart';
 import '../../data/models/prayer_component_entry.dart';
 
 /// Card representing a sub-prayer component (Sunnah or Fard)
-/// with rakat count badge, completion checkbox, and Performed Alone/Jamaah selector.
+/// with rakat count badge, completion checkbox, and optional Performed Alone/Jamaah selector.
 class PrayerComponentCard extends StatelessWidget {
   final int index;
   final PrayerComponentEntry component;
   final String? labelOverride;
   final ValueChanged<bool> onCompletedChanged;
-  final ValueChanged<bool> onPerformedAloneChanged;
+  final ValueChanged<bool>? onPerformedAloneChanged;
+  final bool showJamaahSelector;
 
   const PrayerComponentCard({
     super.key,
@@ -17,7 +18,8 @@ class PrayerComponentCard extends StatelessWidget {
     required this.component,
     this.labelOverride,
     required this.onCompletedChanged,
-    required this.onPerformedAloneChanged,
+    this.onPerformedAloneChanged,
+    this.showJamaahSelector = true,
   });
 
   @override
@@ -148,92 +150,94 @@ class PrayerComponentCard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 10),
+          if (showJamaahSelector) ...[
+            const SizedBox(height: 10),
 
-          // Row 2: Performed dropdown selector
-          Row(
-            children: [
-              const SizedBox(width: 48), // Indent to align below text
-              const Text(
-                'Performed',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF16A34A),
-                ),
-              ),
-
-              const SizedBox(width: 8),
-
-              PopupMenuButton<bool>(
-                initialValue: component.performedAlone,
-                onSelected: onPerformedAloneChanged,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                itemBuilder: (context) => const [
-                  PopupMenuItem(
-                    value: true,
-                    child: Row(
-                      children: [
-                        Icon(Icons.person_outline_rounded, size: 16, color: AppColors.primaryDark),
-                        SizedBox(width: 6),
-                        Text('Alone', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                      ],
-                    ),
+            // Row 2: Performed dropdown selector
+            Row(
+              children: [
+                const SizedBox(width: 48), // Indent to align below text
+                const Text(
+                  'Performed',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF16A34A),
                   ),
-                  PopupMenuItem(
-                    value: false,
-                    child: Row(
-                      children: [
-                        Icon(Icons.groups_outlined, size: 16, color: AppColors.primaryDark),
-                        SizedBox(width: 6),
-                        Text('Jamaah', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                      ],
-                    ),
-                  ),
-                ],
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF9FAFB),
+                ),
+
+                const SizedBox(width: 8),
+
+                PopupMenuButton<bool>(
+                  initialValue: component.performedAlone,
+                  onSelected: onPerformedAloneChanged,
+                  shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: const Color(0xFFE5E7EB),
-                      width: 1,
-                    ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        component.performedAlone
-                            ? Icons.person_outline_rounded
-                            : Icons.groups_outlined,
-                        size: 14,
-                        color: AppColors.primaryDark,
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: true,
+                      child: Row(
+                        children: [
+                          Icon(Icons.person_outline_rounded, size: 16, color: AppColors.primaryDark),
+                          SizedBox(width: 6),
+                          Text('Alone', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                        ],
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        component.performedAlone ? 'Alone' : 'Jamaah',
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
+                    ),
+                    PopupMenuItem(
+                      value: false,
+                      child: Row(
+                        children: [
+                          Icon(Icons.groups_outlined, size: 16, color: AppColors.primaryDark),
+                          SizedBox(width: 6),
+                          Text('Jamaah', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                    ),
+                  ],
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF9FAFB),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFFE5E7EB),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          component.performedAlone
+                              ? Icons.person_outline_rounded
+                              : Icons.groups_outlined,
+                          size: 14,
                           color: AppColors.primaryDark,
                         ),
-                      ),
-                      const SizedBox(width: 4),
-                      const Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        size: 16,
-                        color: Color(0xFF6B7280),
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Text(
+                          component.performedAlone ? 'Alone' : 'Jamaah',
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primaryDark,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 16,
+                          color: Color(0xFF6B7280),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ],
       ),
     );

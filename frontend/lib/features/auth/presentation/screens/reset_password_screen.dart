@@ -14,6 +14,7 @@ import '../../../../core/widgets/auth_primary_button.dart';
 import '../../../../core/widgets/language_selector_button.dart';
 import '../../../../core/widgets/password_match_indicator.dart';
 import '../../../../core/widgets/password_strength_indicator.dart';
+import '../../../../core/widgets/contact_support_footer.dart';
 import '../providers/auth_state_provider.dart';
 
 class ResetPasswordScreen extends ConsumerStatefulWidget {
@@ -339,48 +340,51 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                           const SizedBox(height: 20),
 
                           // Contact Support Section
-                          Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  '${localized.needHelp} ',
-                                  style: const TextStyle(
-                                    color: AppColors.textMuted,
-                                    fontSize: 13.5,
-                                  ),
-                                ),
-                                TextButton.icon(
-                                  onPressed: () {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text('${localized.contactSupport}: support@amaaltracker.app'),
-                                        behavior: SnackBarBehavior.floating,
-                                      ),
-                                    );
-                                  },
-                                  icon: const Icon(
-                                    Icons.headset_mic_outlined,
-                                    size: 16,
-                                    color: AppColors.accentGold,
-                                  ),
-                                  label: Text(
-                                    localized.contactSupport,
-                                    style: const TextStyle(
-                                      color: AppColors.accentGold,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 13.5,
-                                    ),
-                                  ),
-                                  style: TextButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                    minimumSize: Size.zero,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                          // Center(
+                          //   child: Row(
+                          //     mainAxisAlignment: MainAxisAlignment.center,
+                          //     children: [
+                          //       Text(
+                          //         '${localized.needHelp} ',
+                          //         style: const TextStyle(
+                          //           color: AppColors.textMuted,
+                          //           fontSize: 13.5,
+                          //         ),
+                          //       ),
+                          //       TextButton.icon(
+                          //         onPressed: () {
+                          //           ScaffoldMessenger.of(context).showSnackBar(
+                          //             SnackBar(
+                          //               content: Text('${localized.contactSupport}: support@amaaltracker.app'),
+                          //               behavior: SnackBarBehavior.floating,
+                          //             ),
+                          //           );
+                          //         },
+                          //         icon: const Icon(
+                          //           Icons.headset_mic_outlined,
+                          //           size: 16,
+                          //           color: AppColors.accentGold,
+                          //         ),
+                          //         label: Text(
+                          //           localized.contactSupport,
+                          //           style: const TextStyle(
+                          //             color: AppColors.accentGold,
+                          //             fontWeight: FontWeight.w600,
+                          //             fontSize: 13.5,
+                          //           ),
+                          //         ),
+                          //         style: TextButton.styleFrom(
+                          //           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          //           minimumSize: Size.zero,
+                          //           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          //         ),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+
+                          // Contact Support Section
+                          ContactSupportFooter(localized: localized),
 
                           const SizedBox(height: 12),
                         ],

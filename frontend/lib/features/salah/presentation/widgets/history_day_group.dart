@@ -9,13 +9,11 @@ import 'history_prayer_row.dart';
 class HistoryDayGroup extends StatelessWidget {
   final DailyPrayerLog log;
   final List<PrayerEntry> entries;
-  final void Function(PrayerEntry entry) onEntryTap;
 
   const HistoryDayGroup({
     super.key,
     required this.log,
     required this.entries,
-    required this.onEntryTap,
   });
 
   @override
@@ -128,7 +126,6 @@ class HistoryDayGroup extends StatelessWidget {
                     ...entries.map(
                       (entry) => HistoryPrayerRow(
                         entry: entry,
-                        onTap: () => onEntryTap(entry),
                       ),
                     ),
                   ],

@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 
-/// Card displaying today's prayer statistics (Completed, In Progress, Missed),
-/// circular completion progress ring, and an inspirational ibadah quote.
+/// Card displaying today's prayer statistics (Completed count and progress ring)
+/// and an inspirational ibadah quote.
 class SalahSummaryCard extends StatelessWidget {
   final int completedCount;
-  final int inProgressCount;
-  final int missedCount;
   final int totalCount;
   final bool isPeriodMode;
 
   const SalahSummaryCard({
     super.key,
     required this.completedCount,
-    required this.inProgressCount,
-    required this.missedCount,
     this.totalCount = 5,
     this.isPeriodMode = false,
   });
@@ -70,29 +66,7 @@ class SalahSummaryCard extends StatelessWidget {
               ),
               _buildDivider(),
 
-              // 2. In Progress
-              Expanded(
-                child: _MetricTile(
-                  icon: Icons.access_time_filled_rounded,
-                  iconColor: const Color(0xFFF59E0B),
-                  value: isPeriodMode ? '0' : '$inProgressCount',
-                  label: 'In Progress',
-                ),
-              ),
-              _buildDivider(),
-
-              // 3. Missed
-              Expanded(
-                child: _MetricTile(
-                  icon: Icons.cancel_rounded,
-                  iconColor: const Color(0xFFEF4444),
-                  value: isPeriodMode ? '0' : '$missedCount',
-                  label: 'Missed',
-                ),
-              ),
-              _buildDivider(),
-
-              // 4. Progress Ring
+              // 2. Progress Ring
               Expanded(
                 child: Column(
                   children: [
