@@ -163,6 +163,33 @@ class HomeSidebar extends ConsumerWidget {
                       ),
                     ),
 
+                    // ── Share a Suggestion ──
+                    ListTile(
+                      leading: const Icon(
+                        Icons.chat_bubble_outline_rounded,
+                        color: AppColors.textSecondary,
+                        size: 22,
+                      ),
+                      title: const Text(
+                        'Share a Suggestion',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(context).pop(); // close drawer
+                        context.push(RouteNames.shareSuggestionPath);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                    ),
+
                     // ── Settings ──
                     ListTile(
                       leading: const Icon(

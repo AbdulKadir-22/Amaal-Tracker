@@ -41,6 +41,8 @@ class NotificationScheduler {
   final ReportNotificationPlanner _reportPlanner = ReportNotificationPlanner();
 
   Timer? _debounceTimer;
+  Completer<void>? _activeRescheduleCompleter;
+  bool _rerunRescheduleRequested = false;
 
   NotificationScheduler({
     required NotificationGateway gateway,
@@ -70,8 +72,30 @@ class NotificationScheduler {
     });
   }
 
-  /// Master rescheduling orchestrator.
+  /// Master rescheduling orchestrator with concurrency guard.
+  /// Guarantees asynchronous scheduling operations never overlap or race against each other.
   Future<void> rescheduleAll() async {
+    if (_activeRescheduleCompleter != null) {
+      _rerunRescheduleRequested = true;
+      await _activeRescheduleCompleter!.future;
+      return;
+    }
+
+    final completer = Completer<void>();
+    _activeRescheduleCompleter = completer;
+
+    try {
+      do {
+        _rerunRescheduleRequested = false;
+        await _performRescheduleAll();
+      } while (_rerunRescheduleRequested);
+    } finally {
+      _activeRescheduleCompleter = null;
+      completer.complete();
+    }
+  }
+
+  Future<void> _performRescheduleAll() async {
     try {
       if (!NotificationService().isInitialized) {
         await NotificationService().init();
@@ -178,11 +202,21 @@ class NotificationScheduler {
       final isMasterEnabled = _preferenceService.getZikrNotificationEnabled();
       final reminders = await _zikrRepository.getReminders();
 
-      // Cancel all existing zikr reminders
-      for (final rem in reminders) {
-        final ids = _zikrPlanner.getNotificationIdsForReminder(rem.id);
-        for (final id in ids) {
-          await _gateway.cancel(id);
+      // Cancel all existing pending zikr notifications
+      try {
+        final pending = await _gateway.pendingNotificationRequests();
+        for (final req in pending) {
+          if (NotificationIds.isZikrId(req.id)) {
+            await _gateway.cancel(req.id);
+          }
+        }
+      } catch (_) {
+        // Fallback: cancel known IDs if pending requests query is unsupported
+        for (final rem in reminders) {
+          final ids = _zikrPlanner.getNotificationIdsForReminder(rem.id);
+          for (final id in ids) {
+            await _gateway.cancel(id);
+          }
         }
       }
 
@@ -197,17 +231,26 @@ class NotificationScheduler {
       final now = tz.TZDateTime.now(tz.local);
 
       for (final entry in planned) {
-        var scheduledDate = tz.TZDateTime(
-          tz.local,
-          now.year,
-          now.month,
-          now.day,
-          entry.hour,
-          entry.minute,
-        );
-
-        if (scheduledDate.isBefore(now)) {
-          scheduledDate = scheduledDate.add(const Duration(days: 1));
+        tz.TZDateTime scheduledDate;
+        if (entry.weekday != null) {
+          scheduledDate = _nextInstanceOfWeekdayAndTime(
+            entry.weekday!,
+            entry.hour,
+            entry.minute,
+            now,
+          );
+        } else {
+          scheduledDate = tz.TZDateTime(
+            tz.local,
+            now.year,
+            now.month,
+            now.day,
+            entry.hour,
+            entry.minute,
+          );
+          if (scheduledDate.isBefore(now)) {
+            scheduledDate = scheduledDate.add(const Duration(days: 1));
+          }
         }
 
         const androidDetails = AndroidNotificationDetails(
@@ -240,6 +283,28 @@ class NotificationScheduler {
     } catch (e) {
       debugPrint('Error rescheduling Zikr notifications: $e');
     }
+  }
+
+  /// Calculates the next upcoming occurrence for a specific day of week and time.
+  tz.TZDateTime _nextInstanceOfWeekdayAndTime(
+    int targetWeekday,
+    int hour,
+    int minute,
+    tz.TZDateTime now,
+  ) {
+    var scheduledDate = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+    );
+
+    while (scheduledDate.weekday != targetWeekday || scheduledDate.isBefore(now)) {
+      scheduledDate = scheduledDate.add(const Duration(days: 1));
+    }
+    return scheduledDate;
   }
 
   /// Cancels and reschedules the 7-day rolling window for 9:00 PM Daily Progress Report.

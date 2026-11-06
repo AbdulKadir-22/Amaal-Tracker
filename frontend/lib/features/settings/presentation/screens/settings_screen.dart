@@ -401,6 +401,15 @@ class SettingsScreen extends ConsumerWidget {
                 _buildSectionCard(
                   children: [
                     SettingsCardItem(
+                      icon: Icons.chat_bubble_outline_rounded,
+                      iconColor: AppColors.emeraldDeep,
+                      iconBgColor: const Color(0xFFE8F5E9),
+                      title: 'Share a Suggestion',
+                      subtitle: 'Request a feature or report a bug',
+                      showDivider: true,
+                      onTap: () => context.push(RouteNames.shareSuggestionPath),
+                    ),
+                    SettingsCardItem(
                       icon: Icons.help_outline_rounded,
                       iconColor: AppColors.emeraldDeep,
                       iconBgColor: const Color(0xFFE8F5E9),

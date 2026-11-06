@@ -6,7 +6,7 @@ void main() {
   group('ZikrNotificationPlanner Tests', () {
     final planner = ZikrNotificationPlanner();
 
-    test('Plans daily repeating reminder when repeatDays is empty', () {
+    test('Plans single daily repeating reminder when repeatDays is empty', () {
       final reminders = [
         const ZikrReminderEntity(
           id: 'rem_1',
@@ -23,6 +23,28 @@ void main() {
       expect(planned.first.hour, equals(7));
       expect(planned.first.minute, equals(30));
       expect(planned.first.weekday, isNull);
+    });
+
+    test('Plans single daily repeating reminder when repeatDays contains all 7 days', () {
+      final reminders = [
+        const ZikrReminderEntity(
+          id: 'rem_before_sleep',
+          zikrId: 'default_lailahaillallah',
+          title: 'Before Sleep',
+          description: 'Dhikr before going to sleep',
+          time: '10:30 PM',
+          repeatDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          enabled: true,
+        ),
+      ];
+
+      final planned = planner.planReminders(reminders);
+      // Critical check: Exactly ONE notification entry is planned, not 7 duplicate weekly notifications
+      expect(planned.length, equals(1));
+      expect(planned.first.hour, equals(22));
+      expect(planned.first.minute, equals(30));
+      expect(planned.first.weekday, isNull);
+      expect(planned.first.title, equals('Before Sleep'));
     });
 
     test('Plans weekly notifications for specific repeat days', () {
@@ -58,6 +80,12 @@ void main() {
 
       final planned = planner.planReminders(reminders);
       expect(planned, isEmpty);
+    });
+
+    test('getNotificationIdsForReminder returns all possible notification IDs', () {
+      final ids = planner.getNotificationIdsForReminder('rem_test');
+      expect(ids.length, equals(8));
+      expect(ids.toSet().length, equals(8));
     });
   });
 }
