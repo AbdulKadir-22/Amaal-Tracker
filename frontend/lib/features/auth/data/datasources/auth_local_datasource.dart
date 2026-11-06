@@ -1,11 +1,22 @@
+import '../../../../constants/enums/gender.dart';
 import '../../../../core/storage/hive_storage_service.dart';
 import '../../../../core/sync/pending_sync_item.dart';
+import '../../domain/entities/guest_profile_entity.dart';
 import '../models/user_model.dart';
 
 abstract class AuthLocalDataSource {
   Future<void> saveUser(UserModel user);
   UserModel? getUser();
   Future<void> deleteUser();
+
+  Future<void> saveGuestProfile({
+    required String name,
+    Gender? gender,
+    bool isComplete = false,
+  });
+  Future<void> saveGuestGender(Gender gender);
+  GuestProfileEntity? getGuestProfile();
+  Future<void> clearGuestProfile();
 
   Future<void> savePendingSyncItem(PendingSyncItem item);
   List<PendingSyncItem> getPendingSyncQueue();
@@ -37,6 +48,43 @@ class HiveAuthLocalDataSource implements AuthLocalDataSource {
   @override
   Future<void> deleteUser() async {
     await _storageService.deleteUserData();
+  }
+
+  @override
+  Future<void> saveGuestProfile({
+    required String name,
+    Gender? gender,
+    bool isComplete = false,
+  }) async {
+    await _storageService.saveGuestData(
+      name: name,
+      gender: gender,
+      isComplete: isComplete,
+    );
+  }
+
+  @override
+  Future<void> saveGuestGender(Gender gender) async {
+    await _storageService.saveGuestData(
+      gender: gender,
+      isComplete: true,
+    );
+  }
+
+  @override
+  GuestProfileEntity? getGuestProfile() {
+    final data = _storageService.getGuestData();
+    if (data == null) return null;
+    return GuestProfileEntity(
+      name: data['name'] as String? ?? '',
+      gender: data['gender'] as Gender?,
+      isComplete: data['isComplete'] as bool? ?? false,
+    );
+  }
+
+  @override
+  Future<void> clearGuestProfile() async {
+    await _storageService.deleteGuestData();
   }
 
   @override

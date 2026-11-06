@@ -11,6 +11,51 @@ abstract class AppStrings {
   static const String welcomeTitle = 'Welcome to Amaal Tracker';
   static const String welcomeSubtitle = 'Your journey towards spiritual growth & reflection.';
   static const String getStarted = 'Get Started';
+  static const String skipSignup = 'Skip Signup';
+
+  // Guest Mode Strings
+  static const String guestNameModalTitle = 'Welcome, Guest';
+  static const String guestNameModalSubtitle =
+      'Please enter your name so we can personalize your experience.';
+  static const String guestNameLabel = 'Your Name';
+  static const String guestNameHint = 'e.g. Abdullah';
+  static const String guestNameEmptyError = 'Please enter your name';
+  static const String guestNameTooShortError =
+      'Name must be at least 2 characters';
+  static const String guestNameTooLongError =
+      'Name cannot exceed 40 characters';
+  static const String cancel = 'Cancel';
+  static const String guestSignInOrCreateAccount = 'Sign in / Create account';
+  static const String guestSignInSubtitle =
+      'Sync your data and access account features';
+  static const String guestModeBadge = 'Guest Mode';
+  static const String guestNoEmail = 'Not signed in (Guest)';
+
+  static const String homeNotes = 'Notes';
+  static const String homeNotesSubtitle = 'Write reflections';
+  static const String homeProfile = 'Profile';
+  static const String homeProfileSubtitle = 'View your profile';
+  static const String homeJournal = 'Journal';
+  static const String homeJournalSubtitle = 'My Reflections';
+  static const String homeDuaShareMessage =
+      'Read, track and reflect on your daily duas and ibadah with Amaal Tracker. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker';
+  static const String homeDuaEmpty = 'No Dua available for today.';
+  static const String homeDuaEmptySub = 'Check back soon for daily reflections.';
+  static const String homeMenstrualCalendarTitle = 'Menstrual History';
+  static const String homeMenstrualNoDaysYet = 'No menstrual days recorded yet.';
+  static const String homeMenstrualNoDaysSub =
+      'When Menstrual Mode is active, your dates will be tracked here.';
+  static const String homeDownloadDuaSuccess = 'Dua card saved to gallery!';
+  static const String homeDownloadDuaError = 'Failed to save Dua card.';
+  static const String homeDownloadDuaPermission = 'Gallery permission denied.';
+  static const String homeShareDuaError = 'Failed to share Dua card.';
+  static const String homeShareDuaSubject = 'Dua of the Day - Amaal Tracker';
+
+  static const String homeSalahNoLocationTitle = 'Enable Location';
+  static const String homeSalahNoLocationSub =
+      'Location is needed to calculate accurate prayer times for your city.';
+  static const String homeSalahEnableLocationCta = 'Enable Location';
+  static const String homeSalahTimeUnknown = '--:--';
 
   // Navigation Bar Strings
   static const String navHome = 'Home';

@@ -52,6 +52,8 @@ class GreetingDateCard extends StatelessWidget {
             children: [
               Text(
                 greetingSmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: smallColor,
                   fontSize: 13,

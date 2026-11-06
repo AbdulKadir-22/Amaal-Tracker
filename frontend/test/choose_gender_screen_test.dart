@@ -12,6 +12,7 @@ import 'package:amaal_tracker/core/sync/pending_sync_item.dart';
 import 'package:amaal_tracker/core/sync/sync_service.dart';
 import 'package:amaal_tracker/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:amaal_tracker/features/auth/data/models/user_model.dart';
+import 'package:amaal_tracker/features/auth/domain/entities/guest_profile_entity.dart';
 import 'package:amaal_tracker/features/auth/domain/entities/user_entity.dart';
 import 'package:amaal_tracker/features/auth/domain/repositories/auth_repository.dart';
 import 'package:amaal_tracker/features/auth/presentation/screens/choose_gender_screen.dart';
@@ -59,6 +60,18 @@ class TestMockLocalDataSource implements AuthLocalDataSource {
 
   @override
   Future<void> clearAll() async {}
+
+  @override
+  Future<void> saveGuestProfile({required String name, Gender? gender, bool isComplete = false}) async {}
+
+  @override
+  Future<void> saveGuestGender(Gender gender) async {}
+
+  @override
+  GuestProfileEntity? getGuestProfile() => null;
+
+  @override
+  Future<void> clearGuestProfile() async {}
 }
 
 class TestMockConnectivityService extends ConnectivityService {
@@ -116,6 +129,18 @@ class TestMockAuthRepository implements AuthRepository {
 
   @override
   Future<void> logout() async {}
+
+  @override
+  Future<void> saveGuestName(String name) async {}
+
+  @override
+  Future<void> completeGuestProfile({required Gender gender}) async {}
+
+  @override
+  GuestProfileEntity? getGuestProfile() => null;
+
+  @override
+  Future<void> clearGuestProfile() async {}
 }
 
 void main() {

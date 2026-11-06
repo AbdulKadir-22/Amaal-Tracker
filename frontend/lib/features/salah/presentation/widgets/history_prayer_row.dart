@@ -9,67 +9,52 @@ import '../salah_labels.dart';
 /// Compact prayer row used inside [HistoryDayGroup].
 class HistoryPrayerRow extends StatelessWidget {
   final PrayerEntry entry;
-  final VoidCallback onTap;
 
   const HistoryPrayerRow({
     super.key,
     required this.entry,
-    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 6.0),
-        child: Row(
-          children: [
-            // 1. Prayer Icon in soft colored circle
-            _buildIconCircle(entry.prayerType),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 6.0),
+      child: Row(
+        children: [
+          // 1. Prayer Icon in soft colored circle
+          _buildIconCircle(entry.prayerType),
 
-            const SizedBox(width: 10),
+          const SizedBox(width: 10),
 
-            // 2. Prayer Name & Scheduled Time
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    prayerDisplayName(entry.prayerType),
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryDark,
-                    ),
+          // 2. Prayer Name & Scheduled Time
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  prayerDisplayName(entry.prayerType),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primaryDark,
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    DateTimeFormatter.time(entry.scheduledTime),
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF6B7280),
-                    ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  DateTimeFormatter.time(entry.scheduledTime),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF6B7280),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
+          ),
 
-            // 3. Compact Status & Completion Time
-            _buildStatusText(entry),
-
-            const SizedBox(width: 8),
-
-            // 4. Chevron Arrow
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: Color(0xFF9CA3AF),
-              size: 18,
-            ),
-          ],
-        ),
+          // 3. Compact Status & Completion Time
+          _buildStatusText(entry),
+        ],
       ),
     );
   }

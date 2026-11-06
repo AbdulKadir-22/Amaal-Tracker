@@ -6,16 +6,22 @@ import '../../../../core/sync/sync_service.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/usecases/complete_profile_usecase.dart';
+import '../../domain/usecases/complete_guest_profile_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/request_password_reset_usecase.dart';
 import '../../domain/usecases/resend_verification_code_usecase.dart';
 import '../../domain/usecases/reset_password_usecase.dart';
+import '../../domain/usecases/save_guest_name_usecase.dart';
 import '../../domain/usecases/signup_usecase.dart';
 import '../../domain/usecases/social_login_usecase.dart';
 import '../../domain/usecases/verify_email_usecase.dart';
 
 abstract class AuthState {
   const AuthState();
+
+  bool get isGuest => this is AuthGuest;
+  String? get guestName => this is AuthGuest ? (this as AuthGuest).name : null;
+  Gender? get guestGender => this is AuthGuest ? (this as AuthGuest).gender : null;
 }
 
 class AuthInitial extends AuthState {
@@ -54,6 +60,30 @@ class AuthAuthenticated extends AuthState {
   }
 }
 
+class AuthGuest extends AuthState {
+  final String name;
+  final Gender? gender;
+  final bool isComplete;
+
+  const AuthGuest({
+    required this.name,
+    this.gender,
+    this.isComplete = false,
+  });
+
+  AuthGuest copyWith({
+    String? name,
+    Gender? gender,
+    bool? isComplete,
+  }) {
+    return AuthGuest(
+      name: name ?? this.name,
+      gender: gender ?? this.gender,
+      isComplete: isComplete ?? this.isComplete,
+    );
+  }
+}
+
 class AuthUnauthenticated extends AuthState {
   const AuthUnauthenticated();
 }
@@ -73,6 +103,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
   final RequestPasswordResetUseCase _requestPasswordResetUseCase;
   final ResetPasswordUseCase _resetPasswordUseCase;
   final CompleteProfileUseCase? _completeProfileUseCase;
+  final SaveGuestNameUseCase? _saveGuestNameUseCase;
+  final CompleteGuestProfileUseCase? _completeGuestProfileUseCase;
   final ConnectivityService _connectivityService;
   final SyncService _syncService;
 
@@ -92,6 +124,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
     required ConnectivityService connectivityService,
     required SyncService syncService,
     CompleteProfileUseCase? completeProfileUseCase,
+    SaveGuestNameUseCase? saveGuestNameUseCase,
+    CompleteGuestProfileUseCase? completeGuestProfileUseCase,
   })  : _authRepository = authRepository,
         _loginUseCase = loginUseCase,
         _signUpUseCase = signUpUseCase,
@@ -101,6 +135,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
         _requestPasswordResetUseCase = requestPasswordResetUseCase,
         _resetPasswordUseCase = resetPasswordUseCase,
         _completeProfileUseCase = completeProfileUseCase,
+        _saveGuestNameUseCase = saveGuestNameUseCase,
+        _completeGuestProfileUseCase = completeGuestProfileUseCase,
         _connectivityService = connectivityService,
         _syncService = syncService,
         super(const AuthInitial()) {
@@ -133,6 +169,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
     });
   }
 
+  bool get isGuest => state is AuthGuest;
+  String? get guestName => state is AuthGuest ? (state as AuthGuest).name : null;
+  Gender? get guestGender => state is AuthGuest ? (state as AuthGuest).gender : null;
+
   Future<bool> checkExistingSession() async {
     state = const AuthLoading();
     try {
@@ -146,10 +186,66 @@ class AuthNotifier extends StateNotifier<AuthState> {
         );
         return true;
       }
+
+      // Check for an existing local guest profile
+      final guest = _authRepository.getGuestProfile();
+      if (guest != null && guest.name.trim().isNotEmpty) {
+        state = AuthGuest(
+          name: guest.name,
+          gender: guest.gender,
+          isComplete: guest.isComplete,
+        );
+        return true;
+      }
+
       state = const AuthUnauthenticated();
       return false;
     } catch (e) {
       state = const AuthUnauthenticated();
+      return false;
+    }
+  }
+
+  Future<bool> startGuestSession({required String name}) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      state = const AuthError('Name is required');
+      return false;
+    }
+    try {
+      if (_saveGuestNameUseCase != null) {
+        await _saveGuestNameUseCase.execute(name: trimmed);
+      } else {
+        await _authRepository.saveGuestName(trimmed);
+      }
+      state = AuthGuest(name: trimmed, isComplete: false);
+      return true;
+    } catch (e) {
+      final errorMsg = e.toString().replaceAll('Exception: ', '');
+      state = AuthError(errorMsg);
+      return false;
+    }
+  }
+
+  Future<bool> completeGuestProfile({required Gender gender}) async {
+    try {
+      if (_completeGuestProfileUseCase != null) {
+        await _completeGuestProfileUseCase.execute(gender: gender);
+      } else {
+        await _authRepository.completeGuestProfile(gender: gender);
+      }
+      final currentName = state is AuthGuest
+          ? (state as AuthGuest).name
+          : (_authRepository.getGuestProfile()?.name ?? 'Guest');
+      state = AuthGuest(
+        name: currentName,
+        gender: gender,
+        isComplete: true,
+      );
+      return true;
+    } catch (e) {
+      final errorMsg = e.toString().replaceAll('Exception: ', '');
+      state = AuthError(errorMsg);
       return false;
     }
   }
@@ -318,6 +414,30 @@ class AuthNotifier extends StateNotifier<AuthState> {
     DateTime? dateOfBirth,
     String? country,
   }) async {
+    if (state is AuthGuest) {
+      try {
+        final currentGuest = state as AuthGuest;
+        final newName = (name != null && name.trim().isNotEmpty) ? name.trim() : currentGuest.name;
+        final newGender = gender ?? currentGuest.gender;
+        if (name != null && name.trim().isNotEmpty) {
+          await _authRepository.saveGuestName(newName);
+        }
+        if (newGender != null) {
+          await _authRepository.completeGuestProfile(gender: newGender);
+        }
+        state = AuthGuest(
+          name: newName,
+          gender: newGender,
+          isComplete: true,
+        );
+        return true;
+      } catch (e) {
+        final errorMsg = e.toString().replaceAll('Exception: ', '');
+        state = AuthError(errorMsg);
+        return false;
+      }
+    }
+
     try {
       final updatedUser = await _authRepository.updateProfile(
         name: name,

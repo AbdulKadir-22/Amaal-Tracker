@@ -168,10 +168,13 @@ class _SalahDetailScreenState extends ConsumerState<SalahDetailScreen> {
                         if (idx == 6) customLabel = '6. Nafl (2 Rakats)';
                       }
 
+                      final isFemale = homeState.gender == Gender.female;
+
                       return PrayerComponentCard(
                         index: idx,
                         component: comp,
                         labelOverride: customLabel,
+                        showJamaahSelector: !isFemale,
                         onCompletedChanged: (completed) {
                           setState(() {
                             _localComponents![item.key] = comp.copyWith(

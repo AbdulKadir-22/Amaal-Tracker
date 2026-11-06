@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import '../../constants/enums/gender.dart';
 import '../../constants/storage/storage_keys.dart';
 import '../../features/home/data/models/menstrual_cycle_model.dart';
 import '../sync/pending_sync_item.dart';
@@ -112,7 +113,63 @@ class HiveStorageService {
 
   Future<void> clearAll() async {
     await deleteUserData();
+    await deleteGuestData();
     await clearSyncQueue();
+  }
+
+  // --- Guest Profile Local Storage ---
+  Future<void> saveGuestData({
+    String? name,
+    Gender? gender,
+    bool? isComplete,
+  }) async {
+    final box = Hive.box(userBoxName);
+    await box.put(StorageKeys.isGuest, true);
+    if (name != null) {
+      await box.put(StorageKeys.guestName, name);
+    }
+    if (gender != null) {
+      await box.put(StorageKeys.guestGender, gender.name);
+    }
+    if (isComplete != null) {
+      await box.put(StorageKeys.isGuestComplete, isComplete);
+    }
+  }
+
+  Map<String, dynamic>? getGuestData() {
+    final box = Hive.box(userBoxName);
+    final isGuest = box.get(StorageKeys.isGuest) as bool? ?? false;
+    final name = box.get(StorageKeys.guestName) as String?;
+    if (!isGuest && (name == null || name.isEmpty)) {
+      return null;
+    }
+
+    final rawGender = box.get(StorageKeys.guestGender) as String?;
+    Gender? gender;
+    if (rawGender != null) {
+      for (final g in Gender.values) {
+        if (g.name == rawGender || g.value == rawGender) {
+          gender = g;
+          break;
+        }
+      }
+    }
+
+    final isComplete = box.get(StorageKeys.isGuestComplete) as bool? ?? false;
+
+    return {
+      'name': name ?? '',
+      'gender': gender,
+      'isComplete': isComplete,
+    };
+  }
+
+  Future<void> deleteGuestData() async {
+    final box = Hive.box(userBoxName);
+    await box.delete(StorageKeys.isGuest);
+    await box.delete(StorageKeys.guestName);
+    await box.delete(StorageKeys.guestGender);
+    await box.delete(StorageKeys.isGuestComplete);
   }
 
   // --- Menstrual Cycle Box ---

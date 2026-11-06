@@ -72,6 +72,18 @@ class ProfileStateNotifier extends StateNotifier<ProfileState> {
           country: profile.country,
         );
         state = ProfileLoaded(profile);
+      } else if (authState is AuthGuest) {
+        final profile = UserProfileModel(
+          id: 'usr_guest',
+          name: authState.name,
+          email: '',
+          gender: authState.gender,
+          dateOfBirth: null,
+          country: null,
+          isVerified: false,
+          createdAt: DateTime.now(),
+        );
+        state = ProfileLoaded(profile);
       }
     }
   }

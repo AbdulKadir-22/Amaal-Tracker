@@ -9,6 +9,7 @@ import 'package:amaal_tracker/features/auth/data/datasources/auth_local_datasour
 import 'package:amaal_tracker/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:amaal_tracker/features/auth/data/models/user_model.dart';
 import 'package:amaal_tracker/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:amaal_tracker/features/auth/domain/entities/guest_profile_entity.dart';
 import 'package:amaal_tracker/features/auth/domain/usecases/login_usecase.dart';
 import 'package:amaal_tracker/features/auth/domain/usecases/request_password_reset_usecase.dart';
 import 'package:amaal_tracker/features/auth/domain/usecases/reset_password_usecase.dart';
@@ -60,6 +61,36 @@ class MockAuthLocalDataSource implements AuthLocalDataSource {
   @override
   Future<void> deleteUser() async {
     _user = null;
+  }
+
+  GuestProfileEntity? _guestProfile;
+
+  @override
+  Future<void> saveGuestProfile({
+    required String name,
+    Gender? gender,
+    bool isComplete = false,
+  }) async {
+    _guestProfile = GuestProfileEntity(
+      name: name,
+      gender: gender,
+      isComplete: isComplete,
+    );
+  }
+
+  @override
+  Future<void> saveGuestGender(Gender gender) async {
+    if (_guestProfile != null) {
+      _guestProfile = _guestProfile!.copyWith(gender: gender, isComplete: true);
+    }
+  }
+
+  @override
+  GuestProfileEntity? getGuestProfile() => _guestProfile;
+
+  @override
+  Future<void> clearGuestProfile() async {
+    _guestProfile = null;
   }
 
   @override

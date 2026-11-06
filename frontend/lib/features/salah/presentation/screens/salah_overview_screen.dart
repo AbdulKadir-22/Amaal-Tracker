@@ -14,7 +14,6 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/module_background.dart';
 import '../../data/models/prayer_status.dart';
 import '../widgets/prayer_row_tile.dart';
-import '../widgets/salah_quick_actions_row.dart';
 import '../widgets/salah_summary_card.dart';
 
 /// Salah Overview Screen (Phase 2 UI)
@@ -43,16 +42,10 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
 
     // Summary counts
     int completedCount = 0;
-    int inProgressCount = 0;
-    int missedCount = 0;
 
     for (final p in salahState.todayPrayers) {
       if (p.status == PrayerStatus.completed) {
         completedCount++;
-      } else if (p.status == PrayerStatus.inProgress) {
-        inProgressCount++;
-      } else if (p.status == PrayerStatus.missed) {
-        missedCount++;
       }
     }
 
@@ -158,8 +151,6 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
               // Today's Summary Card
               SalahSummaryCard(
                 completedCount: completedCount,
-                inProgressCount: inProgressCount,
-                missedCount: missedCount,
                 totalCount: 5,
                 isPeriodMode: isPeriodMode,
               ),
@@ -242,16 +233,6 @@ class _SalahOverviewScreenState extends ConsumerState<SalahOverviewScreen> {
                     onActionTap: () => _navigateToDetail(entry.prayerType.name),
                   ),
                 ),
-
-              const SizedBox(height: 16),
-
-              // Quick Actions Row
-              SalahQuickActionsRow(
-                onQadhaTap: () => _navigateToDetail('Qadha'),
-                onDuaTap: () => context.push(RouteNames.duaPath),
-                onQuranTap: () => context.push(RouteNames.quranPath),
-                onNoteTap: () => context.push(RouteNames.selfReflectionPath),
-              ),
 
               const SizedBox(height: 24),
             ],

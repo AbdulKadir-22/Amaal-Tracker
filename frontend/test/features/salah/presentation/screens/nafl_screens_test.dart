@@ -212,7 +212,7 @@ void main() {
 
       // Your progress
       expect(find.text('Your Progress'), findsOneWidget);
-      expect(find.text('Set Daily Goal'), findsOneWidget);
+      expect(find.text('Set Daily Goal'), findsNothing);
 
       // Bottom log section
       expect(find.text('Log Tahajjud'), findsOneWidget);

@@ -1,16 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import '../../app/localization/app_strings_localized.dart';
 import '../../app/theme/app_colors.dart';
 
 class ContactSupportFooter extends StatelessWidget {
+  static const String _contactUrl =
+      'https://amaal-tracker.neargrab.in/contact';
+
   final LocalizedStrings localized;
-  final String supportEmail;
 
   const ContactSupportFooter({
     super.key,
     required this.localized,
-    this.supportEmail = 'support@amaaltracker.app',
   });
+
+  Future<void> _openContactPage(BuildContext context) async {
+    final uri = Uri.parse(_contactUrl);
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched && context.mounted) {
+        _showError(context);
+      }
+    } catch (_) {
+      if (context.mounted) _showError(context);
+    }
+  }
+
+  void _showError(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Could not open $_contactUrl'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +53,7 @@ class ContactSupportFooter extends StatelessWidget {
             ),
           ),
           TextButton.icon(
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('${localized.contactSupport}: $supportEmail'),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
+            onPressed: () => _openContactPage(context),
             icon: const Icon(
               Icons.headset_mic_outlined,
               size: 16,

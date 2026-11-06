@@ -116,13 +116,6 @@ class _PrayerHistoryScreenState extends ConsumerState<PrayerHistoryScreen> {
                   (group) => HistoryDayGroup(
                     log: group.log,
                     entries: group.entries,
-                    onEntryTap: (entry) async {
-                      await context.pushNamed(
-                        RouteNames.salahDetail,
-                        pathParameters: {'salahName': entry.prayerType.name},
-                      );
-                      historyNotifier.refresh();
-                    },
                   ),
                 ),
 

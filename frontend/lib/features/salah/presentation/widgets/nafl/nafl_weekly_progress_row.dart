@@ -1,20 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:amaal_tracker/app/theme/app_colors.dart';
 import 'package:amaal_tracker/constants/app/app_strings.dart';
-import 'nafl_goal_sheet.dart';
 
 class NaflWeeklyProgressRow extends StatelessWidget {
-  final String prayerId;
-  final String prayerName;
   final List<bool> weeklyProgress;
-  final int? weeklyGoal;
 
   const NaflWeeklyProgressRow({
     super.key,
-    required this.prayerId,
-    required this.prayerName,
     required this.weeklyProgress,
-    this.weeklyGoal,
   });
 
   static const List<String> _dayLabels = [
@@ -31,94 +24,29 @@ class NaflWeeklyProgressRow extends StatelessWidget {
   Widget build(BuildContext context) {
     // Current day of week (Monday = 1, Sunday = 7)
     final currentDayIndex = DateTime.now().weekday - 1;
-    final int completedDays = weeklyProgress.where((d) => d).length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Section Header Row
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        const Row(
           children: [
-            const Expanded(
-              child: Row(
-                children: [
-                  Text(
-                    '🌙',
-                    style: TextStyle(fontSize: 16),
-                  ),
-                  SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      AppStrings.naflYourProgress,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.onSurfaceStrong,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            Text(
+              '🌙',
+              style: TextStyle(fontSize: 16),
             ),
-
-            // Set Goal link
-            InkWell(
-              onTap: () => NaflGoalSheet.show(
-                context,
-                prayerId: prayerId,
-                prayerName: prayerName,
-                currentGoal: weeklyGoal,
-              ),
-              borderRadius: BorderRadius.circular(8),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                child: Row(
-                  children: [
-                    Text(
-                      AppStrings.naflSetDailyGoal,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF0F5A38),
-                      ),
-                    ),
-                    SizedBox(width: 2),
-                    Icon(
-                      Icons.chevron_right_rounded,
-                      size: 16,
-                      color: Color(0xFF0F5A38),
-                    ),
-                  ],
-                ),
+            SizedBox(width: 8),
+            Text(
+              AppStrings.naflYourProgress,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: AppColors.onSurfaceStrong,
               ),
             ),
           ],
         ),
-
-        // Near the circles: Goal indicator badge if set
-        if (weeklyGoal != null) ...[
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 3,
-            ),
-            decoration: BoxDecoration(
-              color: const Color(0xFFDCFCE7),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              'Goal: $completedDays/$weeklyGoal days',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF15803D),
-              ),
-            ),
-          ),
-        ],
 
         const SizedBox(height: 14),
 

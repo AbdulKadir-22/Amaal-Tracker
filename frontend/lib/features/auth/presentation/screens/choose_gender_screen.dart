@@ -17,7 +17,9 @@ import '../providers/auth_state_provider.dart';
 import '../widgets/gender_selection_card.dart';
 
 class ChooseGenderScreen extends ConsumerStatefulWidget {
-  const ChooseGenderScreen({super.key});
+  final bool isGuest;
+
+  const ChooseGenderScreen({super.key, this.isGuest = false});
 
   @override
   ConsumerState<ChooseGenderScreen> createState() => _ChooseGenderScreenState();
@@ -26,14 +28,24 @@ class ChooseGenderScreen extends ConsumerStatefulWidget {
 class _ChooseGenderScreenState extends ConsumerState<ChooseGenderScreen> {
   Gender? _selectedGender;
 
+  bool get _isGuestMode =>
+      widget.isGuest || ref.read(authStateNotifierProvider) is AuthGuest;
+
   void _onContinue() async {
     if (_selectedGender == null) return;
 
     FocusScope.of(context).unfocus();
 
-    final success = await ref
-        .read(authStateNotifierProvider.notifier)
-        .completeProfile(gender: _selectedGender!);
+    bool success;
+    if (_isGuestMode) {
+      success = await ref
+          .read(authStateNotifierProvider.notifier)
+          .completeGuestProfile(gender: _selectedGender!);
+    } else {
+      success = await ref
+          .read(authStateNotifierProvider.notifier)
+          .completeProfile(gender: _selectedGender!);
+    }
 
     if (mounted && success) {
       final prefService = ref.read(preferenceServiceProvider);
@@ -104,10 +116,18 @@ class _ChooseGenderScreenState extends ConsumerState<ChooseGenderScreen> {
                         AuthBackButton(
                           isRtl: currentLanguage.isRtl,
                           onPressed: () {
-                            if (context.canPop()) {
-                              context.pop();
+                            if (_isGuestMode) {
+                              if (context.canPop()) {
+                                context.pop();
+                              } else {
+                                context.go(RouteNames.welcomePath);
+                              }
                             } else {
-                              context.go(RouteNames.verifyEmailPath);
+                              if (context.canPop()) {
+                                context.pop();
+                              } else {
+                                context.go(RouteNames.verifyEmailPath);
+                              }
                             }
                           },
                         ),
