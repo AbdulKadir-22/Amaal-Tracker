@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "categoriesFile": "categories.json",
+  "duaFiles": [
+    "duas_morning_evening.json",
+    "duas_daily_life.json",
+    "duas_forgiveness.json"
+  ]
+}

@@ -6,21 +6,22 @@ enum SaveTarget {
 }
 
 class CustomDuaEntity {
-  final int id;
+  final String id;
   final String title;
   final String? arabicText;
   final String? transliteration;
   final String? translation;
   final String? reference;
-  final int categoryId;
+  final String categoryId;
   final List<String> tags;
   final String? reminderTime;
   final SaveTarget saveTarget;
   final int? targetCount;
   final DateTime createdAt;
+  final DateTime? updatedAt;
 
   const CustomDuaEntity({
-    this.id = 0,
+    required this.id,
     required this.title,
     this.arabicText,
     this.transliteration,
@@ -32,6 +33,7 @@ class CustomDuaEntity {
     this.saveTarget = SaveTarget.myDuas,
     this.targetCount,
     required this.createdAt,
+    this.updatedAt,
   });
 
   DuaEntity toDuaEntity() {
@@ -46,5 +48,12 @@ class CustomDuaEntity {
       isCustom: true,
     );
   }
-}
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CustomDuaEntity && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
+}

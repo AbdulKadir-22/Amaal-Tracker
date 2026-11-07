@@ -5,27 +5,27 @@ class CategoryModel extends CategoryEntity {
     required super.id,
     required super.name,
     required super.iconKey,
-    super.duaCount,
-    super.isPopular,
+    super.duaCount = 0,
+    super.isPopular = false,
   });
 
-  factory CategoryModel.fromMap(Map<String, dynamic> map) {
+  factory CategoryModel.fromJson(Map<String, dynamic> json) {
     return CategoryModel(
-      id: map['id'] as int,
-      name: map['name'] as String,
-      iconKey: map['icon_key'] as String,
-      duaCount: map['dua_count'] as int? ?? 0,
-      isPopular: (map['is_popular'] as int? ?? 0) == 1,
+      id: json['id']?.toString() ?? '',
+      name: json['name'] as String? ?? '',
+      iconKey: json['iconKey'] as String? ?? 'grid_view',
+      duaCount: json['duaCount'] as int? ?? 0,
+      isPopular: json['isPopular'] as bool? ?? false,
     );
   }
 
-  Map<String, dynamic> toMap() {
+  Map<String, dynamic> toJson() {
     return {
       'id': id,
       'name': name,
-      'icon_key': iconKey,
-      'dua_count': duaCount,
-      'is_popular': isPopular ? 1 : 0,
+      'iconKey': iconKey,
+      'duaCount': duaCount,
+      'isPopular': isPopular,
     };
   }
 }

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "dua_2",
+    "legacyId": 2,
+    "categoryId": "cat_2",
+    "title": "Dua for Good in This Life and Hereafter",
+    "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar",
+    "translation": "Our Lord, give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire.",
+    "reference": "Quran 2:201",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 2
+  },
+  {
+    "id": "dua_4",
+    "legacyId": 4,
+    "categoryId": "cat_2",
+    "title": "Dua for Ease and Expansion of Heart",
+    "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    "transliteration": "Rabbish rah li sadri wa yassir li amri",
+    "translation": "My Lord, expand for me my breast and ease for me my task.",
+    "reference": "Quran 20:25-26",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 4
+  }
+]

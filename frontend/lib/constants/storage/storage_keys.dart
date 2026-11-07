@@ -38,6 +38,12 @@ abstract class StorageKeys {
   static const String naflLogsBox = 'nafl_logs_box';
   static const String naflUserPrefBox = 'nafl_user_pref_box';
   static const String naflCatalogVersion = 'nafl_catalog_version';
+  // Dua Storage Keys
+  static const String duaCustomBox = 'dua_custom_box';
+  static const String duaBookmarksBox = 'dua_bookmarks_box';
+  static const String duaFavoritesBox = 'dua_favorites_box';
+  static const String duaRecitationsBox = 'dua_recitations_box';
+  static const String duaSqliteMigratedKey = 'dua_sqlite_migrated_v1';
 }
 
 

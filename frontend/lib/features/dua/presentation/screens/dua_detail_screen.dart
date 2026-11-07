@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/route_names.dart';
-// import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/enums/gender.dart';
 import '../../../home/presentation/providers/home_state_provider.dart';
 import '../../../home/presentation/widgets/home_background.dart';
@@ -21,7 +20,7 @@ import '../widgets/dua_recitation_stats.dart';
 import '../../../../core/widgets/module_background.dart';
 
 class DuaDetailScreen extends ConsumerWidget {
-  final int duaId;
+  final String duaId;
   final List<DuaEntity> siblingList;
 
   const DuaDetailScreen({
@@ -106,7 +105,6 @@ class DuaDetailScreen extends ConsumerWidget {
               const SizedBox(width: 8),
               InkWell(
                 onTap: () {
-                  // Find the custom dua from global state to pass to edit screen
                   final customDua = globalState.customDuas.cast<CustomDuaEntity?>().firstWhere(
                         (c) => c?.id == detailState.dua.id,
                         orElse: () => null,

@@ -59,7 +59,7 @@ class _MyDuasScreenState extends ConsumerState<MyDuasScreen> {
     }
 
     // Map category ID to name
-    final categoryNames = <int, String>{
+    final categoryNames = <String, String>{
       for (final cat in state.categories) cat.id: cat.name,
     };
 

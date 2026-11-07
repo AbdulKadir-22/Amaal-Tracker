@@ -1,6 +1,8 @@
 import '../../domain/entities/dua_entity.dart';
 
 class DuaModel extends DuaEntity {
+  final int sortOrder;
+
   const DuaModel({
     required super.id,
     required super.categoryId,
@@ -11,33 +13,39 @@ class DuaModel extends DuaEntity {
     super.reference,
     super.arabicAudioUrl,
     super.translationAudioUrl,
+    this.sortOrder = 0,
+    super.isCustom = false,
   });
 
-  factory DuaModel.fromMap(Map<String, dynamic> map) {
+  factory DuaModel.fromJson(Map<String, dynamic> json) {
     return DuaModel(
-      id: map['id'] as int,
-      categoryId: map['category_id'] as int,
-      title: map['title'] as String,
-      arabicText: map['arabic_text'] as String,
-      transliteration: map['transliteration'] as String?,
-      translation: map['translation'] as String,
-      reference: map['reference'] as String?,
-      arabicAudioUrl: map['arabic_audio_url'] as String?,
-      translationAudioUrl: map['translation_audio_url'] as String?,
+      id: json['id']?.toString() ?? '',
+      categoryId: json['categoryId']?.toString() ?? '',
+      title: json['title'] as String? ?? '',
+      arabicText: (json['arabic'] ?? json['arabic_text'] ?? '') as String,
+      transliteration: json['transliteration'] as String?,
+      translation: json['translation'] as String? ?? '',
+      reference: json['reference'] as String?,
+      arabicAudioUrl: json['arabicAudioUrl'] as String?,
+      translationAudioUrl: json['translationAudioUrl'] as String?,
+      sortOrder: json['sortOrder'] as int? ?? 0,
+      isCustom: json['isCustom'] as bool? ?? false,
     );
   }
 
-  Map<String, dynamic> toMap() {
+  Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'category_id': categoryId,
+      'categoryId': categoryId,
       'title': title,
-      'arabic_text': arabicText,
+      'arabic': arabicText,
       'transliteration': transliteration,
       'translation': translation,
       'reference': reference,
-      'arabic_audio_url': arabicAudioUrl,
-      'translation_audio_url': translationAudioUrl,
+      'arabicAudioUrl': arabicAudioUrl,
+      'translationAudioUrl': translationAudioUrl,
+      'sortOrder': sortOrder,
+      'isCustom': isCustom,
     };
   }
 }

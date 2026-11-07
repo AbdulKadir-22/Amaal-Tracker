@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cat_1",
+    "name": "Morning & Evening",
+    "iconKey": "sun_moon",
+    "isPopular": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "cat_2",
+    "name": "Daily Life",
+    "iconKey": "home",
+    "isPopular": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "cat_3",
+    "name": "Forgiveness",
+    "iconKey": "heart",
+    "isPopular": false,
+    "sortOrder": 3
+  }
+]

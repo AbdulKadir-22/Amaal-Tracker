@@ -205,9 +205,9 @@ class _FakeZikrRepository implements ZikrRepository {
 
 class _FakeDuaRepository implements DuaRepository {
   @override
-  Future<int> createCustomDua(CustomDuaEntity dua) async => 1;
+  Future<String> createCustomDua(CustomDuaEntity dua) async => 'custom_1';
   @override
-  Future<void> deleteCustomDua(int id) async {}
+  Future<void> deleteCustomDua(String id) async {}
   @override
   Future<List<DuaEntity>> getBookmarkedDuas() async => [];
   @override
@@ -215,25 +215,25 @@ class _FakeDuaRepository implements DuaRepository {
   @override
   Future<List<CustomDuaEntity>> getCustomDuas() async => [];
   @override
-  Future<DuaEntity?> getDuaById(int id) async => null;
+  Future<DuaEntity?> getDuaById(String id) async => null;
   @override
   Future<List<DuaEntity>> getDuas() async => [];
   @override
   Future<List<DuaEntity>> getFavoriteDuas() async => [];
   @override
-  Future<DateTime?> getLastRecitedAt(int duaId, {bool isCustom = false}) async => null;
+  Future<DateTime?> getLastRecitedAt(String duaId, {bool isCustom = false}) async => null;
   @override
   Future<List<DuaEntity>> getRecentlyRead({int limit = 3}) async => [];
   @override
-  Future<int> getRecitationStreak(int duaId, {bool isCustom = false}) async => 0;
+  Future<int> getRecitationStreak(String duaId, {bool isCustom = false}) async => 0;
   @override
-  Future<void> recordDuaRecitation(int duaId, {bool isCustom = false}) async {}
+  Future<void> recordDuaRecitation(String duaId, {bool isCustom = false}) async {}
   @override
   Future<List<DuaEntity>> searchDuas(String query) async => [];
   @override
-  Future<void> toggleBookmark(int duaId, {bool isCustom = false}) async {}
+  Future<void> toggleBookmark(String duaId, {bool isCustom = false}) async {}
   @override
-  Future<void> toggleFavorite(int duaId, {bool isCustom = false}) async {}
+  Future<void> toggleFavorite(String duaId, {bool isCustom = false}) async {}
   @override
   Future<void> updateCustomDua(CustomDuaEntity dua) async {}
 }

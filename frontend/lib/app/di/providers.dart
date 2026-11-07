@@ -46,8 +46,8 @@ import '../../features/salah/presentation/providers/salah_calendar_provider.dart
 import '../../features/salah/presentation/providers/salah_history_provider.dart';
 import '../../features/salah/presentation/providers/salah_state_provider.dart';
 import '../../features/home/presentation/providers/home_state_provider.dart';
-import '../../features/dua/data/datasources/dua_database.dart';
-import '../../features/dua/data/datasources/dua_local_datasource.dart';
+import '../../features/dua/data/datasources/dua_asset_datasource.dart';
+import '../../features/dua/data/datasources/dua_hive_datasource.dart';
 import '../../features/dua/data/repositories/dua_repository_impl.dart';
 import '../../features/dua/domain/repositories/dua_repository.dart';
 import '../../features/zikr/data/datasources/zikr_local_datasource.dart';
@@ -388,18 +388,23 @@ final salahHistoryNotifierProvider =
 });
 
 /// ── Dua Providers ──
-final duaDatabaseProvider = Provider<DuaDatabase>((ref) {
-  return DuaDatabase.instance;
+final duaAssetDatasourceProvider = Provider<DuaAssetDatasource>((ref) {
+  return DuaAssetDatasourceImpl();
 });
 
-final duaLocalDatasourceProvider = Provider<DuaLocalDatasource>((ref) {
-  final db = ref.watch(duaDatabaseProvider);
-  return DuaLocalDatasourceImpl(db);
+final duaHiveDatasourceProvider = Provider<DuaHiveDatasource>((ref) {
+  final ds = DuaHiveDatasourceImpl();
+  ds.checkAndMigrateFromSqlite();
+  return ds;
 });
 
 final duaRepositoryProvider = Provider<DuaRepository>((ref) {
-  final localDatasource = ref.watch(duaLocalDatasourceProvider);
-  return DuaRepositoryImpl(localDatasource: localDatasource);
+  final assetDatasource = ref.watch(duaAssetDatasourceProvider);
+  final hiveDatasource = ref.watch(duaHiveDatasourceProvider);
+  return DuaRepositoryImpl(
+    assetDatasource: assetDatasource,
+    hiveDatasource: hiveDatasource,
+  );
 });
 
 /// ── Zikr Providers ──
@@ -415,7 +420,13 @@ final zikrRepositoryProvider = Provider<ZikrRepository>((ref) {
 final zikrStateNotifierProvider =
     StateNotifierProvider<ZikrNotifier, ZikrState>((ref) {
   final repo = ref.watch(zikrRepositoryProvider);
-  return ZikrNotifier(repo);
+  final notifier = ZikrNotifier(repo);
+  ref.listen<DateTime>(dayRolloverProvider, (previous, next) {
+    if (previous != next) {
+      notifier.onDayRollover();
+    }
+  });
+  return notifier;
 });
 
 final zikrHistoryStateNotifierProvider =
@@ -430,7 +441,13 @@ final zikrReminderStateNotifierProvider =
     StateNotifierProvider<ZikrReminderNotifier, ZikrReminderState>((ref) {
   final repo = ref.watch(zikrRepositoryProvider);
   final scheduler = ref.watch(notificationSchedulerProvider);
-  return ZikrReminderNotifier(repo, scheduler);
+  final notifier = ZikrReminderNotifier(repo, scheduler);
+  ref.listen(zikrStateNotifierProvider, (previous, next) {
+    if (previous?.allZikrs.length != next.allZikrs.length) {
+      notifier.loadReminders();
+    }
+  });
+  return notifier;
 });
 
 /// ── Journal Providers ──

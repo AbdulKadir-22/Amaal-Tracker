@@ -278,11 +278,11 @@ abstract class AppRouter {
                 name: RouteNames.duaDetail,
                 path: RouteNames.duaDetailPath,
                 builder: (context, state) {
-                  int duaId = 0;
+                  String duaId = '';
                   List<DuaEntity> siblingList = const [];
                   if (state.extra is Map<String, dynamic>) {
                     final map = state.extra as Map<String, dynamic>;
-                    duaId = map['duaId'] as int? ?? 0;
+                    duaId = map['duaId']?.toString() ?? '';
                     siblingList =
                         map['siblingList'] as List<DuaEntity>? ?? const [];
                   }
