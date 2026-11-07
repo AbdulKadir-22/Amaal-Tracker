@@ -93,6 +93,10 @@ class ZikrNotifier extends StateNotifier<ZikrState> {
     }
   }
 
+  Future<void> onDayRollover() async {
+    await loadZikrs();
+  }
+
   Future<void> addCustomZikr(ZikrEntity zikr) async {
     await _repository.addCustomZikr(zikr);
     await loadZikrs();

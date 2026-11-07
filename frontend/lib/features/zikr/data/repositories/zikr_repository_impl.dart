@@ -8,8 +8,12 @@ import '../models/zikr_reminder_model.dart';
 
 class ZikrRepositoryImpl implements ZikrRepository {
   final ZikrLocalDatasource localDatasource;
+  final DateTime Function() clock;
 
-  ZikrRepositoryImpl({required this.localDatasource});
+  ZikrRepositoryImpl({
+    required this.localDatasource,
+    DateTime Function()? clock,
+  }) : clock = clock ?? DateTime.now;
 
   @override
   Future<List<ZikrEntity>> getAllZikrs() async {
@@ -78,10 +82,14 @@ class ZikrRepositoryImpl implements ZikrRepository {
 
   @override
   Future<int> getTodayTotalDhikr() async {
-    final allZikrs = await getAllZikrs();
+    final now = clock();
+    final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final history = await localDatasource.getHistory();
     int total = 0;
-    for (final z in allZikrs) {
-      total += z.currentCount;
+    for (final h in history) {
+      if (h.date == todayStr) {
+        total += h.count;
+      }
     }
     return total;
   }
@@ -108,7 +116,7 @@ class ZikrRepositoryImpl implements ZikrRepository {
     final dates = history.map((h) => h.date).toSet().toList();
     dates.sort((a, b) => b.compareTo(a));
 
-    final now = DateTime.now();
+    final now = clock();
     final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     final yesterday = now.subtract(const Duration(days: 1));
     final yesterdayStr = '${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}';
@@ -140,8 +148,7 @@ class ZikrRepositoryImpl implements ZikrRepository {
     for (final h in history) {
       historySum += h.count;
     }
-    final todayTotal = await getTodayTotalDhikr();
-    return historySum + todayTotal;
+    return historySum;
   }
 
   @override

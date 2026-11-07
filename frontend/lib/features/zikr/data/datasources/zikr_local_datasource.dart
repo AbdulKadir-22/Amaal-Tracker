@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../constants/storage/storage_keys.dart';
 import '../models/zikr_history_model.dart';
 import '../models/zikr_model.dart';
@@ -54,6 +55,42 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
     return '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
   }
 
+  Future<void> syncTodayCountsWithHistory() async {
+    try {
+      final now = DateTime.now();
+      final todayStr = _formatDate(now);
+      final zikrs = zikrBox.values.toList();
+      final history = historyBox.values.where((h) => h.date == todayStr).toList();
+
+      final todayCountsByZikr = <String, int>{};
+      for (final h in history) {
+        todayCountsByZikr[h.zikrId] = (todayCountsByZikr[h.zikrId] ?? 0) + h.count;
+      }
+
+      for (final z in zikrs) {
+        final expectedCount = todayCountsByZikr[z.id] ?? 0;
+        if (z.currentCount != expectedCount) {
+          final updated = ZikrModel(
+            id: z.id,
+            title: z.title,
+            arabic: z.arabic,
+            translation: z.translation,
+            targetCount: z.targetCount,
+            currentCount: expectedCount < 0 ? 0 : expectedCount,
+            reminderTime: z.reminderTime,
+            repeatDays: z.repeatDays,
+            reminderLabel: z.reminderLabel,
+            createdAt: z.createdAt,
+            isCustom: z.isCustom,
+          );
+          await zikrBox.put(z.id, updated);
+        }
+      }
+    } catch (e) {
+      debugPrint('Error syncing today counts with history: $e');
+    }
+  }
+
   @override
   Future<List<ZikrModel>> getAllZikrs() async {
     try {
@@ -61,6 +98,7 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
       if (box.isEmpty) {
         await _seedInitialZikrs();
       }
+      await syncTodayCountsWithHistory();
       return box.values.toList();
     } catch (e) {
       debugPrint('Error loading all zikrs from Hive: $e');
@@ -348,6 +386,12 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
   Future<void> deleteZikr(String id) async {
     try {
       await zikrBox.delete(id);
+      // Cascade delete any reminders linked to this zikr
+      final box = reminderBox;
+      final linkedReminders = box.values.where((r) => r.zikrId == id).toList();
+      for (final rem in linkedReminders) {
+        await box.delete(rem.id);
+      }
     } catch (e) {
       debugPrint('Error deleting zikr from Hive: $e');
     }
@@ -361,35 +405,44 @@ class ZikrLocalDatasourceImpl implements ZikrLocalDatasource {
         await _seedInitialHistory();
       }
 
-      // Basic migration to stop propagating inflated history records.
-      // If a record has count > 500, we clamp it or delete it. Actually,
-      // it's safest to just return them but clamp their values in memory
-      // to avoid breaking total. Wait, better to permanently fix them:
+      await _runOneTimeHistorySanitizationIfNeeded();
+
       final list = box.values.toList();
-      for (final h in list) {
-         if (h.count > 1000) {
-            // Highly likely to be a bug artifact (5050 for 100 taps).
-            // We just zero it out or set it to 1 so it doesn't inflate stats.
-            h.count == h.count; // We can't modify it easily since it's immutable model.
-         }
-      }
-      
       list.sort((a, b) => b.timestamp.compareTo(a.timestamp));
-      
-      // Let's return a mapped version where we clamp the bad inflated counts.
-      // We will assume any history tap > 1000 is a bug artifact and cap it.
-      return list.map((h) {
-         if (h.count > 1000) {
-             return ZikrHistoryModel(
-                 id: h.id, zikrId: h.zikrId, title: h.title, arabic: h.arabic,
-                 count: 1, targetCount: h.targetCount, timestamp: h.timestamp, date: h.date,
-             );
-         }
-         return h;
-      }).toList();
+      return list;
     } catch (e) {
       debugPrint('Error loading zikr history from Hive: $e');
       return [];
+    }
+  }
+
+  Future<void> _runOneTimeHistorySanitizationIfNeeded() async {
+    try {
+      const migrationKey = 'has_sanitized_zikr_history_v2';
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(migrationKey) == true) return;
+
+      final box = historyBox;
+      final entries = box.values.toList();
+      for (final h in entries) {
+        // Fix legacy bugs where count was erroneously saved as an inflated number (>1000 for single tap)
+        if (h.count > 1000) {
+          final sanitized = ZikrHistoryModel(
+            id: h.id,
+            zikrId: h.zikrId,
+            title: h.title,
+            arabic: h.arabic,
+            count: 1,
+            targetCount: h.targetCount,
+            timestamp: h.timestamp,
+            date: h.date,
+          );
+          await box.put(h.id, sanitized);
+        }
+      }
+      await prefs.setBool(migrationKey, true);
+    } catch (e) {
+      debugPrint('Error running zikr history sanitization: $e');
     }
   }
 

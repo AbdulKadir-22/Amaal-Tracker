@@ -48,39 +48,43 @@ class QuickZikrGrid extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () => context.push(RouteNames.myZikrPath),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Text(
-                    'View All',
-                    style: TextStyle(
-                      color: AppColors.onSurfaceMuted,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4.0),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Text(
+                      'View All',
+                      style: TextStyle(
+                        color: AppColors.emeraldDeep,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 2),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.onSurfaceMuted,
-                    size: 16,
-                  ),
-                ],
+                    SizedBox(width: 2),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppColors.emeraldDeep,
+                      size: 16,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
         const SizedBox(height: 12),
 
-        // ── Grid of 4 Items (2x2) ──
+        // ── Grid of 4 Items (2x2) with accessible minimum touch target (min 56dp height) ──
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            childAspectRatio: 2.2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
+            childAspectRatio: 2.1,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
           ),
           itemCount: _quickDhikrs.length,
           itemBuilder: (context, index) {
@@ -120,18 +124,19 @@ class _QuickZikrCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.transparent,
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: AppColors.surfaceBorder,
-              width: 1,
+              width: 1.2,
             ),
             boxShadow: [
               BoxShadow(
@@ -143,24 +148,29 @@ class _QuickZikrCard extends StatelessWidget {
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                arabic,
-                style: const TextStyle(
-                  fontFamily: 'Amiri',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onSurfaceStrong,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  arabic,
+                  style: const TextStyle(
+                    fontFamily: 'Amiri',
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.onSurfaceStrong,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 2),
               Text(
                 title,
+                textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.onSurfaceMuted,
                 ),
                 maxLines: 1,

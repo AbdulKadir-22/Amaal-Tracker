@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hijri/hijri_calendar.dart';
 import '../../../../app/di/providers.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../home/presentation/widgets/home_app_bar.dart';
 import '../../../home/presentation/widgets/home_background.dart';
@@ -180,6 +182,17 @@ class ZikrOverviewScreen extends ConsumerWidget {
                 dailyGoalPercentage: zikrState.dailyGoalPercentage,
                 streakDays: zikrState.streakDays,
                 allTimeTotal: zikrState.allTimeTotal,
+                dailyGoal: zikrState.dailyGoal,
+                onStartDhikrTap: () {
+                  context.push(
+                    RouteNames.zikrCounterPath,
+                    extra: {
+                      'zikrId': 'default_subhanallah',
+                      'title': 'SubhanAllah',
+                      'arabic': 'سُبْحَانَ ٱللَّٰهِ',
+                    },
+                  );
+                },
               ),
               const SizedBox(height: 20),
 
