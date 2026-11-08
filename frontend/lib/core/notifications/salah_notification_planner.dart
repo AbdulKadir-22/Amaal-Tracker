@@ -30,6 +30,7 @@ class SalahNotificationPlanner {
     required DateTime currentTime,
     MenstrualCycleModel? menstrualModel,
     int windowDays = 14,
+    Duration? utcOffset,
   }) {
     final coordinates = Coordinates(latitude, longitude);
     final params = CalculationMethod.muslim_world_league.getParameters();
@@ -49,6 +50,7 @@ class SalahNotificationPlanner {
         coordinates,
         DateComponents.from(date),
         params,
+        utcOffset: utcOffset,
       );
 
       final prayers = [
@@ -123,6 +125,7 @@ class SalahNotificationPlanner {
     required DateTime currentTime,
     MenstrualCycleModel? menstrualModel,
     int windowDays = 14,
+    Duration? utcOffset,
   }) {
     return planSalahWindow(
       latitude: latitude,
@@ -131,6 +134,7 @@ class SalahNotificationPlanner {
       currentTime: currentTime,
       menstrualModel: menstrualModel,
       windowDays: windowDays,
+      utcOffset: utcOffset,
     ).where((e) => e.payload.entityId == 'maghrib').toList();
   }
 

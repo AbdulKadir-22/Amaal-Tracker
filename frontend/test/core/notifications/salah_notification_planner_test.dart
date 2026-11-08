@@ -5,6 +5,8 @@ import 'package:amaal_tracker/features/home/data/models/menstrual_cycle_model.da
 void main() {
   group('SalahNotificationPlanner Tests', () {
     final planner = SalahNotificationPlanner();
+    // Use New Delhi offset (+05:30) so tests pass deterministically across all runner timezones (e.g. UTC on CI)
+    const delhiUtcOffset = Duration(hours: 5, minutes: 30);
 
     test('Plans rolling window skipping past time today and respects coordinates', () {
       final startDate = DateTime(2026, 10, 28);
@@ -17,6 +19,7 @@ void main() {
         startDate: startDate,
         currentTime: currentTime,
         windowDays: 14,
+        utcOffset: delhiUtcOffset,
       );
 
       expect(entries.length, equals(14));
@@ -35,6 +38,7 @@ void main() {
         startDate: startDate,
         currentTime: currentTime,
         windowDays: 14,
+        utcOffset: delhiUtcOffset,
       );
 
       expect(entries.length, equals(13)); // Today skipped
@@ -58,6 +62,7 @@ void main() {
         currentTime: currentTime,
         menstrualModel: menstrualCycle,
         windowDays: 14,
+        utcOffset: delhiUtcOffset,
       );
 
       // Exempt days 28, 29, 30, 31 are skipped (4 days skipped out of 14)
@@ -66,9 +71,9 @@ void main() {
     });
 
     test('planSalahWindow plans all 5 prayers per day (70 total for 14 days from early morning)', () {
-      final startDate = DateTime(2026, 10, 28);
+      final startDate = DateTime.utc(2026, 10, 28);
       // 03:00 AM: before Fajr
-      final currentTime = DateTime(2026, 10, 28, 3, 0);
+      final currentTime = DateTime.utc(2026, 10, 28, 3, 0);
 
       final entries = planner.planSalahWindow(
         latitude: 28.6139,
@@ -76,6 +81,7 @@ void main() {
         startDate: startDate,
         currentTime: currentTime,
         windowDays: 14,
+        utcOffset: delhiUtcOffset,
       );
 
       // 14 days * 5 prayers = 70 entries
@@ -94,9 +100,9 @@ void main() {
     });
 
     test('planSalahWindow skips only past prayers for today', () {
-      final startDate = DateTime(2026, 10, 28);
+      final startDate = DateTime.utc(2026, 10, 28);
       // 14:00 PM: Fajr and Dhuhr have passed, Asr, Maghrib, Isha remain for today
-      final currentTime = DateTime(2026, 10, 28, 14, 0);
+      final currentTime = DateTime.utc(2026, 10, 28, 14, 0);
 
       final entries = planner.planSalahWindow(
         latitude: 28.6139,
@@ -104,6 +110,7 @@ void main() {
         startDate: startDate,
         currentTime: currentTime,
         windowDays: 14,
+        utcOffset: delhiUtcOffset,
       );
 
       // 3 prayers for today + 13 days * 5 prayers = 3 + 65 = 68 entries
