@@ -13,7 +13,8 @@ This directory contains the feature-first implementation of the **Authentication
    - [4. Profile Completion (Gender Selection)](#4-profile-completion-gender-selection)
    - [5. Password Reset Flow](#5-password-reset-flow)
    - [6. Logout & Session Invalidation](#6-logout--session-invalidation)
-   - [7. Guest Mode (Skip Signup) Flow](#7-guest-mode-skip-signup-flow)
+   - [7. Offline Session & Account Separation](#7-offline-session--account-separation)
+   - [8. Guest Mode (Skip Signup) Flow](#8-guest-mode-skip-signup-flow)
 3. [Offline-First Architecture & Sync Strategy](#offline-first-architecture--sync-strategy)
 4. [Token Storage & Security](#token-storage--security)
 5. [Guest Mode Storage Keys](#storage-keys-for-guest-mode)
@@ -149,13 +150,38 @@ App Launch ──> SplashScreen ──> AuthNotifier.checkExistingSession()
 1. Triggered via Settings screen or Drawer sidebar.
 2. `AuthNotifier.logout()` executes:
    - `TokenStorage.clearTokens()` deletes `access_token`, `refresh_token`, and `reset_token`.
-   - `AuthLocalDataSource.clearAll()` clears cached user profile, guest session keys, and pending sync queue in Hive.
+   - `AuthLocalDataSource.clearAuthSession()` deletes cached user profile and clears pending sync items belonging to that user.
+   - It **preserves** all local ibadah data (salah, habits, journal, zikr, quran, and dua).
    - State becomes `AuthUnauthenticated`.
 3. GoRouter navigates to `/welcome` and resets navigation stack.
 
 ---
 
-### 7. Guest Mode (Skip Signup) Flow
+### 7. Offline Session & Account Separation
+
+#### What Logs a User Out (Strictly)
+- Explicit user logout via Settings or Sidebar.
+- Definitive server credential rejection: HTTP 401/403 from `/auth/refresh` signaling that the refresh token is revoked, invalid, or expired (`AuthRejectedException`).
+
+#### What Does NOT Log a User Out
+- Network offline condition, no connection, DNS failure, connection timeouts, or connection refused.
+- Backend server 5xx errors (500, 502, 503, 504).
+- Malformed responses or transient server errors.
+- 401 on an API request followed by a refresh attempt failing due to network downtime. The expired access token is kept locally, and the user stays logged in while local features function uninterrupted.
+
+#### Everything Cached for Offline
+- The user profile (name, email, gender, date of birth, country, verification status) is cached in Hive `user_box`.
+- Stale-while-revalidate: remote data silently updates the cache in the background when online without blocking startup or showing disruptive spinners.
+- Local edits are optimistic: written to Hive immediately and queued in `SyncService` if offline. Subsequent edits coalesce so latest values win.
+
+#### Logout vs. Guest Separation
+- Guest mode reads **only** from the guest profile store (`StorageKeys.guestName`, `guestGender`, `isGuest`, `isGuestComplete`) and **never** falls back to cached authenticated profile data.
+- When an authenticated user logs out and then taps "Skip Signup", no old email or name is leaked.
+- Logging into a different account cleanly overwrites the user cache with no mixed fields.
+
+---
+
+### 8. Guest Mode (Skip Signup) Flow
 ```
 WelcomeScreen ──["Skip Signup"]──> GuestNameModal (name input)
                                            │

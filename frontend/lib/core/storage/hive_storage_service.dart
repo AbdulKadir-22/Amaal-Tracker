@@ -113,6 +113,11 @@ class HiveStorageService {
     await box.clear();
   }
 
+  Future<void> clearAuthSession() async {
+    await deleteUserData();
+    await clearSyncQueue();
+  }
+
   Future<void> clearAll() async {
     await deleteUserData();
     await deleteGuestData();

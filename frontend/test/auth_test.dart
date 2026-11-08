@@ -112,8 +112,15 @@ class MockAuthLocalDataSource implements AuthLocalDataSource {
   }
 
   @override
+  Future<void> clearAuthSession() async {
+    _user = null;
+    _queue.clear();
+  }
+
+  @override
   Future<void> clearAll() async {
     _user = null;
+    _guestProfile = null;
     _queue.clear();
   }
 }
@@ -384,6 +391,69 @@ void main() {
       expect(authNotifier.state, isA<AuthUnauthenticated>());
       expect(await tokenStorage.hasSession(), isFalse);
       expect(localDataSource.getUser(), isNull);
+    });
+
+    test('Startup with cached session and backend unreachable maintains session', () async {
+      await tokenStorage.saveTokens(accessToken: 'cached_access', refreshToken: 'cached_refresh');
+      await localDataSource.saveUser(
+        UserModel(
+          id: 'usr_offline',
+          name: 'Offline User',
+          email: 'offline@amaal.app',
+          gender: Gender.male,
+          isVerified: true,
+          createdAt: DateTime.now(),
+        ),
+      );
+
+      final hasSession = await authNotifier.checkExistingSession();
+      expect(hasSession, isTrue);
+      expect(authNotifier.state, isA<AuthAuthenticated>());
+      final authState = authNotifier.state as AuthAuthenticated;
+      expect(authState.user.email, equals('offline@amaal.app'));
+      expect(await tokenStorage.hasSession(), isTrue);
+    });
+
+    test('Logout then Guest does not leak previous user profile/email', () async {
+      await tokenStorage.saveTokens(accessToken: 'usr_token', refreshToken: 'usr_refresh');
+      await authNotifier.login(email: 'logged_in@user.com', password: 'password123');
+      expect(authNotifier.state, isA<AuthAuthenticated>());
+
+      await authNotifier.logout();
+      expect(authNotifier.state, isA<AuthUnauthenticated>());
+      expect(localDataSource.getUser(), isNull);
+
+      final guestStarted = await authNotifier.startGuestSession(name: 'Guest Traveler');
+      expect(guestStarted, isTrue);
+      expect(authNotifier.state, isA<AuthGuest>());
+      final guestState = authNotifier.state as AuthGuest;
+      expect(guestState.name, equals('Guest Traveler'));
+      expect(authNotifier.state.guestName, equals('Guest Traveler'));
+      expect(localDataSource.getUser(), isNull);
+    });
+
+    test('Login as a different user cleanly overwrites cached profile without field mixing', () async {
+      await localDataSource.saveUser(
+        UserModel(
+          id: 'usr_1',
+          name: 'User One',
+          email: 'user1@test.com',
+          gender: Gender.male,
+          country: 'Canada',
+          isVerified: true,
+          createdAt: DateTime.now(),
+        ),
+      );
+
+      final loggedIn = await authNotifier.login(email: 'user2@test.com', password: 'password123');
+      expect(loggedIn, isTrue);
+      expect(authNotifier.state, isA<AuthAuthenticated>());
+      final currentUser = (authNotifier.state as AuthAuthenticated).user;
+      expect(currentUser.email, equals('user2@test.com'));
+      expect(currentUser.name, equals('Test User'));
+      final cachedUser = localDataSource.getUser();
+      expect(cachedUser?.email, equals('user2@test.com'));
+      expect(cachedUser?.country, isNull);
     });
   });
 }

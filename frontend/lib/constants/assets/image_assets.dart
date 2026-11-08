@@ -2,6 +2,10 @@ abstract class ImageAssets {
   static const String splashBg = 'assets/images/splash-bg.webp';
   static const String authBg = 'assets/images/auth-bg.webp';
 
+  // Gender Icons
+  static const String male = 'assets/images/male.webp';
+  static const String female = 'assets/images/female.webp';
+
   // Home BG
   static const String mainBg = 'assets/images/backgrounds/main-bg.webp';
   static const String ramadanBg = 'assets/images/backgrounds/ramadan-bg.webp';

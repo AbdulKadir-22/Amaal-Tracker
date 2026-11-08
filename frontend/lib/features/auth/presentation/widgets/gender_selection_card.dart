@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/theme/app_colors.dart';
-import '../../../../constants/assets/icon_assets.dart';
+import '../../../../constants/assets/image_assets.dart';
 import '../../../../constants/enums/gender.dart';
 
 class GenderSelectionCard extends StatelessWidget {
@@ -27,8 +26,8 @@ class GenderSelectionCard extends StatelessWidget {
     const inactiveBorderColor = Color(0x33E5C158);
     const avatarGoldColor = Color(0xFFE5C158);
 
-    final svgPath =
-        gender == Gender.male ? IconAssets.maleSvg : IconAssets.femaleSvg;
+    final imagePath =
+        gender == Gender.male ? ImageAssets.male : ImageAssets.female;
 
     return Expanded(
       child: Semantics(
@@ -109,7 +108,7 @@ class GenderSelectionCard extends StatelessWidget {
 
                       const SizedBox(height: 8),
 
-                      // Avatar SVG Icon Container
+                      // Avatar WebP Icon Container
                       Container(
                         width: 90,
                         height: 90,
@@ -126,11 +125,24 @@ class GenderSelectionCard extends StatelessWidget {
                           ),
                         ),
                         child: Center(
-                          child: SvgPicture.asset(
-                            svgPath,
-                            width: 56,
-                            height: 56,
-                            fit: BoxFit.contain,
+                          child: ClipOval(
+                            child: Image.asset(
+                              imagePath,
+                              width: 56,
+                              height: 56,
+                              cacheWidth: 168,
+                              cacheHeight: 168,
+                              gaplessPlayback: true,
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Icon(
+                                gender == Gender.male
+                                    ? Icons.person_rounded
+                                    : Icons.person_3_rounded,
+                                size: 40,
+                                color: avatarGoldColor,
+                              ),
+                            ),
                           ),
                         ),
                       ),

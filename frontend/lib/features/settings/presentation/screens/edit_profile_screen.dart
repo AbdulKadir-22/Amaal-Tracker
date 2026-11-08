@@ -164,9 +164,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       );
       context.pop();
     } else {
+      final profileState = ref.read(profileStateNotifierProvider);
+      final errorMsg = profileState is ProfileError
+          ? profileState.message
+          : 'Failed to update profile. Please try again.';
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Failed to update profile. Please try again.'),
+        SnackBar(
+          content: Text(errorMsg),
           backgroundColor: AppColors.error,
         ),
       );

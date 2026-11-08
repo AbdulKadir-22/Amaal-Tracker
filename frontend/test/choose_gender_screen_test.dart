@@ -59,6 +59,9 @@ class TestMockLocalDataSource implements AuthLocalDataSource {
   Future<void> clearSyncQueue() async {}
 
   @override
+  Future<void> clearAuthSession() async {}
+
+  @override
   Future<void> clearAll() async {}
 
   @override

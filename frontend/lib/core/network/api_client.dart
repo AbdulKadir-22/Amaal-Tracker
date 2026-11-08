@@ -26,17 +26,34 @@ class UnauthenticatedException extends ApiException {
       : super(statusCode: 401);
 }
 
+/// Thrown only when the backend definitively rejects credentials (e.g. invalid/expired/revoked refresh token).
+class AuthRejectedException extends ApiException {
+  AuthRejectedException([super.message = 'Invalid or expired credentials. Please log in again.'])
+      : super(statusCode: 401);
+}
+
+enum RefreshResult {
+  success,
+  networkFailure,
+  rejected,
+}
+
 class ApiClient {
   final http.Client _client;
   final TokenStorage _tokenStorage;
-  bool _isRefreshing = false;
+  Completer<RefreshResult>? _refreshCompleter;
 
   ApiClient({http.Client? client, TokenStorage? tokenStorage})
       : _client = client ?? http.Client(),
         _tokenStorage = tokenStorage ?? TokenStorage();
 
   String get baseUrl {
-    final url = dotenv.env['API_BASE_URL'];
+    String? url;
+    try {
+      url = dotenv.env['API_BASE_URL'];
+    } catch (_) {
+      url = null;
+    }
     if (url == null || url.isEmpty) {
       return 'http://10.0.2.2:8000/api/v1';
     }
@@ -155,14 +172,13 @@ class ApiClient {
       );
     } on UnauthenticatedException {
       // Avoid infinite loop if endpoint is the refresh endpoint itself
-      if (endpoint == '/auth/refresh' || !requireAuth || _isRefreshing) {
-        await _tokenStorage.clearTokens();
+      if (endpoint == '/auth/refresh' || !requireAuth) {
         rethrow;
       }
 
-      // Attempt automatic token refresh
-      final refreshSuccess = await attemptTokenRefresh();
-      if (refreshSuccess) {
+      // Attempt single-flight automatic token refresh
+      final refreshResult = await attemptTokenRefreshResult();
+      if (refreshResult == RefreshResult.success) {
         // Retry original request with new access token
         try {
           return await requestFn().timeout(
@@ -176,10 +192,16 @@ class ApiClient {
         } on TimeoutException {
           throw NetworkException('Connection timed out after token refresh.');
         }
-      } else {
+      } else if (refreshResult == RefreshResult.rejected) {
+        // Only definitive rejection (401/403 on refresh) clears tokens
         await _tokenStorage.clearTokens();
-        throw UnauthenticatedException(
+        throw AuthRejectedException(
           'Failed to refresh access session. Please log in again.',
+        );
+      } else {
+        // Network or transient server error while refreshing -> Keep session intact!
+        throw NetworkException(
+          'Unable to reach authentication server to refresh session. Offline mode maintained.',
         );
       }
     } catch (e) {
@@ -189,14 +211,24 @@ class ApiClient {
   }
 
   Future<bool> attemptTokenRefresh() async {
-    if (_isRefreshing) return false;
-    _isRefreshing = true;
+    final result = await attemptTokenRefreshResult();
+    return result == RefreshResult.success;
+  }
+
+  Future<RefreshResult> attemptTokenRefreshResult() async {
+    // Single-flight coalescing: concurrent refresh requests share the same operation
+    if (_refreshCompleter != null) {
+      return _refreshCompleter!.future;
+    }
+
+    final completer = Completer<RefreshResult>();
+    _refreshCompleter = completer;
 
     try {
       final refreshToken = await _tokenStorage.getRefreshToken();
       if (refreshToken == null || refreshToken.isEmpty) {
-        _isRefreshing = false;
-        return false;
+        completer.complete(RefreshResult.rejected);
+        return RefreshResult.rejected;
       }
 
       final uri = Uri.parse('$baseUrl/auth/refresh');
@@ -222,20 +254,38 @@ class ApiClient {
               refreshToken: newRefreshToken,
             );
             debugPrint('Access token successfully refreshed automatically.');
-            _isRefreshing = false;
-            return true;
+            completer.complete(RefreshResult.success);
+            return RefreshResult.success;
           }
         }
+        completer.complete(RefreshResult.rejected);
+        return RefreshResult.rejected;
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        // Definitive server rejection of the refresh token
+        debugPrint('Token refresh rejected with HTTP ${response.statusCode}.');
+        completer.complete(RefreshResult.rejected);
+        return RefreshResult.rejected;
+      } else {
+        // 5xx or other transient status
+        debugPrint('Token refresh failed with transient server status ${response.statusCode}.');
+        completer.complete(RefreshResult.networkFailure);
+        return RefreshResult.networkFailure;
       }
     } on SocketException {
       debugPrint('Token refresh failed due to network offline condition.');
+      completer.complete(RefreshResult.networkFailure);
+      return RefreshResult.networkFailure;
+    } on TimeoutException {
+      debugPrint('Token refresh timed out.');
+      completer.complete(RefreshResult.networkFailure);
+      return RefreshResult.networkFailure;
     } catch (e) {
       debugPrint('Token refresh error: $e');
+      completer.complete(RefreshResult.networkFailure);
+      return RefreshResult.networkFailure;
     } finally {
-      _isRefreshing = false;
+      _refreshCompleter = null;
     }
-
-    return false;
   }
 
   dynamic _handleResponse(http.Response response, {bool requireAuth = false}) {

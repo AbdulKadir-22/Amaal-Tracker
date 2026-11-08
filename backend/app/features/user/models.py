@@ -24,6 +24,9 @@ class User(Base):
     # TODO(yusu): confirm field - gender default and enum choices
     gender: Mapped[str] = mapped_column(String(20), default=GenderEnum.MALE.value, nullable=False)
 
+    date_of_birth: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    country: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
     is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     created_at: Mapped[datetime] = mapped_column(

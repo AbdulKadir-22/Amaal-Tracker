@@ -22,6 +22,7 @@ abstract class AuthLocalDataSource {
   List<PendingSyncItem> getPendingSyncQueue();
   Future<void> removePendingSyncItem(String id);
   Future<void> clearSyncQueue();
+  Future<void> clearAuthSession();
   Future<void> clearAll();
 }
 
@@ -105,6 +106,11 @@ class HiveAuthLocalDataSource implements AuthLocalDataSource {
   @override
   Future<void> clearSyncQueue() async {
     await _storageService.clearSyncQueue();
+  }
+
+  @override
+  Future<void> clearAuthSession() async {
+    await _storageService.clearAuthSession();
   }
 
   @override

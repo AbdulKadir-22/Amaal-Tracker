@@ -47,6 +47,14 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> _refreshProfileInBackground() async {
     try {
       if (remoteDataSource is ApiAuthRemoteDataSource) {
+        // If there's a pending profile update in the queue, do not overwrite it with stale remote profile!
+        final pending = localDataSource.getPendingSyncQueue();
+        final hasPendingProfileUpdate = pending.any((item) => item.actionType == 'UPDATE_PROFILE');
+        if (hasPendingProfileUpdate) {
+          debugPrint('Background profile refresh skipped: local profile update is pending sync.');
+          return;
+        }
+
         final remoteUser =
             await (remoteDataSource as ApiAuthRemoteDataSource).getUserProfile();
         await localDataSource.saveUser(remoteUser);
@@ -218,7 +226,14 @@ class AuthRepositoryImpl implements AuthRepository {
         );
         await localDataSource.saveUser(mergedUser);
         return mergedUser;
-      } on NetworkException {
+      } on ApiException catch (e) {
+        if (e.statusCode != null && e.statusCode! >= 400 && e.statusCode! < 500 && e.statusCode != 408) {
+          if (currentUser != null) {
+            await localDataSource.saveUser(currentUser);
+          }
+          rethrow;
+        }
+      } catch (_) {
         // Fall back to offline flow if network failed mid-request
       }
     }
@@ -265,7 +280,6 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> logout() async {
     await tokenStorage.clearTokens();
-    await localDataSource.clearAll();
-    await clearGuestProfile();
+    await localDataSource.clearAuthSession();
   }
 }

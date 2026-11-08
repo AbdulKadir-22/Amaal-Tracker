@@ -62,6 +62,14 @@ class SyncService {
       return null;
     }
 
+    // Coalesce updates of the same actionType (e.g. UPDATE_PROFILE) so latest values win
+    final existingQueue = _localDataSource.getPendingSyncQueue();
+    for (final existing in existingQueue) {
+      if (existing.actionType == actionType && existing.endpoint == endpoint) {
+        await _localDataSource.removePendingSyncItem(existing.id);
+      }
+    }
+
     final item = PendingSyncItem(
       id: 'sync_${DateTime.now().millisecondsSinceEpoch}_${payload.hashCode}',
       actionType: actionType,
@@ -163,8 +171,11 @@ class SyncService {
       } on NetworkException {
         debugPrint('Network error while processing item [${item.id}]. Will retry on next reconnection.');
         break;
+      } on AuthRejectedException {
+        debugPrint('Authentication definitively rejected during sync processing. Halting.');
+        break;
       } on UnauthenticatedException {
-        debugPrint('Authentication lost during sync processing. Halting.');
+        debugPrint('Authentication temporarily unverified during sync processing. Will retry later.');
         break;
       } catch (e) {
         debugPrint('Failed to sync item [${item.id}]: $e. Removing bad payload from queue.');

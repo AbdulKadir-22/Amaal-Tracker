@@ -38,6 +38,8 @@ class WidgetTestLocalDataSource implements AuthLocalDataSource {
   @override
   Future<void> clearSyncQueue() async {}
   @override
+  Future<void> clearAuthSession() async {}
+  @override
   Future<void> clearAll() async {}
 
   @override

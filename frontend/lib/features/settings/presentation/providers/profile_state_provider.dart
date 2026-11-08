@@ -57,12 +57,13 @@ class ProfileStateNotifier extends StateNotifier<ProfileState> {
   }
 
   Future<void> loadProfile() async {
-    final cached = await _repository.getProfile();
+    final authState = _ref.read(authStateNotifierProvider);
+    final isGuest = authState is AuthGuest;
+    final cached = await _repository.getProfile(isGuest: isGuest);
     if (cached != null) {
       state = ProfileLoaded(cached);
     } else {
       // Fallback from authStateNotifier
-      final authState = _ref.read(authStateNotifierProvider);
       if (authState is AuthAuthenticated) {
         final profile = UserProfileModel.fromUserEntity(authState.user);
         await _repository.updateProfile(
