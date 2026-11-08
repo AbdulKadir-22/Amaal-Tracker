@@ -30,9 +30,23 @@ class _AmaalAppState extends ConsumerState<AmaalApp> {
       notifService.onNotificationTapped = (payload) {
         if (payload.route.isNotEmpty) {
           try {
-            AppRouter.router.push(payload.route);
+            if (payload.route == '/zikr/counter' && payload.entityId != null) {
+              AppRouter.router.push(
+                payload.route,
+                extra: payload.entityId,
+              );
+            } else {
+              AppRouter.router.push(payload.route);
+            }
           } catch (_) {
-            AppRouter.router.go(payload.route);
+            if (payload.route == '/zikr/counter' && payload.entityId != null) {
+              AppRouter.router.go(
+                payload.route,
+                extra: payload.entityId,
+              );
+            } else {
+              AppRouter.router.go(payload.route);
+            }
           }
         }
       };
@@ -41,9 +55,23 @@ class _AmaalAppState extends ConsumerState<AmaalApp> {
       final launchPayload = await notifService.getLaunchNotificationPayload();
       if (launchPayload != null && launchPayload.route.isNotEmpty) {
         try {
-          AppRouter.router.push(launchPayload.route);
+          if (launchPayload.route == '/zikr/counter' && launchPayload.entityId != null) {
+            AppRouter.router.push(
+              launchPayload.route,
+              extra: launchPayload.entityId,
+            );
+          } else {
+            AppRouter.router.push(launchPayload.route);
+          }
         } catch (_) {
-          AppRouter.router.go(launchPayload.route);
+          if (launchPayload.route == '/zikr/counter' && launchPayload.entityId != null) {
+            AppRouter.router.go(
+              launchPayload.route,
+              extra: launchPayload.entityId,
+            );
+          } else {
+            AppRouter.router.go(launchPayload.route);
+          }
         }
       }
 

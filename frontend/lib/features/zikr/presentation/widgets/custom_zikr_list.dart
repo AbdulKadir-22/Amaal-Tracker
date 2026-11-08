@@ -250,7 +250,7 @@ class _CustomZikrTile extends StatelessWidget {
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                     if (zikr.arabic != null && zikr.arabic!.isNotEmpty) ...[

@@ -332,12 +332,15 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
                     ),
                     title: Row(
                       children: [
-                        Text(
-                          'Add Translation / Meaning',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.onSurface,
+                        Flexible(
+                          child: Text(
+                            'Add Translation / Meaning',
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.onSurface,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -427,7 +430,7 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                   child: DropdownButtonHideUnderline(
-                    child: DropdownButton<int?>(
+                    child: DropdownButton<String?>(
                       value: formState.categoryId,
                       hint: Text(
                         'Select a category',
@@ -443,7 +446,7 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
                         color: AppColors.textMuted,
                       ),
                       items: [
-                        DropdownMenuItem<int?>(
+                        DropdownMenuItem<String?>(
                           value: null,
                           child: Text(
                             'None (Uncategorized)',
@@ -454,7 +457,7 @@ class _AddCustomDuaScreenState extends ConsumerState<AddCustomDuaScreen> {
                           ),
                         ),
                         ...duaState.categories.map((CategoryEntity category) {
-                          return DropdownMenuItem<int?>(
+                          return DropdownMenuItem<String?>(
                             value: category.id,
                             child: Text(
                               category.name,

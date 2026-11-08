@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/di/providers.dart';
@@ -5,10 +6,8 @@ import '../../domain/entities/dua_entity.dart';
 import '../../domain/repositories/dua_repository.dart';
 import 'dua_provider.dart';
 
-import 'package:flutter/foundation.dart';
-
 class DuaDetailArg {
-  final int duaId;
+  final String duaId;
   final List<DuaEntity> siblingList;
 
   const DuaDetailArg({
@@ -104,10 +103,11 @@ class DuaDetailNotifier extends StateNotifier<DuaDetailState> {
   }
 
   Future<void> loadDetails() async {
+    if (!mounted) return;
     state = state.copyWith(isLoading: true, error: null);
     try {
-      final streak = await _repository.getRecitationStreak(state.dua.id);
-      final lastRecited = await _repository.getLastRecitedAt(state.dua.id);
+      final streak = await _repository.getRecitationStreak(state.dua.id, isCustom: state.dua.isCustom);
+      final lastRecited = await _repository.getLastRecitedAt(state.dua.id, isCustom: state.dua.isCustom);
 
       final bookmarkedList = await _repository.getBookmarkedDuas();
       final favoriteList = await _repository.getFavoriteDuas();
@@ -115,6 +115,7 @@ class DuaDetailNotifier extends StateNotifier<DuaDetailState> {
       final isBookmarked = bookmarkedList.any((d) => d.id == state.dua.id);
       final isFavorited = favoriteList.any((d) => d.id == state.dua.id);
 
+      if (!mounted) return;
       state = state.copyWith(
         recitationStreak: streak,
         lastRecitedAt: lastRecited,
@@ -123,6 +124,7 @@ class DuaDetailNotifier extends StateNotifier<DuaDetailState> {
         isLoading: false,
       );
     } catch (e) {
+      if (!mounted) return;
       state = state.copyWith(
         isLoading: false,
         error: e.toString(),
@@ -139,8 +141,8 @@ class DuaDetailNotifier extends StateNotifier<DuaDetailState> {
     );
 
     try {
-      await _repository.recordDuaRecitation(state.dua.id);
-      final updatedStreak = await _repository.getRecitationStreak(state.dua.id);
+      await _repository.recordDuaRecitation(state.dua.id, isCustom: state.dua.isCustom);
+      final updatedStreak = await _repository.getRecitationStreak(state.dua.id, isCustom: state.dua.isCustom);
       state = state.copyWith(recitationStreak: updatedStreak);
 
       // Refresh global recently read list
@@ -218,14 +220,13 @@ final duaDetailNotifierProvider = StateNotifierProvider.family<
       dua = arg.siblingList.first;
     } else {
       dua = const DuaEntity(
-        id: 0,
-        categoryId: 1,
+        id: '',
+        categoryId: 'cat_1',
         title: 'Dua',
         arabicText: '',
         translation: '',
       );
     }
-    initialIndex = 0;
   }
 
   final effectiveList = arg.siblingList.isNotEmpty ? arg.siblingList : [dua];

@@ -56,9 +56,13 @@ class ZikrNotificationPlanner {
           ? rem.description!
           : "Don't forget to do your daily dhikr. Keep your heart connected.";
 
+      final targetRoute = rem.zikrId.isNotEmpty
+          ? '/zikr/counter'
+          : '/zikr';
+
       final payload = NotificationPayload(
         type: 'zikr',
-        route: '/zikr',
+        route: targetRoute,
         entityId: rem.zikrId.isNotEmpty ? rem.zikrId : null,
       );
 

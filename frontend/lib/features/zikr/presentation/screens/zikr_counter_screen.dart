@@ -446,41 +446,17 @@ class _ZikrCounterScreenState extends ConsumerState<ZikrCounterScreen>
                       ),
                       const SizedBox(height: 8),
 
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          if (zikr.arabic != null)
-                            Expanded(
-                              child: Text(
-                                zikr.arabic!,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontFamily: 'Amiri',
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primaryDark,
-                                ),
-                              ),
-                            ),
-                          Container(
-                            width: 32,
-                            height: 32,
-                            margin: const EdgeInsets.only(left: 6),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceMuted,
-                              shape: BoxShape.circle,
-                            ),
-                            child: IconButton(
-                              icon: const Icon(Icons.volume_up_outlined,
-                                  size: 16, color: AppColors.primaryMedium),
-                              padding: EdgeInsets.zero,
-                              onPressed: () {
-                                HapticFeedback.selectionClick();
-                              },
-                            ),
+                      if (zikr.arabic != null)
+                        Text(
+                          zikr.arabic!,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontFamily: 'Amiri',
+                            fontSize: 30,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primaryDark,
                           ),
-                        ],
-                      ),
+                        ),
                       const SizedBox(height: 4),
                       Text(
                         zikr.title,

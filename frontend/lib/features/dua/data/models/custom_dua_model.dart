@@ -1,78 +1,59 @@
-import 'dart:convert';
 import '../../domain/entities/custom_dua_entity.dart';
 
 class CustomDuaModel extends CustomDuaEntity {
   const CustomDuaModel({
-    super.id,
+    required super.id,
     required super.title,
     super.arabicText,
     super.transliteration,
     super.translation,
     super.reference,
     required super.categoryId,
-    super.tags,
+    super.tags = const [],
     super.reminderTime,
-    super.saveTarget,
+    super.saveTarget = SaveTarget.myDuas,
     super.targetCount,
     required super.createdAt,
+    super.updatedAt,
   });
 
-  factory CustomDuaModel.fromMap(Map<String, dynamic> map) {
-    List<String> parsedTags = [];
-    if (map['tags'] != null && (map['tags'] as String).isNotEmpty) {
-      final raw = map['tags'] as String;
-      if (raw.startsWith('[')) {
-        try {
-          final List<dynamic> decoded = jsonDecode(raw);
-          parsedTags = decoded.map((e) => e.toString()).toList();
-        } catch (_) {
-          parsedTags =
-              raw.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
-        }
-      } else {
-        parsedTags =
-            raw.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
-      }
-    }
-
-    final saveTargetStr = map['save_target'] as String? ?? 'my_duas';
-    final saveTarget = saveTargetStr == 'bookmarks'
-        ? SaveTarget.bookmarks
-        : SaveTarget.myDuas;
-
+  factory CustomDuaModel.fromJson(Map<String, dynamic> json) {
     return CustomDuaModel(
-      id: map['id'] as int? ?? 0,
-      title: map['title'] as String? ?? 'Custom Dua',
-      arabicText: map['arabic_text'] as String?,
-      transliteration: map['transliteration'] as String?,
-      translation: map['translation'] as String?,
-      reference: map['reference'] as String?,
-      categoryId: map['category_id'] as int? ?? 1,
-      tags: parsedTags,
-      reminderTime: map['reminder_time'] as String?,
-      saveTarget: saveTarget,
-      targetCount: map['target_count'] as int?,
-      createdAt: DateTime.parse(map['created_at'] as String),
+      id: json['id']?.toString() ?? '',
+      title: json['title'] as String? ?? '',
+      arabicText: json['arabicText'] as String?,
+      transliteration: json['transliteration'] as String?,
+      translation: json['translation'] as String?,
+      reference: json['reference'] as String?,
+      categoryId: json['categoryId']?.toString() ?? 'cat_1',
+      tags: (json['tags'] as List?)?.cast<String>() ?? const [],
+      reminderTime: json['reminderTime'] as String?,
+      saveTarget: json['saveTarget'] == 'bookmarks' ? SaveTarget.bookmarks : SaveTarget.myDuas,
+      targetCount: json['targetCount'] as int?,
+      createdAt: json['createdAt'] != null
+          ? DateTime.parse(json['createdAt'] as String)
+          : DateTime.now(),
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.parse(json['updatedAt'] as String)
+          : null,
     );
   }
 
-  Map<String, dynamic> toMap() {
-    final map = <String, dynamic>{
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
       'title': title,
-      'arabic_text': arabicText,
+      'arabicText': arabicText,
       'transliteration': transliteration,
       'translation': translation,
       'reference': reference,
-      'category_id': categoryId,
-      'tags': tags.join(','),
-      'reminder_time': reminderTime,
-      'save_target': saveTarget == SaveTarget.bookmarks ? 'bookmarks' : 'my_duas',
-      'target_count': targetCount,
-      'created_at': createdAt.toIso8601String(),
+      'categoryId': categoryId,
+      'tags': tags,
+      'reminderTime': reminderTime,
+      'saveTarget': saveTarget == SaveTarget.bookmarks ? 'bookmarks' : 'myDuas',
+      'targetCount': targetCount,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
     };
-    if (id != 0) {
-      map['id'] = id;
-    }
-    return map;
   }
 }

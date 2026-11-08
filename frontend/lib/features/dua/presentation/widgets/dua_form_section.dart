@@ -41,12 +41,14 @@ class DuaFormSection extends StatelessWidget {
             const SizedBox(width: 10),
 
             // Label Title
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF17352B),
+            Flexible(
+              child: Text(
+                label,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF17352B),
+                ),
               ),
             ),
 

@@ -1,5 +1,5 @@
 class CategoryEntity {
-  final int id;
+  final String id;
   final String name;
   final String iconKey;
   final int duaCount;
@@ -12,4 +12,12 @@ class CategoryEntity {
     this.duaCount = 0,
     this.isPopular = false,
   });
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CategoryEntity && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }

@@ -3,10 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/di/providers.dart';
 import '../../domain/entities/category_entity.dart';
+import '../../domain/entities/custom_dua_entity.dart';
 import '../../domain/entities/dua_entity.dart';
 import '../../domain/repositories/dua_repository.dart';
-
-import '../../domain/entities/custom_dua_entity.dart';
 
 enum DuaSortOption {
   popular,
@@ -41,8 +40,8 @@ class DuaState {
   final DuaSortOption sortOption;
   final bool isLoading;
   final String? error;
-  final Set<int> bookmarkedIds;
-  final Set<int> favoriteIds;
+  final Set<String> bookmarkedIds;
+  final Set<String> favoriteIds;
   final List<DuaEntity> recentlyRead;
   final MyDuaTab activeTab;
   final List<DuaEntity> bookmarkedDuas;
@@ -75,8 +74,8 @@ class DuaState {
     DuaSortOption? sortOption,
     bool? isLoading,
     String? error,
-    Set<int>? bookmarkedIds,
-    Set<int>? favoriteIds,
+    Set<String>? bookmarkedIds,
+    Set<String>? favoriteIds,
     List<DuaEntity>? recentlyRead,
     MyDuaTab? activeTab,
     List<DuaEntity>? bookmarkedDuas,
@@ -145,7 +144,6 @@ class DuaState {
         final arabicMatch = d.arabicText.contains(query);
         final refMatch = d.reference != null && d.reference!.toLowerCase().contains(query);
 
-        // Also match category name if available
         final category = categories.cast<CategoryEntity?>().firstWhere(
               (c) => c?.id == d.categoryId,
               orElse: () => null,
@@ -161,10 +159,9 @@ class DuaState {
       }).toList();
     }
 
-    // Apply sort option
+    // Sort result
     switch (sortOption) {
       case DuaSortOption.popular:
-        // Keep default database sort order (or sort by category popular)
         break;
       case DuaSortOption.title:
         result.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
@@ -187,6 +184,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
   }
 
   Future<void> loadData() async {
+    if (!mounted) return;
     state = state.copyWith(isLoading: true, error: null);
     try {
       final categories = await _repository.getCategories();
@@ -199,6 +197,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
       final bookmarkedIds = bookmarkedList.map((d) => d.id).toSet();
       final favoriteIds = favoriteList.map((d) => d.id).toSet();
 
+      if (!mounted) return;
       state = state.copyWith(
         categories: categories,
         duas: duas,
@@ -211,6 +210,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
         isLoading: false,
       );
     } catch (e) {
+      if (!mounted) return;
       state = state.copyWith(
         isLoading: false,
         error: e.toString(),
@@ -241,7 +241,7 @@ class DuaNotifier extends StateNotifier<DuaState> {
     } catch (_) {}
   }
 
-  Future<void> deleteCustomDua(int id) async {
+  Future<void> deleteCustomDua(String id) async {
     try {
       await _repository.deleteCustomDua(id);
       await loadMyDuas();
@@ -269,8 +269,8 @@ class DuaNotifier extends StateNotifier<DuaState> {
     state = state.copyWith(sortOption: option);
   }
 
-  Future<void> toggleBookmark(int duaId) async {
-    final currentBookmarks = Set<int>.from(state.bookmarkedIds);
+  Future<void> toggleBookmark(String duaId) async {
+    final currentBookmarks = Set<String>.from(state.bookmarkedIds);
     final isCurrentlyBookmarked = currentBookmarks.contains(duaId);
 
     if (isCurrentlyBookmarked) {
@@ -295,8 +295,8 @@ class DuaNotifier extends StateNotifier<DuaState> {
     }
   }
 
-  Future<void> toggleFavorite(int duaId) async {
-    final currentFavorites = Set<int>.from(state.favoriteIds);
+  Future<void> toggleFavorite(String duaId) async {
+    final currentFavorites = Set<String>.from(state.favoriteIds);
     final isCurrentlyFavorited = currentFavorites.contains(duaId);
 
     if (isCurrentlyFavorited) {

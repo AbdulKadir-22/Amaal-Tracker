@@ -6,17 +6,19 @@ import '../../domain/repositories/dua_repository.dart';
 import 'dua_provider.dart';
 
 class CustomDuaFormState {
-  final int? id;
+  final String? id;
   final String title;
   final String arabicText;
   final String transliteration;
   final String translation;
   final String reference;
-  final int? categoryId;
+  final String? categoryId;
   final List<String> tags;
   final String? reminderTime;
   final SaveTarget saveTarget;
+  final int? targetCount;
   final bool isSaving;
+  final String? errorMessage;
   final String? validationError;
 
   const CustomDuaFormState({
@@ -30,24 +32,31 @@ class CustomDuaFormState {
     this.tags = const [],
     this.reminderTime,
     this.saveTarget = SaveTarget.myDuas,
+    this.targetCount,
     this.isSaving = false,
+    this.errorMessage,
     this.validationError,
   });
 
+  bool get isValid => title.trim().isNotEmpty && (arabicText.trim().isNotEmpty || translation.trim().isNotEmpty);
+
   CustomDuaFormState copyWith({
-    int? id,
+    String? id,
     String? title,
     String? arabicText,
     String? transliteration,
     String? translation,
     String? reference,
-    int? categoryId,
+    String? categoryId,
     bool clearCategory = false,
     List<String>? tags,
     String? reminderTime,
     bool clearReminder = false,
     SaveTarget? saveTarget,
+    int? targetCount,
+    bool clearTargetCount = false,
     bool? isSaving,
+    String? errorMessage,
     String? validationError,
     bool clearValidationError = false,
   }) {
@@ -62,7 +71,9 @@ class CustomDuaFormState {
       tags: tags ?? this.tags,
       reminderTime: clearReminder ? null : (reminderTime ?? this.reminderTime),
       saveTarget: saveTarget ?? this.saveTarget,
+      targetCount: clearTargetCount ? null : (targetCount ?? this.targetCount),
       isSaving: isSaving ?? this.isSaving,
+      errorMessage: errorMessage,
       validationError: clearValidationError ? null : (validationError ?? this.validationError),
     );
   }
@@ -72,7 +83,12 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
   final DuaRepository _repository;
   final Ref _ref;
 
-  CustomDuaFormNotifier(this._repository, this._ref) : super(const CustomDuaFormState());
+  CustomDuaFormNotifier({
+    required DuaRepository repository,
+    required Ref ref,
+  })  : _repository = repository,
+        _ref = ref,
+        super(const CustomDuaFormState());
 
   void initForEdit(CustomDuaEntity dua) {
     state = CustomDuaFormState(
@@ -83,45 +99,45 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
       translation: dua.translation ?? '',
       reference: dua.reference ?? '',
       categoryId: dua.categoryId,
-      tags: List.from(dua.tags),
+      tags: dua.tags,
       reminderTime: dua.reminderTime,
       saveTarget: dua.saveTarget,
+      targetCount: dua.targetCount,
     );
   }
 
   void updateTitle(String title) {
-    state = state.copyWith(title: title, clearValidationError: true);
-  }
-
-  void updateArabicText(String arabicText) {
     state = state.copyWith(
-      arabicText: arabicText,
+      title: title,
       clearValidationError: true,
     );
   }
 
-  void updateTranslation(String translation) {
-    state = state.copyWith(translation: translation, clearValidationError: true);
+  void updateArabicText(String text) {
+    state = state.copyWith(
+      arabicText: text,
+      clearValidationError: true,
+    );
   }
 
   void updateTransliteration(String transliteration) {
-    state = state.copyWith(transliteration: transliteration, clearValidationError: true);
+    state = state.copyWith(transliteration: transliteration);
+  }
+
+  void updateTranslation(String translation) {
+    state = state.copyWith(translation: translation);
   }
 
   void updateReference(String reference) {
     state = state.copyWith(reference: reference);
   }
 
-  void updateCategory(int? categoryId) {
+  void updateCategory(String? categoryId) {
     if (categoryId == null) {
-      state = state.copyWith(clearCategory: true, clearValidationError: true);
+      state = state.copyWith(clearCategory: true);
     } else {
-      state = state.copyWith(categoryId: categoryId, clearValidationError: true);
+      state = state.copyWith(categoryId: categoryId);
     }
-  }
-
-  void setTags(List<String> tags) {
-    state = state.copyWith(tags: tags);
   }
 
   void addTag(String tag) {
@@ -132,7 +148,9 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
   }
 
   void removeTag(String tag) {
-    state = state.copyWith(tags: state.tags.where((t) => t != tag).toList());
+    state = state.copyWith(
+      tags: state.tags.where((t) => t != tag).toList(),
+    );
   }
 
   void updateReminderTime(String? time) {
@@ -147,68 +165,68 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
     state = state.copyWith(saveTarget: target);
   }
 
-  bool validate() {
-    if (state.title.trim().isEmpty) {
-      state = state.copyWith(validationError: 'Name / Title is required.');
-      return false;
+  void updateTargetCount(int? count) {
+    if (count == null) {
+      state = state.copyWith(clearTargetCount: true);
+    } else {
+      state = state.copyWith(targetCount: count);
     }
-    if (state.categoryId == null) {
-      state = state.copyWith(validationError: 'Category is required.');
-      return false;
-    }
-    
-    final hasArabic = state.arabicText.trim().isNotEmpty;
-    final hasTransliteration = state.transliteration.trim().isNotEmpty;
-    final hasTranslation = state.translation.trim().isNotEmpty;
-    
-    if (!hasArabic && !hasTransliteration && !hasTranslation) {
-      state = state.copyWith(
-        validationError: 'Please provide at least one: Arabic, Transliteration, or Translation.',
-      );
-      return false;
-    }
-    
-    state = state.copyWith(clearValidationError: true);
-    return true;
+  }
+
+  void reset() {
+    state = const CustomDuaFormState();
   }
 
   Future<bool> save() async {
-    if (!validate()) return false;
+    if (state.title.trim().isEmpty) {
+      state = state.copyWith(validationError: 'Please enter a dua title');
+      return false;
+    }
 
-    state = state.copyWith(isSaving: true);
+    if (state.arabicText.trim().isEmpty && state.translation.trim().isEmpty) {
+      state = state.copyWith(
+        validationError: 'Please enter either the dua text or its translation',
+      );
+      return false;
+    }
+
+    state = state.copyWith(isSaving: true, errorMessage: null);
 
     try {
+      final isEdit = state.id != null && state.id!.isNotEmpty;
+
       final entity = CustomDuaEntity(
-        id: state.id ?? 0,
+        id: isEdit ? state.id! : '',
         title: state.title.trim(),
         arabicText: state.arabicText.trim().isEmpty ? null : state.arabicText.trim(),
-        transliteration: state.transliteration.trim().isEmpty ? null : state.transliteration.trim(),
+        transliteration:
+            state.transliteration.trim().isEmpty ? null : state.transliteration.trim(),
         translation: state.translation.trim().isEmpty ? null : state.translation.trim(),
         reference: state.reference.trim().isEmpty ? null : state.reference.trim(),
-        categoryId: state.categoryId!,
+        categoryId: state.categoryId ?? 'cat_1',
         tags: state.tags,
         reminderTime: state.reminderTime,
         saveTarget: state.saveTarget,
+        targetCount: state.targetCount,
         createdAt: DateTime.now(),
       );
 
-      if (state.id != null && state.id! > 0) {
+      if (isEdit) {
         await _repository.updateCustomDua(entity);
       } else {
-        final createdId = await _repository.createCustomDua(entity);
-        if (state.saveTarget == SaveTarget.bookmarks) {
-          // Also add to bookmarks if save target is set to Bookmarks
-          await _repository.toggleBookmark(createdId, isCustom: true);
-        }
+        await _repository.createCustomDua(entity);
       }
 
+      // Refresh global state
       await _ref.read(duaNotifierProvider.notifier).loadMyDuas();
+      await _ref.read(duaNotifierProvider.notifier).loadData();
+
       state = state.copyWith(isSaving: false);
       return true;
     } catch (e) {
       state = state.copyWith(
         isSaving: false,
-        validationError: e.toString(),
+        errorMessage: e.toString(),
       );
       return false;
     }
@@ -218,5 +236,5 @@ class CustomDuaFormNotifier extends StateNotifier<CustomDuaFormState> {
 final customDuaFormProvider =
     StateNotifierProvider.autoDispose<CustomDuaFormNotifier, CustomDuaFormState>((ref) {
   final repository = ref.watch(duaRepositoryProvider);
-  return CustomDuaFormNotifier(repository, ref);
+  return CustomDuaFormNotifier(repository: repository, ref: ref);
 });

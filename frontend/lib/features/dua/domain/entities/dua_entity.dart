@@ -1,6 +1,6 @@
 class DuaEntity {
-  final int id;
-  final int categoryId;
+  final String id;
+  final String categoryId;
   final String title;
   final String arabicText;
   final String? transliteration;
@@ -25,4 +25,12 @@ class DuaEntity {
 
   /// Compatibility getter for legacy callers.
   String get arabic => arabicText;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DuaEntity && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }

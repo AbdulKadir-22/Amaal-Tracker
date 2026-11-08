@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/permissions/permission_service.dart';
 import '../../domain/entities/zikr_entity.dart';
 import '../../domain/entities/zikr_reminder_entity.dart';
 
@@ -145,6 +146,23 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
     });
 
     try {
+      // Ensure notification permission is requested if reminders are enabled
+      final permService = ref.read(permissionServiceProvider);
+      final currentStatus = await permService.getNotificationStatus();
+      if (currentStatus != AppPermissionStatus.granted) {
+        final status = await permService.requestNotificationPermission();
+        if (mounted && status != AppPermissionStatus.granted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Notification permission is disabled. Please enable it in Settings to receive dhikr reminders.',
+              ),
+              duration: Duration(seconds: 4),
+            ),
+          );
+        }
+      }
+
       if (widget.isReminderMode) {
         final reminderId = widget.existingReminder?.id ??
             'rem_${DateTime.now().millisecondsSinceEpoch}';
@@ -171,14 +189,16 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
       } else {
         final arabic = _arabicController.text.trim();
         final targetCount = int.tryParse(_targetCountController.text.trim()) ?? 0;
+        final zikrId = DateTime.now().millisecondsSinceEpoch.toString();
+        final formattedTime = _formatTimeOfDay(_selectedTime);
 
         final newZikr = ZikrEntity(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          id: zikrId,
           title: title,
           arabic: arabic.isNotEmpty ? arabic : null,
           targetCount: targetCount,
           currentCount: 0,
-          reminderTime: _formatTimeOfDay(_selectedTime),
+          reminderTime: formattedTime,
           repeatDays: _selectedDays.toList(),
           reminderLabel: reminderLabel.isNotEmpty ? reminderLabel : null,
           createdAt: DateTime.now(),
@@ -186,6 +206,22 @@ class _AddZikrSheetState extends ConsumerState<AddZikrSheet> {
         );
 
         await ref.read(zikrStateNotifierProvider.notifier).addCustomZikr(newZikr);
+
+        // Also persist as a ZikrReminderEntity linked to this zikr so it appears on Reminders and schedules notifications
+        final newReminder = ZikrReminderEntity(
+          id: 'rem_$zikrId',
+          zikrId: zikrId,
+          title: title,
+          description: reminderLabel.isNotEmpty ? reminderLabel : 'Daily Dhikr Reminder',
+          time: formattedTime,
+          repeatDays: _selectedDays.toList(),
+          label: reminderLabel.isNotEmpty
+              ? reminderLabel
+              : (_selectedDays.length == 7 ? 'Daily' : 'Custom'),
+          enabled: true,
+          iconName: 'sun_horizon',
+        );
+        await ref.read(zikrReminderStateNotifierProvider.notifier).addReminder(newReminder);
       }
 
       if (mounted) {

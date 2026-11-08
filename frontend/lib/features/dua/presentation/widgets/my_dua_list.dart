@@ -6,7 +6,7 @@ import 'my_dua_item.dart';
 
 class MyDuaList extends StatelessWidget {
   final List<DuaEntity> duas;
-  final Map<int, String> categoryNames;
+  final Map<String, String> categoryNames;
   final void Function(DuaEntity dua) onDuaTap;
   final String emptyMessage;
   final Widget? headerActionCard;
