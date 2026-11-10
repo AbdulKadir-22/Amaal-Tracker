@@ -98,6 +98,8 @@ void main() {
   });
 
   group('QuranReaderNotifier - View Mode & Position Preservation', () {
+    // MUSHAF-DISABLED: Test commented out while Mushaf mode is disabled
+    /*
     test('setViewMode preserves position from ayahList to mushafPage and back', () async {
       await notifier.openSurah(1, initialAyah: 4);
       expect(notifier.state.currentAyahNumber, 4);
@@ -120,15 +122,17 @@ void main() {
       expect(notifier.state.currentSectionId, 2);
       expect(notifier.state.currentAyahNumber, 1);
     });
+    */
 
     test('settings persist and reload correctly', () async {
       notifier.setFontSize(32.0);
       notifier.setShowTranslation(false);
-      await notifier.setViewMode(ReaderViewMode.mushafPage);
+      // MUSHAF-DISABLED: mushafPage mode persists as ignored
+      // await notifier.setViewMode(ReaderViewMode.mushafPage);
 
       expect(notifier.state.settings.arabicFontSize, 32.0);
       expect(notifier.state.settings.showTranslation, false);
-      expect(notifier.state.settings.viewMode, ReaderViewMode.mushafPage);
+      expect(notifier.state.settings.viewMode, ReaderViewMode.ayahList);
 
       // Re-instantiate notifier with same preferenceService
       final newNotifier = QuranReaderNotifier(
@@ -147,7 +151,7 @@ void main() {
 
       expect(newNotifier.state.settings.arabicFontSize, 32.0);
       expect(newNotifier.state.settings.showTranslation, false);
-      expect(newNotifier.state.viewMode, ReaderViewMode.mushafPage);
+      expect(newNotifier.state.viewMode, ReaderViewMode.ayahList);
     });
   });
 

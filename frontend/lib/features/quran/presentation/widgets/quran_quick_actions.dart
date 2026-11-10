@@ -83,7 +83,6 @@ class QuranQuickActions extends StatelessWidget {
                 icon: Icons.trending_up_rounded,
                 title: progressTitle,
                 subtitle: progressSubtitle,
-                isHighlighted: true,
                 onTap: onProgressTap,
               ),
             ),
@@ -133,14 +132,12 @@ class _QuickActionCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
-  final bool isHighlighted;
 
   const _QuickActionCard({
     required this.icon,
     required this.title,
     required this.subtitle,
     required this.onTap,
-    this.isHighlighted = false,
   });
 
   @override
@@ -156,10 +153,8 @@ class _QuickActionCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isHighlighted
-                  ? const Color(0xFF86EFAC)
-                  : AppColors.surfaceBorder,
-              width: isHighlighted ? 1.5 : 1.0,
+              color: AppColors.surfaceBorder,
+              width: 1.0,
             ),
             boxShadow: [
               BoxShadow(

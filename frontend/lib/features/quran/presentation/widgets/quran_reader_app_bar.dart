@@ -141,6 +141,8 @@ class QuranReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
               },
               itemBuilder: (context) {
                 return [
+                  /*
+                  // MUSHAF-DISABLED: Hide switch view mode popup menu item
                   const PopupMenuItem(
                     value: 'switch_mode',
                     child: Row(
@@ -152,6 +154,7 @@ class QuranReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ],
                     ),
                   ),
+                  */
                   const PopupMenuItem(
                     value: 'copy_position',
                     child: Row(

@@ -10,9 +10,11 @@ import '../../domain/entities/ayah_entity.dart';
 import '../../domain/entities/reading_progress_entity.dart';
 import '../../domain/entities/surah_entity.dart';
 import '../providers/quran_reader_provider.dart';
-import '../widgets/ayah_action_menu.dart';
+// MUSHAF-DISABLED: AyahActionMenu was used by MushafPage onAyahTap
+// import '../widgets/ayah_action_menu.dart';
 import '../widgets/ayah_list_view.dart';
-import '../widgets/quran_page_view.dart';
+// MUSHAF-DISABLED: QuranPageView import commented out while Mushaf mode is disabled
+// import '../widgets/quran_page_view.dart';
 import '../widgets/quran_reader_app_bar.dart';
 import '../widgets/quran_reader_controls.dart';
 import '../widgets/quran_reader_selector_bar.dart';
@@ -31,7 +33,8 @@ class QuranReaderScreen extends ConsumerStatefulWidget {
 
 class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
     with WidgetsBindingObserver {
-  final GlobalKey<QuranPageViewState> _pageViewKey = GlobalKey<QuranPageViewState>();
+  // MUSHAF-DISABLED: GlobalKey for QuranPageViewState unused while Mushaf mode is disabled
+  // final GlobalKey<QuranPageViewState> _pageViewKey = GlobalKey<QuranPageViewState>();
   final GlobalKey<AyahListViewState> _ayahListKey = GlobalKey<AyahListViewState>();
   List<SurahEntity> _allSurahs = [];
   late QuranReaderNotifier _readerNotifier;
@@ -176,17 +179,14 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
     final subtitle = 'Surah $surahName • Page ${state.currentPage} • Juz ${state.currentJuz}';
     final isBookmarked = state.isAyahBookmarked(state.currentSurahId, state.currentAyahNumber);
 
-    final isPreviousEnabled = state.viewMode == ReaderViewMode.mushafPage
-        ? state.currentPage > 1
-        : state.currentSectionId > 1;
+    // MUSHAF-DISABLED: In list view, navigation is always section/surah/page/juz based
+    final isPreviousEnabled = state.currentSectionId > 1;
 
-    final isNextEnabled = state.viewMode == ReaderViewMode.mushafPage
-        ? state.currentPage < 604
-        : switch (state.mode) {
-            QuranReaderMode.surah => state.currentSectionId < 114,
-            QuranReaderMode.page => state.currentSectionId < 604,
-            QuranReaderMode.juz => state.currentSectionId < 30,
-          };
+    final isNextEnabled = switch (state.mode) {
+      QuranReaderMode.surah => state.currentSectionId < 114,
+      QuranReaderMode.page => state.currentSectionId < 604,
+      QuranReaderMode.juz => state.currentSectionId < 30,
+    };
 
     return PopScope(
       canPop: true,
@@ -202,18 +202,13 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
             children: [
               // 1. Top App Bar
               QuranReaderAppBar(
-                title: state.viewMode == ReaderViewMode.mushafPage
-                    ? 'Mushaf view'
-                    : 'Reading Session',
+                title: 'Reading Session', // MUSHAF-DISABLED: Mushaf view title disabled
                 subtitle: subtitle,
                 isBookmarked: isBookmarked,
                 onBack: () => context.pop(),
                 onToggleBookmark: _onToggleBookmark,
                 onSwitchViewMode: () {
-                  final targetMode = state.viewMode == ReaderViewMode.mushafPage
-                      ? ReaderViewMode.ayahList
-                      : ReaderViewMode.mushafPage;
-                  notifier.setViewMode(targetMode);
+                  // MUSHAF-DISABLED: View mode toggle disabled
                 },
                 onCopyPosition: _onCopyPosition,
                 onShare: _onSharePosition,
@@ -239,12 +234,8 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
                     context: context,
                     currentPage: state.currentPage,
                     onSelect: (page) {
-                      if (state.viewMode == ReaderViewMode.mushafPage) {
-                        _pageViewKey.currentState?.jumpToPage(page);
-                        notifier.onPageChanged(page);
-                      } else {
-                        notifier.openPage(page);
-                      }
+                      // MUSHAF-DISABLED: Page selection navigates in list view
+                      notifier.openPage(page);
                     },
                   );
                 },
@@ -269,11 +260,8 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
                 isPreviousEnabled: isPreviousEnabled,
                 isNextEnabled: isNextEnabled,
                 onPrevious: () {
-                  if (state.viewMode == ReaderViewMode.mushafPage) {
-                    _pageViewKey.currentState?.previousPage();
-                  } else {
-                    notifier.previousSection();
-                  }
+                  // MUSHAF-DISABLED: List view section navigation
+                  notifier.previousSection();
                 },
                 onSettings: () {
                   ReaderSettingsSheet.show(
@@ -286,11 +274,8 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
                   );
                 },
                 onNext: () {
-                  if (state.viewMode == ReaderViewMode.mushafPage) {
-                    _pageViewKey.currentState?.nextPage();
-                  } else {
-                    notifier.nextSection();
-                  }
+                  // MUSHAF-DISABLED: List view section navigation
+                  notifier.nextSection();
                 },
               ),
             ],
@@ -330,6 +315,8 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
       );
     }
 
+    // MUSHAF-DISABLED: QuranPageView rendered conditionally commented out to always use AyahListView
+    /*
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 250),
       child: state.viewMode == ReaderViewMode.mushafPage
@@ -367,6 +354,19 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
               onToggleBookmark: (ayah) => notifier.toggleBookmark(ayah),
               onSetAsLastRead: (ayah) => _setAsLastRead(ayah),
             ),
+    );
+    */
+    return AyahListView(
+      key: _ayahListKey,
+      ayahs: state.ayahs,
+      currentSurah: state.currentSurah,
+      initialAyahNumber: state.currentAyahNumber,
+      fontSize: state.settings.arabicFontSize,
+      showTranslation: state.settings.showTranslation,
+      bookmarkedAyahs: state.bookmarkedAyahNumbers,
+      onAyahVisible: (surahId, ayahNumber) => notifier.onAyahVisible(surahId, ayahNumber),
+      onToggleBookmark: (ayah) => notifier.toggleBookmark(ayah),
+      onSetAsLastRead: (ayah) => _setAsLastRead(ayah),
     );
   }
 }

@@ -186,10 +186,11 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
     var showTranslation = true;
 
     if (preferenceService != null) {
-      final savedMode = preferenceService.getQuranReaderViewMode();
-      if (savedMode == ReaderViewMode.mushafPage.name) {
-        mode = ReaderViewMode.mushafPage;
-      }
+      // MUSHAF-DISABLED: Ignore stored mushafPage mode so user always lands in ayahList
+      // final savedMode = preferenceService.getQuranReaderViewMode();
+      // if (savedMode == ReaderViewMode.mushafPage.name) {
+      //   mode = ReaderViewMode.mushafPage;
+      // }
       fontSize = preferenceService.getQuranReaderFontSize() ?? 26.0;
       showTranslation = preferenceService.getQuranReaderShowTranslation() ?? true;
     }
@@ -451,11 +452,15 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
   }
 
   Future<void> setViewMode(ReaderViewMode mode) async {
+    // MUSHAF-DISABLED: Guard against switching to mushafPage mode
+    if (mode == ReaderViewMode.mushafPage) return;
     if (state.viewMode == mode) return;
 
     _preferenceService?.setQuranReaderViewMode(mode.name);
     final newSettings = state.settings.copyWith(viewMode: mode);
 
+    /*
+    // MUSHAF-DISABLED: Mushaf mode switching logic temporarily disabled
     if (mode == ReaderViewMode.mushafPage) {
       // Switching to Mushaf mode: ensure currentPageNumber points to current ayah's page
       int targetPage = state.currentPage;
@@ -470,6 +475,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
         currentPageNumber: targetPage,
       );
     } else {
+    */
       // Switching to Ayah List mode: preserve the ayah from the mushaf page
       int targetAyah = state.currentAyahNumber;
       if (state.mode == QuranReaderMode.surah) {
@@ -497,7 +503,7 @@ class QuranReaderNotifier extends StateNotifier<QuranReaderState> {
         settings: newSettings,
         currentAyahNumber: targetAyah,
       );
-    }
+    // } // MUSHAF-DISABLED: end of commented mode switch block
   }
 
   void setFontSize(double size) {

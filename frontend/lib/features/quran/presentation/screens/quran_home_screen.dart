@@ -18,7 +18,6 @@ import '../widgets/continue_reading_card.dart';
 import '../widgets/quran_header.dart';
 import '../widgets/quran_quick_actions.dart';
 import '../widgets/quran_stats_row.dart';
-import '../widgets/verse_of_the_day_card.dart';
 import 'quran_reader_args.dart';
 
 class QuranHomeScreen extends ConsumerStatefulWidget {
@@ -269,41 +268,6 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                       _navigateTo(RouteNames.quranProgressPath);
                     },
                   ),
-
-                  const SizedBox(height: 20),
-
-                  // ── 4. Verse of the Day Card ──
-                  if (quranState.verseOfTheDay != null)
-                    VerseOfTheDayCard(
-                      verse: quranState.verseOfTheDay,
-                      surahName: _lookupSurahName(
-                        quranState.verseOfTheDay!.surahId,
-                        surahState.allSurahs,
-                      ),
-                      title: s.verseOfTheDay,
-                      readMoreLabel: s.readMore,
-                      onTap: () {
-                        _navigateTo(
-                          RouteNames.quranReaderPath,
-                          extra: QuranReaderArgs(
-                            surahId: quranState.verseOfTheDay!.surahId,
-                            ayahNumber: quranState.verseOfTheDay!.ayahNumber,
-                          ),
-                        );
-                      },
-                      onShare: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              '${quranState.verseOfTheDay!.textArabic}\n"${quranState.verseOfTheDay!.translation}"',
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            duration: const Duration(seconds: 2),
-                          ),
-                        );
-                      },
-                    ),
 
                   // Bottom padding for navigation shell bar
                   const SizedBox(height: 80),

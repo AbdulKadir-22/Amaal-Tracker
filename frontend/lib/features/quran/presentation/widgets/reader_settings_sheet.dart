@@ -45,14 +45,15 @@ class ReaderSettingsSheet extends StatefulWidget {
 }
 
 class _ReaderSettingsSheetState extends State<ReaderSettingsSheet> {
-  late ReaderViewMode _viewMode;
+  // MUSHAF-DISABLED: _viewMode unused while mode selector is disabled
+  // late ReaderViewMode _viewMode;
   late double _fontSize;
   late bool _showTranslation;
 
   @override
   void initState() {
     super.initState();
-    _viewMode = widget.settings.viewMode;
+    // _viewMode = widget.settings.viewMode;
     _fontSize = widget.settings.arabicFontSize;
     _showTranslation = widget.settings.showTranslation;
   }
@@ -99,7 +100,8 @@ class _ReaderSettingsSheetState extends State<ReaderSettingsSheet> {
                   onPressed: () {
                     widget.onReset();
                     setState(() {
-                      _viewMode = ReaderViewMode.ayahList;
+                      // MUSHAF-DISABLED: _viewMode reset commented out
+                      // _viewMode = ReaderViewMode.ayahList;
                       _fontSize = 26.0;
                       _showTranslation = true;
                     });
@@ -117,6 +119,8 @@ class _ReaderSettingsSheetState extends State<ReaderSettingsSheet> {
             const SizedBox(height: 12),
 
             // 1. Reading View Mode Selector
+            // MUSHAF-DISABLED: View mode selector hidden while Mushaf view is disabled
+            /*
             const Text(
               'Reading Mode',
               style: TextStyle(
@@ -156,6 +160,7 @@ class _ReaderSettingsSheetState extends State<ReaderSettingsSheet> {
               ],
             ),
             const SizedBox(height: 18),
+            */
 
             // 2. Arabic Font Size Slider + Live Preview Line
             Row(
@@ -227,11 +232,10 @@ class _ReaderSettingsSheetState extends State<ReaderSettingsSheet> {
                   color: AppColors.onSurfaceStrong,
                 ),
               ),
-              subtitle: Text(
-                _viewMode == ReaderViewMode.mushafPage
-                    ? 'Applies to Ayah List mode'
-                    : 'Display translation beneath Arabic text',
-                style: const TextStyle(
+              subtitle: const Text(
+                // MUSHAF-DISABLED: Since Mushaf view is disabled, translation is always for Ayah List
+                'Display translation beneath Arabic text',
+                style: TextStyle(
                   fontSize: 12,
                   color: AppColors.onSurfaceMuted,
                 ),
@@ -252,6 +256,8 @@ class _ReaderSettingsSheetState extends State<ReaderSettingsSheet> {
   }
 }
 
+// MUSHAF-DISABLED: _ModeOptionCard commented out while Mushaf mode selector is disabled
+/*
 class _ModeOptionCard extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -320,3 +326,4 @@ class _ModeOptionCard extends StatelessWidget {
     );
   }
 }
+*/

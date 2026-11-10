@@ -13,8 +13,9 @@ import 'package:amaal_tracker/features/quran/presentation/screens/quran_home_scr
 import 'package:amaal_tracker/features/quran/presentation/screens/quran_reader_args.dart';
 import 'package:amaal_tracker/features/quran/presentation/screens/quran_reader_screen.dart';
 import 'package:amaal_tracker/features/quran/presentation/screens/surah_list_screen.dart';
-import 'package:amaal_tracker/features/quran/presentation/widgets/ayah_card.dart';
-import 'package:amaal_tracker/features/quran/presentation/widgets/mushaf_page.dart';
+// MUSHAF-DISABLED: AyahCard & MushafPage imports unused while mode switching tests are commented out
+// import 'package:amaal_tracker/features/quran/presentation/widgets/ayah_card.dart';
+// import 'package:amaal_tracker/features/quran/presentation/widgets/mushaf_page.dart';
 
 import 'package:amaal_tracker/constants/enums/gender.dart';
 import 'package:amaal_tracker/features/home/presentation/providers/home_state_provider.dart';
@@ -184,6 +185,8 @@ void main() {
   }
 
   group('QuranReaderScreen Rendering & Mode Switching Tests', () {
+    // MUSHAF-DISABLED: Mode switching tests commented out while Mushaf mode is disabled
+    /*
     testWidgets('renders Ayah List mode by default and switches to Mushaf View', (tester) async {
       await tester.pumpWidget(buildTestApp(initialArgs: const QuranReaderArgs(surahId: 1)));
       await tester.pumpAndSettle();
@@ -228,6 +231,7 @@ void main() {
       expect(find.text('1'), findsWidgets);
       await tester.pump(const Duration(seconds: 4));
     });
+    */
   });
 
   group('Navigation Deep-Link Tests', () {

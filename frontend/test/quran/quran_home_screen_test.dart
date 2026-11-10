@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:amaal_tracker/app/di/providers.dart';
 import 'package:amaal_tracker/constants/enums/app_language.dart';
 import 'package:amaal_tracker/features/home/presentation/providers/home_state_provider.dart';
+import 'package:amaal_tracker/features/notifications/presentation/providers/notification_list_provider.dart';
 import 'package:amaal_tracker/features/quran/domain/entities/ayah_entity.dart';
 import 'package:amaal_tracker/features/quran/domain/entities/reading_progress_entity.dart';
 import 'package:amaal_tracker/features/quran/domain/entities/surah_entity.dart';
@@ -159,6 +160,7 @@ void main() {
     return ProviderScope(
       overrides: [
         languageProvider.overrideWithValue(AppLanguage.english),
+        unreadCountProvider.overrideWithValue(0),
         quranHomeNotifierProvider.overrideWith((ref) => homeNotifier),
         surahListNotifierProvider.overrideWith((ref) => surahNotifier),
         homeStateProvider.overrideWith((ref) => FakeHomeStateNotifier()),
@@ -206,9 +208,6 @@ void main() {
         expect(find.text('Ayahs Read'), findsOneWidget);
         expect(find.text('Surah Completed'), findsOneWidget);
         expect(find.text('Day Streak'), findsOneWidget);
-
-        // 5. Verse of the Day Card
-        expect(find.text('Verse of the Day'), findsOneWidget);
       },
     );
 
