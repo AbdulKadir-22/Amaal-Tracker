@@ -200,6 +200,11 @@ class LocalizedStrings {
   final String homeDownloadDuaPermission;
   final String homeShareDuaError;
   final String homeShareDuaSubject;
+  final String shareProgressMessage;
+  final String shareProgressSubject;
+  final String shareProgressDownloadSuccess;
+  final String shareProgressDownloadError;
+  final String shareProgressShareError;
   final String homeSalahNoLocationTitle;
   final String homeSalahNoLocationSub;
   final String homeSalahEnableLocationCta;
@@ -430,6 +435,11 @@ class LocalizedStrings {
   final String daysUnit;
   final String noGoalSet;
 
+  // Master Notifications
+  final String receiveNoNotifications;
+  final String receiveNoNotificationsSubtitle;
+  final String masterToggleDisabledHint;
+
   const LocalizedStrings({
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -611,6 +621,11 @@ class LocalizedStrings {
     required this.homeDownloadDuaPermission,
     required this.homeShareDuaError,
     required this.homeShareDuaSubject,
+    required this.shareProgressMessage,
+    required this.shareProgressSubject,
+    required this.shareProgressDownloadSuccess,
+    required this.shareProgressDownloadError,
+    required this.shareProgressShareError,
     required this.homeSalahNoLocationTitle,
     required this.homeSalahNoLocationSub,
     required this.homeSalahEnableLocationCta,
@@ -823,6 +838,9 @@ class LocalizedStrings {
     required this.quranDhikrQuote,
     required this.daysUnit,
     required this.noGoalSet,
+    required this.receiveNoNotifications,
+    required this.receiveNoNotificationsSubtitle,
+    required this.masterToggleDisabledHint,
   });
 
 
@@ -1015,6 +1033,12 @@ class LocalizedStrings {
       homeDownloadDuaPermission: 'Gallery permission denied.',
       homeShareDuaError: 'Failed to share Dua card.',
       homeShareDuaSubject: 'Dua of the Day - Amaal Tracker',
+      shareProgressMessage:
+          'Tracking my ibadah journey with Amaal Tracker! Track your prayers, Quran reading, and daily habits too. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      shareProgressSubject: 'My Ibadah Journey - Amaal Tracker',
+      shareProgressDownloadSuccess: 'Card saved to your photos! 📸',
+      shareProgressDownloadError: 'Failed to save card.',
+      shareProgressShareError: 'Failed to share card.',
       homeSalahNoLocationTitle: 'Enable Location',
       homeSalahNoLocationSub:
           'Location is needed to calculate accurate prayer times for your city.',
@@ -1232,6 +1256,11 @@ class LocalizedStrings {
           'The more you remember Allah, the more peace you will find.',
       daysUnit: 'Days',
       noGoalSet: 'No goal set',
+      receiveNoNotifications: 'Receive no notifications',
+      receiveNoNotificationsSubtitle:
+          'When turned on, all scheduled prayer, dhikr, and report notifications are paused.',
+      masterToggleDisabledHint:
+          'Turn off "Receive no notifications" to manage individual categories.',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -1421,6 +1450,12 @@ class LocalizedStrings {
       homeDownloadDuaPermission: 'تم رفض إذن المعرض.',
       homeShareDuaError: 'فشلت مشاركة بطاقة الدعاء.',
       homeShareDuaSubject: 'دعاء اليوم - أمال',
+      shareProgressMessage:
+          'أتتبع رحلتي في العبادة مع تطبيق أمال! تتبع صلواتك وقراءة القرآن وعاداتك اليومية أيضًا. حمله الآن: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      shareProgressSubject: 'رحلتي في العبادة - تطبيق أمال',
+      shareProgressDownloadSuccess: 'تم حفظ البطاقة في صورك! 📸',
+      shareProgressDownloadError: 'فشل حفظ البطاقة.',
+      shareProgressShareError: 'فشلت مشاركة البطاقة.',
       homeSalahNoLocationTitle: 'تفعيل الموقع',
       homeSalahNoLocationSub:
           'يلزم تحديد الموقع لحساب أوقات الصلاة الدقيقة لمدينتك.',
@@ -1636,6 +1671,11 @@ class LocalizedStrings {
           'كلما أكثرت من ذكر الله، وجدت المزيد من الطمأنينة والسلام.',
       daysUnit: 'أيام',
       noGoalSet: 'لم يتم تحديد هدف',
+      receiveNoNotifications: 'عدم تلقي أي إشعارات',
+      receiveNoNotificationsSubtitle:
+          'عند التفعيل، سيتم إيقاف جميع إشعارات الصلاة والذكر والتقارير المجدولة.',
+      masterToggleDisabledHint:
+          'أوقف تفعيل "عدم تلقي أي إشعارات" لتعديل إعدادات التنبيهات الفردية.',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -1825,6 +1865,12 @@ class LocalizedStrings {
       homeDownloadDuaPermission: 'گیلری کی اجازت مسترد کر دی گئی۔',
       homeShareDuaError: 'دعا کارڈ شیئر کرنے میں ناکامی۔',
       homeShareDuaSubject: 'آج کی دعا - اعمال ٹریکر',
+      shareProgressMessage:
+          'اعمال ٹریکر کے ساتھ میری عبادت کا سفر! اپنی نمازیں، تلاوتِ قرآن اور روزمرہ کی عادات کو بھی ٹریک کریں۔ ابھی ڈاؤن لوڈ کریں: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      shareProgressSubject: 'میری عبادت کا سفر - اعمال ٹریکر',
+      shareProgressDownloadSuccess: 'کارڈ آپ کی تصاویر میں محفوظ ہو گیا! 📸',
+      shareProgressDownloadError: 'کارڈ محفوظ کرنے میں ناکامی۔',
+      shareProgressShareError: 'کارڈ شیئر کرنے میں ناکامی۔',
       homeSalahNoLocationTitle: 'مقام فعال کریں',
       homeSalahNoLocationSub:
           'آپ کے شہر کے لیے نماز کے درست اوقات معلوم کرنے کے لیے مقام کی ضرورت ہے۔',
@@ -2040,6 +2086,11 @@ class LocalizedStrings {
           'جتنا زیادہ آپ اللہ کو یاد کریں گے، اتنا ہی زیادہ سکون پائیں گے۔',
       daysUnit: 'دن',
       noGoalSet: 'کوئی ہدف مقرر نہیں',
+      receiveNoNotifications: 'کوئی اطلاع موصول نہ کریں',
+      receiveNoNotificationsSubtitle:
+          'آن ہونے پر، نماز، ذکر اور رپورٹس کی تمام اطلاعات موقوف ہو جائیں گی۔',
+      masterToggleDisabledHint:
+          'انفرادی زمروں کا نظم کرنے کے لیے "کوئی اطلاع موصول نہ کریں" کو بند کریں۔',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -2229,6 +2280,12 @@ class LocalizedStrings {
       homeDownloadDuaPermission: 'गैलरी अनुमति अस्वीकृत।',
       homeShareDuaError: 'दुआ कार्ड साझा करने में विफल।',
       homeShareDuaSubject: 'आज की दुआ - अमाल ट्रैकर',
+      shareProgressMessage:
+          'अमाल ट्रैकर के साथ मेरी इबादत का सफर! अपनी नमाज़, कुरान पढ़ना और दैनिक आदतें भी ट्रैक करें। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+      shareProgressSubject: 'मेरी इबादत का सफर - अमाल ट्रैकर',
+      shareProgressDownloadSuccess: 'कार्ड आपकी तस्वीरों में सहेज लिया गया! 📸',
+      shareProgressDownloadError: 'कार्ड सहेजने में विफल।',
+      shareProgressShareError: 'कार्ड साझा करने में विफल।',
       homeSalahNoLocationTitle: 'स्थान सक्षम करें',
       homeSalahNoLocationSub:
           'आपके शहर के लिए नमाज़ का सही समय जानने के लिए स्थान की आवश्यकता है।',
@@ -2444,6 +2501,11 @@ class LocalizedStrings {
           'जितना अधिक आप अल्लाह को याद करेंगे, उतनी ही अधिक शांति आपको मिलेगी।',
       daysUnit: 'दिन',
       noGoalSet: 'कोई लक्ष्य निर्धारित नहीं',
+      receiveNoNotifications: 'कोई सूचनाएं प्राप्त न करें',
+      receiveNoNotificationsSubtitle:
+          'चालू होने पर, सभी नमाज़, धिक्र और रिपोर्ट सूचनाएं रोक दी जाएंगी।',
+      masterToggleDisabledHint:
+          'व्यक्तिगत श्रेणियों को प्रबंधित करने के लिए "कोई सूचनाएं प्राप्त न करें" बंद करें।',
     ),
 
   };

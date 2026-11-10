@@ -5,6 +5,7 @@ import '../../../../core/permissions/permission_service.dart';
 import '../../../../core/storage/preference_service.dart';
 
 class NotificationSettingsState {
+  final bool masterDisabled;
   final bool salahEnabled;
   final bool zikrEnabled;
   final bool dailyReportEnabled;
@@ -15,8 +16,10 @@ class NotificationSettingsState {
 
   // Backward compatible alias
   bool get maghribEnabled => salahEnabled;
+  bool get areNotificationsAllowed => !masterDisabled;
 
   const NotificationSettingsState({
+    this.masterDisabled = false,
     this.salahEnabled = true,
     this.zikrEnabled = true,
     this.dailyReportEnabled = true,
@@ -27,6 +30,7 @@ class NotificationSettingsState {
   });
 
   NotificationSettingsState copyWith({
+    bool? masterDisabled,
     bool? salahEnabled,
     bool? maghribEnabled,
     bool? zikrEnabled,
@@ -37,6 +41,7 @@ class NotificationSettingsState {
     bool? isLoading,
   }) {
     return NotificationSettingsState(
+      masterDisabled: masterDisabled ?? this.masterDisabled,
       salahEnabled: salahEnabled ?? maghribEnabled ?? this.salahEnabled,
       zikrEnabled: zikrEnabled ?? this.zikrEnabled,
       dailyReportEnabled: dailyReportEnabled ?? this.dailyReportEnabled,
@@ -68,6 +73,7 @@ class NotificationSettingsNotifier
 
   Future<void> loadSettings() async {
     state = state.copyWith(isLoading: true);
+    final masterDisabled = _preferenceService.getMasterNotificationsDisabled();
     final salah = _preferenceService.getSalahNotificationEnabled();
     final zikr = _preferenceService.getZikrNotificationEnabled();
     final report = _preferenceService.getDailyReportNotificationEnabled();
@@ -77,6 +83,7 @@ class NotificationSettingsNotifier
     final exact = await _permissionService.canScheduleExactNotifications();
 
     state = state.copyWith(
+      masterDisabled: masterDisabled,
       salahEnabled: salah,
       zikrEnabled: zikr,
       dailyReportEnabled: report,
@@ -85,6 +92,12 @@ class NotificationSettingsNotifier
       canScheduleExact: exact,
       isLoading: false,
     );
+  }
+
+  Future<void> toggleReceiveNoNotifications(bool receiveNoNotifications) async {
+    state = state.copyWith(masterDisabled: receiveNoNotifications);
+    await _preferenceService.setMasterNotificationsDisabled(receiveNoNotifications);
+    await _scheduler.rescheduleAll();
   }
 
   Future<void> toggleSalah(bool value) async {

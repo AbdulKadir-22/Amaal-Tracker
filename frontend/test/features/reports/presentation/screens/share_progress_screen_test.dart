@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaal_tracker/app/di/providers.dart';
+import 'package:amaal_tracker/constants/enums/app_language.dart';
 import 'package:amaal_tracker/core/widgets/progress_tab_bar.dart';
 import 'package:amaal_tracker/features/home/presentation/providers/home_state_provider.dart';
 import 'package:amaal_tracker/features/reports/domain/models/badge_category.dart';
@@ -70,7 +71,11 @@ class _TestShareProgressNotifier extends StateNotifier<ShareProgressState>
   }
 
   @override
-  Future<ShareExportStatus> shareNow(GlobalKey boundaryKey) async {
+  Future<ShareExportStatus> shareNow(
+    GlobalKey boundaryKey, {
+    String? shareText,
+    String? shareSubject,
+  }) async {
     if (!state.canExport) return ShareExportStatus.failure;
     state = state.copyWith(lastExportStatus: ShareExportStatus.success);
     return ShareExportStatus.success;
@@ -127,6 +132,7 @@ void main() {
 
     return ProviderScope(
       overrides: [
+        languageProvider.overrideWithValue(AppLanguage.english),
         homeStateProvider.overrideWith((ref) => _FakeHomeNotifier()),
         shareProgressProvider.overrideWith((ref) => _TestShareProgressNotifier(state)),
         shareCardExporterProvider.overrideWithValue(exporter ?? _FakeShareCardExporter()),

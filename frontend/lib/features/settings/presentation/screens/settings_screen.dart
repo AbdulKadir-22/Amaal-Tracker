@@ -48,6 +48,100 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  void _showAboutSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+          decoration: const BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceBorder,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: AppColors.emeraldDeep.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.info_outline_rounded,
+                  color: AppColors.emeraldDeep,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                'Amaal Tracker',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.onSurfaceStrong,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Version 1.0.0 (Build 1)',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: AppColors.onSurfaceMuted,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Amaal Tracker is designed to help you organize, monitor, and stay consistent with your daily Islamic spiritual habits, prayers, duas, and quran recitation.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.5,
+                  color: AppColors.onSurfaceSecondary,
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.emeraldDeep,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  child: const Text(
+                    'Close',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   void _showLanguageDialog(
     BuildContext context,
     WidgetRef ref,
@@ -401,8 +495,8 @@ class SettingsScreen extends ConsumerWidget {
 
                 const SizedBox(height: 22),
 
-                // Support & Legal
-                _buildSectionHeader('SUPPORT & LEGAL'),
+                // Support & About
+                _buildSectionHeader('SUPPORT & ABOUT'),
                 _buildSectionCard(
                   children: [
                     SettingsCardItem(
@@ -427,10 +521,19 @@ class SettingsScreen extends ConsumerWidget {
                       icon: Icons.shield_outlined,
                       iconColor: AppColors.emeraldDeep,
                       iconBgColor: const Color(0xFFE8F5E9),
-                      title: 'Privacy Policy',
+                      title: 'Privacy & Security',
                       subtitle: 'Terms of service & privacy guidelines',
                       showDivider: true,
                       onTap: () => _launchUrl(context, _privacyUrl),
+                    ),
+                    SettingsCardItem(
+                      icon: Icons.info_outline_rounded,
+                      iconColor: AppColors.emeraldDeep,
+                      iconBgColor: const Color(0xFFE8F5E9),
+                      title: 'About Amaal Tracker',
+                      subtitle: 'App version, credits and more',
+                      showDivider: true,
+                      onTap: () => _showAboutSheet(context),
                     ),
                     SettingsCardItem(
                       icon: Icons.people_outline_rounded,

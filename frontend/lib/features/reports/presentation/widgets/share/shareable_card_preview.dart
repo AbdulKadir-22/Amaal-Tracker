@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../constants/assets/icon_assets.dart';
 import '../../../domain/models/badge_category.dart';
 import '../../../domain/models/share_card_data.dart';
 import '../../../domain/models/share_options.dart';
@@ -53,57 +54,39 @@ class ShareableCardPreview extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
-              child: Stack(
-                children: [
-                  // Decorative bottom arch/silhouette overlay
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    height: 90,
-                    child: CustomPaint(
-                      painter: _CardBottomSilhouettePainter(
-                        color: theme.accentColor.withValues(alpha: 0.12),
-                      ),
-                    ),
-                  ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Header: App Brand + Quote
+                    _buildHeader(),
+                    const Spacer(flex: 1),
 
-                  // Main Card Content
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // Header: App Brand + Quote
-                        _buildHeader(),
-                        const Spacer(flex: 1),
+                    // Stats Panel (Salah, Quran, Dhikr, Habits)
+                    if (options.hasAnyIbadahSelected) ...[
+                      _buildStatsPanel(),
+                      const SizedBox(height: 10),
+                    ],
 
-                        // Stats Panel (Salah, Quran, Dhikr, Habits)
-                        if (options.hasAnyIbadahSelected) ...[
-                          _buildStatsPanel(),
-                          const SizedBox(height: 10),
-                        ],
+                    // Streaks Section
+                    if (options.includeStreak) ...[
+                      _buildStreakRow(),
+                      const SizedBox(height: 10),
+                    ],
 
-                        // Streaks Section
-                        if (options.includeStreak) ...[
-                          _buildStreakRow(),
-                          const SizedBox(height: 10),
-                        ],
+                    // Achievements Section (if selected & available)
+                    if (options.includeAchievements && cardData.recentBadges.isNotEmpty) ...[
+                      _buildAchievementsRow(),
+                      const SizedBox(height: 10),
+                    ],
 
-                        // Achievements Section (if selected & available)
-                        if (options.includeAchievements && cardData.recentBadges.isNotEmpty) ...[
-                          _buildAchievementsRow(),
-                          const SizedBox(height: 10),
-                        ],
+                    const Spacer(flex: 2),
 
-                        const Spacer(flex: 2),
-
-                        // Footer Quote & Flourish
-                        _buildFooter(),
-                      ],
-                    ),
-                  ),
-                ],
+                    // Footer Quote & Flourish
+                    _buildFooter(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -131,12 +114,10 @@ class ShareableCardPreview extends StatelessWidget {
               ),
             ],
           ),
-          child: const Center(
-            child: Icon(
-              Icons.mosque_rounded,
-              color: Color(0xFF1B4332),
-              size: 24,
-            ),
+          padding: const EdgeInsets.all(5),
+          child: Image.asset(
+            IconAssets.appIconForeground,
+            fit: BoxFit.contain,
           ),
         ),
         const SizedBox(width: 10),
@@ -166,22 +147,22 @@ class ShareableCardPreview extends StatelessWidget {
         ),
         const Spacer(),
         // Inspirational Quote
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 140),
-          child: Text(
-            '"Consistent steps towards a better me and a closer connection with Allah."',
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              fontFamily: 'Plus Jakarta Sans',
-              fontSize: 9.5,
-              fontStyle: FontStyle.italic,
-              height: 1.25,
-              color: theme.quoteTextColor,
-            ),
-            maxLines: 4,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
+        // ConstrainedBox(
+        //   constraints: const BoxConstraints(maxWidth: 140),
+        //   child: Text(
+        //     '"Consistent steps towards a better me and a closer connection with Allah."',
+        //     textAlign: TextAlign.right,
+        //     style: TextStyle(
+        //       fontFamily: 'Plus Jakarta Sans',
+        //       fontSize: 9.5,
+        //       fontStyle: FontStyle.italic,
+        //       height: 1.25,
+        //       color: theme.quoteTextColor,
+        //     ),
+        //     maxLines: 4,
+        //     overflow: TextOverflow.ellipsis,
+        //   ),
+        // ),
       ],
     );
   }
@@ -468,64 +449,6 @@ class ShareableCardPreview extends StatelessWidget {
       ],
     );
   }
-}
-
-class _CardBottomSilhouettePainter extends CustomPainter {
-  final Color color;
-
-  _CardBottomSilhouettePainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    final path = Path();
-    path.moveTo(0, size.height);
-    path.lineTo(0, size.height * 0.45);
-
-    // Left small dome
-    path.quadraticBezierTo(
-      size.width * 0.12,
-      size.height * 0.15,
-      size.width * 0.25,
-      size.height * 0.45,
-    );
-
-    // Left minaret spire
-    path.lineTo(size.width * 0.32, size.height * 0.1);
-    path.lineTo(size.width * 0.35, size.height * 0.4);
-
-    // Center grand dome
-    path.quadraticBezierTo(
-      size.width * 0.5,
-      size.height * 0.0,
-      size.width * 0.65,
-      size.height * 0.4,
-    );
-
-    // Right minaret spire
-    path.lineTo(size.width * 0.68, size.height * 0.1);
-    path.lineTo(size.width * 0.75, size.height * 0.45);
-
-    // Right small dome
-    path.quadraticBezierTo(
-      size.width * 0.88,
-      size.height * 0.15,
-      size.width,
-      size.height * 0.45,
-    );
-
-    path.lineTo(size.width, size.height);
-    path.close();
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _CardBottomSilhouettePainter oldDelegate) =>
-      oldDelegate.color != color;
 }
 
 IconData _iconForCategory(BadgeCategory category) {

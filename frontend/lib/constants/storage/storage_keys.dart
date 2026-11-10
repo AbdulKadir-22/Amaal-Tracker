@@ -26,6 +26,9 @@ abstract class StorageKeys {
   // Notifications & Permissions
   static const String permissionOnboardingCompleted = 'permission_onboarding_completed';
   static const String notificationsBox = 'notifications_box';
+  static const String scheduledLedgerBox = 'scheduled_ledger_box';
+  static const String notificationsSeedMigratedV1 = 'notifications_seed_migrated_v1';
+  static const String notificationMasterDisabled = 'notifications_master_disabled';
   static const String notificationSettingsSalah = 'notification_settings_salah';
   static const String notificationSettingsMaghrib = 'notification_settings_maghrib';
   static const String notificationSettingsZikr = 'notification_settings_zikr';

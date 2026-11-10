@@ -96,6 +96,7 @@ class FakePermissionService implements PermissionService {
 
 class FakePreferenceService implements PreferenceService {
   bool zikrEnabled = true;
+  bool masterDisabled = false;
 
   @override
   bool getZikrNotificationEnabled() => zikrEnabled;
@@ -105,6 +106,12 @@ class FakePreferenceService implements PreferenceService {
 
   @override
   bool getDailyReportNotificationEnabled() => false;
+
+  @override
+  bool getMasterNotificationsDisabled() => masterDisabled;
+
+  @override
+  bool areNotificationsAllowed() => !masterDisabled;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -125,6 +132,24 @@ class FakeNotificationRepository implements NotificationRepository {
   Future<void> saveNotifications(List<NotificationEntity> notifications) async {
     list.addAll(notifications);
   }
+
+  @override
+  Future<void> migrateAndCleanSeededNotifications() async {}
+
+  @override
+  Future<List<NotificationEntity>> materializeFiredLedgerEntries(DateTime now) async => [];
+
+  @override
+  Future<void> removeLedgerEntries(Iterable<int> notificationIds) async {}
+
+  @override
+  Future<void> recordScheduledInLedger(dynamic entry) async {}
+
+  @override
+  Future<void> recordScheduledBatchInLedger(dynamic entries) async {}
+
+  @override
+  Future<void> clearLedger() async {}
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

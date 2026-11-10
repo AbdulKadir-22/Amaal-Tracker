@@ -3,11 +3,12 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../constants/assets/image_assets.dart';
 
 enum ShareThemeId {
-  defaultTheme,
-  light,
+  emerald,
   sunset,
-  minimal,
-  elegant,
+  classicGreen,
+  midnight,
+  // Backward compatibility alias for default
+  defaultTheme,
 }
 
 class ShareCardTheme {
@@ -49,124 +50,103 @@ class ShareCardTheme {
     this.customBackground,
   });
 
-  static const defaultTheme = ShareCardTheme(
-    id: ShareThemeId.defaultTheme,
-    displayName: 'Default',
+  /// Card 01 - Emerald & Gold foliage arch
+  static const emerald = ShareCardTheme(
+    id: ShareThemeId.emerald,
+    displayName: 'Emerald',
     isDark: true,
-    backgroundImage: ImageAssets.mainBg,
-    panelBackgroundColor: Colors.white,
-    panelBorderColor: Color(0xFFE6E8E6),
+    backgroundImage: ImageAssets.card01,
+    panelBackgroundColor: Color(0xFFF9F7EE),
+    panelBorderColor: Color(0xFFE2DDCB),
     primaryTextColor: Colors.white,
-    secondaryTextColor: Color(0xFFD0DDD5),
-    quoteTextColor: Color(0xFFE2EBE5),
-    accentColor: Color(0xFFD4AF37), // Gold
+    secondaryTextColor: Color(0xFFD4E5DB),
+    quoteTextColor: Color(0xFFE5EDE8),
+    accentColor: Color(0xFFD4AF37), // Warm Gold
     statValueColor: AppColors.primaryDark,
-    statLabelColor: Color(0xFF71827A),
-    streakCardBackgroundColor: Color(0xFFFBFBFB),
-    streakCardBorderColor: Color(0xFFEFEFEF),
-    footerTextColor: Color(0xFF333333),
+    statLabelColor: Color(0xFF5D7065),
+    streakCardBackgroundColor: Color(0xFFF2EFE4),
+    streakCardBorderColor: Color(0xFFDFDAC8),
+    footerTextColor: Color(0xFF425247),
   );
 
-  static const light = ShareCardTheme(
-    id: ShareThemeId.light,
-    displayName: 'Light',
-    isDark: false,
-    backgroundGradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Color(0xFFF9F6F0), Color(0xFFEDE7DC)],
-    ),
-    panelBackgroundColor: Colors.white,
-    panelBorderColor: Color(0xFFE4DDD0),
-    primaryTextColor: Color(0xFF23382B),
-    secondaryTextColor: Color(0xFF6B726E),
-    quoteTextColor: Color(0xFF556059),
-    accentColor: Color(0xFFC59E38),
-    statValueColor: Color(0xFF1E3A2B),
-    statLabelColor: Color(0xFF7A837E),
-    streakCardBackgroundColor: Color(0xFFFCFBF8),
-    streakCardBorderColor: Color(0xFFEBE6DC),
-    footerTextColor: Color(0xFF4A5550),
-  );
-
+  /// Card 02 - Sunset Rose floral arch
   static const sunset = ShareCardTheme(
     id: ShareThemeId.sunset,
     displayName: 'Sunset',
     isDark: true,
-    backgroundGradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Color(0xFF2C1B4D), Color(0xFF863E5B), Color(0xFFE27D60)],
-    ),
-    panelBackgroundColor: Color(0xFF1F1230),
-    panelBorderColor: Color(0xFF5A3158),
+    backgroundImage: ImageAssets.card02,
+    panelBackgroundColor: Color(0xFFFDF7F4),
+    panelBorderColor: Color(0xFFEAD6D0),
     primaryTextColor: Colors.white,
-    secondaryTextColor: Color(0xFFFFD4C4),
-    quoteTextColor: Color(0xFFFFE0D4),
-    accentColor: Color(0xFFFFB067),
-    statValueColor: Color(0xFFFFD494),
-    statLabelColor: Color(0xFFD1A9B8),
-    streakCardBackgroundColor: Color(0xFF2A193F),
-    streakCardBorderColor: Color(0xFF4C2A58),
-    footerTextColor: Color(0xFFFFEAD8),
+    secondaryTextColor: Color(0xFFFFDDD6),
+    quoteTextColor: Color(0xFFFFECE7),
+    accentColor: Color(0xFFD97D64), // Rose Gold
+    statValueColor: Color(0xFF2E1840),
+    statLabelColor: Color(0xFF7A5868),
+    streakCardBackgroundColor: Color(0xFFF6ECE8),
+    streakCardBorderColor: Color(0xFFE3D0CA),
+    footerTextColor: Color(0xFF5A394B),
   );
 
-  static const minimal = ShareCardTheme(
-    id: ShareThemeId.minimal,
-    displayName: 'Minimal',
-    isDark: false,
-    backgroundGradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Color(0xFFF3F7F4), Color(0xFFE5EDE7)],
-    ),
-    panelBackgroundColor: Colors.white,
-    panelBorderColor: Color(0xFFD6E2D9),
-    primaryTextColor: Color(0xFF1E382B),
-    secondaryTextColor: Color(0xFF5A7063),
-    quoteTextColor: Color(0xFF3B5244),
-    accentColor: Color(0xFF2E7D5B),
-    statValueColor: Color(0xFF1E382B),
-    statLabelColor: Color(0xFF6A8274),
-    streakCardBackgroundColor: Color(0xFFF7FAF8),
-    streakCardBorderColor: Color(0xFFDDE6E0),
-    footerTextColor: Color(0xFF3B5244),
-  );
-
-  static const elegant = ShareCardTheme(
-    id: ShareThemeId.elegant,
-    displayName: 'Elegant',
+  /// Card 03 - Classic Islamic forest green dome
+  static const classicGreen = ShareCardTheme(
+    id: ShareThemeId.classicGreen,
+    displayName: 'Classic',
     isDark: true,
-    backgroundGradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Color(0xFF0F1E17), Color(0xFF152A20), Color(0xFF0A140F)],
-    ),
-    panelBackgroundColor: Color(0xFF16281F),
-    panelBorderColor: Color(0xFF2D4E3E),
-    primaryTextColor: Color(0xFFF7F3E8),
-    secondaryTextColor: Color(0xFFBFD4C8),
-    quoteTextColor: Color(0xFFDFECE5),
-    accentColor: Color(0xFFE5C158),
-    statValueColor: Color(0xFFE5C158),
-    statLabelColor: Color(0xFFA5B8AD),
-    streakCardBackgroundColor: Color(0xFF1A3025),
-    streakCardBorderColor: Color(0xFF2B4C3C),
-    footerTextColor: Color(0xFFDFECE5),
+    backgroundImage: ImageAssets.card03,
+    panelBackgroundColor: Color(0xFFFAF7EE),
+    panelBorderColor: Color(0xFFE3DDCC),
+    primaryTextColor: Colors.white,
+    secondaryTextColor: Color(0xFFD4E3D8),
+    quoteTextColor: Color(0xFFE4EDE7),
+    accentColor: Color(0xFFC59E38), // Islamic Gold
+    statValueColor: Color(0xFF0F3824),
+    statLabelColor: Color(0xFF5F7366),
+    streakCardBackgroundColor: Color(0xFFF3EFE3),
+    streakCardBorderColor: Color(0xFFDFD9C7),
+    footerTextColor: Color(0xFF3F5447),
   );
+
+  /// Card 04 - Midnight Blue / Royal Navy geometric arch
+  static const midnight = ShareCardTheme(
+    id: ShareThemeId.midnight,
+    displayName: 'Midnight',
+    isDark: true,
+    backgroundImage: ImageAssets.card04,
+    panelBackgroundColor: Color(0xFFF7F8FC),
+    panelBorderColor: Color(0xFFD9DEEB),
+    primaryTextColor: Colors.white,
+    secondaryTextColor: Color(0xFFD8E1F5),
+    quoteTextColor: Color(0xFFE8EEFC),
+    accentColor: Color(0xFFD4AF37), // Warm Gold
+    statValueColor: Color(0xFF1E2C52),
+    statLabelColor: Color(0xFF5E6D91),
+    streakCardBackgroundColor: Color(0xFFEEF2FA),
+    streakCardBorderColor: Color(0xFFD3DCED),
+    footerTextColor: Color(0xFF425073),
+  );
+
+  // defaultTheme points to emerald for backward compatibility
+  static const defaultTheme = emerald;
 
   static List<ShareCardTheme> get allThemes => [
-    defaultTheme,
-    light,
+    emerald,
     sunset,
-    minimal,
-    elegant,
+    classicGreen,
+    midnight,
   ];
 
   static ShareCardTheme fromId(ShareThemeId id) {
-    return allThemes.firstWhere(
-      (theme) => theme.id == id,
-      orElse: () => defaultTheme,
-    );
+    switch (id) {
+      case ShareThemeId.emerald:
+      case ShareThemeId.defaultTheme:
+        return emerald;
+      case ShareThemeId.sunset:
+        return sunset;
+      case ShareThemeId.classicGreen:
+        return classicGreen;
+      case ShareThemeId.midnight:
+        return midnight;
+    }
   }
 }

@@ -28,6 +28,9 @@ class _AmaalAppState extends ConsumerState<AmaalApp> {
 
       // Setup tap navigation handler
       notifService.onNotificationTapped = (payload) {
+        // Materialize fired alerts immediately on notification tap
+        ref.read(notificationSchedulerProvider).reconcileDeliveredHistory();
+
         if (payload.route.isNotEmpty) {
           try {
             if (payload.route == '/zikr/counter' && payload.entityId != null) {

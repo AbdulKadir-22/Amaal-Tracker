@@ -138,11 +138,7 @@ class ShareThemeSelector extends StatelessWidget {
         ),
         child: Center(
           child: Icon(
-            theme.id == ShareThemeId.sunset
-                ? Icons.nights_stay_rounded
-                : (theme.id == ShareThemeId.elegant
-                    ? Icons.auto_awesome_rounded
-                    : Icons.mosque_rounded),
+            Icons.auto_awesome_rounded,
             size: 14,
             color: theme.accentColor.withValues(alpha: 0.6),
           ),

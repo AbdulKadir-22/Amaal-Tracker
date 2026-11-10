@@ -51,6 +51,14 @@ abstract class AppStrings {
   static const String homeShareDuaError = 'Failed to share Dua card.';
   static const String homeShareDuaSubject = 'Dua of the Day - Amaal Tracker';
 
+  // Share Progress Card Strings
+  static const String shareProgressMessage =
+      'Tracking my ibadah journey with Amaal Tracker! Track your prayers, Quran reading, and daily habits too. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker';
+  static const String shareProgressSubject = 'My Ibadah Journey - Amaal Tracker';
+  static const String shareProgressDownloadSuccess = 'Card saved to your photos! 📸';
+  static const String shareProgressDownloadError = 'Failed to save card.';
+  static const String shareProgressShareError = 'Failed to share card.';
+
   static const String homeSalahNoLocationTitle = 'Enable Location';
   static const String homeSalahNoLocationSub =
       'Location is needed to calculate accurate prayer times for your city.';
@@ -320,6 +328,11 @@ abstract class AppStrings {
   // Notifications
   static const String notificationsTitle = 'Notifications';
   static const String notificationsSubtitle = 'Stay updated with your spiritual journey';
+  static const String receiveNoNotifications = 'Receive no notifications';
+  static const String receiveNoNotificationsSubtitle =
+      'When turned on, all scheduled prayer, dhikr, and report notifications are paused.';
+  static const String masterToggleDisabledHint =
+      'Turn off "Receive no notifications" to manage individual categories.';
   static const String searchNotifications = 'Search notifications...';
   static const String markAllAsRead = 'Mark all as read';
   static const String noNotificationsYet = 'No notifications yet';

@@ -101,6 +101,11 @@ class NotificationScheduler {
         await NotificationService().init();
       }
 
+      if (!_preferenceService.areNotificationsAllowed()) {
+        await _gateway.cancelAll();
+        return;
+      }
+
       await reconcileDeliveredHistory();
       await rescheduleSalah();
       await rescheduleZikr();
@@ -116,6 +121,7 @@ class NotificationScheduler {
   /// Cancels and reschedules the 14-day rolling window for all 5 daily prayers.
   Future<void> rescheduleSalah() async {
     try {
+      final isAllowed = _preferenceService.areNotificationsAllowed();
       final isEnabled = _preferenceService.getSalahNotificationEnabled();
 
       // Clear upcoming Salah IDs (0..14 days) across all 5 prayers (0..4)
@@ -127,7 +133,7 @@ class NotificationScheduler {
         }
       }
 
-      if (!isEnabled) return;
+      if (!isAllowed || !isEnabled) return;
 
       // Resolve location
       double? lat;
@@ -199,6 +205,7 @@ class NotificationScheduler {
   /// Cancels and reschedules notifications for Zikr reminders.
   Future<void> rescheduleZikr() async {
     try {
+      final isAllowed = _preferenceService.areNotificationsAllowed();
       final isMasterEnabled = _preferenceService.getZikrNotificationEnabled();
       final reminders = await _zikrRepository.getReminders();
 
@@ -220,7 +227,7 @@ class NotificationScheduler {
         }
       }
 
-      if (!isMasterEnabled) return;
+      if (!isAllowed || !isMasterEnabled) return;
 
       final planned = _zikrPlanner.planReminders(reminders);
       final canExact = await _permissionService.canScheduleExactNotifications();
@@ -310,6 +317,7 @@ class NotificationScheduler {
   /// Cancels and reschedules the 7-day rolling window for 9:00 PM Daily Progress Report.
   Future<void> rescheduleReport() async {
     try {
+      final isAllowed = _preferenceService.areNotificationsAllowed();
       final isEnabled = _preferenceService.getDailyReportNotificationEnabled();
       final now = DateTime.now();
 
@@ -319,7 +327,7 @@ class NotificationScheduler {
         await _gateway.cancel(NotificationIds.forReport(d));
       }
 
-      if (!isEnabled) return;
+      if (!isAllowed || !isEnabled) return;
 
       // Extract today's live stats
       int prayersCompleted = 0;
@@ -402,6 +410,7 @@ class NotificationScheduler {
   /// and inserting them into the Hive notifications history box as unread entries.
   Future<void> reconcileDeliveredHistory() async {
     try {
+      if (!_preferenceService.areNotificationsAllowed()) return;
       final now = DateTime.now();
       final existingHistory = await _notificationRepository.getNotifications();
       final existingIds = existingHistory.map((e) => e.id).toSet();

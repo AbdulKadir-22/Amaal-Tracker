@@ -1,3 +1,4 @@
+import 'package:amaal_tracker/features/notifications/data/models/scheduled_notification_ledger_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:amaal_tracker/features/notifications/domain/entities/notification_entity.dart';
 import 'package:amaal_tracker/features/notifications/domain/enums/notification_category.dart';
@@ -8,6 +9,12 @@ import 'package:amaal_tracker/features/notifications/data/repositories/notificat
 
 class MockNotificationLocalDataSource implements NotificationLocalDataSource {
   final Map<String, NotificationModel> _store = {};
+  final Map<int, ScheduledNotificationLedgerModel> _ledger = {};
+
+  @override
+  Stream<List<NotificationModel>> watchNotifications() async* {
+    yield await getNotifications();
+  }
 
   @override
   Future<List<NotificationModel>> getNotifications() async =>
@@ -72,6 +79,72 @@ class MockNotificationLocalDataSource implements NotificationLocalDataSource {
   @override
   Future<int> getUnreadCount() async {
     return _store.values.where((e) => !e.isRead).length;
+  }
+
+  @override
+  Future<void> recordScheduledInLedger(ScheduledNotificationLedgerModel entry) async {
+    _ledger[entry.notificationId] = entry;
+  }
+
+  @override
+  Future<void> recordScheduledBatchInLedger(List<ScheduledNotificationLedgerModel> entries) async {
+    for (final e in entries) {
+      _ledger[e.notificationId] = e;
+    }
+  }
+
+  @override
+  Future<void> removeLedgerEntry(int notificationId) async {
+    _ledger.remove(notificationId);
+  }
+
+  @override
+  Future<void> removeLedgerEntries(Iterable<int> notificationIds) async {
+    for (final id in notificationIds) {
+      _ledger.remove(id);
+    }
+  }
+
+  @override
+  Future<void> clearLedger() async {
+    _ledger.clear();
+  }
+
+  @override
+  Future<List<ScheduledNotificationLedgerModel>> getPendingLedgerEntries() async {
+    return _ledger.values.toList();
+  }
+
+  @override
+  Future<List<NotificationModel>> materializeFiredLedgerEntries(DateTime now) async {
+    final fired = _ledger.values.where((e) => e.fireAt.isBefore(now) || e.fireAt.isAtSameMomentAs(now)).toList();
+    final materialized = <NotificationModel>[];
+    for (final e in fired) {
+      final dedupeId = '${e.notificationId}_${e.fireAt.millisecondsSinceEpoch}';
+      if (!_store.containsKey(dedupeId)) {
+        final model = NotificationModel(
+          id: dedupeId,
+          title: e.title,
+          body: e.body,
+          categoryIndex: e.categoryIndex,
+          subtypeIndex: e.subtypeIndex,
+          createdAt: e.fireAt,
+          scheduledFor: e.fireAt,
+          isRead: false,
+          route: e.route,
+        );
+        _store[dedupeId] = model;
+        materialized.add(model);
+      }
+      _ledger.remove(e.notificationId);
+    }
+    return materialized;
+  }
+
+  @override
+  Future<void> migrateAndCleanSeededNotifications() async {
+    _store.remove('welcome_announcement_1');
+    _store.remove('update_version_1');
   }
 }
 
@@ -171,6 +244,84 @@ void main() {
       final combined = await repository.searchNotifications('maghrib', category: NotificationCategory.reminder);
       expect(combined.length, equals(1));
       expect(combined.first.id, equals('1'));
+    });
+
+    test('Records to scheduled ledger and materializes when fireAt passes without duplicates', () async {
+      final now = DateTime(2026, 11, 10, 12, 0);
+      final pastTime = now.subtract(const Duration(minutes: 5));
+      final futureTime = now.add(const Duration(hours: 2));
+
+      await repository.recordScheduledBatchInLedger([
+        ScheduledNotificationLedgerModel(
+          notificationId: 101,
+          fireAt: pastTime,
+          title: 'Dhuhr Prayer Time',
+          body: 'Time for prayer',
+          categoryIndex: NotificationCategory.reminder.index,
+          subtypeIndex: NotificationSubtype.salah.index,
+          route: '/namaz',
+        ),
+        ScheduledNotificationLedgerModel(
+          notificationId: 102,
+          fireAt: futureTime,
+          title: 'Asr Prayer Time',
+          body: 'Upcoming prayer',
+          categoryIndex: NotificationCategory.reminder.index,
+          subtypeIndex: NotificationSubtype.salah.index,
+          route: '/namaz',
+        ),
+      ]);
+
+      expect((await repository.getPendingLedgerEntries()).length, equals(2));
+
+      // Materialize fired alerts
+      final materialized = await repository.materializeFiredLedgerEntries(now);
+      expect(materialized.length, equals(1));
+      expect(materialized.first.title, equals('Dhuhr Prayer Time'));
+      expect(materialized.first.isRead, isFalse);
+
+      // Remaining in ledger
+      final remaining = await repository.getPendingLedgerEntries();
+      expect(remaining.length, equals(1));
+      expect(remaining.first.notificationId, equals(102));
+
+      // Resuming or running again does not duplicate
+      final secondRun = await repository.materializeFiredLedgerEntries(now);
+      expect(secondRun, isEmpty);
+      expect(await repository.getUnreadCount(), equals(1));
+    });
+
+    test('One-time migration cleans up legacy seeded announcements', () async {
+      final seed1 = NotificationEntity(
+        id: 'welcome_announcement_1',
+        title: 'New Announcement',
+        body: 'Ramadan Mode is now live!',
+        category: NotificationCategory.announcement,
+        subtype: NotificationSubtype.announcement,
+        createdAt: DateTime.now(),
+        isRead: false,
+        route: '/notifications',
+      );
+      final real = NotificationEntity(
+        id: 'real_notification_1',
+        title: 'Real Alert',
+        body: 'Real user alert',
+        category: NotificationCategory.reminder,
+        subtype: NotificationSubtype.salah,
+        createdAt: DateTime.now(),
+        isRead: false,
+        route: '/namaz',
+      );
+
+      await repository.saveNotifications([seed1, real]);
+      expect(await repository.getUnreadCount(), equals(2));
+
+      await repository.migrateAndCleanSeededNotifications();
+
+      final list = await repository.getNotifications();
+      expect(list.length, equals(1));
+      expect(list.first.id, equals('real_notification_1'));
+      expect(await repository.getUnreadCount(), equals(1));
     });
   });
 }

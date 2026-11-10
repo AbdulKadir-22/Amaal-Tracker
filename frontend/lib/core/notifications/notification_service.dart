@@ -144,25 +144,6 @@ class NotificationService {
     return null;
   }
 
-  /// Sends an immediate test notification for QA verification.
-  Future<void> showTestNotification({
-    required int id,
-    required String title,
-    required String body,
-    String? payload,
-  }) async {
-    const androidDetails = AndroidNotificationDetails(
-      NotificationChannels.zikrChannelId,
-      NotificationChannels.zikrChannelName,
-      channelDescription: NotificationChannels.zikrChannelDesc,
-      importance: Importance.high,
-      priority: Priority.high,
-      icon: '@drawable/ic_stat_notification',
-    );
-    const details = NotificationDetails(android: androidDetails);
-    await _gateway.show(id, title, body, notificationDetails: details, payload: payload);
-  }
-
   Future<void> cancelNotification(int id) async {
     try {
       await _gateway.cancel(id);

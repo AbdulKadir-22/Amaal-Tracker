@@ -18,4 +18,10 @@ abstract class ImageAssets {
   static const String contributorAbdulkadir = 'assets/images/contributers/abdulkadir-avatar.webp';
   static const String contributorAlfisha = 'assets/images/contributers/alfisha-avatar.webp';
   static const String contributorRehan = 'assets/images/contributers/rehan-avatar.webp';
+
+  // Share Progress Cards
+  static const String card01 = 'assets/images/cards/01.png';
+  static const String card02 = 'assets/images/cards/02.png';
+  static const String card03 = 'assets/images/cards/03.png';
+  static const String card04 = 'assets/images/cards/04.png';
 }

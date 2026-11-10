@@ -1,5 +1,6 @@
 import '../datasources/notification_local_datasource.dart';
 import '../models/notification_model.dart';
+import '../models/scheduled_notification_ledger_model.dart';
 import '../../domain/entities/notification_entity.dart';
 import '../../domain/enums/notification_category.dart';
 import '../../domain/repositories/notification_repository.dart';
@@ -13,6 +14,13 @@ class NotificationRepositoryImpl implements NotificationRepository {
   Future<List<NotificationEntity>> getNotifications() async {
     final models = await _localDataSource.getNotifications();
     return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Stream<List<NotificationEntity>> watchNotifications() {
+    return _localDataSource.watchNotifications().map(
+          (models) => models.map((m) => m.toEntity()).toList(),
+        );
   }
 
   @override
@@ -68,5 +76,46 @@ class NotificationRepositoryImpl implements NotificationRepository {
       return item.title.toLowerCase().contains(lower) ||
           item.body.toLowerCase().contains(lower);
     }).toList();
+  }
+
+  @override
+  Future<void> recordScheduledInLedger(ScheduledNotificationLedgerModel entry) async {
+    await _localDataSource.recordScheduledInLedger(entry);
+  }
+
+  @override
+  Future<void> recordScheduledBatchInLedger(List<ScheduledNotificationLedgerModel> entries) async {
+    await _localDataSource.recordScheduledBatchInLedger(entries);
+  }
+
+  @override
+  Future<void> removeLedgerEntry(int notificationId) async {
+    await _localDataSource.removeLedgerEntry(notificationId);
+  }
+
+  @override
+  Future<void> removeLedgerEntries(Iterable<int> notificationIds) async {
+    await _localDataSource.removeLedgerEntries(notificationIds);
+  }
+
+  @override
+  Future<void> clearLedger() async {
+    await _localDataSource.clearLedger();
+  }
+
+  @override
+  Future<List<ScheduledNotificationLedgerModel>> getPendingLedgerEntries() async {
+    return await _localDataSource.getPendingLedgerEntries();
+  }
+
+  @override
+  Future<List<NotificationEntity>> materializeFiredLedgerEntries(DateTime now) async {
+    final models = await _localDataSource.materializeFiredLedgerEntries(now);
+    return models.map((m) => m.toEntity()).toList();
+  }
+
+  @override
+  Future<void> migrateAndCleanSeededNotifications() async {
+    await _localDataSource.migrateAndCleanSeededNotifications();
   }
 }

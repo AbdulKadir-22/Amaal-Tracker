@@ -9,7 +9,6 @@ class NotificationIds {
   static const int _salahBase = 10000000;
   static const int _reportBase = 20000000;
   static const int _zikrBase = 30000000;
-  static const int testNotificationId = 99000001;
 
   /// Generates an integer date key in format `yyMMdd` (e.g. 261028 for 2026-10-28)
   /// keeping numbers compact.

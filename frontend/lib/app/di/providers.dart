@@ -770,7 +770,8 @@ final permissionServiceProvider = Provider<PermissionService>((ref) {
 
 final notificationLocalDataSourceProvider =
     Provider<NotificationLocalDataSource>((ref) {
-  return NotificationLocalDataSourceImpl();
+  final prefs = ref.watch(sharedPreferencesProvider);
+  return NotificationLocalDataSourceImpl(prefs);
 });
 
 final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {

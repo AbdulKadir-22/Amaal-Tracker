@@ -127,7 +127,11 @@ class ShareProgressNotifier extends StateNotifier<ShareProgressState> {
     state = state.copyWith(themeId: themeId);
   }
 
-  Future<ShareExportStatus> shareNow(GlobalKey boundaryKey) async {
+  Future<ShareExportStatus> shareNow(
+    GlobalKey boundaryKey, {
+    String? shareText,
+    String? shareSubject,
+  }) async {
     if (!state.canExport) return ShareExportStatus.failure;
 
     state = state.copyWith(isExporting: true);
@@ -145,7 +149,8 @@ class ShareProgressNotifier extends StateNotifier<ShareProgressState> {
 
       final status = await exporter.shareImage(
         bytes,
-        text: 'Tracking my ibadah journey with Amaal Tracker! 🌙✨',
+        text: shareText ?? 'Tracking my ibadah journey with Amaal Tracker! 🌙✨',
+        subject: shareSubject,
       );
 
       state = state.copyWith(

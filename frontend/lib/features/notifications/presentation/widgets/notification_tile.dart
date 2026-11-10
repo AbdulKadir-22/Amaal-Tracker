@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../constants/assets/icon_assets.dart';
 import '../../domain/entities/notification_entity.dart';
 import '../../domain/enums/notification_subtype.dart';
 
@@ -66,16 +67,15 @@ class NotificationTile extends StatelessWidget {
     final now = DateTime.now();
     final difference = now.difference(dateTime);
 
-    if (difference.inDays == 0) {
-      final hour = dateTime.hour > 12
-          ? dateTime.hour - 12
-          : (dateTime.hour == 0 ? 12 : dateTime.hour);
-      final minute = dateTime.minute.toString().padLeft(2, '0');
-      final period = dateTime.hour >= 12 ? 'PM' : 'AM';
-      return '$hour:$minute $period';
-    } else if (difference.inDays == 1) {
+    if (difference.inSeconds < 60 && !difference.isNegative) {
+      return 'Just now';
+    } else if (difference.inMinutes < 60 && !difference.isNegative) {
+      return '${difference.inMinutes}m ago';
+    } else if (difference.inHours < 24 && !difference.isNegative && difference.inDays == 0) {
+      return '${difference.inHours}h ago';
+    } else if (difference.inDays == 1 || (difference.inHours >= 24 && difference.inDays <= 1)) {
       return 'Yesterday';
-    } else if (difference.inDays < 7) {
+    } else if (difference.inDays < 7 && !difference.isNegative) {
       return '${difference.inDays} days ago';
     } else {
       return '${dateTime.day}/${dateTime.month}/${dateTime.year}';
@@ -127,19 +127,65 @@ class NotificationTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Colored Icon Tile
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: styling.background,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  styling.icon,
-                  color: styling.iconColor,
-                  size: 24,
-                ),
+              // Leading Avatar: Official Amaal Tracker Logo + Category Badge
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(
+                        color: isUnread
+                            ? const Color(0xFFB9E6CD)
+                            : const Color(0xFFE2E8F0),
+                        width: 1,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.04),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    padding: const EdgeInsets.all(6),
+                    child: Image.asset(
+                      IconAssets.appIconForeground,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) => Icon(
+                        styling.icon,
+                        color: styling.iconColor,
+                        size: 24,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: -3,
+                    right: -3,
+                    child: Container(
+                      width: 18,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: styling.background,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          styling.icon,
+                          size: 10,
+                          color: styling.iconColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(width: 12),
 

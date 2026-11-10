@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/di/providers.dart';
 import '../../../../app/localization/app_strings_localized.dart';
@@ -20,9 +19,6 @@ import '../widgets/settings_card_item.dart';
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
-  static const String _privacyUrl = 'https://amaal-tracker.neargrab.in/privacy';
-  static const String _supportUrl = 'https://amaal-tracker.neargrab.in/support';
-
   String _formatDate(DateTime? date) {
     if (date == null) return 'Not set';
     const months = [
@@ -30,127 +26,6 @@ class ProfileScreen extends ConsumerWidget {
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
     ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
-  }
-
-  Future<void> _launchUrl(BuildContext context, String urlString) async {
-    final uri = Uri.parse(urlString);
-    try {
-      final launched = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
-      if (!launched && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Could not open $urlString'),
-            backgroundColor: AppColors.error,
-          ),
-        );
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Could not open link: $e'),
-            backgroundColor: AppColors.error,
-          ),
-        );
-      }
-    }
-  }
-
-  void _showAboutSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (ctx) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceBorder,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: AppColors.emeraldDeep.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.info_outline_rounded,
-                  color: AppColors.emeraldDeep,
-                  size: 28,
-                ),
-              ),
-              const SizedBox(height: 14),
-              const Text(
-                'Amaal Tracker',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.onSurfaceStrong,
-                ),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                'Version 1.0.0 (Build 1)',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: AppColors.onSurfaceMuted,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Amaal Tracker is designed to help you organize, monitor, and stay consistent with your daily Islamic spiritual habits, prayers, duas, and quran recitation.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  color: AppColors.onSurfaceSecondary,
-                ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.emeraldDeep,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                  child: const Text(
-                    'Close',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
   }
 
   void _showLogoutDialog(BuildContext context, WidgetRef ref) {
@@ -502,35 +377,8 @@ class ProfileScreen extends ConsumerWidget {
                         iconBgColor: const Color(0xFFE8F5E9),
                         title: 'Preferences',
                         subtitle: 'Language, Notifications',
-                        showDivider: true,
-                        onTap: () => context.push(RouteNames.settingsPath),
-                      ),
-                      SettingsCardItem(
-                        icon: Icons.shield_outlined,
-                        iconColor: AppColors.emeraldDeep,
-                        iconBgColor: const Color(0xFFE8F5E9),
-                        title: 'Privacy & Security',
-                        subtitle: 'Manage your account security',
-                        showDivider: true,
-                        onTap: () => _launchUrl(context, _privacyUrl),
-                      ),
-                      SettingsCardItem(
-                        icon: Icons.help_outline_rounded,
-                        iconColor: AppColors.emeraldDeep,
-                        iconBgColor: const Color(0xFFE8F5E9),
-                        title: 'Help & Support',
-                        subtitle: 'FAQs, Contact Us',
-                        showDivider: true,
-                        onTap: () => _launchUrl(context, _supportUrl),
-                      ),
-                      SettingsCardItem(
-                        icon: Icons.info_outline_rounded,
-                        iconColor: AppColors.emeraldDeep,
-                        iconBgColor: const Color(0xFFE8F5E9),
-                        title: 'About Amaal Tracker',
-                        subtitle: 'App version, credits and more',
                         showDivider: false,
-                        onTap: () => _showAboutSheet(context),
+                        onTap: () => context.push(RouteNames.settingsPath),
                       ),
                     ],
                   ),

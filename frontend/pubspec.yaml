@@ -58,6 +58,7 @@ flutter:
     - .env
     - assets/icons/
     - assets/images/
+    - assets/images/cards/
     - assets/images/backgrounds/
     - assets/images/contributers/
     - assets/data/

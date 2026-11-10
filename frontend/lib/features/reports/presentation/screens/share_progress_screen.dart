@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../app/di/providers.dart';
+import '../../../../app/localization/app_strings_localized.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../constants/enums/gender.dart';
@@ -28,6 +30,17 @@ class ShareProgressScreen extends ConsumerStatefulWidget {
 
 class _ShareProgressScreenState extends ConsumerState<ShareProgressScreen> {
   final GlobalKey _cardBoundaryKey = GlobalKey();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Precache card background assets so export captures fully rendered assets
+    for (final theme in ShareCardTheme.allThemes) {
+      if (theme.backgroundImage != null) {
+        precacheImage(AssetImage(theme.backgroundImage!), context);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -241,6 +254,8 @@ class _ShareProgressScreenState extends ConsumerState<ShareProgressScreen> {
 
   Widget _buildActionButtons(ShareProgressState state, ShareProgressNotifier notifier) {
     final canExport = state.canExport;
+    final currentLanguage = ref.watch(languageProvider);
+    final s = LocalizedStrings.of(currentLanguage);
 
     return Row(
       children: [
@@ -249,11 +264,15 @@ class _ShareProgressScreenState extends ConsumerState<ShareProgressScreen> {
           child: ElevatedButton.icon(
             onPressed: canExport
                 ? () async {
-                    final status = await notifier.shareNow(_cardBoundaryKey);
+                    final status = await notifier.shareNow(
+                      _cardBoundaryKey,
+                      shareText: s.shareProgressMessage,
+                      shareSubject: s.shareProgressSubject,
+                    );
                     if (!mounted) return;
                     if (status == ShareExportStatus.failure) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Failed to share card.')),
+                        SnackBar(content: Text(s.shareProgressShareError)),
                       );
                     }
                   }
@@ -296,8 +315,8 @@ class _ShareProgressScreenState extends ConsumerState<ShareProgressScreen> {
                     if (!mounted) return;
                     if (status == ShareExportStatus.success) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Card saved to your photos! 📸'),
+                        SnackBar(
+                          content: Text(s.shareProgressDownloadSuccess),
                           backgroundColor: AppColors.primaryLight,
                         ),
                       );
@@ -318,8 +337,8 @@ class _ShareProgressScreenState extends ConsumerState<ShareProgressScreen> {
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Failed to save card.'),
+                        SnackBar(
+                          content: Text(s.shareProgressDownloadError),
                           backgroundColor: Colors.redAccent,
                         ),
                       );

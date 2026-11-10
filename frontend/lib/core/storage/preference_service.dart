@@ -55,6 +55,18 @@ class PreferenceService {
   Future<bool> setPermissionOnboardingCompleted(bool completed) =>
       _prefs.setBool(StorageKeys.permissionOnboardingCompleted, completed);
 
+  /// Master notification silence toggle.
+  /// When true, ALL scheduled and background notifications are suppressed.
+  /// Defaults to false (notifications follow individual category preferences).
+  bool getMasterNotificationsDisabled() =>
+      _prefs.getBool(StorageKeys.notificationMasterDisabled) ?? false;
+
+  Future<bool> setMasterNotificationsDisabled(bool disabled) =>
+      _prefs.setBool(StorageKeys.notificationMasterDisabled, disabled);
+
+  /// Central helper to check whether notifications are allowed to be scheduled / dispatched.
+  bool areNotificationsAllowed() => !getMasterNotificationsDisabled();
+
   /// Salah prayer notifications master toggle (defaults to true)
   bool getSalahNotificationEnabled() =>
       _prefs.getBool(StorageKeys.notificationSettingsSalah) ??
