@@ -1,0 +1,93 @@
+[
+  {
+    "id": "dua_fr_1",
+    "legacyId": 185,
+    "categoryId": "cat_12",
+    "title": "Dua for Parents (Mercy for Parents)",
+    "arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+    "transliteration": "Rabbir-hamhuma kama rabbayani sagheera",
+    "translation": "My Lord, have mercy upon them both as they brought me up when I was small.",
+    "reference": "Quran 17:24",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 1
+  },
+  {
+    "id": "dua_fr_2",
+    "legacyId": 186,
+    "categoryId": "cat_12",
+    "title": "Dua for Parents and the Believers on the Day of Reckoning",
+    "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+    "transliteration": "Rabbanagh-fir li wa liwalidayya wa lil-mu'mineena yawma yaqumul-hisab",
+    "translation": "Our Lord, forgive me and my parents and the believers the Day the account is established.",
+    "reference": "Quran 14:41",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 2
+  },
+  {
+    "id": "dua_fr_3",
+    "legacyId": 187,
+    "categoryId": "cat_12",
+    "title": "Dua for Spouses and Offspring (Comfort of Eyes)",
+    "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+    "transliteration": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin waj'alna lil-muttaqeena imama",
+    "translation": "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader for the righteous.",
+    "reference": "Quran 25:74",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 3
+  },
+  {
+    "id": "dua_fr_4",
+    "legacyId": 188,
+    "categoryId": "cat_12",
+    "title": "Dua of Zakariyya for Righteous Offspring",
+    "arabic": "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ",
+    "transliteration": "Rabbi hab li mil-ladunka dhurriyyatan tayyibatan innaka Samee'ud-du'a'",
+    "translation": "My Lord, grant me from Yourself a wholesome offspring. Indeed, You are the Hearer of supplication.",
+    "reference": "Quran 3:38",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 4
+  },
+  {
+    "id": "dua_fr_5",
+    "legacyId": 189,
+    "categoryId": "cat_12",
+    "title": "Congratulating Newlyweds (Barakallahu Laka)",
+    "arabic": "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+    "transliteration": "Barakallahu laka wa baraka 'alayka wa jama'a baynakuma fee khayr",
+    "translation": "May Allah bless you and bestow His blessings upon you, and unite you both in goodness.",
+    "reference": "Sunan Abi Dawud 2130, Jami` at-Tirmidhi 1091",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 5
+  },
+  {
+    "id": "dua_fr_6",
+    "legacyId": 190,
+    "categoryId": "cat_12",
+    "title": "Congratulating Someone on a Newborn Child",
+    "arabic": "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ",
+    "transliteration": "Barakallahu laka fil-mawhubi lak, wa shakartal-Wahib, wa balagha ashuddahu, wa ruziqta birrah",
+    "translation": "May Allah bless you in His gift to you, may you thank the Giver, may the child reach maturity, and may you be granted their filial piety.",
+    "reference": "Al-Adhkar an-Nawawi (Al-Hasan al-Basri)",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 6
+  },
+  {
+    "id": "dua_fr_7",
+    "legacyId": 191,
+    "categoryId": "cat_12",
+    "title": "Dua for Someone Who Does You a Favor (Jazakallahu Khayran)",
+    "arabic": "جَزَاكَ اللَّهُ خَيْرًا",
+    "transliteration": "Jazakallahu khayran",
+    "translation": "May Allah reward you with goodness.",
+    "reference": "Jami` at-Tirmidhi 2035",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 7
+  }
+]

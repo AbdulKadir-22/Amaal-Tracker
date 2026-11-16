@@ -1,0 +1,93 @@
+[
+  {
+    "id": "dua_kw_1",
+    "legacyId": 192,
+    "categoryId": "cat_13",
+    "title": "Supplication for Increase in Knowledge",
+    "arabic": "رَبِّ زِدْنِي عِلْمًا",
+    "transliteration": "Rabbi zidni 'ilma",
+    "translation": "My Lord, increase me in knowledge.",
+    "reference": "Quran 20:114",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 1
+  },
+  {
+    "id": "dua_kw_2",
+    "legacyId": 193,
+    "categoryId": "cat_13",
+    "title": "Protection from Useless Knowledge and an Unhumble Heart",
+    "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا",
+    "transliteration": "Allahumma inni a'udhu bika min 'ilmin la yanfa', wa min qalbin la yakhsha', wa min nafsin la tashba', wa min da'watin la yustajabu laha",
+    "translation": "O Allah, I seek refuge in You from knowledge that does not benefit, from a heart that is not humble, from a soul that is never satisfied, and from a supplication that is not answered.",
+    "reference": "Sahih Muslim 2722",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 2
+  },
+  {
+    "id": "dua_kw_3",
+    "legacyId": 194,
+    "categoryId": "cat_13",
+    "title": "Dua for Benefiting from What One Learns",
+    "arabic": "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا",
+    "transliteration": "Allahumman-fa'ni bima 'allamtani, wa 'allimni ma yanfa'uni, wa zidni 'ilma",
+    "translation": "O Allah, benefit me through what You have taught me, teach me that which will benefit me, and increase me in knowledge.",
+    "reference": "Jami` at-Tirmidhi 3599, Sunan Ibn Majah 251",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 3
+  },
+  {
+    "id": "dua_kw_4",
+    "legacyId": 195,
+    "categoryId": "cat_13",
+    "title": "Dua of Ibn Abbas for Understanding Religion and Wisdom",
+    "arabic": "اللَّهُمَّ فَقِّهْنِي فِي الدِّينِ، وَعَلِّمْنِي التَّأْوِيلَ",
+    "transliteration": "Allahumma faqqihni fid-deeni wa 'allimnit-ta'weel",
+    "translation": "O Allah, grant me deep comprehension of the religion and teach me the inner wisdom/interpretation.",
+    "reference": "Sahih Bukhari 143, Musnad Ahmad 2397",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 4
+  },
+  {
+    "id": "dua_kw_5",
+    "legacyId": 196,
+    "categoryId": "cat_13",
+    "title": "Supplication for Firmness of the Heart on Truth",
+    "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+    "transliteration": "Ya Muqallibal-qulubi thabbit qalbi 'ala deenik",
+    "translation": "O Turner of the hearts, make my heart firm upon Your religion.",
+    "reference": "Jami` at-Tirmidhi 2140, Sunan Ibn Majah 3834",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 5
+  },
+  {
+    "id": "dua_kw_6",
+    "legacyId": 197,
+    "categoryId": "cat_13",
+    "title": "Supplication for Wisdom and Righteous Companionship",
+    "arabic": "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ ۝ وَاجْعَلْ لِي لِسَانَ صِدْقٍ فِي الْآخِرِينَ",
+    "transliteration": "Rabbi hab li hukman wa al-hiqni bis-saliheen, waj'al li lisana sidqin fil-akhireen",
+    "translation": "My Lord, grant me authority and wisdom and join me with the righteous, and grant me an honorable mention among later generations.",
+    "reference": "Quran 26:83-84",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 6
+  },
+  {
+    "id": "dua_kw_7",
+    "legacyId": 198,
+    "categoryId": "cat_13",
+    "title": "Dua for Discernment Between Truth and Falsehood",
+    "arabic": "اللَّهُمَّ أَرِنَا الْحَقَّ حَقًّا وَارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَارْزُقْنَا اجْتِنَابَهُ",
+    "transliteration": "Allahumma arinal-haqqa haqqan warzuqnat-tiba'ah, wa arinal-batila batilan warzuqnajnitanabah",
+    "translation": "O Allah, show us the truth as truth and grant us following it, and show us falsehood as falsehood and grant us abstaining from it.",
+    "reference": "Tafsir Ibn Kathir (Du'a al-Ma'thur)",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 7
+  }
+]

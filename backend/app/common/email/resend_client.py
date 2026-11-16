@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from app.core.config import settings
 
@@ -7,15 +8,13 @@ logger = logging.getLogger(__name__)
 class ResendEmailClient:
     """Thin wrapper around the Resend API for sending transactional emails."""
 
-    def __init__(self):
-        self.api_key = settings.RESEND_API_KEY
-        self.from_email = settings.RESEND_FROM_EMAIL
-        if self.api_key:
-            try:
-                import resend
-                resend.api_key = self.api_key
-            except ImportError:
-                logger.warning("resend package not installed. Email sending will run in mock mode.")
+    @property
+    def api_key(self) -> str:
+        return settings.RESEND_API_KEY
+
+    @property
+    def from_email(self) -> str:
+        return settings.RESEND_FROM_EMAIL
 
     def send_otp_email(self, to_email: str, otp_code: str, purpose: str) -> bool:
         """
@@ -40,10 +39,14 @@ class ResendEmailClient:
             logger.info(
                 f"[DEV EMAIL MOCK] Sending OTP to {to_email} for purpose '{purpose}': OTP Code = {otp_code}"
             )
+            print(f"\n==========================================")
+            print(f"🔑 [DEV EMAIL MOCK] OTP CODE FOR {to_email} ({purpose}): {otp_code}")
+            print(f"==========================================\n")
             return True
 
         try:
             import resend
+            resend.api_key = self.api_key
             params = {
                 "from": self.from_email,
                 "to": [to_email],
@@ -62,6 +65,10 @@ class ResendEmailClient:
             print(f"🔑 [DEV FALLBACK] OTP CODE FOR {to_email} ({purpose}): {otp_code}")
             print(f"==========================================\n")
             return False
+
+    async def send_otp_email_async(self, to_email: str, otp_code: str, purpose: str) -> bool:
+        """Send OTP verification email asynchronously offloaded to background thread pool."""
+        return await asyncio.to_thread(self.send_otp_email, to_email, otp_code, purpose)
 
 
 resend_client = ResendEmailClient()

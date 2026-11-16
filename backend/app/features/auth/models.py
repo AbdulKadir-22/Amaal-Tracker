@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import String, Boolean, Integer, DateTime
+from sqlalchemy import String, Boolean, Integer, DateTime, Index
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -9,6 +9,21 @@ from app.database.base import Base
 class OTPToken(Base):
     """OTP token record for email verification and password resets."""
     __tablename__ = "otp_tokens"
+    __table_args__ = (
+        Index(
+            "ix_otp_tokens_email_purpose_created_at",
+            "email",
+            "purpose",
+            "created_at",
+        ),
+        Index(
+            "ix_otp_tokens_active_lookup",
+            "email",
+            "purpose",
+            "created_at",
+            postgresql_where="is_used = false",
+        ),
+    )
 
     # TODO(yusu): confirm field - primary key format
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))

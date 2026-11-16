@@ -55,7 +55,7 @@ class AuthService:
                 raise UserNotVerifiedError("Account email is not verified. Please verify your email before logging in.")
             raise UserAlreadyExistsError("A user with this email address already exists")
 
-        hashed_password = security.hash_password(dto.password)
+        hashed_password = await security.async_hash_password(dto.password)
 
         # Create user record in unverified state (is_verified = False)
         # TODO: decide verification requirement - flip default is_verified if immediate login allowed
@@ -81,7 +81,11 @@ class AuthService:
         Validates credentials and email verification state, then issues access & refresh tokens.
         """
         user = await self.user_repo.get_by_email(dto.email)
-        if not user or not security.verify_password(dto.password, user.hashed_password):
+        if not user:
+            raise InvalidCredentialsError("Invalid email or password credentials")
+
+        is_valid = await security.async_verify_password(dto.password, user.hashed_password or "")
+        if not is_valid:
             raise InvalidCredentialsError("Invalid email or password credentials")
 
         if not user.is_verified:
@@ -169,14 +173,13 @@ class AuthService:
                     f"Please wait {int(settings.OTP_RATE_LIMIT_SECONDS - time_since_creation)} seconds before requesting another OTP."
                 )
 
-        # Invalidate existing active OTPs for this email & purpose
-        await self.otp_repo.invalidate_all_active_otps(email, purpose)
-
         # Generate new 6-digit OTP code and hash it for storage
         otp_code = security.generate_otp_code(6)
         hashed_otp = security.hash_otp_code(otp_code)
         expires_at = now + timedelta(minutes=settings.OTP_EXPIRE_MINUTES)
 
+        # Batch: Invalidate existing active OTPs and persist the new OTP in the current transaction
+        await self.otp_repo.invalidate_all_active_otps(email, purpose)
         await self.otp_repo.create_otp({
             "email": email,
             "otp_code_hash": hashed_otp,
@@ -184,8 +187,8 @@ class AuthService:
             "expires_at": expires_at
         })
 
-        # Send OTP code via Resend transactional email wrapper
-        resend_client.send_otp_email(to_email=email, otp_code=otp_code, purpose=purpose)
+        # Send OTP code via Resend transactional email wrapper (asynchronously offloaded)
+        await resend_client.send_otp_email_async(to_email=email, otp_code=otp_code, purpose=purpose)
 
         return "Verification OTP has been sent to your email address."
 
@@ -213,9 +216,9 @@ class AuthService:
         # Single-use enforcement: mark OTP record as used
         await self.otp_repo.mark_as_used(active_otp)
 
-        user = await self.user_repo.get_by_email(email)
-
         if dto.purpose == OTPPurposeEnum.VERIFY_EMAIL:
+            # Fetch user to mark verified and issue session tokens
+            user = await self.user_repo.get_by_email(email)
             tokens: Optional[TokenResponse] = None
             if user:
                 await self.user_repo.mark_verified(user)
@@ -237,6 +240,7 @@ class AuthService:
 
         elif dto.purpose == OTPPurposeEnum.PASSWORD_RESET:
             # Issue short-lived reset token required for reset-password endpoint
+            # Note: No user lookup needed here; reset token encodes verified email
             reset_token = security.create_reset_token(email)
             return VerifyOTPResponse(
                 message="OTP verified successfully. You may now reset your password.",
@@ -275,7 +279,7 @@ class AuthService:
         if not user:
             raise UserNotFoundError("User account not found")
 
-        hashed_password = security.hash_password(dto.new_password)
+        hashed_password = await security.async_hash_password(dto.new_password)
         await self.user_repo.update_password(user, hashed_password)
 
         return "Password reset successfully. You can now log in with your new password."

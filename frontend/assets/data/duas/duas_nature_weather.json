@@ -1,0 +1,93 @@
+[
+  {
+    "id": "dua_nw_1",
+    "legacyId": 170,
+    "categoryId": "cat_10",
+    "title": "Dua When It Starts Raining",
+    "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+    "transliteration": "Allahumma sayyiban nafi'a",
+    "translation": "O Allah, make it a beneficial downpour.",
+    "reference": "Sahih Bukhari 1032",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 1
+  },
+  {
+    "id": "dua_nw_2",
+    "legacyId": 171,
+    "categoryId": "cat_10",
+    "title": "Dua After Rainfall",
+    "arabic": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+    "transliteration": "Mutirna bifadlil-lahi wa rahmatih",
+    "translation": "We have been given rain by the grace and mercy of Allah.",
+    "reference": "Sahih Bukhari 846, Sahih Muslim 71",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 2
+  },
+  {
+    "id": "dua_nw_3",
+    "legacyId": 172,
+    "categoryId": "cat_10",
+    "title": "Dua When Hearing Thunder",
+    "arabic": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+    "transliteration": "Subhanalladhi yusabbihur-ra'du bihamdihi wal-mala'ikatu min kheefatih",
+    "translation": "Glory is to Him Whom thunder praises with celebration, and likewise the angels out of fear of Him.",
+    "reference": "Muwatta Malik 1808, Al-Adab Al-Mufrad 723",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 3
+  },
+  {
+    "id": "dua_nw_4",
+    "legacyId": 173,
+    "categoryId": "cat_10",
+    "title": "Dua When Fierce Winds Blow",
+    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا فِيهَا، وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا فِيهَا، وَشَرِّ مَا أُرْسِلَتْ بِهِ",
+    "transliteration": "Allahumma inni as-aluka khayraha, wa khayra ma feeha, wa khayra ma ursilat bih, wa a'udhu bika min sharriha, wa sharri ma feeha, wa sharri ma ursilat bih",
+    "translation": "O Allah, I ask You for the good of it, the good within it, and the good with which it was sent; and I seek refuge in You from its evil, the evil within it, and the evil with which it was sent.",
+    "reference": "Sahih Muslim 899",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 4
+  },
+  {
+    "id": "dua_nw_5",
+    "legacyId": 174,
+    "categoryId": "cat_10",
+    "title": "Dua for Cessation of Destructive Heavy Rain",
+    "arabic": "اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا، اللَّهُمَّ عَلَى الْآكَامِ وَالظِّرَابِ، وَبُطُونِ الْأَوْدِيَةِ، وَمَنَابِتِ الشَّجَرِ",
+    "transliteration": "Allahumma hawalayna wa la 'alayna, Allahumma 'alal-akami waz-zirabi, wa butunil-awdiyati, wa manabitish-shajar",
+    "translation": "O Allah, let it fall around us and not on us. O Allah, upon the plateaus, the hills, the valley beds, and places where trees grow.",
+    "reference": "Sahih Bukhari 1014, Sahih Muslim 897",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 5
+  },
+  {
+    "id": "dua_nw_6",
+    "legacyId": 175,
+    "categoryId": "cat_10",
+    "title": "Dua Upon Sighting the Crescent Moon (Hilal)",
+    "arabic": "اللَّهُ أَكْبَرُ، اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللَّهُ",
+    "transliteration": "Allahu Akbar, Allahumma ahillahu 'alayna bil-amni wal-iman, was-salamati wal-Islam, wat-tawfeeqi lima tuhibbu wa tarda, Rabbuna wa Rabbukallah",
+    "translation": "Allah is the Greatest. O Allah, bring this crescent over us with peace, faith, safety, and Islam, and with success to do what You love and are pleased with. Our Lord and your Lord is Allah.",
+    "reference": "Jami` at-Tirmidhi 3451, Sunan ad-Darimi 1729",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 6
+  },
+  {
+    "id": "dua_nw_7",
+    "legacyId": 176,
+    "categoryId": "cat_10",
+    "title": "Praising Allah Upon Seeing the First Early Harvest Fruits",
+    "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا، وَبَارِكْ لَنَا فِي مَدِينَتِنَا، وَبَارِكْ لَنَا فِي صَاعِنَا، وَبَارِكْ لَنَا فِي مُدِّنَا",
+    "transliteration": "Allahumma barik lana fi thamarina, wa barik lana fi madinatina, wa barik lana fi sa'ina, wa barik lana fi muddina",
+    "translation": "O Allah, bless our fruit for us, bless our city for us, and bless our Sa' and Mudd (units of measure) for us.",
+    "reference": "Sahih Muslim 1373",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 7
+  }
+]

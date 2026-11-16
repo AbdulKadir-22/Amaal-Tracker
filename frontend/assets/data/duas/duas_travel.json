@@ -1,0 +1,93 @@
+[
+  {
+    "id": "dua_tr_1",
+    "legacyId": 156,
+    "categoryId": "cat_8",
+    "title": "Dua for Mounting a Vehicle or Beginning Travel",
+    "arabic": "بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",
+    "transliteration": "Bismillahi, al-hamdu lillah, subhanalladhi sakh-khara lana hadha wa ma kunna lahu muqrineen, wa inna ila Rabbina lamunqaliboon",
+    "translation": "In the name of Allah, praise be to Allah. Glory to Him Who has subjected this to us, and we could never have achieved it by ourselves. And indeed, to our Lord we will return.",
+    "reference": "Quran 43:13-14, Sunan Abi Dawud 2602",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 1
+  },
+  {
+    "id": "dua_tr_2",
+    "legacyId": 157,
+    "categoryId": "cat_8",
+    "title": "The Comprehensive Travel Supplication",
+    "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ",
+    "transliteration": "Allahumma inna nas-aluka fi safarina hadhal-birra wat-taqwa, wa minal-'amali ma tarda, Allahumma hawwin 'alayna safarana hadha watwi 'anna bu'dah, Allahumma antas-sahibu fis-safar, wal-khalifatu fil-ahl",
+    "translation": "O Allah, we ask You in this journey of ours for righteousness, piety, and actions pleasing to You. O Allah, ease this journey for us and shorten its distance. O Allah, You are our companion in travel and the guardian of our family.",
+    "reference": "Sahih Muslim 1342",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 2
+  },
+  {
+    "id": "dua_tr_3",
+    "legacyId": 158,
+    "categoryId": "cat_8",
+    "title": "Dua Upon Entering a Town or City",
+    "arabic": "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ وَخَيْرَ أَهْلِهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ أَهْلِهَا",
+    "transliteration": "Allahumma Rabbas-samawatis-sab'i wa ma azlalna, wa Rabbal-aradeenas-sab'i wa ma aqlalna, as-aluka khayra hadhihil-qaryati wa khayra ahliha, wa a'udhu bika min sharriha wa sharri ahliha",
+    "translation": "O Allah, Lord of the seven heavens and all they overshadow, Lord of the seven earths and all they hold, I ask You for the good of this town and the good of its people, and seek refuge in You from its evil and the evil of its people.",
+    "reference": "Mustadrak al-Hakim 1668, Sunan an-Nasa'i al-Kubra 8770",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 3
+  },
+  {
+    "id": "dua_tr_4",
+    "legacyId": 159,
+    "categoryId": "cat_8",
+    "title": "Dua When Stopping at a Place During Travel",
+    "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+    "transliteration": "A'udhu bikalimatil-lahit-tammati min sharri ma khalaq",
+    "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created (guarantees protection until departing).",
+    "reference": "Sahih Muslim 2708",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 4
+  },
+  {
+    "id": "dua_tr_5",
+    "legacyId": 160,
+    "categoryId": "cat_8",
+    "title": "Dua When Returning from a Journey",
+    "arabic": "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
+    "transliteration": "Ayibuna, ta'ibuna, 'abiduna, li-Rabbina hamidoon",
+    "translation": "We return, repenting, worshipping, and praising our Lord.",
+    "reference": "Sahih Bukhari 1799, Sahih Muslim 1342",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 5
+  },
+  {
+    "id": "dua_tr_6",
+    "legacyId": 161,
+    "categoryId": "cat_8",
+    "title": "Farewell Dua for a Departing Traveler",
+    "arabic": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
+    "transliteration": "Astawdi'ullaha deenaka, wa amanataka, wa khawatima 'amalik",
+    "translation": "I entrust to Allah your religion, your trust, and the last of your deeds.",
+    "reference": "Sunan Abi Dawud 2600, Jami` at-Tirmidhi 3443",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 6
+  },
+  {
+    "id": "dua_tr_7",
+    "legacyId": 162,
+    "categoryId": "cat_8",
+    "title": "The Traveler's Dua for the Resident",
+    "arabic": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+    "transliteration": "Astawdi'ukumullahal-ladhi la tadi'u wada'i'uh",
+    "translation": "I entrust you to Allah, Whose deposits are never lost.",
+    "reference": "Sunan Ibn Majah 2825, Musnad Ahmad 8668",
+    "arabicAudioUrl": null,
+    "translationAudioUrl": null,
+    "sortOrder": 7
+  }
+]

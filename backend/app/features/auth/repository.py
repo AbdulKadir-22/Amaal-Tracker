@@ -18,7 +18,6 @@ class OTPRepository:
         otp = OTPToken(**otp_data)
         self.db.add(otp)
         await self.db.flush()
-        await self.db.refresh(otp)
         return otp
 
     async def get_latest_otp(self, email: str, purpose: str) -> Optional[OTPToken]:
@@ -56,14 +55,12 @@ class OTPRepository:
         """Increment failure attempt counter for an OTP token."""
         otp.attempts += 1
         await self.db.flush()
-        await self.db.refresh(otp)
         return otp
 
     async def mark_as_used(self, otp: OTPToken) -> OTPToken:
         """Mark an OTP token as used (single-use enforcement)."""
         otp.is_used = True
         await self.db.flush()
-        await self.db.refresh(otp)
         return otp
 
     async def invalidate_all_active_otps(self, email: str, purpose: str) -> None:

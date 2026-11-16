@@ -1,10 +1,23 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 1,
+  "dataVersion": 2,
+  "totalDuas": 111,
+  "totalCategories": 14,
   "categoriesFile": "categories.json",
   "duaFiles": [
     "duas_morning_evening.json",
     "duas_daily_life.json",
-    "duas_forgiveness.json"
+    "duas_forgiveness.json",
+    "duas_prayer_adhan.json",
+    "duas_sleep_waking.json",
+    "duas_protection_ruqyah.json",
+    "duas_sickness_health.json",
+    "duas_travel.json",
+    "duas_food_drink.json",
+    "duas_nature_weather.json",
+    "duas_hardship_distress.json",
+    "duas_family_relationships.json",
+    "duas_knowledge_wisdom.json",
+    "duas_gratitude_praise.json"
   ]
 }

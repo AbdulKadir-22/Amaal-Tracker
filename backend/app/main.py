@@ -20,20 +20,11 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """
     Application lifespan context manager.
-    Automatically checks and creates missing database tables on startup
-    so the app is ready for immediate execution out-of-the-box.
+    Clean up resources such as shared HTTP client on shutdown.
     """
-    if engine is not None:
-        try:
-            async with engine.begin() as conn:
-                await conn.run_sync(Base.metadata.create_all)
-            logger.info("Database tables initialized successfully.")
-        except Exception as e:
-            logger.warning(
-                f"Could not connect to database on startup ({e}). "
-                "Please ensure PostgreSQL/Supabase is running and DATABASE_URL in .env is correct."
-            )
+    from app.core.security import close_http_client
     yield
+    await close_http_client()
 
 
 app = FastAPI(

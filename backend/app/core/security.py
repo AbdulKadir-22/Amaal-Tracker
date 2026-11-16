@@ -1,5 +1,6 @@
+import asyncio
 import hmac
-import random
+import secrets
 import string
 import logging
 from datetime import datetime, timedelta, timezone
@@ -126,21 +127,64 @@ def decode_token(token: str, expected_type: Optional[str] = None) -> Dict[str, A
 # --- OTP Security ---
 
 def generate_otp_code(length: int = 6) -> str:
-    """Generate numeric OTP string."""
-    return "".join(random.choices(string.digits, k=length))
+    """Generate cryptographically secure numeric OTP string."""
+    return "".join(secrets.choice(string.digits) for _ in range(length))
 
 
 def hash_otp_code(code: str) -> str:
-    """Hash OTP code using bcrypt for secure database storage."""
-    return hash_password(code)
+    """
+    Hash OTP code using SHA-256 HMAC for microsecond-speed verification
+    while maintaining cryptographic integrity against timing and brute-force attacks.
+    """
+    digest = hmac.new(settings.JWT_SECRET.encode("utf-8"), code.strip().encode("utf-8"), "sha256").hexdigest()
+    return f"hmac_sha256${digest}"
 
 
 def verify_otp_code(plain_code: str, hashed_code: str) -> bool:
-    """Verify plain OTP code against stored hash."""
+    """
+    Verify plain OTP code against stored hash in constant time.
+    Supports backward compatibility with existing bcrypt OTP hashes.
+    """
+    if not plain_code or not hashed_code:
+        return False
+    if hashed_code.startswith("hmac_sha256$"):
+        expected = hashed_code.split("$", 1)[1]
+        computed = hmac.new(settings.JWT_SECRET.encode("utf-8"), plain_code.strip().encode("utf-8"), "sha256").hexdigest()
+        return hmac.compare_digest(computed, expected)
+    # Backward compatibility with bcrypt hashes
     return verify_password(plain_code, hashed_code)
 
 
+async def async_hash_password(password: str) -> str:
+    """Hash password asynchronously offloading bcrypt CPU bound work to worker thread pool."""
+    return await asyncio.to_thread(hash_password, password)
+
+
+async def async_verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verify password asynchronously offloading bcrypt CPU bound work to worker thread pool."""
+    return await asyncio.to_thread(verify_password, plain_password, hashed_password)
+
+
 # --- Supabase OAuth Verification ---
+
+# Shared HTTP client for external requests (e.g. Supabase OAuth verification)
+_http_client: Optional[Any] = None
+
+
+def get_http_client():
+    global _http_client
+    if _http_client is None:
+        import httpx
+        _http_client = httpx.AsyncClient(timeout=10.0)
+    return _http_client
+
+
+async def close_http_client():
+    global _http_client
+    if _http_client is not None:
+        await _http_client.aclose()
+        _http_client = None
+
 
 async def verify_supabase_token(supabase_access_token: str) -> Dict[str, Any]:
     """
@@ -175,22 +219,21 @@ async def verify_supabase_token(supabase_access_token: str) -> Dict[str, Any]:
     # 2. Try validating via Supabase Auth REST API
     if settings.SUPABASE_URL and settings.SUPABASE_KEY:
         try:
-            import httpx
+            client = get_http_client()
             url = f"{settings.SUPABASE_URL.rstrip('/')}/auth/v1/user"
             headers = {
                 "Authorization": f"Bearer {supabase_access_token}",
                 "apikey": settings.SUPABASE_KEY
             }
-            async with httpx.AsyncClient() as client:
-                resp = await client.get(url, headers=headers)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    email = data.get("email")
-                    user_metadata = data.get("user_metadata", {})
-                    name = user_metadata.get("full_name") or user_metadata.get("name") or email.split("@")[0]
-                    provider_id = data.get("id")
-                    if email and provider_id:
-                        return {"email": email, "name": name, "provider_id": provider_id}
+            resp = await client.get(url, headers=headers)
+            if resp.status_code == 200:
+                data = resp.json()
+                email = data.get("email")
+                user_metadata = data.get("user_metadata", {})
+                name = user_metadata.get("full_name") or user_metadata.get("name") or email.split("@")[0]
+                provider_id = data.get("id")
+                if email and provider_id:
+                    return {"email": email, "name": name, "provider_id": provider_id}
         except Exception as e:
             logger.warning(f"Supabase REST API verification failed: {e}")
 

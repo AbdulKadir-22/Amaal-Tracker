@@ -15,9 +15,86 @@
   },
   {
     "id": "cat_3",
-    "name": "Forgiveness",
+    "name": "Forgiveness & Repentance",
     "iconKey": "heart",
-    "isPopular": false,
+    "isPopular": true,
     "sortOrder": 3
+  },
+  {
+    "id": "cat_4",
+    "name": "Prayer & Adhan",
+    "iconKey": "mosque",
+    "isPopular": true,
+    "sortOrder": 4
+  },
+  {
+    "id": "cat_5",
+    "name": "Sleep & Waking Up",
+    "iconKey": "bed",
+    "isPopular": false,
+    "sortOrder": 5
+  },
+  {
+    "id": "cat_6",
+    "name": "Protection & Ruqyah",
+    "iconKey": "shield",
+    "isPopular": true,
+    "sortOrder": 6
+  },
+  {
+    "id": "cat_7",
+    "name": "Sickness & Health",
+    "iconKey": "plus_circle",
+    "isPopular": false,
+    "sortOrder": 7
+  },
+  {
+    "id": "cat_8",
+    "name": "Travel & Journey",
+    "iconKey": "compass",
+    "isPopular": false,
+    "sortOrder": 8
+  },
+  {
+    "id": "cat_9",
+    "name": "Food & Drink",
+    "iconKey": "coffee",
+    "isPopular": false,
+    "sortOrder": 9
+  },
+  {
+    "id": "cat_10",
+    "name": "Nature & Weather",
+    "iconKey": "cloud_rain",
+    "isPopular": false,
+    "sortOrder": 10
+  },
+  {
+    "id": "cat_11",
+    "name": "Hardship & Distress",
+    "iconKey": "hand_helping",
+    "isPopular": true,
+    "sortOrder": 11
+  },
+  {
+    "id": "cat_12",
+    "name": "Family & Relationships",
+    "iconKey": "users",
+    "isPopular": false,
+    "sortOrder": 12
+  },
+  {
+    "id": "cat_13",
+    "name": "Knowledge & Wisdom",
+    "iconKey": "book_open",
+    "isPopular": false,
+    "sortOrder": 13
+  },
+  {
+    "id": "cat_14",
+    "name": "Gratitude & Praising Allah",
+    "iconKey": "sparkles",
+    "isPopular": true,
+    "sortOrder": 14
   }
 ]
