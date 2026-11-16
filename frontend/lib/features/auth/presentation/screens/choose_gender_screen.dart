@@ -49,6 +49,8 @@ class _ChooseGenderScreenState extends ConsumerState<ChooseGenderScreen> {
 
     if (mounted && success) {
       final prefService = ref.read(preferenceServiceProvider);
+      await prefService.setHasExplicitlySelectedGender(true);
+      if (!mounted) return;
       final hasCompletedOnboarding =
           prefService.getPermissionOnboardingCompleted();
       if (!hasCompletedOnboarding) {

@@ -1,4 +1,4 @@
-package com.example.frontend
+package `in`.abdulkadir.ramazaan_tracker
 
 import io.flutter.embedding.android.FlutterActivity
 

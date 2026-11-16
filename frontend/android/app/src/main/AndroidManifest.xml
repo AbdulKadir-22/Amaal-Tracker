@@ -11,8 +11,7 @@
     <application
         android:label="Amaal Tracker"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon"
-        android:usesCleartextTraffic="true">
+        android:icon="@mipmap/launcher_icon">
 
         <!-- Default notification icon and color for flutter_local_notifications -->
         <meta-data

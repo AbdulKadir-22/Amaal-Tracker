@@ -55,6 +55,13 @@ class PreferenceService {
   Future<bool> setPermissionOnboardingCompleted(bool completed) =>
       _prefs.setBool(StorageKeys.permissionOnboardingCompleted, completed);
 
+  /// Whether user has explicitly selected their gender (onboarding/first-time setup)
+  bool getHasExplicitlySelectedGender() =>
+      _prefs.getBool(StorageKeys.hasExplicitlySelectedGender) ?? false;
+
+  Future<bool> setHasExplicitlySelectedGender(bool selected) =>
+      _prefs.setBool(StorageKeys.hasExplicitlySelectedGender, selected);
+
   /// Master notification silence toggle.
   /// When true, ALL scheduled and background notifications are suppressed.
   /// Defaults to false (notifications follow individual category preferences).

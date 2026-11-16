@@ -82,7 +82,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         final authState = ref.read(authStateNotifierProvider);
         if (authState is AuthAuthenticated) {
           final gender = authState.user.gender;
-          if (gender == null) {
+          final hasSelectedGender = prefService.getHasExplicitlySelectedGender();
+          if (gender == null || !hasSelectedGender) {
             context.go(RouteNames.chooseGenderPath);
             return;
           }
