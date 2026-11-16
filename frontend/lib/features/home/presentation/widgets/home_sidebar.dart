@@ -9,17 +9,14 @@ import '../../../../constants/assets/icon_assets.dart';
 import '../../../../constants/enums/app_language.dart';
 import '../../../auth/presentation/providers/auth_state_provider.dart';
 import '../../../settings/presentation/providers/profile_state_provider.dart';
-import '../providers/home_state_provider.dart';
 
 /// Drawer sidebar for the Home screen.
-/// Includes Language Selection, Settings, and Debug controls (Ramadan Mode & Gender).
+/// Includes Navigation, Language Selection, and Settings.
 class HomeSidebar extends ConsumerWidget {
   const HomeSidebar({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(homeStateProvider);
-    final notifier = ref.read(homeStateProvider.notifier);
     final currentLanguage = ref.watch(languageProvider);
     final languageNotifier = ref.read(languageNotifierProvider.notifier);
     final localized = LocalizedStrings.of(currentLanguage);
@@ -401,55 +398,6 @@ class HomeSidebar extends ConsumerWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 16),
-
-                    // ── Debug Section ──
-                    Divider(
-                      color: Colors.white.withValues(alpha: 0.12),
-                      height: 1,
-                    ),
-                    const SizedBox(height: 12),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: Row(
-                        children: const [
-                          Icon(
-                            Icons.bug_report_outlined,
-                            color: AppColors.accentGold,
-                            size: 16,
-                          ),
-                          SizedBox(width: 6),
-                          Text(
-                            'DEBUG / MODES',
-                            style: TextStyle(
-                              color: AppColors.accentGold,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-
-                    // Ramadan Mode Switch
-                    SwitchListTile(
-                      value: state.isRamadanMode,
-                      onChanged: (val) => notifier.toggleRamadanMode(val),
-                      title: const Text(
-                        'Ramadan Mode',
-                        style: TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      activeThumbColor: AppColors.accentGold,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20.0,
-                      ),
-                    ),
                     const SizedBox(height: 16),
 
                     Divider(
