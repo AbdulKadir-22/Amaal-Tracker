@@ -24,7 +24,7 @@ export function RootLayout() {
     }
   }, [pathname, hash]);
 
-  const isLightPage = ['/privacy', '/terms'].includes(pathname);
+  const isLightPage = ['/privacy', '/terms', '/delete-account'].includes(pathname);
 
   return (
     <div className={`min-h-screen flex flex-col ${isLightPage ? 'bg-[#FAF9F5] text-[#133324]' : 'bg-[#022316] text-[#1E2923]'}`}>
