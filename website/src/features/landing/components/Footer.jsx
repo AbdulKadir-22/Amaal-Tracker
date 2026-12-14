@@ -8,7 +8,7 @@ export function Footer({ variant }) {
   const isDetailed =
     variant
       ? variant === 'detailed'
-      : ['/', '/project', '/contributors', '/sponsorship', '/privacy', '/terms'].includes(location.pathname);
+      : ['/', '/project', '/contributors', '/sponsorship', '/privacy', '/terms', '/delete-account'].includes(location.pathname);
 
   // Detailed Footer (shared across Landing, Project, Contributors, Privacy, and Terms)
   if (isDetailed) {
@@ -100,6 +100,11 @@ export function Footer({ variant }) {
                 <li>
                   <Link to="/privacy#terms" className="hover:text-white transition-colors">Terms of Service</Link>
                 </li>
+                <li>
+                  <Link to="/delete-account" className="hover:text-white transition-colors">
+                    Delete Account
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -160,6 +165,10 @@ export function Footer({ variant }) {
               <span className="text-emerald-700/80 select-none">|</span>
               <Link to="/project" className="hover:text-white transition-colors cursor-pointer">
                 Project
+              </Link>
+              <span className="text-emerald-700/80 select-none">|</span>
+              <Link to="/delete-account" className="hover:text-white transition-colors cursor-pointer">
+                Delete Account
               </Link>
               <span className="text-emerald-700/80 select-none">|</span>
               <Link to="/contributors" className="hover:text-white transition-colors cursor-pointer">
