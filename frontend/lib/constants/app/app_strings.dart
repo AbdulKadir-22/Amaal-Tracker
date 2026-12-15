@@ -38,7 +38,7 @@ abstract class AppStrings {
   static const String homeJournal = 'Journal';
   static const String homeJournalSubtitle = 'My Reflections';
   static const String homeDuaShareMessage =
-      'Read, track and reflect on your daily duas and ibadah with Amaal Tracker. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker';
+      'Read, track and reflect on your daily duas and ibadah with Amaal Tracker. Download now: https://play.google.com/store/apps/details?id=in.amaaltracker.app';
   static const String homeDuaEmpty = 'No Dua available for today.';
   static const String homeDuaEmptySub = 'Check back soon for daily reflections.';
   static const String homeMenstrualCalendarTitle = 'Menstrual History';
@@ -53,7 +53,7 @@ abstract class AppStrings {
 
   // Share Progress Card Strings
   static const String shareProgressMessage =
-      'Tracking my ibadah journey with Amaal Tracker! Track your prayers, Quran reading, and daily habits too. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker';
+      'Tracking my ibadah journey with Amaal Tracker! Track your prayers, Quran reading, and daily habits too. Download now: https://play.google.com/store/apps/details?id=in.amaaltracker.app';
   static const String shareProgressSubject = 'My Ibadah Journey - Amaal Tracker';
   static const String shareProgressDownloadSuccess = 'Card saved to your photos! 📸';
   static const String shareProgressDownloadError = 'Failed to save card.';

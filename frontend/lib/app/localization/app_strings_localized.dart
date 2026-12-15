@@ -1021,7 +1021,7 @@ class LocalizedStrings {
       homeJournal: 'Journal',
       homeJournalSubtitle: 'My Reflections',
       homeDuaShareMessage:
-          'Read, track and reflect on your daily duas and ibadah with Amaal Tracker. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'Read, track and reflect on your daily duas and ibadah with Amaal Tracker. Download now: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       homeDuaEmpty: 'No Dua available for today.',
       homeDuaEmptySub: 'Check back soon for daily reflections.',
       homeMenstrualCalendarTitle: 'Menstrual History',
@@ -1034,7 +1034,7 @@ class LocalizedStrings {
       homeShareDuaError: 'Failed to share Dua card.',
       homeShareDuaSubject: 'Dua of the Day - Amaal Tracker',
       shareProgressMessage:
-          'Tracking my ibadah journey with Amaal Tracker! Track your prayers, Quran reading, and daily habits too. Download now: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'Tracking my ibadah journey with Amaal Tracker! Track your prayers, Quran reading, and daily habits too. Download now: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       shareProgressSubject: 'My Ibadah Journey - Amaal Tracker',
       shareProgressDownloadSuccess: 'Card saved to your photos! 📸',
       shareProgressDownloadError: 'Failed to save card.',
@@ -1438,7 +1438,7 @@ class LocalizedStrings {
       homeJournal: 'اليوميات',
       homeJournalSubtitle: 'تأملاتي',
       homeDuaShareMessage:
-          'اقرأ وتتبع وتأمل في أدعيتك وعباداتك اليومية مع تطبيق أمال. حمله الآن: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'اقرأ وتتبع وتأمل في أدعيتك وعباداتك اليومية مع تطبيق أمال. حمله الآن: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       homeDuaEmpty: 'لا يوجد دعاء متاح لليوم.',
       homeDuaEmptySub: 'عد قريباً لمزيد من التأملات اليومية.',
       homeMenstrualCalendarTitle: 'سجل الحيض',
@@ -1451,7 +1451,7 @@ class LocalizedStrings {
       homeShareDuaError: 'فشلت مشاركة بطاقة الدعاء.',
       homeShareDuaSubject: 'دعاء اليوم - أمال',
       shareProgressMessage:
-          'أتتبع رحلتي في العبادة مع تطبيق أمال! تتبع صلواتك وقراءة القرآن وعاداتك اليومية أيضًا. حمله الآن: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'أتتبع رحلتي في العبادة مع تطبيق أمال! تتبع صلواتك وقراءة القرآن وعاداتك اليومية أيضًا. حمله الآن: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       shareProgressSubject: 'رحلتي في العبادة - تطبيق أمال',
       shareProgressDownloadSuccess: 'تم حفظ البطاقة في صورك! 📸',
       shareProgressDownloadError: 'فشل حفظ البطاقة.',
@@ -1853,7 +1853,7 @@ class LocalizedStrings {
       homeJournal: 'روزنامچہ',
       homeJournalSubtitle: 'میرے تأملات',
       homeDuaShareMessage:
-          'اعمال ٹریکر کے ساتھ اپنی روزمرہ کی دعائیں اور عبادات پڑھیں، ٹریک کریں اور غور کریں۔ ابھی ڈاؤن لوڈ کریں: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'اعمال ٹریکر کے ساتھ اپنی روزمرہ کی دعائیں اور عبادات پڑھیں، ٹریک کریں اور غور کریں۔ ابھی ڈاؤن لوڈ کریں: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       homeDuaEmpty: 'آج کے لیے کوئی دعا دستیاب نہیں ہے۔',
       homeDuaEmptySub: 'روزانہ کے تأملات کے لیے جلد دوبارہ دیکھیں۔',
       homeMenstrualCalendarTitle: 'حیض کی تاریخ',
@@ -1866,7 +1866,7 @@ class LocalizedStrings {
       homeShareDuaError: 'دعا کارڈ شیئر کرنے میں ناکامی۔',
       homeShareDuaSubject: 'آج کی دعا - اعمال ٹریکر',
       shareProgressMessage:
-          'اعمال ٹریکر کے ساتھ میری عبادت کا سفر! اپنی نمازیں، تلاوتِ قرآن اور روزمرہ کی عادات کو بھی ٹریک کریں۔ ابھی ڈاؤن لوڈ کریں: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'اعمال ٹریکر کے ساتھ میری عبادت کا سفر! اپنی نمازیں، تلاوتِ قرآن اور روزمرہ کی عادات کو بھی ٹریک کریں۔ ابھی ڈاؤن لوڈ کریں: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       shareProgressSubject: 'میری عبادت کا سفر - اعمال ٹریکر',
       shareProgressDownloadSuccess: 'کارڈ آپ کی تصاویر میں محفوظ ہو گیا! 📸',
       shareProgressDownloadError: 'کارڈ محفوظ کرنے میں ناکامی۔',
@@ -2268,7 +2268,7 @@ class LocalizedStrings {
       homeJournal: 'डायरी',
       homeJournalSubtitle: 'मेरे विचार',
       homeDuaShareMessage:
-          'अमाल ट्रैकर के साथ अपनी दैनिक दुआओं और इबादत को पढ़ें, ट्रैक करें और मनन करें। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'अमाल ट्रैकर के साथ अपनी दैनिक दुआओं और इबादत को पढ़ें, ट्रैक करें और मनन करें। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       homeDuaEmpty: 'आज के लिए कोई दुआ उपलब्ध नहीं है।',
       homeDuaEmptySub: 'दैनिक चिंतन के लिए जल्द ही दोबारा देखें।',
       homeMenstrualCalendarTitle: 'माहवारी इतिहास',
@@ -2281,7 +2281,7 @@ class LocalizedStrings {
       homeShareDuaError: 'दुआ कार्ड साझा करने में विफल।',
       homeShareDuaSubject: 'आज की दुआ - अमाल ट्रैकर',
       shareProgressMessage:
-          'अमाल ट्रैकर के साथ मेरी इबादत का सफर! अपनी नमाज़, कुरान पढ़ना और दैनिक आदतें भी ट्रैक करें। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker',
+          'अमाल ट्रैकर के साथ मेरी इबादत का सफर! अपनी नमाज़, कुरान पढ़ना और दैनिक आदतें भी ट्रैक करें। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=in.amaaltracker.app',
       shareProgressSubject: 'मेरी इबादत का सफर - अमाल ट्रैकर',
       shareProgressDownloadSuccess: 'कार्ड आपकी तस्वीरों में सहेज लिया गया! 📸',
       shareProgressDownloadError: 'कार्ड सहेजने में विफल।',

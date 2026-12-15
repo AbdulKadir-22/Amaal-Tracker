@@ -7,5 +7,5 @@ abstract class AppConstants {
   static const double kaabaLongitude = 39.8262;
 
   static const String playStoreUrl =
-      'https://play.google.com/store/apps/details?id=in.abdulkadir.ramazaan_tracker';
+      'https://play.google.com/store/apps/details?id=in.amaaltracker.app';
 }

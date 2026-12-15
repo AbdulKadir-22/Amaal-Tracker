@@ -1,4 +1,4 @@
-package `in`.abdulkadir.ramazaan_tracker
+package `in`.amaaltracker.app
 
 import io.flutter.embedding.android.FlutterActivity
 
