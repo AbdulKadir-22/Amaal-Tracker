@@ -9,6 +9,7 @@ const ContributorsPage = lazy(() => import('./features/contributors/pages/Contri
 const ScreensGalleryPage = lazy(() => import('./features/project/pages/ScreensGalleryPage'));
 const PrivacyPolicyPage = lazy(() => import('./features/legal/pages/PrivacyPolicyPage'));
 const TermsConditionsPage = lazy(() => import('./features/legal/pages/TermsConditionsPage'));
+const DeleteAccountPage = lazy(() => import('./features/legal/pages/DeleteAccountPage'));
 const NotFoundPage = lazy(() => import('./shared/pages/NotFoundPage'));
 
 export const router = createBrowserRouter([
@@ -47,6 +48,10 @@ export const router = createBrowserRouter([
       {
         path: '/terms',
         element: <TermsConditionsPage />,
+      },
+      {
+        path: '/delete-account',
+        element: <DeleteAccountPage />,
       },
       {
         path: '*',

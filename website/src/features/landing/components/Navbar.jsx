@@ -49,19 +49,18 @@ export function Navbar({ onSponsorClick }) {
     },
   ];
 
-  const isLightPage = ['/privacy', '/terms'].includes(location.pathname);
+  const isLightPage = ['/privacy', '/terms', '/delete-account'].includes(location.pathname);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
           ? isLightPage
             ? 'bg-[#FAF9F5]/95 backdrop-blur-md py-3.5 shadow-md border-b border-[#E3ECE6]'
             : 'bg-[#021F14]/95 backdrop-blur-md py-3.5 shadow-lg shadow-black/30 border-b border-emerald-900/40'
           : isLightPage
             ? 'bg-[#FAF9F5]/80 backdrop-blur-sm py-5 sm:py-6 border-b border-[#EAEFEA]'
             : 'bg-transparent py-5 sm:py-6'
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -82,15 +81,14 @@ export function Navbar({ onSponsorClick }) {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`relative text-sm lg:text-[15px] font-medium transition-colors duration-200 cursor-pointer ${
-                    active
+                  className={`relative text-sm lg:text-[15px] font-medium transition-colors duration-200 cursor-pointer ${active
                       ? isLightPage
                         ? 'text-[#062D1D] font-bold'
                         : 'text-white font-semibold'
                       : isLightPage
                         ? 'text-[#2D4A3E] hover:text-[#062D1D]'
                         : 'text-emerald-100/75 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {link.label}
                   {active && (
@@ -116,11 +114,10 @@ export function Navbar({ onSponsorClick }) {
           <div className="flex md:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 rounded-lg transition-colors cursor-pointer ${
-                isLightPage
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${isLightPage
                   ? 'text-[#062D1D] hover:bg-[#E8EFEA]'
                   : 'text-emerald-100 hover:text-white hover:bg-emerald-800/40'
-              }`}
+                }`}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -140,11 +137,10 @@ export function Navbar({ onSponsorClick }) {
                   key={link.path}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${
-                    active
+                  className={`px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${active
                       ? 'bg-emerald-900/60 text-white'
                       : 'text-emerald-100/80 hover:bg-emerald-900/40 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </Link>

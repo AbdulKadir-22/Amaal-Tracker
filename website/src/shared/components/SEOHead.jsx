@@ -38,6 +38,12 @@ const ROUTE_METADATA = {
     canonical: 'https://amaal-tracker.neargrab.in/terms',
     ogType: 'website',
   },
+  '/delete-account': {
+    title: 'Delete Account – Amaal Tracker',
+    description: 'Submit an Amaal Tracker account deletion appeal. Data is retained for up to 14 days from the appeal date before permanent deletion.',
+    canonical: 'https://amaal-tracker.neargrab.in/delete-account',
+    ogType: 'website',
+  },
 };
 
 export function SEOHead() {
