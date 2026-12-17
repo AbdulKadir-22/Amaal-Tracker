@@ -35,6 +35,19 @@ export const contributors = [
     ],
   },
   {
+    id: 'your-slug-id',
+    name: 'Your Full Name',
+    role: 'Full Stack, App & Website Developer',
+    description: 'Contributing to better enhancement and bug fixes to both mobile app and the Amaal Tracker website.',
+    category: 'Development',
+    avatar: '/avatars/kaif_avatar.jpg',
+    socials: [
+      { type: 'github', href: 'https://github.com/kaifansariw' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/mohamed-kaif-ansari-233389369/' },
+    ],
+  },
+
+  {
     id: 'rehan-multani',
     name: 'Rehan Multani',
     role: 'Website Developer',
