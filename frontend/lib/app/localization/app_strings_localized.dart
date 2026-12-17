@@ -440,6 +440,11 @@ class LocalizedStrings {
   final String receiveNoNotificationsSubtitle;
   final String masterToggleDisabledHint;
 
+  // Sponsor Modal Strings
+  final String sponsorModalTitle;
+  final String sponsorModalSubtitle;
+  final String sponsorModalButton;
+
   const LocalizedStrings({
     required this.welcomeTitle,
     required this.welcomeSubtitle,
@@ -841,6 +846,9 @@ class LocalizedStrings {
     required this.receiveNoNotifications,
     required this.receiveNoNotificationsSubtitle,
     required this.masterToggleDisabledHint,
+    required this.sponsorModalTitle,
+    required this.sponsorModalSubtitle,
+    required this.sponsorModalButton,
   });
 
 
@@ -1261,6 +1269,10 @@ class LocalizedStrings {
           'When turned on, all scheduled prayer, dhikr, and report notifications are paused.',
       masterToggleDisabledHint:
           'Turn off "Receive no notifications" to manage individual categories.',
+      sponsorModalTitle: 'Support Amaal Tracker',
+      sponsorModalSubtitle:
+          'Help us keep Amaal Tracker free, ad-free, and growing for the Ummah. Every contribution makes a difference!',
+      sponsorModalButton: 'Become a Sponsor',
     ),
     AppLanguage.arabic: LocalizedStrings(
       welcomeTitle: 'مرحباً بك في\nتتبع الأعمال',
@@ -1676,6 +1688,10 @@ class LocalizedStrings {
           'عند التفعيل، سيتم إيقاف جميع إشعارات الصلاة والذكر والتقارير المجدولة.',
       masterToggleDisabledHint:
           'أوقف تفعيل "عدم تلقي أي إشعارات" لتعديل إعدادات التنبيهات الفردية.',
+      sponsorModalTitle: 'ادعم متتبع الأعمال',
+      sponsorModalSubtitle:
+          'ساعدنا في إبقاء متتبع الأعمال مجانيًا وخاليًا من الإعلانات ومتناميًا للأمة. كل مساهمة تصنع فرقًا!',
+      sponsorModalButton: 'كن راعيًا',
     ),
     AppLanguage.urdu: LocalizedStrings(
       welcomeTitle: 'اعمال ٹریکر میں\nخوش آمدید',
@@ -2091,6 +2107,10 @@ class LocalizedStrings {
           'آن ہونے پر، نماز، ذکر اور رپورٹس کی تمام اطلاعات موقوف ہو جائیں گی۔',
       masterToggleDisabledHint:
           'انفرادی زمروں کا نظم کرنے کے لیے "کوئی اطلاع موصول نہ کریں" کو بند کریں۔',
+      sponsorModalTitle: 'اعمال ٹریکر کی مدد کریں',
+      sponsorModalSubtitle:
+          'اعمال ٹریکر کو امت کے لیے مفت، اشتہارات سے پاک اور ترقی پذیر رکھنے میں ہماری مدد کریں۔ ہر تعاون اہم ہے!',
+      sponsorModalButton: 'اسپانسر بنیں',
     ),
     AppLanguage.hindi: LocalizedStrings(
       welcomeTitle: 'अमाल ट्रैकर में\nआपका स्वागत है',
@@ -2506,6 +2526,10 @@ class LocalizedStrings {
           'चालू होने पर, सभी नमाज़, धिक्र और रिपोर्ट सूचनाएं रोक दी जाएंगी।',
       masterToggleDisabledHint:
           'व्यक्तिगत श्रेणियों को प्रबंधित करने के लिए "कोई सूचनाएं प्राप्त न करें" बंद करें।',
+      sponsorModalTitle: 'अमाल ट्रैकर का समर्थन करें',
+      sponsorModalSubtitle:
+          'उम्मत के लिए अमाल ट्रैकर को मुफ़्त, विज्ञापन-मुक्त और आगे बढ़ाने में हमारी मदद करें। हर योगदान मायने रखता है!',
+      sponsorModalButton: 'प्रायोजक बनें',
     ),
 
   };

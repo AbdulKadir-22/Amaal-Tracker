@@ -26,6 +26,7 @@ import '../widgets/salah_completion_banner.dart';
 import '../widgets/salah_row_widget.dart';
 import '../widgets/section_header_widget.dart';
 import '../../../../core/widgets/module_background.dart';
+import '../../../../core/widgets/sponsor_modal.dart';
 import '../../../auth/presentation/providers/auth_state_provider.dart';
 import '../../../salah/presentation/salah_labels.dart';
 import '../../../settings/presentation/providers/profile_state_provider.dart';
@@ -34,11 +35,29 @@ import '../../../settings/presentation/providers/profile_state_provider.dart';
 /// Assembles all home widgets over a mode-aware background with overlay.
 /// Background image and overlay move along with scrolling.
 /// Menstrual mode content expands inline for female users.
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        SponsorModal.showIfScheduled(
+          context,
+          ref.read(preferenceServiceProvider),
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(homeStateProvider);
     final notifier = ref.read(homeStateProvider.notifier);
     final currentLanguage = ref.watch(languageProvider);

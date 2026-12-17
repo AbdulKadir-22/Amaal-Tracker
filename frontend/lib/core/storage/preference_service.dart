@@ -132,4 +132,18 @@ class PreferenceService {
 
   Future<bool> setNaflCatalogVersion(int version) =>
       _prefs.setInt(StorageKeys.naflCatalogVersion, version);
+
+  // --- Sponsor Modal Preferences ---
+
+  String? getSponsorFirstLaunchDate() =>
+      _prefs.getString(StorageKeys.sponsorFirstLaunchDate);
+
+  Future<bool> setSponsorFirstLaunchDate(String isoDate) =>
+      _prefs.setString(StorageKeys.sponsorFirstLaunchDate, isoDate);
+
+  int? getSponsorLastShownDay() =>
+      _prefs.getInt(StorageKeys.sponsorLastShownDay);
+
+  Future<bool> setSponsorLastShownDay(int day) =>
+      _prefs.setInt(StorageKeys.sponsorLastShownDay, day);
 }

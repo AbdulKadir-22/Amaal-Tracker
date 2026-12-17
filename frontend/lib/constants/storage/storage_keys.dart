@@ -48,6 +48,10 @@ abstract class StorageKeys {
   static const String duaFavoritesBox = 'dua_favorites_box';
   static const String duaRecitationsBox = 'dua_recitations_box';
   static const String duaSqliteMigratedKey = 'dua_sqlite_migrated_v1';
+
+  // Sponsor Modal Storage Keys
+  static const String sponsorFirstLaunchDate = 'sponsor_first_launch_date';
+  static const String sponsorLastShownDay = 'sponsor_last_shown_day';
 }
 
 
