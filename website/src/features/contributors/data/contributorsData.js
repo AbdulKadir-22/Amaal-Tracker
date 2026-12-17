@@ -11,15 +11,15 @@ export const contributors = [
   {
     id: 'abdulkadir-shaikh',
     name: 'Abdulkadir Shaikh',
-    role: 'App Developer',
+    role: 'Technical Lead',
     description: 'Developing and maintaining the mobile application, backend and core features.',
     category: 'Development',
-    avatar: '/avatars/abdulkadir-avatar.png',
+    avatar: '/avatars/abdulkadir-avatar.webp',
     socials: [
       { type: 'globe', href: 'https://abdulkadir.in' },
       { type: 'github', href: 'https://github.com/AbdulKadir-22' },
       { type: 'linkedin', href: 'https://www.linkedin.com/in/abdulkadir-shaikh/' },
-    ],
+    ]
   },
   {
     id: 'alfisha-ansari',
@@ -27,7 +27,7 @@ export const contributors = [
     role: 'UI/UX Designer',
     description: 'Designed the complete UI/UX, user flows and design system for Amaal Tracker.',
     category: 'Design & UI/UX',
-    avatar: '/avatars/alfisha-avatar.png',
+    avatar: '/avatars/alfisha-avatar.webp',
     socials: [
       { type: 'globe', href: 'https://alfisha.in' },
       { type: 'github', href: 'https://github.com/alfisha-28' },
@@ -35,28 +35,40 @@ export const contributors = [
     ],
   },
   {
-    id: 'your-slug-id',
-    name: 'Your Full Name',
-    role: 'Full Stack, App & Website Developer',
-    description: 'Contributing to better enhancement and bug fixes to both mobile app and the Amaal Tracker website.',
-    category: 'Development',
-    avatar: '/avatars/kaif_avatar.jpg',
-    socials: [
-      { type: 'github', href: 'https://github.com/kaifansariw' },
-      { type: 'linkedin', href: 'https://www.linkedin.com/in/mohamed-kaif-ansari-233389369/' },
-    ],
-  },
-
-  {
     id: 'rehan-multani',
     name: 'Rehan Multani',
     role: 'Website Developer',
     description: 'Contributed in developing the website',
     category: 'Development',
-    avatar: '/avatars/rehan-avatar.svg',
+    avatar: '/avatars/rehan-avatar.webp',
     socials: [
       { type: 'github', href: 'https://github.com/rehan1141' },
       { type: 'linkedin', href: 'https://www.linkedin.com/in/rehanmultani/' },
+    ],
+  },
+  {
+    id: 'kaif-ansari',
+    name: 'Kaif Ansari',
+    role: 'Full Stack, App & Website Developer',
+    description: 'Contributing to better enhancement and bug fixes to both mobile app and the Amaal Tracker website.',
+    category: 'Development',
+    avatar: '/avatars/kaif_avatar.webp',
+    socials: [
+      { type: 'globe', href: 'https://mohamedkaif.me' },
+      { type: 'github', href: 'https://github.com/kaifansariw' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/mohamed-kaif-ansari-233389369/' },
+    ],
+  },
+  {
+    id: 'ruksana-bhamji',
+    name: 'Rukshana Bhamji',
+    role: 'App Developer',
+    description: 'Created the version v0.1 initially',
+    category: 'Development',
+    avatar: '/avatars/rukshana-avatar.webp',
+    socials: [
+      { type: 'github', href: 'https://github.com/rukshanaBhamji' },
+      { type: 'linkedin', href: 'https://www.linkedin.com/in/rukshana-bhamji-3b7a40323/' },
     ],
   },
 ];
