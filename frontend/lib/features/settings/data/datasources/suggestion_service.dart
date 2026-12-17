@@ -1,6 +1,10 @@
 import 'dart:convert';
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
+
+import '../../../../core/location/location_service.dart';
 
 enum SuggestionCategory {
   featureRequest('Feature Request', 'Request Feature'),
@@ -23,21 +27,22 @@ class SuggestionSubmissionResult {
 
 class SuggestionService {
   static const String _resendApiUrl = 'https://api.resend.com/emails';
-  static const String _web3formsUrl = 'https://api.web3forms.com/submit';
+  static const String _ipifyUrl = 'https://api.ipify.org?format=json';
   static const String destinationEmail = 'amaal@neargrab.in';
+  static const String appVersion = '1.0.0+1';
 
   final http.Client _client;
+  final LocationService _locationService;
   final String? _customResendKey;
-  final String? _customWeb3FormsKey;
 
   SuggestionService({
     http.Client? client,
+    LocationService? locationService,
     String? resendKey,
-    String? web3formsKey,
     String? accessKey,
   })  : _client = client ?? http.Client(),
-        _customResendKey = resendKey ?? accessKey,
-        _customWeb3FormsKey = web3formsKey;
+        _locationService = locationService ?? const LocationService(),
+        _customResendKey = resendKey ?? accessKey;
 
   /// Retrieves the Resend API key.
   String? get resendApiKey {
@@ -60,20 +65,7 @@ class SuggestionService {
     }
   }
 
-  /// Retrieves the Web3Forms access key as fallback.
-  String? get web3FormsKey {
-    if (_customWeb3FormsKey != null && _customWeb3FormsKey.isNotEmpty) {
-      return _customWeb3FormsKey;
-    }
-    try {
-      return dotenv.env['VITE_WEB3FORMS_ACCESS_KEY'] ??
-          dotenv.env['WEB3FORMS_ACCESS_KEY'];
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Submits the suggestion / bug report.
+  /// Submits the suggestion / bug report via Resend.
   Future<SuggestionSubmissionResult> submitSuggestion({
     required SuggestionCategory category,
     required String description,
@@ -84,50 +76,91 @@ class SuggestionService {
   }) async {
     final now = submissionTime ?? DateTime.now();
 
-    // 1. Primary: Send via Resend with exact customized HTML Template
     final resendKey = resendApiKey;
-    if (resendKey != null && resendKey.trim().isNotEmpty) {
-      try {
-        final result = await _sendViaResend(
-          apiKey: resendKey.trim(),
-          category: category,
-          description: description,
-          emailConsent: emailConsent,
-          userEmail: userEmail,
-          userName: userName,
-          timestamp: now,
-        );
-        if (result.isSuccess) {
-          return result;
-        }
-
-        // If Web3Forms fallback is available, fall back. Otherwise return Resend's error.
-        final w3Key = web3FormsKey;
-        if (w3Key == null || w3Key.trim().isEmpty) {
-          return result;
-        }
-      } catch (_) {
-        // Fall back to Web3Forms if Resend request throws network error
-      }
+    if (resendKey == null || resendKey.trim().isEmpty) {
+      return const SuggestionSubmissionResult(
+        isSuccess: false,
+        message: 'Email service is not configured. Please check your network or try again.',
+      );
     }
 
-    // 2. Fallback: Send via Web3Forms if Resend is unavailable
-    final w3Key = web3FormsKey;
-    if (w3Key != null && w3Key.trim().isNotEmpty) {
-      return await _sendViaWeb3Forms(
-        key: w3Key.trim(),
+    // Gather metadata in parallel without blocking or requesting permissions
+    final metadataResults = await Future.wait([
+      _fetchPublicIp(),
+      _fetchLocationQuietly(),
+    ]);
+    final ipAddress = metadataResults[0];
+    final locationInfo = metadataResults[1];
+    final deviceInfo = _getDeviceInfo();
+
+    try {
+      return await _sendViaResend(
+        apiKey: resendKey.trim(),
         category: category,
         description: description,
         emailConsent: emailConsent,
         userEmail: userEmail,
         userName: userName,
+        timestamp: now,
+        ipAddress: ipAddress,
+        locationInfo: locationInfo,
+        appVersion: appVersion,
+        deviceInfo: deviceInfo,
+      );
+    } catch (e) {
+      return SuggestionSubmissionResult(
+        isSuccess: false,
+        message: 'An error occurred: ${e.toString()}',
       );
     }
+  }
 
-    return const SuggestionSubmissionResult(
-      isSuccess: false,
-      message: 'Email service is not configured. Please check your network or try again.',
-    );
+  /// Fetches the sender's public IP address with a short timeout.
+  Future<String> _fetchPublicIp() async {
+    try {
+      final response = await _client
+          .get(Uri.parse(_ipifyUrl))
+          .timeout(const Duration(seconds: 3));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(response.body);
+        if (decoded is Map<String, dynamic> && decoded['ip'] is String) {
+          return decoded['ip'] as String;
+        }
+      }
+    } catch (_) {}
+    return 'Unavailable';
+  }
+
+  /// Resolves the sender's coordinates without ever prompting for permission.
+  Future<String> _fetchLocationQuietly() async {
+    try {
+      final result = await _locationService.resolve(requestPermission: false);
+      if (result.hasFix) {
+        return '${result.latitude!.toStringAsFixed(4)}, ${result.longitude!.toStringAsFixed(4)}';
+      }
+      switch (result.availability) {
+        case LocationAvailability.serviceDisabled:
+          return 'Location services disabled';
+        case LocationAvailability.permissionDenied:
+        case LocationAvailability.permissionDeniedForever:
+          return 'Permission not granted';
+        case LocationAvailability.unavailable:
+        case LocationAvailability.granted:
+          return 'Unavailable';
+      }
+    } catch (_) {
+      return 'Unavailable';
+    }
+  }
+
+  /// Returns a concise description of the device/OS.
+  String _getDeviceInfo() {
+    if (kIsWeb) return 'Web';
+    try {
+      return '${Platform.operatingSystem} (${Platform.operatingSystemVersion})';
+    } catch (_) {
+      return 'Unknown';
+    }
   }
 
   /// Sends rich, beautifully formatted HTML email through Resend API.
@@ -139,6 +172,10 @@ class SuggestionService {
     String? userEmail,
     String? userName,
     required DateTime timestamp,
+    required String ipAddress,
+    required String locationInfo,
+    required String appVersion,
+    required String deviceInfo,
   }) async {
     final isBug = category == SuggestionCategory.bugReport;
     final subject = isBug
@@ -152,6 +189,10 @@ class SuggestionService {
       userEmail: userEmail,
       userName: userName,
       timestamp: timestamp,
+      ipAddress: ipAddress,
+      locationInfo: locationInfo,
+      appVersion: appVersion,
+      deviceInfo: deviceInfo,
     );
 
     final Map<String, dynamic> payload = {
@@ -202,6 +243,10 @@ class SuggestionService {
     String? userEmail,
     String? userName,
     required DateTime timestamp,
+    required String ipAddress,
+    required String locationInfo,
+    required String appVersion,
+    required String deviceInfo,
   }) {
     final isBug = category == SuggestionCategory.bugReport;
     final categoryLabel = category.label;
@@ -347,6 +392,35 @@ class SuggestionService {
           </tr>
         </table>
 
+        <!-- Device & Environment Card -->
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 16px; margin-bottom: 16px; padding: 14px 18px;">
+          <tr>
+            <td>
+              <div style="font-size: 13px; font-weight: 700; color: #475467; margin-bottom: 8px;">
+                Device &amp; Environment
+              </div>
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 12.5px; color: #334155;">
+                <tr>
+                  <td style="padding: 3px 0; color: #64748B; width: 110px;">IP Address</td>
+                  <td style="padding: 3px 0; font-weight: 600;">${_escapeHtml(ipAddress)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 3px 0; color: #64748B;">Location</td>
+                  <td style="padding: 3px 0; font-weight: 600;">${_escapeHtml(locationInfo)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 3px 0; color: #64748B;">App Version</td>
+                  <td style="padding: 3px 0; font-weight: 600;">${_escapeHtml(appVersion)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 3px 0; color: #64748B;">Device / OS</td>
+                  <td style="padding: 3px 0; font-weight: 600;">${_escapeHtml(deviceInfo)}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
         <!-- Email Consent Banner -->
         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: $consentBg; border: 1px solid $consentBorder; border-radius: 16px; margin-bottom: 28px; padding: 14px 18px;">
           <tr>
@@ -387,67 +461,6 @@ class SuggestionService {
 </body>
 </html>
 ''';
-  }
-
-  /// Sends plain text payload via Web3Forms (fallback).
-  Future<SuggestionSubmissionResult> _sendViaWeb3Forms({
-    required String key,
-    required SuggestionCategory category,
-    required String description,
-    required bool emailConsent,
-    String? userEmail,
-    String? userName,
-  }) async {
-    try {
-      final subject = 'Amaal Tracker Suggestion: ${category.label}';
-      final consentText = emailConsent
-          ? 'Yes - User granted permission to be contacted via email regarding this request.'
-          : 'No - User did not grant email communication consent.';
-
-      final Map<String, dynamic> body = {
-        'access_key': key,
-        'subject': subject,
-        'from_name': 'Amaal Tracker Suggestions',
-        'to_email': destinationEmail,
-        'category': category.label,
-        'description': description,
-        'email_consent': consentText,
-      };
-
-      if (userEmail != null && userEmail.trim().isNotEmpty) {
-        body['user_email'] = userEmail.trim();
-        body['replyto'] = userEmail.trim();
-      }
-      if (userName != null && userName.trim().isNotEmpty) {
-        body['user_name'] = userName.trim();
-      }
-
-      final response = await _client.post(
-        Uri.parse(_web3formsUrl),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: jsonEncode(body),
-      );
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return const SuggestionSubmissionResult(
-          isSuccess: true,
-          message: 'Suggestion submitted successfully!',
-        );
-      }
-
-      return const SuggestionSubmissionResult(
-        isSuccess: false,
-        message: 'Failed to submit suggestion. Please try again.',
-      );
-    } catch (e) {
-      return SuggestionSubmissionResult(
-        isSuccess: false,
-        message: 'An error occurred: ${e.toString()}',
-      );
-    }
   }
 
   String _escapeHtml(String text) {
