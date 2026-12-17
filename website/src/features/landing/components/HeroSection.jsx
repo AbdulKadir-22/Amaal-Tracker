@@ -53,14 +53,15 @@ export function HeroSection({ onExploreClick, onSponsorClick }) {
             {/* CTAs */}
             <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
               {/* Primary CTA */}
-              <Link
-                to="/project"
-                onClick={handleExplore}
+              <a
+                href="https://play.google.com/store/apps/details?id=in.amaaltracker.app"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-[#0F5A3B] hover:bg-[#146E49] border border-emerald-500/40 shadow-[0_4px_20px_rgba(15,90,59,0.5)] hover:shadow-[0_6px_28px_rgba(20,110,73,0.7)] transition-all duration-200 active:scale-95 cursor-pointer group"
               >
-                <span>Explore the Project</span>
+                <span>Download App</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </a>
 
               {/* Secondary CTA */}
               <Link
